@@ -78,6 +78,25 @@ grandeur.
 - Une mesure ne remplace pas une source : elle confirme ou infirme. Une fiche
   reconstituée surtout par mesure reste à la confiance 2.
 
+## Retour d'expérience (A Real Hero, novembre 2026)
+
+- Morceau complet : séparer **tout** le morceau une fois avec Demucs
+  (`python -m demucs -n htdemucs_6s -o original-sources/analyses/<nom> <fichier>`,
+  environ 5 min sur CPU), regarder le niveau de chaque piste par blocs de
+  quelques secondes, puis lancer `scripts/analyze.py` sur la piste isolée au
+  passage le plus exposé (`--debut`, `--duree`, sans `--piste`).
+- Ce qui a tenu : notes et rythme de la basse, tempo, accord (31 cents sous
+  le La 440), forme d'onde, ouverture et retour du filtre, sustain d'ampli.
+- Ce qui n'a pas tenu : pente du filtre (6 à 18 selon les notes, illisible
+  après Demucs), « glides » isolés sur 2 transitions sur 51 (artefacts),
+  place de la barre de mesure (la batterie ne la donne pas clairement).
+- Partie **polyphonique** (cordes, accords, plusieurs synthés dans la piste
+  « other », « piano » ou « guitar ») : le suivi de hauteur monophonique
+  donne des notes fausses. Il faudrait un transcripteur polyphonique (Basic
+  Pitch par exemple), pas encore installé.
+- Désaccord : non mesurable sur des croches (un battement de 0,3 Hz demande
+  plusieurs secondes de note tenue).
+
 ## Suite prévue
 
 1. Calibration du Messenger (positions → Hz, ms) avec ce même outil, quand

@@ -38,3 +38,8 @@ Format :
 - Retour : « franchement le cutoff est vraiment en général trop bas pour le 4P LOW PASS, ou alors il faut compenser par l'EG très haut » ; le corps sonne juste vers 1:00-2:00
 - Correction : sur les 20 fiches Messenger, CUTOFF +3 h (plafonné à MAX) et EG AMOUNT −1 h 30 (au moins +10 %) pour garder à peu près le même pic ; textes recalés
 - Leçon : premier point de calibration réel du Messenger. Le corps d'une basse en 4P LOW PASS se règle vers 1:00-2:00, pas 9:00-11:00 ; l'EG AMOUNT reste modéré (+10 à +30 %). Mis à jour dans `machines/messenger.md`, `archetypes.md` et la skill sound-sheet.
+
+## 2026-11-21 : College & Electric Youth, A Real Hero (Bass), première fiche corrigée par mesure
+- Retour : l'utilisateur fournit le morceau complet (MP3 320 kbit/s) pour l'analyse audio
+- Correction : boucle relevée sur la basse isolée (Do 8, Fa 6, Ré 7, Do 3, Si bémol 6, Do 2 croches) au lieu des tablatures IA ; gate 70 → 90 % ; EG AMOUNT 12:45 → 1:15 ; DECAY filtre 10:30 → 10:00 ; SUSTAIN ampli 10:30 → 12:00 ; confiance 1 → 2
+- Leçon : la mesure confirme le retour « dull » d'octobre (repos du filtre bien plus ouvert que les 170 Hz de Reverb Machine) ; les tablatures IA donnent les bonnes notes mais pas toujours les bons changements. Les cordes (partie polyphonique) ne se relèvent pas avec le suivi de hauteur monophonique.

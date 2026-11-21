@@ -46,7 +46,7 @@
 | **Cerrone** | Supernature | 1977 | Basse (séquence) | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCerrone%5D%20Supernature%20%28S%C3%A9quence%29.pdf) |
 | **Cerrone** | Supernature | 1977 | Lead | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCerrone%5D%20Supernature%20%28Lead%29.pdf) |
 | **Cerrone** | Supernature | 1977 | Pad (nappe) | Korg minilogue XD | Polymoog ? | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BCerrone%5D%20Supernature%20%28Nappe%29.pdf) |
-| **College & Electric Youth** | A Real Hero | 2010 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BCollege%20%26%20Electric%20Youth%5D%20A%20Real%20Hero%20%28Bass%29.pdf) |
+| **College & Electric Youth** | A Real Hero | 2010 | Basse | Moog Messenger | Non documenté | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCollege%20%26%20Electric%20Youth%5D%20A%20Real%20Hero%20%28Bass%29.pdf) |
 | **College & Electric Youth** | A Real Hero | 2010 | Lead (strings) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BCollege%20%26%20Electric%20Youth%5D%20A%20Real%20Hero%20%28Strings%29.pdf) |
 | **Daft Punk** | Giorgio by Moroder | 2013 | Arpège (séquence) | Moog Messenger | Synthés superposés | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BDaft%20Punk%5D%20Giorgio%20by%20Moroder%20%28S%C3%A9quence%29.pdf) |
 | **Daft Punk** | The Son of Flynn | 2010 | Arpège (arpeggio) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BDaft%20Punk%5D%20The%20Son%20of%20Flynn%20%28Arpeggio%29.pdf) |
