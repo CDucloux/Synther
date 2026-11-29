@@ -1,5 +1,5 @@
-// Sortie commune du synthé et du piano : un peu de « pièce » (réverbération courte, en stéréo) et une
-// compression douce qui soude les notes. Le son direct reste dominant : on entend toujours ce qu'on règle.
+// Sortie commune du synthé et du piano : un peu de « pièce » (réverbération courte, en stéréo) et un
+// garde-fou contre la saturation. Le son direct reste dominant : on entend toujours ce qu'on règle.
 
 interface Room {
   ctx: AudioContext;
@@ -48,11 +48,15 @@ export function roomOutput(ctx: AudioContext): AudioNode {
   lowCut.type = 'highpass';
   lowCut.frequency.value = 22;
   const glue = ctx.createDynamicsCompressor();
-  glue.threshold.value = -16;
-  glue.knee.value = 10;
-  glue.ratio.value = 2.5;
-  glue.attack.value = 0.01;
-  glue.release.value = 0.25;
+  // Simple garde-fou contre la saturation : seuil au-dessus du niveau normal des notes.
+  // Un compresseur qui travaille en continu (ancien réglage : seuil -16 dB) déforme les accords :
+  // son gain suit les battements entre les notes et crée un grésillement (intermodulation mesurée
+  // à -37 dB sur un accord, contre -68 dB sans compresseur).
+  glue.threshold.value = -6;
+  glue.knee.value = 6;
+  glue.ratio.value = 4;
+  glue.attack.value = 0.003;
+  glue.release.value = 0.3;
   const room = reverb(ctx);
   const send = ctx.createGain();
   send.gain.value = SEND;
@@ -60,7 +64,10 @@ export function roomOutput(ctx: AudioContext): AudioNode {
   lowCut.connect(glue);
   lowCut.connect(send).connect(room.input);
   room.output.connect(glue);
-  glue.connect(ctx.destination);
+  // Le niveau perdu avec l'ancienne compression (environ 2 dB) est rendu ici, après le garde-fou.
+  const makeup = ctx.createGain();
+  makeup.gain.value = 1.3;
+  glue.connect(makeup).connect(ctx.destination);
   shared = { ctx, input };
   return input;
 }
