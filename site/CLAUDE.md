@@ -112,7 +112,8 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Site hors ligne (service worker).
 - [x] Synthèse 2 « Sons sans hauteur : modes et bruit » d'après Synth Secrets 2 et Russell (Penn State) : îlots `DrumModes`, `NoiseHit`, moteur `src/lib/percussion.ts` (modes et bruit filtré, aussi dans les tests : champ `hit`).
 - [x] Synthèse 3 « Sources, modificateurs, contrôleurs » d'après Synth Secrets 3 et 63 : îlot `ControlLab` (source, VCA, contrôleur au choix : main, enveloppe orgue/trombone/tonnerre, LFO jusqu'à l'audible), trémolo dans les tests (champ `tremolo`).
-- [ ] Synthèse : réécrire en profondeur L'oscillateur, Le filtre (à découper : phase, pentes, coupure et résonance), Amplificateur et enveloppe (à découper : enveloppes, au-delà de l'ADSR, VCA), puis la suite du plan.
+- [x] Synthèse 4 « L'oscillateur » réécrite d'après Synth Secrets 47 (nature de l'impulsion, PWM) : îlot `PulseWidth` (24 harmoniques, arche en sinc, « scie trouée » en escalier), îlot `PwmLab` et moteur `src/lib/pwm.ts` (vraie PWM = scie moins scie retardée, ou deux scies dont l'une modulée par un LFO carré), PWM dans les tests (champ `pwm`).
+- [ ] Synthèse : réécrire en profondeur Le filtre (à découper : phase, pentes, coupure et résonance), Amplificateur et enveloppe (à découper : enveloppes, au-delà de l'ADSR, VCA), puis la suite du plan.
 - [ ] Théorie : îlot « deux voix » (deux lignes superposées, intervalles et mouvements nommés, piano et basse) pour la partie contrepoint.
 - [ ] **Fiches son dans le site** (demande de l'utilisateur, à terme) : afficher les PDF de `sheets/` (fiches Messenger et minilogue XD du dépôt) dans une visionneuse intégrée, pour reproduire les patchs depuis le site (copie des PDF dans le site à la compilation, liste générée depuis les YAML de `sounds/`, liens depuis les leçons « Imiter des instruments » et « Penser un patch »).
 - [ ] Basse 6 « Main gauche : doigtés et déplacements ».

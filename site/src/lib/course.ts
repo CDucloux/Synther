@@ -28,6 +28,8 @@ export interface EarQuestion {
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
   /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
   tremolo?: number;
+  /** Impulsion dont un LFO triangle module la largeur (PWM, `pwm.ts`) : vitesse (Hz), profondeur (0 à 0,45). */
+  pwm?: { rate: number; depth: number };
   /** Coup de percussion (modes et bruit filtré, `percussion.ts`) au lieu d'une note. */
   hit?: Hit;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
@@ -268,8 +270,8 @@ export const course: CourseModule[] = [
         slug: 'oscillator',
         part: part('Les modules', 'The modules'),
         title: { fr: 'L’oscillateur', en: 'The oscillator' },
-        subtitle: { fr: 'Hauteur, impulsion, battements', en: 'Pitch, pulse, beats' },
-        minutes: 9,
+        subtitle: { fr: 'Hauteur, impulsion, PWM, battements', en: 'Pitch, pulse, PWM, beats' },
+        minutes: 13,
         available: true,
         lab: 'oscillator',
         test: [
@@ -308,20 +310,19 @@ export const course: CourseModule[] = [
             },
           },
           {
-            wave: 'sawtooth',
-            freq: 220,
-            detuneHz: 7,
-            seconds: 2.5,
-            prompt: { fr: 'Les deux oscillateurs sont…', en: 'The two oscillators are…' },
+            wave: 'square',
+            freq: 110,
+            pwm: { rate: 0.8, depth: 0.4 },
+            seconds: 3,
+            prompt: { fr: 'Cette impulsion est…', en: 'This pulse is…' },
             options: [
-              { fr: 'Accordés à l’unisson', en: 'Tuned in unison' },
-              { fr: 'Légèrement désaccordés', en: 'Slightly detuned' },
-              { fr: 'À une octave d’écart', en: 'An octave apart' },
+              { fr: 'Fixe : largeur constante', en: 'Fixed: constant width' },
+              { fr: 'Modulée : sa largeur bouge (PWM)', en: 'Modulated: its width moves (PWM)' },
             ],
             answer: 1,
             explain: {
-              fr: '220 et 227 Hz : 7 battements par seconde, le son tremble. À l’unisson, il serait stable.',
-              en: '220 and 227 Hz: 7 beats per second, the sound trembles. In unison it would be steady.',
+              fr: 'Un LFO fait aller la largeur de 10 à 90 % : le timbre bouge et le son s’épaissit, comme deux oscillateurs.',
+              en: 'An LFO sweeps the width from 10 to 90%: the tone moves and the sound thickens, like two oscillators.',
             },
           },
         ],

@@ -6,6 +6,7 @@
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { strike } from '../lib/percussion';
+  import { startPwm } from '../lib/pwm';
   import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
@@ -106,6 +107,12 @@
     }
     if (question.tremolo) {
       voice = playTremolo(freq, question.tremolo, seconds);
+      playing = voice !== null;
+      window.setTimeout(() => (playing = false), seconds * 1000);
+      return;
+    }
+    if (question.pwm) {
+      voice = startPwm({ mode: 'pulse', freq, ...question.pwm }, seconds);
       playing = voice !== null;
       window.setTimeout(() => (playing = false), seconds * 1000);
       return;

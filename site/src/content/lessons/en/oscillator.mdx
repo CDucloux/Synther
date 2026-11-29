@@ -1,21 +1,24 @@
 ---
 lesson: oscillator
 lang: en
-sections: [keys, saw, pulse, detune, knob]
-description: "What a synth oscillator does: voltage-controlled pitch, octaves in feet, choosing the wave, pulse width, two oscillators and beats."
+sections: [keys, saw, pulse, stairs, loop, detune, knob]
+description: "The oscillator up close: voltage-controlled pitch, choosing the wave, what pulse width really does to the harmonics, PWM that turns one oscillator into two, and the beats of two oscillators."
 sources:
-  - text: "Robert A. Moog, \"Voltage-Controlled Electronic Music Modules\", AES preprint no. 346, 16th convention, October 1964 (published in the Journal of the AES 13(3), 1965): pp. 3-4, voltage-controlled oscillator, sawtooth, triangle and pulse waves, pulse width from 10 to 50%."
+  - text: "Gordon Reid, “Synthesizing Strings: PWM & String Sounds”, Synth Secrets, part 47, Sound On Sound, March 2003: box on the nature of the pulse wave (duty cycle, missing harmonics, sinc amplitudes, a saw “with holes” giving a staircase); box on PWM (two components, one pitch-modulated around the other); PWM imitated with two sawtooths, one of them pitch-modulated."
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds"
+  - text: "Robert A. Moog, “Voltage-Controlled Electronic Music Modules”, AES preprint no. 346, 16th convention, October 1964 (published in the Journal of the AES 13(3), 1965): pp. 3-4, voltage-controlled oscillator, sawtooth, triangle and pulse waves, pulse width from 10 to 50%."
     url: "https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf"
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 10 (classical waveforms: a rectangle wave is the sum of two shifted sawtooth waves)."
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 10 (classic waveforms: a rectangle wave is the sum of two offset sawtooths)."
     url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node187.html"
-  - text: "William A. Sethares, Tuning, Timbre, Spectrum, Scale, 2nd ed., Springer, 2005, chapter 3 \"Sound on Sound\" (beats: rate equal to the frequency gap, then roughness, then two distinct sounds)."
+  - text: "William A. Sethares, Tuning, Timbre, Spectrum, Scale, 2nd ed., Springer, 2005, chapter 3 “Sound on Sound” (beats: rate equal to the frequency gap, then roughness, then two separate sounds)."
     url: "https://sethares.engr.wisc.edu/ttss.html"
-  - text: "Moog Music, Messenger User's Manual: p. 10 (getting started), pp. 14-16 (OSCILLATORS, MIXER), 1 volt per octave CV IN jack."
-  - text: "Korg, minilogue xd Owner's Manual: p. 16 (VCO 1 / VCO 2: WAVE, OCTAVE, PITCH, SHAPE)."
+  - text: "Moog Music, Messenger User's Manual: pp. 14-16 (OSCILLATORS: WAVESHAPE from triangle to square then to a pulse of about 2%, OSC 2 FREQ; MIXER), p. 21 (LFO 1: RATE about 0.05 to 12 Hz, DEPTH, DESTINATION to OSC 1's waveshape), CV IN jack at 1 volt per octave."
+  - text: "Korg, minilogue xd Owner's Manual: p. 16 (VCO 1 / VCO 2: WAVE, OCTAVE, PITCH in cents, SHAPE = duty cycle of the square), p. 23 (LFO: WAVE, RATE from 0.05 to 28 Hz, INT, TARGET SHAPE or PITCH), p. 34 (LFO Target OSC: All, VCO1+2, VCO2, Multi)."
 ---
 
 import Spectrum from '../../../islands/Spectrum.svelte';
 import PulseWidth from '../../../islands/PulseWidth.svelte';
+import PwmLab from '../../../islands/PwmLab.svelte';
 import DetuneCard from '../../../islands/DetuneCard.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
@@ -25,7 +28,7 @@ import Formula from '../../../components/lesson/Formula.astro';
 import Callout from '../../../components/lesson/Callout.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-The oscillator is the synth's source: it makes a wave that repeats, and therefore a note. Everything else (filter, amplifier) only sculpts this raw material.
+The oscillator is the synth's source: it makes a wave that repeats, and therefore a note. This lesson looks closely at its richest control, **pulse width**, and at what happens when an LFO moves it. The thread comes from part 47 of *Synth Secrets*.
 
 ## A voltage for pitch
 
@@ -33,7 +36,7 @@ The oscillator is the synth's source: it makes a wave that repeats, and therefor
   *Voltage-Controlled Oscillator*: its frequency follows an electrical voltage. The keyboard sends a voltage, the oscillator turns it into a note.
 </Term>
 
-Robert Moog described this idea in 1964: modules controlled by voltages, produced by the player's gestures (keyboard, controllers). Your Messenger follows today's convention, "1 volt per octave" on its CV (control voltage) input.
+Robert Moog described this idea in 1964: modules controlled by voltages, produced by the player's gestures. Your Messenger follows today's convention, "1 volt per octave" on its CV (control voltage) input.
 
 <Formula caption="Messenger CV IN jack">+1 V → f × <b>2</b> → +1 octave</Formula>
 
@@ -43,78 +46,113 @@ On the panel, the `OCTAVE` switch reads in feet, like organ stops. Halving the l
 
 | Setting | The note |
 |---|---|
-| 16' | one octave lower |
+| 16' | one octave down |
 | 8' | reference |
-| 4' | one octave higher |
-| 2' | two octaves higher |
+| 4' | one octave up |
+| 2' | two octaves up |
 
 </Table>
 
-<QuickCheck client:visible lang="en" question="You switch OCTAVE from 8' to 4': the note…" options={['goes down', 'stays put', 'goes up an octave']} answer={2} explain="4' is half as long as 8': the frequency doubles, the note goes up one octave." />
-
 ## Choosing the wave
 
-The wave decides the harmonics, and so the timbre (lesson 1). Moog already offered three outputs in 1964: sawtooth, triangle and pulse. Both your synths keep this trio.
+The wave decides the harmonics, and so the timbre (lesson "Sound"). Moog already offered three outputs in 1964: sawtooth, triangle and pulse. Both your synths keep this trio.
 
-<Spectrum client:visible lang="en" title="Your VCO's waves" waves={['triangle', 'square', 'sawtooth']} />
+<Spectrum client:visible lang="en" title="The waves of your VCO" waves={['triangle', 'square', 'sawtooth']} />
 
-The minilogue XD switches waves with a `WAVE` switch. The Messenger has a continuous `WAVESHAPE` knob instead: you glide from one wave to the next.
+The minilogue XD switches from one wave to another with a `WAVE` switch. The Messenger has a continuous `WAVESHAPE` knob: you glide from triangle to saw, then to square, then to an ever thinner pulse.
 
-## Pulse width
+## The pulse up close
 
 <Term lang="en" term="Duty cycle" unit="%">
-  The share of the period where the rectangle wave stays high. At 50%, high and low are equal: that is the square.
+  The share of the period the rectangle wave spends at the top. At 50%, top and bottom are equal: that is the square. Other values give **pulses**.
 </Term>
 
-Lowering this ratio gives a narrower and narrower pulse. Moog's module went from 10 to 50%; the Messenger goes down to about 2%.
+Moog's module went from 10 to 50%; the Messenger goes down to about 2%. Reid notes that many synths cover 5 to 95%, while others, like the Minimoog, offer only a few fixed widths.
 
 <PulseWidth client:visible lang="en" title="Play with the width" />
 
-Why do some harmonics vanish? A rectangle wave is the sum of two shifted sawtooth waves. When that shift lands exactly on a period of a harmonic, the two sawtooths cancel out for it.
+The bars follow a dotted arch. Reid shows that this arch is a function called **sinc**: wherever it touches zero, a harmonic vanishes. For a width of 1/N, the zeros fall on harmonics N, 2N, 3N…
+
+<Formula caption="harmonic n of a pulse of width d">amplitude ∝ <b>|sin(π n d)|</b> / n</Formula>
+
+Where does this formula come from? A pulse is the difference of two sawtooths offset by one width (Puckette, chapter 10). For the harmonic whose period lands exactly on that offset, the two sawtooths cancel out.
 
 <Callout lang="en" kind="tip">
-  Beyond 50%, a pulse sounds like its mirror: 75% has the same harmonics as 25%, the wave is just flipped.
+  Beyond 50%, the pulse sounds like its mirror: 75% has the same harmonics as 25%, the wave is only flipped.
 </Callout>
+
+## A saw with holes is not a pulse
+
+You often read that a 25% pulse is a sawtooth missing one harmonic in four. Reid corrects this common belief. The missing harmonics are the right ones, but the others do not keep the saw's amplitudes (1/n): they follow the arch.
+
+<QuickCheck client:visible lang="en" question="25% pulse: is harmonic 2 half the fundamental, as in a sawtooth?" options={['Yes, half', 'No, about 0.7 times']} answer={1} explain="|sin(π × 2 × 0.25)| / 2 = 0.5 against |sin(π × 0.25)| ≈ 0.71 for the fundamental: a ratio of about 0.7, not 0.5. The amplitudes no longer follow 1/n." />
+
+In the card, set the width to 25% or 20% and press "Saw with holes". You see and hear the common belief's version: a saw with one harmonic in N removed. Its wave is not a pulse but a **staircase** with N steps.
+
+<Callout lang="en" kind="warning">
+  An edge case Reid points out: removing one harmonic in a hundred does not give a 1% pulse, but a staircase of a hundred small steps, that is, almost a sawtooth.
+</Callout>
+
+## PWM: a width that moves
+
+<Term lang="en" term="PWM (pulse width modulation)">
+  A controller, often an LFO (low frequency oscillator), varies the duty cycle while the note plays.
+</Term>
+
+Since the width sets the harmonics, PWM keeps the timbre moving. But that does not explain the wide, almost "chorused" sound you hear. Reid offers another reading.
+
+<PwmLab client:visible lang="en" title="A pulse modulated by an LFO" />
+
+Follow the edges of the wave. The **rising edges** stay evenly spaced: they keep the note's pitch. The **falling edges** spread apart as the width grows and close in as it shrinks: their pitch swings around the note.
+
+So a single wave holds two components, one pitch-modulated around the other. That is exactly what two oscillators do when one is pitch-modulated: hence the thickness.
+
+<Formula caption="triangle LFO; worked out from Reid's reasoning">gap (Hz) = <b>4 × depth × rate</b></Formula>
+
+Example: width going from 10 to 90% (depth 0.4), LFO at 1 Hz. The falling edges drift ±1.6 Hz: enough for the two components to beat gently.
 
 ## Two oscillators
 
-Mixing two oscillators thickens the sound. Tuned exactly, they merge into one sound. Slightly detuned, they start to **beat**: the volume swells and fades.
+Mixing two oscillators thickens the sound. Tuned exactly, they merge into one. Slightly detuned, they start to **beat**: the volume rises and falls.
 
 <Formula caption="Sethares, chapter 3">beats/s = <b>|f1 − f2|</b></Formula>
 
-With 220 Hz and 221 Hz, the sound swells once per second. The gap is often counted in **cents**: 100 cents make a semitone.
+With 220 Hz and 221 Hz, the sound swells once per second. The gap is often counted in **cents**: 100 cents make a half step.
 
-<DetuneCard client:visible lang="en" title="Two oscillators, almost in tune" />
+<DetuneCard client:visible lang="en" title="Two almost-tuned oscillators" />
+
+Back to PWM: Reid draws a trick from it for synths that lack it. Two sawtooths, the second pitch-modulated by a square LFO, sound very close to a modulated pulse. Try the "Two saws" mode of the PWM card.
 
 <Callout lang="en" kind="warning">
-  This rule holds for small gaps. Around 20 to 30 beats per second, you no longer hear a pulse but a rough sound, then two separate notes.
+  The beat rule holds for small gaps. Around 20 to 30 beats per second, you no longer hear a pulsation but a rough sound, then two separate notes.
 </Callout>
 
 ## On your synth
 
-<OnYourSynth lang="en" title="Make two oscillators beat">
+<OnYourSynth lang="en" title="Pulse, PWM and beats">
   <div slot="messenger">
 
-1. In the `MIXER`, raise `OSC 1` and `OSC 2`.
-2. Set both `WAVESHAPE` knobs to noon: sawtooth.
-3. Turn `OSC 2 FREQ` just right of noon: beats appear. Further, they speed up.
-4. For the pulse: `WAVESHAPE` around 1 o'clock gives the square (1:30 on another page of the manual), then the pulse narrows up to fully clockwise.
+1. Hold `PANEL` for one second. In the `MIXER`, `OSC 1` at 5 o'clock, `OSC 2` and `SUB OSC` at 7 o'clock.
+2. OSC 1 `WAVESHAPE` around 1 o'clock: the square (1:30 on another page of the manual). Turn toward 5 o'clock: the pulse narrows to about 2%, the sound gets thinner.
+3. PWM: `WAVESHAPE` around 3 o'clock, `LFO 1` `DESTINATION` on OSC 1's waveshape, LFO `WAVESHAPE` on triangle, `LFO 1 RATE` around 10 o'clock. Raise `LFO 1 DEPTH` gently from noon: too far, and the wave passes back through the saw.
+4. Beats: set `LFO 1 DEPTH` back to noon, both oscillators' `WAVESHAPE` to noon (saw), `OSC 2` at 5 o'clock, then turn `OSC 2 FREQ` just right of noon.
 
   </div>
   <div slot="xd">
 
-1. Set the `WAVE` switch of both VCOs to `SAW`.
-2. In the `MIXER`, raise `VCO 1` and `VCO 2`.
-3. Set VCO 2's `PITCH` a few cents off (the display shows the value): beats appear.
-4. For the pulse: `WAVE` on `SQR`, then turn `SHAPE`, which sets the duty cycle.
+1. `VCO 1`: `WAVE` on `SQR`. In the `MIXER`, `VCO 1` at 1023, `VCO 2` and `MULTI` at 0.
+2. Turn `SHAPE`: it sets the duty cycle. The sound gets thinner as the pulse narrows.
+3. PWM: `SHAPE` around 300, `LFO`: `WAVE` on `TRI`, `TARGET` on `SHAPE`, `RATE` around 300, then raise `INT`. In `PROGRAM EDIT`, `LFO Target OSC` picks the target oscillator.
+4. Reid's trick: `VCO 1` and `VCO 2` on `SAW`, both at 1023 in the `MIXER`. `LFO`: `WAVE` on `SQR`, `TARGET` on `PITCH`, `LFO Target OSC` on `VCO2`, `INT` very low.
+5. Beats: `LFO` `INT` at 0, then VCO 2 `PITCH` a few cents off.
 
   </div>
 </OnYourSynth>
 
 <Takeaway lang="en">
 
-- The **VCO** sets the pitch: a voltage controls its frequency, 1 volt per octave today.
-- **Pulse width** changes the timbre: narrower, thinner.
-- Two detuned oscillators **beat** at the rate of their frequency gap.
+- The **VCO** sets the pitch; the wave sets the harmonics.
+- **Pulse width** shapes the harmonics into arches: a width of 1/N removes one harmonic in N, without keeping the saw's amplitudes.
+- **PWM** turns one oscillator into two components, one modulated around the other: hence its thickness.
 
 </Takeaway>
