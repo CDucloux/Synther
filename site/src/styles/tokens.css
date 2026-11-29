@@ -33,4 +33,27 @@
 
   --tabbar-height: 72px;
   --screen-max: 560px;
+
+  /* Mouvement : seules durées et courbes autorisées (transitions, ripple, pages). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-press: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-ripple: 550ms;
+  --press-scale: 0.97;
+  --ripple-light: rgb(242 243 245 / 0.18);
+  --ripple-dark: rgb(14 15 18 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --press-scale: 1;
+  }
 }

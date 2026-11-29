@@ -53,6 +53,18 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 - **Bouton d'écoute** (`.play`) : disque `--accent` de 52 px (64 px dans un test).
 - **Carte d'écoute** (`ListenCard.svelte`), **oscilloscope** et **spectre** (`OscLab.svelte`), **carte d'explication** (`.hint`), **À retenir** (`Takeaway.astro`), **sources repliables** (`.sources`), **lignes de liste** (`.row`, `.row--soon` en pointillés pour « À venir »).
 
+## Mouvement (choix de l'utilisateur)
+
+Toute interaction répond au doigt, et tout changement d'état est animé avec fluidité. Jetons dans `tokens.css` (`--ease-*`, `--dur-*`, `--press-scale`, `--ripple-*`), code dans `src/lib/motion.ts` et la section « Mouvement » de `global.css`.
+
+- **Ripple sur mobile** (toucher et stylet, pas la souris) : un cercle part du point touché et s'étend sur tout l'élément (`--dur-ripple`), puis s'efface au lever du doigt (`--dur-base`). Clair (`--ripple-light`) sur surface sombre, sombre (`--ripple-dark`) sur surface claire ou violette. Branché par délégation dans `Base.astro` : marche aussi sur les îlots, sans code dans chaque composant.
+- Reçoivent le ripple : `.cta`, `.play`, `a.row`, `.seg__item`, `.icon-btn`, `.resume`, `.choice`, liens de la barre du bas, `.sources summary`. **Tout nouvel élément touchable** utilise l'une de ces classes ou porte l'attribut `data-ripple` (et se voit ajouté à la liste de `global.css` s'il a besoin d'une couleur de ripple sombre).
+- **Pression** : l'élément se resserre légèrement (`--press-scale`, `--dur-press`) et revient avec un léger ressort (`--ease-spring`).
+- **Transitions** : jamais de changement d'état sec. Couleurs et bordures en `--dur-base` `--ease-out` ; progressions et barres d'harmoniques en `--dur-slow` ; ce qui apparaît (explication, résultat) monte de 8 px en fondu (`rise()` de `motion.ts` avec `in:fly`).
+- **Pages** : fondu enchaîné entre pages (`@view-transition`, sans routeur JS), barre du bas fixe.
+- N'animer que `transform`, `opacity` et les couleurs (fluide à 60 im/s) ; jamais `top`, `left`, `margin`. Hauteur seulement pour les barres et le dépliage des sources.
+- Durées en jetons seulement, jamais en dur. `prefers-reduced-motion` : durées à 0, pas de ripple ni de fondu de page (déjà géré par les jetons).
+
 ## Accessibilité
 
 - Cibles tactiles ≥ 44 px ; texte ≥ 4,5:1.

@@ -133,6 +133,14 @@
     font-family: var(--font-mono);
     font-size: 12px;
   }
+  .node,
+  .line,
+  .box {
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
   .node--done {
     border: 0;
     background: var(--accent);

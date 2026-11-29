@@ -2,11 +2,13 @@
   // Test d'oreille de fin de leçon : écouter, reconnaître l'onde, voir l'explication.
   // La leçon est marquée terminée à partir de 2 bonnes réponses sur 3.
   import { onDestroy } from 'svelte';
+  import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { playNote, type Voice } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
+  import { duration, easeOut, rise } from '../lib/motion';
   import { langHref } from '../lib/paths';
   import { markDone } from '../lib/progress';
   import { noteName, waveTypes, type WaveType } from '../lib/waves';
@@ -98,6 +100,11 @@
   }
 
   onDestroy(() => voice?.stop());
+
+  /** Apparition des marques juste / faux : léger zoom. */
+  function pop(): { start: number; duration: number; easing: (p: number) => number } {
+    return { start: 0.6, duration: duration('--dur-base'), easing: easeOut };
+  }
 </script>
 
 <header class="topbar">
@@ -135,14 +142,14 @@
         onclick={() => pick(type)}
       >
         <span>{labels[type][lang]}</span>
-        {#if isRight}<span class="mark mark--right"><Icon name="check" size={20} stroke={2.4} /><span class="visually-hidden">{ui.right[lang]}</span></span>{/if}
-        {#if isWrong}<span class="mark"><Icon name="close" size={20} stroke={2.4} /><span class="visually-hidden">{ui.wrong[lang]}</span></span>{/if}
+        {#if isRight}<span class="mark mark--right" in:scale={pop()}><Icon name="check" size={20} stroke={2.4} /><span class="visually-hidden">{ui.right[lang]}</span></span>{/if}
+        {#if isWrong}<span class="mark" in:scale={pop()}><Icon name="close" size={20} stroke={2.4} /><span class="visually-hidden">{ui.wrong[lang]}</span></span>{/if}
       </button>
     {/each}
   </div>
 
   {#if answered}
-    <div class="hint" role="status">
+    <div class="hint" role="status" in:fly={rise()}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 11v2" /></svg>
       <span><strong class="verdict">{picked === question.wave ? ui.right[lang] : ui.wrong[lang]}</strong> {question.explain[lang]}</span>
     </div>
@@ -157,7 +164,7 @@
     <button class="cta cta--disabled push-bottom" disabled>{ui.choose[lang]}</button>
   {/if}
 {:else}
-  <h1 class="title" style="margin-top: 12px">{passed ? ui.passed[lang] : ui.failed[lang]}</h1>
+  <h1 class="title" style="margin-top: 12px" in:fly={rise()}>{passed ? ui.passed[lang] : ui.failed[lang]}</h1>
   <p class="result mono">{score} / {questions.length} {ui.score[lang]}</p>
   <p class="result__text">{passed ? ui.passedText[lang] : ui.failedText[lang]}</p>
   {#if passed}
@@ -178,6 +185,9 @@
     height: 4px;
     border-radius: 2px;
     background: var(--border);
+  }
+  .dots span {
+    transition: background-color var(--dur-slow) var(--ease-out);
   }
   .dots .dot--on {
     background: var(--accent);

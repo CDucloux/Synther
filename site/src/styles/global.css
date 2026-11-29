@@ -10,6 +10,8 @@
 html {
   background: var(--bg-0);
   color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  interpolate-size: allow-keywords;
 }
 
 body {
@@ -458,6 +460,23 @@ a {
   transform: rotate(180deg);
 }
 
+.sources summary svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Ouverture des sources : hauteur animée (navigateurs récents, sinon instantané). */
+.sources::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--dur-base) var(--ease-out),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.sources[open]::details-content {
+  height: auto;
+}
+
 .sources ol {
   margin: 0;
   padding: 0 var(--space-4) var(--space-4) 36px;
@@ -481,4 +500,92 @@ a {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Mouvement : réponse au toucher et transitions fluides.
+   Règles complètes : docs/design.md, section Mouvement. */
+.cta,
+.play,
+.row,
+.seg__item,
+.icon-btn,
+.resume,
+.choice,
+.tabbar a,
+.sources summary,
+[data-ripple] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+:is(.cta, .play, a.row, .seg__item, .icon-btn, .resume, .choice, .tabbar a, [data-ripple]):active:not(
+    :disabled,
+    .cta--disabled
+  ) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--ripple-light);
+  pointer-events: none;
+  transform: scale(0);
+}
+
+:is(.cta--inverse, .cta--accent, .play, .resume) > .ripple {
+  background: var(--ripple-dark);
+}
+
+.progress__fill {
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+/* Changement de page : fondu enchaîné, la barre du bas reste en place. */
+@view-transition {
+  navigation: auto;
+}
+
+.tabbar {
+  view-transition-name: tabbar;
+}
+
+::view-transition-group(tabbar) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: page-out var(--dur-fast) var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

@@ -44,7 +44,8 @@ Valeurs dans `src/styles/tokens.css` (copie du design system), règles complète
 - Fond `--bg-0`, cartes `--surface-1`, pistes `--surface-2`, filets `--border`. Surface inversée (fond `--ink`) réservée au bouton « Continuer » et à la carte « À retenir ».
 - Manrope pour le texte, IBM Plex Mono pour les mesures seulement (« La1 · 110 Hz »).
 - Cibles tactiles ≥ 44 px, contraste texte ≥ 4,5:1, icônes au trait (composant `Icon.svelte`), **jamais d'emoji**.
-- Aucune couleur, taille ou arrondi en dur : toujours les variables CSS de `tokens.css`. Classes communes dans `src/styles/global.css` (`.card`, `.cta`, `.seg`, `.hint`, `.takeaway`, `.row`…).
+- **Mouvement (choix de l'utilisateur)** : **effet ripple** au toucher sur mobile sur tous les boutons et éléments touchables, et **animations fluides** partout (pression, couleurs, apparitions, changement de page). Tout nouvel élément touchable prend une classe existante (`.cta`, `.row`, `.seg__item`…) ou l'attribut `data-ripple` ; rien n'apparaît ni ne change d'état sans transition. Jetons `--ease-*` / `--dur-*`, code dans `src/lib/motion.ts` ; règles dans `site/docs/design.md`, section Mouvement.
+- Aucune couleur, taille, arrondi ou durée en dur : toujours les variables CSS de `tokens.css`. Classes communes dans `src/styles/global.css` (`.card`, `.cta`, `.seg`, `.hint`, `.takeaway`, `.row`…).
 
 ## Code
 

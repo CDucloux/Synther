@@ -149,6 +149,9 @@
     flex: 1;
     border-radius: 4px;
     background: var(--border);
+    transition:
+      height var(--dur-slow) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
   }
   .bar--on {
     background: var(--signal);
