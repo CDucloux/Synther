@@ -23,7 +23,7 @@
 
   function choose(id: CourseModule['id']): void {
     selected = id;
-    history.replaceState(null, '', langHref(lang, `parcours/${id}`));
+    history.replaceState(null, '', langHref(lang, `course/${id}`));
   }
 </script>
 
@@ -86,9 +86,9 @@
           </span>
         </div>
         {#if isCurrent && lesson.available}
-          <a class="resume" href={langHref(lang, `lecon/${lesson.slug}`)}>{t(lang, 'resume')}</a>
+          <a class="resume" href={langHref(lang, `lesson/${lesson.slug}`)}>{t(lang, 'resume')}</a>
         {:else if lesson.available}
-          <a class="icon-btn" href={langHref(lang, `lecon/${lesson.slug}`)} aria-label={lesson.title[lang]}>
+          <a class="icon-btn" href={langHref(lang, `lesson/${lesson.slug}`)} aria-label={lesson.title[lang]}>
             <Icon name="chevron" size={18} stroke={2} />
           </a>
         {/if}

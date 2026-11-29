@@ -1,7 +1,7 @@
 # Site Synther (site/)
 
 Site web d'apprentissage, **pour l'utilisateur seul** (pas de public) : synthèse sonore analogique, puis théorie musicale, puis basse électrique.
-En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`).
+En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`). **Adresses** (demande de l'utilisateur) : **tout en anglais** (`/fr/lesson/<slug>/`, `/fr/course/<module>/`, `/fr/lab/<lab>/`, `/fr/labs/`, `/fr/test/<slug>/`, slugs anglais ; seul le code langue `fr`/`en` reste), et **`synther` en minuscules** : le chemin suit le nom du dépôt GitHub, il passera à `/synther/` quand le dépôt sera renommé `synther` (à faire par l'utilisateur dans les réglages GitHub). Anciennes leçons cochées sous un slug français : reprises automatiquement (`RENAMED` dans `src/lib/progress.ts`).
 **Réponses à l'utilisateur (demande de l'utilisateur)** : terminer **chaque message** par le lien du site, https://cducloux.github.io/Synther/ (et, si une page précise vient de changer, son lien direct juste avant).
 Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadratin ni demi-cadratin** (code, textes, commits, réponses), travail **directement sur `main`**.
 
@@ -67,7 +67,7 @@ Astro 5 (pages statiques) + Svelte 5 pour les îlots interactifs + MDX pour les 
 - `src/lib/waves.ts` : formes d'onde, harmoniques, noms de notes (FR/EN). `src/lib/progress.ts` : progression (localStorage). `src/lib/i18n.ts` : textes d'interface.
 - `src/components/lesson/*.astro` : composants du texte des leçons (sans JS) ; `src/lib/lesson-nav.ts` : en-tête collant de la leçon.
 - `src/islands/*.svelte` : parties interactives (runes Svelte 5 : `$state`, `$props`, `$derived`). Les textes propres à un îlot y sont définis en FR et EN.
-- Liens internes toujours via `href()` / `langHref()` de `src/lib/paths.ts` (préfixe `/Synther/`).
+- Liens internes toujours via `href()` / `langHref()` de `src/lib/paths.ts` (préfixe = nom du dépôt : `astro.config.mjs` lit `SITE_REPO`, fourni par `.github/workflows/site.yml` ; `/synther/` en local).
 
 ## Workflows → skills
 
@@ -78,9 +78,9 @@ Astro 5 (pages statiques) + Svelte 5 pour les îlots interactifs + MDX pour les 
 
 ```bash
 cd site && npm ci && npm run build      # astro check (types) puis compilation
-npx astro preview --port 4321 &          # http://localhost:4321/Synther/
+npx astro preview --port 4321 &          # http://localhost:4321/synther/
 google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
-  --screenshot=/tmp/page.png "http://localhost:4321/Synther/fr/<page>/"   # puis regarder le PNG
+  --screenshot=/tmp/page.png "http://localhost:4321/synther/fr/<page>/"   # puis regarder le PNG
 grep -rnP "\x{2014}|\x{2013}" src public README.md CLAUDE.md docs || echo ok   # tirets interdits
 ```
 Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `success`.
@@ -106,4 +106,8 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Théorie 4 « Accords » (îlot `ChordView`), basse 4 « Notes de passage et approches ».
 - [x] Théorie 5 « Tonalité et degrés » (ChordView à tonalités), basse 5 « Grooves rock et Motown » (liaison `~` dans BassTab).
 - [x] Plan basse exhaustif (55 leçons, 7 parties, prérequis par leçon, accès libre, composant `SongRef`) et son de corde pincée (`StringNote`) pour toute la basse, tests compris.
-- [ ] Suite : synthèse 5 « La modulation » (labo LFO), théorie 6 « Modes dans le rock », basse 6 « Main gauche : doigtés et déplacements » (les micros, avec le labo position du micro, ouvrent la partie « Le son de la basse »).
+- [x] Plans validés le 2026-11-29 : synthèse en 30 leçons d'après Synth Secrets, théorie approfondie en 36 leçons (contrepoint, harmonie et basse, rock et pop, forme, application basse et synthé), adresses en anglais.
+- [ ] Synthèse : réécrire en profondeur Le son, L'oscillateur, Le filtre (à découper : phase, pentes, coupure et résonance), Amplificateur et enveloppe (à découper : enveloppes, au-delà de l'ADSR, VCA), puis la suite du plan.
+- [ ] Théorie : îlot « deux voix » (deux lignes superposées, intervalles et mouvements nommés, piano et basse) pour la partie contrepoint.
+- [ ] **Fiches son dans le site** (demande de l'utilisateur, à terme) : afficher les PDF de `sheets/` (fiches Messenger et minilogue XD du dépôt) dans une visionneuse intégrée, pour reproduire les patchs depuis le site (copie des PDF dans le site à la compilation, liste générée depuis les YAML de `sounds/`, liens depuis les leçons « Imiter des instruments » et « Penser un patch »).
+- [ ] Basse 6 « Main gauche : doigtés et déplacements ».

@@ -41,7 +41,7 @@
       <div class="progress" style="margin-top: 4px">
         <div class="progress__fill" style="width: {(doneCount / total) * 100}%"></div>
       </div>
-      <a class="cta cta--inverse" style="margin-top: 8px" href={langHref(lang, `lecon/${next.slug}`)}>
+      <a class="cta cta--inverse" style="margin-top: 8px" href={langHref(lang, `lesson/${next.slug}`)}>
         {started ? t(lang, 'continue') : t(lang, 'start')}
         <Icon name="arrow" size={20} stroke={2.2} />
       </a>
@@ -60,7 +60,7 @@
 <div class="list">
   {#each course as module (module.id)}
     {#if module.lessons.length > 0}
-      <a class="row" href={langHref(lang, `parcours/${module.id}`)}>
+      <a class="row" href={langHref(lang, `course/${module.id}`)}>
         <span class="row__icon"><Icon name={module.icon} /></span>
         <span class="row__body">
           <span class="row__title">{module.title[lang]}</span>

@@ -70,7 +70,7 @@ Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `
 ```bash
 cd site && npm run build
 npx astro preview --port 4321 &
-for p in fr/lecon/<slug>/ en/lecon/<slug>/ fr/test/<slug>/ fr/parcours/; do
+for p in fr/lesson/<slug>/ en/lesson/<slug>/ fr/test/<slug>/ fr/course/; do
   google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
     --screenshot=/tmp/$(echo $p | tr / _).png "http://localhost:4321/Synther/$p"
 done
@@ -81,4 +81,4 @@ Regarder les captures (lisibilité, rien de coupé, cartes d'écoute présentes)
 
 ## 6. Mettre en ligne
 
-`git pull origin main`, commit (message en français, sans tiret long), `git push origin main`, puis `gh run list --workflow site.yml --limit 1` jusqu'à `success`. Mettre à jour la liste « À faire » de `site/CLAUDE.md`. Donner à l'utilisateur le lien de la leçon : `https://cducloux.github.io/Synther/fr/lecon/<slug>/`.
+`git pull origin main`, commit (message en français, sans tiret long), `git push origin main`, puis `gh run list --workflow site.yml --limit 1` jusqu'à `success`. Mettre à jour la liste « À faire » de `site/CLAUDE.md`. Donner à l'utilisateur le lien de la leçon : `https://cducloux.github.io/Synther/fr/lesson/<slug>/`.

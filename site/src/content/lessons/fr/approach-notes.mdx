@@ -1,0 +1,95 @@
+---
+lesson: approach-notes
+lang: fr
+sections: [arrow, stairs, sharp, clock]
+description: "Relier les notes de l'accord : notes étrangères à l'accord, note de passage, broderie, approche chromatique d'un demi-ton, et leur place sur le temps faible."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound : section 10.1 (notes étrangères à l'accord, classées par la façon de les aborder et de les quitter ; note de passage, broderie ; accentuée ou non, chromatique)."
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - text: "Dictionnaire de la musique, Larousse, article « broderie » : quitter une note réelle par degré conjoint et y revenir, sans changer d'harmonie ; diatonique ou chromatique, supérieure ou inférieure."
+    url: "https://www.larousse.fr/encyclopedie/musdico/broderie/166454"
+  - text: "Nick Wells, « Chris Wolstenholme's 10 greatest Muse basslines », Guitar World, 21 décembre 2022 : « Hysteria » (doubles croches, approches chromatiques) et « New Born » (arpèges, accord Si7/Ré♯). Presse spécialisée (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
+  - text: "Oliver Poschmann, « Die besten Bass Riffs in Tabs und Noten : Muse, Hysteria », bonedo.de, 2 juillet 2019 : transcription du couplet en notes et tablature (PDF, 93 BPM), accords Lam, Mim, Rém, Lam. Magazine pédagogique (N4), extrait court cité."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Les arpèges donnent les notes sûres. Entre deux notes de l'accord, d'autres notes peuvent passer : elles créent le mouvement et annoncent l'accord suivant.
+
+## Notes réelles et notes étrangères
+
+<Term lang="fr" term="Note étrangère">
+  Une note qui n'appartient pas à l'accord joué. Par opposition, les notes de l'accord sont les **notes réelles**.
+</Term>
+
+On classe une note étrangère par la façon dont on y arrive et dont on la quitte : par la même note, par degré conjoint (un ton ou un demi-ton), ou par saut.
+
+<Table title="Les deux plus utiles à la basse" icon="arrow">
+
+| Note | On y arrive | On la quitte |
+|---|---|---|
+| de passage | par degré | par degré, dans le même sens |
+| broderie | par degré | par degré, en revenant |
+
+</Table>
+
+## Passer d'une note réelle à l'autre
+
+La **note de passage** comble l'écart entre deux notes réelles : Do, Ré, Mi monte de la fondamentale à la tierce de Do. La **broderie** quitte une note et y revient : Do, Ré, Do.
+
+<BassTab client:visible lang="fr" title="Do : passage (Ré) puis broderie (Ré)" tab="A3 - A5 - D2 - A5 - A3 - A5 - A3 - - -" bpm={80} />
+
+<QuickCheck client:visible lang="fr" question="Sur un accord de Sol : Sol, La, Sol. Le La est…" options={['Une note de passage', 'Une broderie', 'Une note réelle']} answer={1} explain="On quitte Sol par degré et on y revient : c'est une broderie. La n'est pas dans Sol Si Ré." />
+
+## L'approche chromatique
+
+Une note étrangère peut aussi être **chromatique** : hors de la gamme. On l'utilise ici comme **note d'approche** : jouée juste avant le changement d'accord, un demi-ton sous (ou sur) la fondamentale suivante, elle s'y résout par degré.
+
+Dans la classification de Hutchinson, une note abordée par saut et quittée par degré est une appoggiature ; le nom compte moins que l'effet, une tension qui se résout.
+
+Écoute-la dans « Hysteria » (Muse). Sur Rém, la ligne descend Do, Si, Si♭ sur la corde de Ré, et retombe sur La (case 7) au premier temps de Lam : trois demi-tons, le dernier comme approche par au-dessus.
+
+<BassTab client:visible lang="fr" title="Muse, « Hysteria »" tab="D0 D0 D10 D0 D10 D12 D0 D10 D0 D10 D9 D0 D9 D8 D0 D8 D7 A0 A10 A0 A10 A12 A0 A10 A0 A7 A0 A8 A8 A7 A5 A7" bpm={93} locked perBeat={4} />
+
+<SongRef lang="fr" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" spotify="7xyYsOvq5Ec3P4fr6mM9fD">
+
+Des approches chromatiques ajoutées aux notes de la gamme suffisent à faire un riff signature (*Guitar World*, 2022).
+
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+  Sur le manche, l'approche par en dessous est toujours la case d'avant. Avant La (corde de Mi, case 5), c'est Sol♯, case 4. Avant Fa (case 1), c'est Mi à vide.
+</Callout>
+
+## Sur le temps faible
+
+Une note étrangère peut tomber sur le temps (**accentuée**) ou entre les temps (**non accentuée**). Dans « Hysteria », le Si♭ est la dernière double croche de la mesure : la note réelle, La, retombe sur le premier temps.
+
+<Exercise title="Une grille, quatre approches" icon="clock">
+
+1. Écoute les mesures d'« Hysteria » en boucle et repère Do, Si, Si♭ avant le La, puis joue-les avec.
+2. Sur la grille Do, Lam, Fa, Sol, joue les fondamentales en croches (corde de La case 3, corde de Mi cases 5, 1, 3) et ajoute une approche d'un demi-ton par en dessous sur la dernière croche de chaque mesure.
+3. Recommence avec l'approche par au-dessus (case d'après), puis mélange les deux.
+
+</Exercise>
+
+<Callout lang="fr" kind="warning">
+  Ces lignes descendent sous 60 Hz : au casque ou sur un ampli, le haut-parleur du téléphone ne les rend pas.
+</Callout>
+
+<Takeaway lang="fr">
+
+- Une **note étrangère** se classe par la façon dont on y arrive et dont on la quitte.
+- **Note de passage** : on continue dans le même sens ; **broderie** : on revient à la note de départ.
+- L'**approche chromatique** : un demi-ton sous la fondamentale suivante, sur le temps faible.
+
+</Takeaway>

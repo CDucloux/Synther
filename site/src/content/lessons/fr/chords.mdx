@@ -1,0 +1,81 @@
+---
+lesson: chords
+lang: fr
+sections: [stack, keys, list, harmonics]
+description: "Les accords d'une tonalité : triades empilées sur chaque degré de la gamme majeure, chiffres romains, et les accords que le rock utilise vraiment (I, IV, V, ♭VII, VI), d'après une étude de corpus."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound : sections 6.1 (triades), 7.1 (chiffres romains), 7.2 (accords de la gamme majeure, motif M m m M M m °) et 9.6 (♭VII dans la musique populaire)."
+    url: "https://musictheory.pugetsound.edu/mt21c/DiatonicChordsInMajor.html"
+  - text: "Dictionnaire de la musique, Larousse, article « triade » : fondamentale, tierce, quinte ; quinte juste = accord parfait."
+    url: "https://www.larousse.fr/encyclopedie/musdico/triade/170434"
+  - text: "Trevor de Clercq et David Temperley, « A corpus analysis of rock harmony », Popular Music 30(1), 2011, p. 47-70 : 100 chansons (Rolling Stone, années 1950 à 1990) ; I, IV, V, ♭VII et VI font 87 % des accords ; IV est le plus fréquent avant la tonique."
+    url: "https://rockcorpus.midside.com/2011_paper/declercq_temperley_2011.pdf"
+---
+
+import ChordView from '../../../islands/ChordView.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Empile deux tierces sur chaque note d'une gamme et tu obtiens sept accords. Ce sont eux que l'on retrouve, à quelques exceptions près, dans la plupart des chansons.
+
+## Un accord, trois notes
+
+<Term lang="fr" term="Accord parfait">
+  Une **triade** (fondamentale, tierce, quinte) dont la quinte est juste. Avec une tierce majeure, l'accord est **majeur** ; avec une tierce mineure, il est **mineur**.
+</Term>
+
+Deux autres triades existent : diminuée (deux tierces mineures) et augmentée (deux tierces majeures), bien plus rare. Pour les former à la basse, la leçon « Arpèges » du parcours basse donne les formes.
+
+## Les sept accords de la gamme
+
+Garde seulement les notes de la gamme de Do majeur, et empile des tierces sur chaque degré. Les qualités tombent toujours dans le même ordre.
+
+<Table title="Do majeur, degré par degré" icon="keys">
+
+| Degré | Accord | Notes | Qualité |
+|---|---|---|---|
+| 1 | Do | Do Mi Sol | majeur |
+| 2 | Rém | Ré Fa La | mineur |
+| 3 | Mim | Mi Sol Si | mineur |
+| 4 | Fa | Fa La Do | majeur |
+| 5 | Sol | Sol Si Ré | majeur |
+| 6 | Lam | La Do Mi | mineur |
+| 7 | Si° | Si Ré Fa | diminué |
+
+</Table>
+
+Majeur, mineur, mineur, majeur, majeur, mineur, diminué : ce motif vaut dans toutes les tonalités majeures. Touche chaque degré pour l'entendre.
+
+<ChordView client:visible lang="fr" title="Les accords de Do majeur" />
+
+## Les chiffres romains
+
+Pour parler d'une grille sans dépendre de la tonalité, on numérote les accords par leur degré, en chiffres romains. **Majuscule** pour un accord majeur, **minuscule** pour un mineur, un petit rond pour le diminué.
+
+<Callout lang="fr" kind="tip">
+  I, IV et V sont les trois accords majeurs de la gamme. Une grille notée I-IV-V se joue Do-Fa-Sol en Do, Sol-Do-Ré en Sol : on transpose sans rien recalculer.
+</Callout>
+
+<QuickCheck client:visible lang="fr" question="En Sol majeur, quel accord est V ?" options={['Ré majeur', 'Rém', 'Do majeur']} answer={0} explain="Sol, La, Si, Do, Ré : le 5e degré est Ré, et V est majeur dans toute tonalité majeure." />
+
+## Ce que joue le rock
+
+Une étude a analysé à la main cent chansons rock des années 1950 à 1990. Cinq accords y dominent.
+
+<Stats items={[{ value: '87 %', label: 'des accords : I, IV, V, ♭VII ou VI' }, { value: 'IV', label: 'l’accord le plus fréquent juste avant I' }]} />
+
+Le **♭VII** surprend : il n'appartient pas à la gamme majeure (Si♭ au lieu de Si en Do), il est rare dans la musique classique, mais courant dans le rock. Il mène souvent à IV puis à I. Active-le ci-dessous.
+
+<ChordView client:visible lang="fr" title="Avec ♭VII, l'accord du rock" rock />
+
+<Takeaway lang="fr">
+
+- Sur la gamme majeure, les triades suivent toujours le motif **M m m M M m °**.
+- Les **chiffres romains** nomment l'accord par son degré : une grille se transpose telle quelle.
+- Dans le rock, **I, IV, V, ♭VII et VI** font près de neuf accords sur dix.
+
+</Takeaway>

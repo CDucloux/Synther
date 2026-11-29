@@ -160,7 +160,7 @@
 </script>
 
 <header class="topbar">
-  <a class="icon-btn" href={langHref(lang, 'parcours')} aria-label={ui.leave[lang]}><Icon name="close" size={20} stroke={2} /></a>
+  <a class="icon-btn" href={langHref(lang, 'course')} aria-label={ui.leave[lang]}><Icon name="close" size={20} stroke={2} /></a>
   <span class="topbar__center">{lessonLabel} · {ui.test[lang]}</span>
   <span class="topbar__count">{finished ? questions.length : step + 1} / {questions.length}</span>
 </header>
@@ -220,10 +220,10 @@
   <p class="result mono">{score} / {questions.length} {ui.score[lang]}</p>
   <p class="result__text">{passed ? ui.passedText[lang] : ui.failedText[lang]}</p>
   {#if passed}
-    <a class="cta cta--inverse push-bottom" href={langHref(lang, 'parcours')}>{ui.toCourse[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
+    <a class="cta cta--inverse push-bottom" href={langHref(lang, 'course')}>{ui.toCourse[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
   {:else}
     <button class="cta cta--inverse push-bottom" onclick={restart}>{ui.retry[lang]}<Icon name="arrow" size={20} stroke={2.2} /></button>
-    <a class="cta cta--quiet" href={langHref(lang, `lecon/${slug}`)}>{ui.review[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
+    <a class="cta cta--quiet" href={langHref(lang, `lesson/${slug}`)}>{ui.review[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
   {/if}
 {/if}
 

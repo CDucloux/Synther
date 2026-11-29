@@ -5,7 +5,8 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://cducloux.github.io',
-  base: '/Synther',
+  // Chemin = nom du dépôt GitHub (Pages le reprend tel quel, majuscules comprises) ; en local : /synther.
+  base: `/${process.env.SITE_REPO ?? 'synther'}`,
   trailingSlash: 'always',
   // Pages chargées d'avance dès que leur lien est visible : navigation sans attente.
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },

@@ -1,0 +1,95 @@
+---
+lesson: approach-notes
+lang: en
+sections: [arrow, stairs, sharp, clock]
+description: "Connecting chord tones: non-chord tones, passing tone, neighbor tone, half-step chromatic approach, and their place on the weak part of the beat."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound: section 10.1 (non-chord tones, classified by how they are approached and left; passing tone, neighbor tone; accented or not, chromatic)."
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - text: "Dictionnaire de la musique, Larousse, entry \"broderie\" (neighbor tone): leave a chord tone by step and return to it, without changing harmony; diatonic or chromatic, upper or lower."
+    url: "https://www.larousse.fr/encyclopedie/musdico/broderie/166454"
+  - text: "Nick Wells, “Chris Wolstenholme's 10 greatest Muse basslines”, Guitar World, 21 December 2022: “Hysteria” (sixteenth notes, chromatic approaches) and “New Born” (arpeggios, B7/D♯ chord). Specialist press (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
+  - text: "Oliver Poschmann, “Die besten Bass Riffs in Tabs und Noten: Muse, Hysteria”, bonedo.de, 2 July 2019: verse transcription in notation and tab (PDF, 93 BPM), chords Am, Em, Dm, Am. Teaching magazine (N4), short excerpt quoted."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Arpeggios give the safe notes. Between two chord tones, other notes can pass: they create motion and announce the next chord.
+
+## Chord tones and non-chord tones
+
+<Term lang="en" term="Non-chord tone">
+  A note that does not belong to the chord being played. In contrast, the chord's own notes are the **chord tones**.
+</Term>
+
+A non-chord tone is classified by how you reach it and how you leave it: by the same note, by step (a whole or half step), or by leap.
+
+<Table title="The two most useful on bass" icon="arrow">
+
+| Note | Reached | Left |
+|---|---|---|
+| passing tone | by step | by step, same direction |
+| neighbor tone | by step | by step, coming back |
+
+</Table>
+
+## From one chord tone to the next
+
+A **passing tone** fills the gap between two chord tones: C, D, E climbs from the root to the third of C. A **neighbor tone** leaves a note and comes back: C, D, C.
+
+<BassTab client:visible lang="en" title="C: passing (D) then neighbor (D)" tab="A3 - A5 - D2 - A5 - A3 - A5 - A3 - - -" bpm={80} />
+
+<QuickCheck client:visible lang="en" question="Over a G chord: G, A, G. The A is…" options={['A passing tone', 'A neighbor tone', 'A chord tone']} answer={1} explain="You leave G by step and come back: a neighbor tone. A is not in G B D." />
+
+## The chromatic approach
+
+A non-chord tone can also be **chromatic**: outside the scale. Here it is used as an **approach note**: played just before the chord change, a half step below (or above) the next root, it resolves to it by step.
+
+In Hutchinson's classification, a note reached by leap and left by step is an appoggiatura; the name matters less than the effect, a tension that resolves.
+
+Hear it in Muse's “Hysteria”. Over Dm, the line walks down C, B, B♭ on the D string, and lands on A (7th fret) on beat one of Am: three half steps, the last one an approach from above.
+
+<BassTab client:visible lang="en" title="Muse, “Hysteria”" tab="D0 D0 D10 D0 D10 D12 D0 D10 D0 D10 D9 D0 D9 D8 D0 D8 D7 A0 A10 A0 A10 A12 A0 A10 A0 A7 A0 A8 A8 A7 A5 A7" bpm={93} locked perBeat={4} />
+
+<SongRef lang="en" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" spotify="7xyYsOvq5Ec3P4fr6mM9fD">
+
+Chromatic approach notes added to scale tones are enough to make a signature riff (*Guitar World*, 2022).
+
+</SongRef>
+
+<Callout lang="en" kind="tip">
+  On the neck, the approach from below is always the previous fret. Before A (E string, 5th fret) it is G♯, 4th fret. Before F (1st fret) it is the open E.
+</Callout>
+
+## On the weak part of the beat
+
+A non-chord tone can fall on the beat (**accented**) or between beats (**unaccented**). In “Hysteria”, the B♭ is the bar's last sixteenth note: the chord tone, A, lands back on beat one.
+
+<Exercise title="One progression, four approaches" icon="clock">
+
+1. Loop the “Hysteria” bars and spot C, B, B♭ before the A, then play along.
+2. Over C, Am, F, G, play the roots in eighth notes (A string fret 3, E string frets 5, 1, 3) and add a half-step approach from below on each bar's last eighth.
+3. Start again approaching from above (next fret), then mix the two.
+
+</Exercise>
+
+<Callout lang="en" kind="warning">
+  These lines go below 60 Hz: use headphones or an amp, a phone speaker will not reproduce them.
+</Callout>
+
+<Takeaway lang="en">
+
+- A **non-chord tone** is classified by how you reach it and how you leave it.
+- **Passing tone**: keep going the same way; **neighbor tone**: come back to the starting note.
+- **Chromatic approach**: a half step below the next root, on the weak part of the beat.
+
+</Takeaway>

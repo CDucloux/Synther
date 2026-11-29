@@ -1,0 +1,116 @@
+---
+lesson: filter
+lang: fr
+sections: [filter, table, knob, wave, mixer]
+description: "Le filtre passe-bas d'un synthé : coupure à −3 dB, pente en pôles (12 ou 24 dB par octave), résonance et auto-oscillation, balayage et suivi du clavier, sur le Messenger et le minilogue XD."
+sources:
+  - text: "Gordon Reid, « Synth Secrets n° 5 : Further With Filters », Sound On Sound, septembre 1999 (coupure déjà à −3 dB, 6 dB par octave par étage, un 4 pôles passe par des zones à 6, 12 et 18 dB, chaque filtre sonne différemment)."
+    url: "https://www.soundonsound.com/techniques/further-filters"
+  - text: "Gordon Reid, « Synth Secrets n° 6 : Of Responses & Resonance », Sound On Sound, octobre 1999 (passe-haut, passe-bande, commande en tension, résonance et Q, léger creux du grave, auto-oscillation)."
+    url: "https://www.soundonsound.com/techniques/responses-resonance"
+  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, CCRMA, Stanford : filtre de Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = fréquence à −3 dB."
+    url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
+  - text: "W3C, Web Audio API, Recommandation 2021, BiquadFilterNode : passe-bas résonant du second ordre, 12 dB par octave ; Q en décibels. C'est le filtre du labo."
+    url: "https://www.w3.org/TR/webaudio/"
+  - text: "Moog Music, Messenger User's Manual : p. 11-12 (prise en main du filtre), p. 16-17 (FILTER : CUTOFF, RESONANCE jusqu'à l'auto-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)."
+  - text: "Korg, minilogue xd Owner's Manual : p. 20-21 (FILTER : CUTOFF et RESONANCE de 0 à 1023, DRIVE, KEYTRACK 0, 50 ou 100 %)."
+---
+
+import FilterLab from '../../../islands/FilterLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+L'oscillateur donne une onde riche en harmoniques. Le filtre en retire une partie : c'est le geste central de la synthèse **soustractive**, celui qui fait passer un son de brillant à sourd.
+
+## Enlever des harmoniques
+
+<Term lang="fr" term="VCF" unit="Hz">
+  *Voltage-Controlled Filter*, filtre commandé en tension. Le **passe-bas** laisse passer le grave et atténue tout ce qui dépasse sa fréquence de **coupure**.
+</Term>
+
+La dent de scie contient toutes les harmoniques : c'est la matière idéale. Écoute-la, puis descends la coupure : les harmoniques au-dessus s'effacent, le son s'assombrit.
+
+<FilterLab client:visible lang="fr" title="Dent de scie à 110 Hz, filtrée" />
+
+Il existe aussi le passe-haut (il retire le grave) et le passe-bande (il ne garde qu'une zone autour de la coupure). Le Messenger propose les trois ; le minilogue XD n'a qu'un passe-bas.
+
+## La coupure et la pente
+
+La coupure n'est pas l'endroit où le filtre commence à agir. À cette fréquence, le son est déjà baissé de 3 dB, une différence que l'oreille perçoit.
+
+<Stats items={[{ value: '−3 dB', label: 'à la coupure, par définition' }, { value: '×2', label: 'une octave plus haut, en fréquence' }]} />
+
+Au-delà, l'atténuation s'accélère. Chaque **pôle** (un étage du filtre) ajoute 6 dB par octave à la pente.
+
+<Table title="Pentes et pôles" icon="table">
+
+| Pôles | Pente | Loin de la coupure, chaque octave divise l'amplitude par… |
+|---|---|---|
+| 1 | 6 dB/octave | 2 |
+| 2 | 12 dB/octave | 4 |
+| 4 | 24 dB/octave | 16 |
+
+</Table>
+
+<Callout lang="fr" kind="tip">
+  Un vrai 4 pôles n'est pas une ligne droite : il passe par des zones à 6, 12 et 18 dB avant d'atteindre 24. C'est une des raisons pour lesquelles deux filtres « 24 dB » ne sonnent jamais pareil.
+</Callout>
+
+## La résonance
+
+La **résonance** renvoie une partie de la sortie vers l'entrée : elle crée un pic autour de la coupure. Les harmoniques qui y tombent sont renforcées au lieu d'être atténuées.
+
+<Formula caption="plus le Q est grand, plus le pic est étroit et haut">résonance ↑ → <b>Q</b> ↑ → pic ↑</Formula>
+
+En montant la résonance, le grave baisse un peu. Sur l'échelle de Moog (*ladder*), ce creux est marqué : le Messenger le corrige avec `RES BASS`. Tout au bout de sa course, le filtre se met à osciller seul, à sa fréquence de coupure : il devient une source de sinus.
+
+<Callout lang="fr" kind="warning">
+  Le filtre du labo est celui du navigateur : il résonne, mais il n'oscille jamais seul. Pour entendre l'auto-oscillation, il faut ton Messenger.
+</Callout>
+
+<QuickCheck client:visible lang="fr" question="Coupure à 440 Hz, pente 24 dB/octave : à 880 Hz, l'amplitude est…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="Une octave au-dessus, 24 dB de moins : quatre fois 6 dB, l'amplitude divisée par 2 quatre fois, soit par 16." />
+
+## Faire bouger la coupure
+
+Un filtre fixe agit comme un réglage de tonalité. Ce qui donne vie au son, c'est le **mouvement** de la coupure : une enveloppe ou un LFO (oscillateur basse fréquence) la pilote par une tension. Ce sera l'objet des deux prochaines leçons.
+
+<Term lang="fr" term="Suivi de clavier">
+  La coupure suit la note jouée : plus la note est aiguë, plus le filtre s'ouvre. À 100 %, une octave plus haut sur le clavier ouvre la coupure d'une octave.
+</Term>
+
+Sans suivi, les notes aiguës perdent leurs harmoniques et sonnent plus sombres que les graves.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Balaie, puis fais résonner">
+  <div slot="messenger">
+
+1. `MODE` sur `4P LOW PASS` ; dans le `MIXER`, `OSC 1` seul, `WAVESHAPE` à midi (dent de scie).
+2. Tiens une note grave et tourne `CUTOFF` de 17 h vers 9 h : le son se ferme.
+3. Monte `RESONANCE` à midi et rebalaie `CUTOFF` : le pic se promène sur les harmoniques.
+4. Le grave a fondu ? Enclenche `RES BASS`. Tout à droite, `RESONANCE` fait siffler le filtre seul.
+
+  </div>
+  <div slot="xd">
+
+1. Un seul VCO en `SAW` dans le `MIXER`.
+2. Tiens une note et descends `CUTOFF` (l'écran affiche 0 à 1023) : le son se ferme.
+3. Monte `RESONANCE` vers 600 et rebalaie `CUTOFF`.
+4. Mets `KEYTRACK` à 100 % puis à 0 %, et joue grave puis aigu : compare la brillance.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le **passe-bas** atténue ce qui dépasse la coupure, déjà de 3 dB à la coupure même.
+- Chaque **pôle** ajoute 6 dB par octave : 2 pôles = 12 dB, 4 pôles = 24 dB.
+- La **résonance** crée un pic à la coupure ; au maximum, le filtre oscille seul.
+
+</Takeaway>

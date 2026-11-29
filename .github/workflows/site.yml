@@ -35,6 +35,9 @@ jobs:
         run: npm ci
       - name: Vérification des types et compilation
         run: npm run build
+        env:
+          # Chemin du site = nom du dépôt (cducloux.github.io/<dépôt>/).
+          SITE_REPO: ${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
