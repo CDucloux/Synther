@@ -57,7 +57,7 @@
 
   function play(string: BassString, fret: number): void {
     voice?.stop();
-    voice = playNote({ ...BASS_PLUCK, freq: midiToFreq(bassNote(string, fret)) }, 1.4);
+    voice = playNote({ ...BASS_PLUCK, freq: midiToFreq(bassNote(string, fret)), fret }, 1.4);
     last = { string, fret };
   }
 

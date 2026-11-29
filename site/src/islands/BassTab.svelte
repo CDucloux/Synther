@@ -5,7 +5,7 @@
   import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence, warmStrings } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
 
@@ -16,14 +16,14 @@
     bpm?: number;
     /** Pas par temps : 2 = croches, 4 = doubles croches. */
     perBeat?: number;
-    /** Part du pas tenue par chaque note (0,9 = lié, 0,35 = piqué). */
+    /** Part du pas tenue par chaque note (1 = lié jusqu'à la note suivante, 0,35 = piqué). */
     gate?: number;
     /** Métronome actif au départ (non par défaut). */
     click?: boolean;
     /** Tempo figé : transcription d'un morceau, jouée à son tempo d'origine (`bpm`). */
     locked?: boolean;
   }
-  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 0.9, click = false, locked = false }: Props = $props();
+  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false }: Props = $props();
 
   const steps = $derived(parseTab(tab));
   const strings = [...BASS_STRINGS].reverse();
@@ -75,8 +75,10 @@
         ? null
         : {
             freq: midiToFreq(bassNote(item.string, item.fret)),
-            gate: item.ghost ? 0.15 : gate + tiesAfter(index),
-            level: item.ghost ? (BASS_PLUCK.level ?? 0.5) * 0.4 : undefined,
+            gate: item.ghost ? 0.5 : gate + tiesAfter(index),
+            level: item.ghost ? (BASS_PLUCK.level ?? 0.5) * 0.55 : undefined,
+            fret: item.fret,
+            ghost: item.ghost,
           };
     });
     stop = playSequence(
@@ -137,10 +139,27 @@
     else start();
   }
 
+  // Dès que la tablature est visible, ses notes sont calculées en tâche de fond.
+  let card: HTMLElement | undefined = $state();
+  $effect(() => {
+    if (!card || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      warmStrings(
+        steps
+          .filter((item) => item.string !== null && item.fret !== null)
+          .map((item) => ({ freq: midiToFreq(bassNote(item.string!, item.fret!)), fret: item.fret!, ghost: item.ghost })),
+      );
+    });
+    observer.observe(card);
+    return () => observer.disconnect();
+  });
+
   onDestroy(halt);
 </script>
 
-<section class="data-card">
+<section class="data-card" bind:this={card}>
   <header class="data-card__head">
     <span class="chip-icon"><Icon name="bass" size={17} stroke={1.9} /></span>
     <span class="data-card__title">{title}</span>

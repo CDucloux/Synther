@@ -192,18 +192,26 @@ export const CLICK_HZ = { beat: 1500, bar: 2200 } as const;
 
 /**
  * Corde de basse pincée, calculée note par note (synthèse additive des modes de la corde) au lieu
- * d'un oscillateur : chaque harmonique n a une amplitude fixée par le point d'attaque et la place
- * du micro, une légère inharmonicité (raideur de la corde) et s'éteint d'autant plus vite qu'elle est aiguë.
+ * d'un oscillateur. Chaque harmonique n a une amplitude fixée par le point d'attaque et la place du
+ * micro, une légère inharmonicité (raideur de la corde), et s'éteint d'autant plus vite qu'elle est
+ * aiguë. Pour un son plus naturel : deux plans de vibration (extinction en deux temps, battements
+ * lents), timbre qui dépend de la case jouée, petites variations d'une attaque à l'autre, hauteur
+ * un peu haute à l'attaque, étouffement qui ferme d'abord les aigus, puis un étage « ampli »
+ * commun (haut-parleur et compression légère).
  */
 export interface StringSound {
   string: true;
   level?: number;
-  /** Point d'attaque, en fraction de la longueur de corde depuis le chevalet. */
+  /** Point d'attaque, en fraction de la longueur de la corde à vide depuis le chevalet. */
   pluck?: number;
-  /** Place du micro, en fraction de la longueur de corde depuis le chevalet. */
+  /** Place du micro, en fraction de la longueur de la corde à vide depuis le chevalet. */
   pickup?: number;
   /** Coupure de la tonalité (micro, câble, potentiomètre), en hertz. */
   tone?: number;
+  /** Case jouée (0 = corde à vide) ; déduite de la fréquence si absente. */
+  fret?: number;
+  /** Note étouffée : claquement presque sans hauteur. */
+  ghost?: boolean;
   at?: number;
   length?: number;
 }
@@ -218,58 +226,166 @@ export interface Playing {
   stop(): void;
 }
 
-const STRING_SECONDS = 3.2;
-const DAMP = 0.012;
+const STRING_SECONDS = 2.4;
+const GHOST_SECONDS = 0.3;
+/** Constante de temps de l'étouffement par la main, en secondes. */
+const DAMP = 0.018;
+/** Variantes d'attaque par note (point d'attaque et force légèrement différents). */
+const VARIANTS = [
+  { pluck: 0.94, noise: 0.8 },
+  { pluck: 1, noise: 1 },
+  { pluck: 1.08, noise: 1.2 },
+];
+/** Cordes à vide d'une basse 4 cordes (Mi1, La1, Ré2, Sol2), en hertz. */
+const OPEN_STRINGS = [41.2, 55, 73.42, 98];
 const stringCache = new Map<string, AudioBuffer>();
 
-/** Échantillons de la corde : somme des modes, amplitude et extinction propres à chacun. */
-function stringBuffer(ctx: AudioContext, freq: number, pluck: number, pickup: number): AudioBuffer {
-  const key = `${ctx.sampleRate}:${freq.toFixed(2)}:${pluck}:${pickup}`;
+/** Case probable d'une note : sur la corde la plus aiguë qui peut la jouer (jeu en position basse). */
+function fretOf(freq: number): number {
+  let fret = 0;
+  for (const open of OPEN_STRINGS) {
+    if (freq >= open * 0.995) fret = 12 * Math.log2(freq / open);
+  }
+  return Math.max(0, Math.round(fret));
+}
+
+/** Échantillons de la corde : somme des modes, deux plans de vibration, extinction propre à chacun. */
+function stringBuffer(
+  ctx: AudioContext,
+  freq: number,
+  pluck: number,
+  pickup: number,
+  fret: number,
+  variant: number,
+  ghost: boolean,
+): AudioBuffer {
+  const key = `${ctx.sampleRate}:${freq.toFixed(2)}:${pluck}:${pickup}:${fret}:${variant}:${ghost}`;
   const cached = stringCache.get(key);
   if (cached) return cached;
   const rate = ctx.sampleRate;
-  const length = Math.round(STRING_SECONDS * rate);
+  const length = Math.round((ghost ? GHOST_SECONDS : STRING_SECONDS) * rate);
   const data = new Float32Array(length);
   const inharmonicity = 0.00012;
+  // Le doigt et le micro restent à la même distance du chevalet : plus la case est haute, plus la
+  // corde qui vibre est courte, et plus ces points sont loin du chevalet en proportion.
+  const shorter = Math.pow(2, fret / 12);
+  const pluckAt = Math.min(0.45, pluck * shorter * VARIANTS[variant].pluck);
+  const pickupAt = Math.min(0.45, pickup * shorter);
+  // Corde frettée : la pulpe du doigt amortit un peu, surtout les aigus ; corde à vide plus longue et claire.
+  const fretted = fret > 0;
   for (let n = 1; ; n++) {
     const partial = n * freq * Math.sqrt(1 + inharmonicity * n * n);
-    if (partial > 7000 || partial > rate / 2.2) break;
+    if (partial > 4500 || partial > rate / 2.2 || (ghost && n > 14)) break;
     // Corde pincée en un point : harmonique n en sin(n·π·attaque) / n² ; le micro capte sin(n·π·micro),
     // et sa tension suit la vitesse de la corde (× n).
-    const amplitude = (Math.sin(n * Math.PI * pluck) * Math.sin(n * Math.PI * pickup)) / n;
+    const amplitude = (Math.sin(n * Math.PI * pluckAt) * Math.sin(n * Math.PI * pickupAt)) / n;
     if (Math.abs(amplitude) < 1e-4) continue;
-    // Extinction : quelques secondes pour la fondamentale, bien plus vite dans l'aigu.
-    const tau = 1 / (0.35 + 0.9e-5 * partial * partial + 0.002 * partial);
-    const decay = Math.exp(-1 / (tau * rate));
-    const step = (2 * Math.PI * partial) / rate;
-    const cos = Math.cos(step);
-    const sin = Math.sin(step);
-    let re = 0;
-    let im = amplitude;
-    let gain = 1;
-    for (let index = 0; index < length && gain > 1e-4; index++) {
-      data[index] += im * gain;
-      const next = re * cos - im * sin;
-      im = re * sin + im * cos;
-      re = next;
-      gain *= decay;
+    let tau = 1 / (0.35 + 0.9e-5 * partial * partial + 0.002 * partial);
+    if (fretted) tau /= 1.12 + 0.00025 * partial;
+    if (ghost) tau = 0.03 / (1 + partial / 400);
+    // Deux plans de vibration : l'un s'éteint plus vite, l'autre plus lentement et un peu désaccordé,
+    // d'où une extinction en deux temps et de lents battements.
+    const planes = ghost
+      ? [{ weight: 1, tau, shift: 0 }]
+      : [
+          { weight: 0.68, tau, shift: 0 },
+          { weight: 0.32, tau: tau * 2.4, shift: 0.12 + 0.0006 * partial },
+        ];
+    for (const plane of planes) {
+      const decay = Math.exp(-1 / (plane.tau * rate));
+      const step = (2 * Math.PI * (partial + plane.shift)) / rate;
+      const cos = Math.cos(step);
+      const sin = Math.sin(step);
+      let re = 0;
+      let im = amplitude * plane.weight;
+      let gain = 1;
+      for (let index = 0; index < length && gain > 1e-4; index++) {
+        data[index] += im * gain;
+        const next = re * cos - im * sin;
+        im = re * sin + im * cos;
+        re = next;
+        gain *= decay;
+      }
     }
   }
-  // Petit bruit d'attaque (doigt contre la corde), filtré par une moyenne glissante.
+  // Bruit d'attaque (doigt contre la corde), adouci par une moyenne glissante ; plus marqué si étouffée.
+  const noiseLength = rate * (ghost ? 0.025 : 0.012);
+  const noiseLevel = (ghost ? 0.9 : 0.22) * VARIANTS[variant].noise;
   let noise = 0;
-  for (let index = 0; index < rate * 0.012; index++) {
-    noise = 0.8 * noise + 0.2 * (Math.random() * 2 - 1);
-    data[index] += noise * 0.25 * (1 - index / (rate * 0.012));
+  for (let index = 0; index < noiseLength; index++) {
+    noise = 0.82 * noise + 0.18 * (Math.random() * 2 - 1);
+    data[index] += noise * noiseLevel * (1 - index / noiseLength);
   }
   let peak = 0;
   for (const value of data) peak = Math.max(peak, Math.abs(value));
   for (let index = 0; index < length; index++) data[index] /= peak || 1;
-  const fade = Math.round(0.05 * rate);
+  const fade = Math.round((ghost ? 0.03 : 0.05) * rate);
   for (let index = 0; index < fade; index++) data[length - 1 - index] *= index / fade;
   const buffer = ctx.createBuffer(1, length, rate);
   buffer.copyToChannel(data, 0);
   stringCache.set(key, buffer);
   return buffer;
+}
+
+/** Calcule à l'avance toutes les variantes d'une note, pour que la lecture parte à l'heure. */
+function prepareString(ctx: AudioContext, freq: number, sound: StringSound, fret?: number, ghost = false): void {
+  for (let variant = 0; variant < VARIANTS.length; variant++) {
+    stringBuffer(ctx, freq, sound.pluck ?? 0.14, sound.pickup ?? 0.17, fret ?? fretOf(freq), variant, ghost);
+  }
+}
+
+/**
+ * Prépare à l'avance les notes de basse d'une ligne (en tâche de fond, quand le navigateur est libre),
+ * pour que le premier clic sur lecture parte sans attendre le calcul.
+ */
+export function warmStrings(notes: { freq: number; fret?: number; ghost?: boolean }[]): void {
+  const ctx = audioContext();
+  if (!ctx) return;
+  const queue = [...notes];
+  const work = (): void => {
+    const note = queue.shift();
+    if (!note) return;
+    prepareString(ctx, note.freq, BASS_PLUCK, note.fret, note.ghost);
+    const idle = (window as { requestIdleCallback?: (callback: () => void) => number }).requestIdleCallback;
+    if (idle) idle(work);
+    else setTimeout(work, 30);
+  };
+  work();
+}
+
+let bassBus: { ctx: AudioContext; input: AudioNode } | null = null;
+
+/**
+ * Étage « ampli » commun à toutes les notes de basse : coupe du très grave inaudible, corps vers
+ * 100 Hz, haut-parleur qui coupe l'extrême aigu, compression légère qui lisse les écarts de volume.
+ */
+function bassOutput(ctx: AudioContext): AudioNode {
+  if (bassBus && bassBus.ctx === ctx) return bassBus.input;
+  const input = ctx.createGain();
+  const lowCut = ctx.createBiquadFilter();
+  lowCut.type = 'highpass';
+  lowCut.frequency.value = 32;
+  lowCut.Q.value = 0.7;
+  const body = ctx.createBiquadFilter();
+  body.type = 'peaking';
+  body.frequency.value = 100;
+  body.Q.value = 0.9;
+  body.gain.value = 2;
+  const speaker = ctx.createBiquadFilter();
+  speaker.type = 'lowpass';
+  speaker.frequency.value = 4200;
+  speaker.Q.value = 0.6;
+  const compressor = ctx.createDynamicsCompressor();
+  compressor.threshold.value = -20;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 3;
+  compressor.attack.value = 0.008;
+  compressor.release.value = 0.2;
+  const makeup = ctx.createGain();
+  makeup.gain.value = 1.25;
+  input.connect(lowCut).connect(body).connect(speaker).connect(compressor).connect(makeup).connect(ctx.destination);
+  bassBus = { ctx, input };
+  return input;
 }
 
 /** Une note de corde pincée ; `length` = durée tenue avant que la main l'étouffe. */
@@ -282,26 +398,42 @@ export class StringNote implements Playing {
 
   constructor(ctx: AudioContext, freq: number, sound: StringSound) {
     this.ctx = ctx;
+    const ghost = sound.ghost ?? false;
+    const variant = Math.floor(Math.random() * VARIANTS.length);
+    const fret = sound.fret ?? fretOf(freq);
     this.source = ctx.createBufferSource();
-    this.source.buffer = stringBuffer(ctx, freq, sound.pluck ?? 0.14, sound.pickup ?? 0.17);
+    this.source.buffer = stringBuffer(ctx, freq, sound.pluck ?? 0.14, sound.pickup ?? 0.17, fret, variant, ghost);
     this.tone = ctx.createBiquadFilter();
     this.tone.type = 'lowpass';
-    this.tone.frequency.value = sound.tone ?? 2600;
-    this.tone.Q.value = 2;
+    const tone = sound.tone ?? 2600;
+    this.tone.frequency.value = tone;
+    this.tone.Q.value = 1.4;
     this.amp = ctx.createGain();
-    const level = sound.level ?? 0.5;
-    const start = Math.max(ctx.currentTime, sound.at ?? ctx.currentTime);
+    // Une main ne frappe jamais deux fois pareil : force et instant varient un peu.
+    const level = (sound.level ?? 0.5) * (0.88 + Math.random() * 0.22);
+    const start = Math.max(ctx.currentTime, (sound.at ?? ctx.currentTime) + (Math.random() - 0.5) * 0.005);
     this.amp.gain.setValueAtTime(level, start);
-    this.source.connect(this.tone).connect(this.amp).connect(ctx.destination);
+    // Attaque : la corde, plus tendue au premier instant, sonne un peu haut puis se pose.
+    if (!ghost) {
+      this.source.detune.setValueAtTime(6 + Math.random() * 6, start);
+      this.source.detune.setTargetAtTime(0, start, 0.045);
+    }
+    this.source.connect(this.tone).connect(this.amp).connect(bassOutput(ctx));
     this.source.start(start);
-    let end = start + STRING_SECONDS;
-    if (sound.length !== undefined) {
+    let end = start + (ghost ? GHOST_SECONDS : STRING_SECONDS);
+    if (sound.length !== undefined && !ghost) {
       const lift = start + Math.max(0.03, sound.length);
-      this.amp.gain.setTargetAtTime(0, lift, DAMP);
+      this.release(lift);
       end = Math.min(end, lift + DAMP * 8);
     }
     this.source.stop(end);
     this.source.onended = () => this.disconnect();
+  }
+
+  /** La main étouffe la corde : les aigus partent d'abord, puis le volume. */
+  private release(time: number): void {
+    this.tone.frequency.setTargetAtTime(320, time, DAMP / 2);
+    this.amp.gain.setTargetAtTime(0, time, DAMP);
   }
 
   private disconnect(): void {
@@ -317,7 +449,8 @@ export class StringNote implements Playing {
     const now = this.ctx.currentTime;
     this.amp.gain.cancelScheduledValues(now);
     this.amp.gain.setValueAtTime(this.amp.gain.value, now);
-    this.amp.gain.setTargetAtTime(0, now, DAMP);
+    this.tone.frequency.cancelScheduledValues(now);
+    this.release(now);
     try {
       this.source.stop(now + DAMP * 8);
     } catch {
@@ -331,9 +464,16 @@ function isString(sound: Sound): sound is StringSound {
 }
 
 /** Démarre une voix de synthé ou une corde selon `sound`. */
-function startSound(ctx: AudioContext, freq: number, sound: Sound, at?: number, length?: number): Playing {
+function startSound(
+  ctx: AudioContext,
+  freq: number,
+  sound: Sound,
+  at?: number,
+  length?: number,
+  extra: { fret?: number; ghost?: boolean } = {},
+): Playing {
   return isString(sound)
-    ? new StringNote(ctx, freq, { ...sound, at, length })
+    ? new StringNote(ctx, freq, { ...sound, ...extra, at, length })
     : new Voice(ctx, { ...sound, freq, at, length });
 }
 
@@ -343,6 +483,9 @@ export interface SequenceNote {
   /** Part du pas jouée (0 à 1) ; 0,92 par défaut. */
   gate?: number;
   level?: number;
+  /** Corde de basse : case jouée (timbre) et note étouffée. */
+  fret?: number;
+  ghost?: boolean;
 }
 
 /**
@@ -359,6 +502,9 @@ export function playSequence(
 ): (() => void) | null {
   const ctx = audioContext();
   if (!ctx) return null;
+  if (isString(sound)) {
+    for (const note of notes) if (note) prepareString(ctx, note.freq, sound, note.fret, note.ghost);
+  }
   const lead = 0.05;
   const start = ctx.currentTime + lead;
   const voices: Playing[] = [];
@@ -372,6 +518,7 @@ export function playSequence(
           { ...sound, level: note.level ?? sound.level },
           start + index * step,
           step * (note.gate ?? 0.92),
+          { fret: note.fret, ghost: note.ghost },
         ),
       );
     }
