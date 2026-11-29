@@ -343,14 +343,15 @@ function stringBuffer(
   const fretted = fret > 0;
   for (let n = 1; ; n++) {
     const partial = n * freq * Math.sqrt(1 + inharmonicity * n * n);
-    if (partial > 4500 || partial > rate / 2.2 || (ghost && n > 14)) break;
+    if (partial > 4500 || partial > rate / 2.2 || (ghost && (n > 8 || partial > 1400))) break;
     // Corde pincée en un point : harmonique n en sin(n·π·attaque) / n² ; le micro capte sin(n·π·micro),
     // et sa tension suit la vitesse de la corde (× n).
-    const amplitude = (Math.sin(n * Math.PI * pluckAt) * Math.sin(n * Math.PI * pickupAt)) / n;
+    // Note étouffée : la main qui touche la corde éteint d'abord les modes aigus ; reste un « toc » grave.
+    const amplitude = (Math.sin(n * Math.PI * pluckAt) * Math.sin(n * Math.PI * pickupAt)) / (ghost ? n * n : n);
     if (Math.abs(amplitude) < 1e-4) continue;
     let tau = 1 / (0.35 + 0.9e-5 * partial * partial + 0.002 * partial);
     if (fretted) tau /= 1.12 + 0.00025 * partial;
-    if (ghost) tau = 0.03 / (1 + partial / 400);
+    if (ghost) tau = 0.055 / (1 + partial / 220);
     // Deux plans de vibration : l'un s'éteint plus vite, l'autre plus lentement et un peu désaccordé,
     // d'où une extinction en deux temps et de lents battements.
     const planes = ghost
@@ -376,13 +377,16 @@ function stringBuffer(
       }
     }
   }
-  // Bruit d'attaque (doigt contre la corde), adouci par une moyenne glissante ; plus marqué si étouffée.
-  const noiseLength = rate * (ghost ? 0.025 : 0.012);
-  const noiseLevel = (ghost ? 0.9 : 0.22) * VARIANTS[variant].noise;
+  // Bruit d'attaque (doigt contre la corde), adouci par une moyenne glissante. Note étouffée : un coup
+  // sourd et grave (la pulpe du doigt sur une corde morte, lissage vers 250 Hz), pas un souffle aigu.
+  const noiseLength = rate * (ghost ? 0.02 : 0.012);
+  const noiseLevel = (ghost ? 0.5 : 0.22) * VARIANTS[variant].noise;
+  const smooth = ghost ? Math.exp((-2 * Math.PI * 250) / rate) : 0.82;
   let noise = 0;
   for (let index = 0; index < noiseLength; index++) {
-    noise = 0.82 * noise + 0.18 * (Math.random() * 2 - 1);
-    data[index] += noise * noiseLevel * (1 - index / noiseLength);
+    noise = smooth * noise + (1 - smooth) * (Math.random() * 2 - 1);
+    const fall = ghost ? Math.exp(-index / (0.005 * rate)) : 1 - index / noiseLength;
+    data[index] += noise * noiseLevel * (ghost ? 6 : 1) * fall;
   }
   let peak = 0;
   for (const value of data) peak = Math.max(peak, Math.abs(value));
@@ -474,8 +478,9 @@ export class StringNote implements Playing {
     this.tone = ctx.createBiquadFilter();
     this.tone.type = 'lowpass';
     const tone = sound.tone ?? 2600;
-    this.tone.frequency.value = tone;
-    this.tone.Q.value = 1.4;
+    // Note étouffée : la main coupe les aigus, le micro ne capte plus qu'un coup sourd.
+    this.tone.frequency.value = ghost ? Math.min(tone, 1100) : tone;
+    this.tone.Q.value = ghost ? 0.7 : 1.4;
     this.amp = ctx.createGain();
     // Une main ne frappe jamais deux fois pareil : force et instant varient un peu.
     const level = (sound.level ?? 0.5) * (0.88 + Math.random() * 0.22);
