@@ -6,7 +6,7 @@
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { strike } from '../lib/percussion';
-  import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
+  import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
@@ -102,6 +102,12 @@
           )
         : null;
       playing = stopSequence !== null;
+      return;
+    }
+    if (question.tremolo) {
+      voice = playTremolo(freq, question.tremolo, seconds);
+      playing = voice !== null;
+      window.setTimeout(() => (playing = false), seconds * 1000);
       return;
     }
     if (question.hit) {

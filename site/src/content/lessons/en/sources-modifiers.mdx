@@ -1,0 +1,137 @@
+---
+lesson: sources-modifiers
+lang: en
+sections: [wave, bulb, mixer, envelope, loop, stack, list, knob]
+description: "The map of every synth: sources that make the sound, modifiers that change it, controllers that drive them. And Reid's secret: a signal's destination, not its origin, says what it is."
+sources:
+  - text: "Gordon Reid, “Modifiers & Controllers”, Synth Secrets, part 3, Sound On Sound, July 1999: the thread of the lesson (static sound, control voltage, VCA, organ, trombone and thunder envelopes, LFO and tremolo, signals you hear versus signals that control)."
+    url: "https://www.soundonsound.com/techniques/modifiers-controllers"
+  - text: "Gordon Reid, “The Secret Of The Big Red Button”, Synth Secrets, part 63, Sound On Sound, July 2004: sources, modifiers and controllers; a module changes role with its place; controlling the controllers; playing with physical controllers."
+    url: "https://www.soundonsound.com/techniques/secret-big-red-button"
+  - text: "Moog, Messenger User's Manual: LFO 1 and LFO 2 (about 0.05 to 12 Hz; LFO 2 to PITCH, CUTOFF or AMP, scaled by the MOD wheel), LFO 1 DEPTH and DESTINATION, envelopes."
+  - text: "Korg, minilogue xd Owner's Manual: LFO (0.05 to 28 Hz, CUTOFF, SHAPE, PITCH targets, INT control), EG (PITCH, PITCH 2, CUTOFF targets, EG INT control), AMP EG."
+---
+
+import ControlLab from '../../../islands/ControlLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Knowing a sound's harmonics is not enough to recreate it: you also need to know how it **changes over time**. That is the job of modifiers and controllers. This lesson follows parts 3 and 63 of *Synth Secrets*: the first lays the groundwork, the last draws from it a way of thinking about any synth.
+
+## A sound that does not move
+
+No natural sound stays the same. It starts, it ends, and in between its loudness and tone evolve. A sound that never changes is called **static**: only an electronic generator produces one, and the ear soon tires of it.
+
+<Callout lang="en" kind="tip">
+  If a sound came down to its list of harmonics, Reid remarks, manufacturers would put neither filters nor envelopes in their synths. Everything that follows is about making the sound move.
+</Callout>
+
+## The voltage that controls
+
+Imagine an oscillator plugged into a hi-fi amp. Turn the volume up then down while the sound plays: you have just shaped the sound by hand. But by hand, it is neither precise nor repeatable.
+
+An analogue synth replaces your hand with an electrical voltage: the **control voltage**.
+
+<Term lang="en" term="CV (control voltage)">
+  A voltage that sets a module instead of going to the speaker. Reid's example: at 0 V the sound is off; at 10 V it is at its loudest.
+</Term>
+
+<Term lang="en" term="VCA (voltage controlled amplifier)">
+  An amplifier whose gain follows the CV it receives. It is the volume knob, turned by a voltage instead of a hand.
+</Term>
+
+## Sources, modifiers, controllers
+
+Reid sorts every module of a synth into three families. **Sources** make a signal, **modifiers** change it, **controllers** drive both.
+
+Play with the chain below. The green line is the signal you **hear**; the dashed line, the one that **controls**. Change the VCA's controller and watch the loudness you hear.
+
+<ControlLab client:visible lang="en" title="A source, a VCA, a controller" />
+
+<Table title="The three families (after Synth Secrets 63)">
+
+| Family | Role | Examples |
+|---|---|---|
+| Source | makes the signal | oscillators, sub-oscillator, noise, external input |
+| Modifier | changes the signal | filters, VCA, ring modulator, reverb, chorus |
+| Controller | drives the others | envelopes, LFOs, wheels, joystick, keyboard |
+
+</Table>
+
+## The envelope: a contour that repeats
+
+The first controller to replace the hand is the **envelope generator** (EG). At every note, it redraws the same voltage contour: the same shape, at the same speeds.
+
+<Term lang="en" term="ADSR">
+  A four-stage envelope: Attack (rise), Decay (fall), Sustain (level held while the key is down), Release (fade when the key is let go). Three times and one level.
+</Term>
+
+Reid compares three contours. The **organ**: instant rise, full level held, clean stop, a rectangle. The **trombone**: it “speaks” more slowly, peaks, drops back to a held level. **Thunder**: it swells slowly then dies away at length, with no plateau. Try all three in the card, with the “Noise” source for thunder.
+
+Envelopes get their own lessons; here, just remember their role: a controller triggered by every note.
+
+## The LFO: a controller that oscillates
+
+Swing the amp's volume back and forth, once or twice a second: that is **tremolo**. An oscillator too slow to be heard as a note, driving the volume.
+
+<Term lang="en" term="LFO (low frequency oscillator)">
+  An oscillator that runs slowly and serves as a controller, not a source. Patched to the VCA, it makes a tremolo; to the pitch, a vibrato.
+</Term>
+
+<Stats items={[{ value: '0.05 to 12 Hz', label: 'Messenger LFO 1 and LFO 2 (manual)' }, { value: '0.05 to 28 Hz', label: 'minilogue XD LFO (manual)' }]} />
+
+In the card, pick “LFO” and push the rate all the way up. Past a certain speed you no longer hear the volume pulse: the tone itself changes, new frequencies appear. The controller has become a sound source, and that will be the subject of the AM and FM lessons.
+
+## What counts is the destination
+
+To an analogue synth, an audio signal and a control voltage are exactly the same thing: changing voltages. Nothing tells them apart, except where you send them.
+
+Hence the secret Reid counts among the most important: **a signal's origin does not say what it is, its destination does.** The same module changes family with its place.
+
+- Two oscillators into the mixer: two **sources**. The second patched to the pitch of the first: it becomes a **controller**.
+- A filter pushed into resonance until it whistles by itself: this modifier becomes a **source**.
+- An envelope looping faster and faster: a controller that ends up in the audible range, so a possible source.
+
+<QuickCheck client:visible lang="en" question="OSC 2 is patched to the pitch of OSC 1, without going through the mixer. OSC 2 is…" options={['a source', 'a modifier', 'a controller']} answer={2} explain="You do not hear it directly: it controls the pitch of OSC 1. Its destination makes it a controller." />
+
+## Controlling the controllers
+
+A controller can itself be scaled by another. Between the envelope and the filter, a small VCA sets how much the envelope acts: that is the Messenger's `EG AMOUNT` knob or the minilogue XD's `EG INT`. The modulation wheel, for its part, scales an LFO.
+
+<Callout lang="en" kind="tip">
+  The strength of envelopes and LFOs, says Reid, is that everything is repeatable; their weakness is that every note sounds the same. Wheels, joystick, velocity and aftertouch are controllers too: play with them so each note speaks its own way.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Spot the three families">
+<div slot="messenger">
+
+1. Hold `PANEL` for one second, then spot the families. Sources: `OSCILLATORS`, plus `SUB OSC` and `NOISE` in the `MIXER`. Modifiers: `FILTER` and the amplifier. Controllers: `LFO 1`, `ENVELOPES`, wheels.
+2. The VCA's controller: the `AMPLITUDE ENVELOPE`. `ATTACK` at 7 o'clock, `SUSTAIN` at 5 o'clock, `RELEASE` at 7 o'clock: the organ. Then `ATTACK` around 11 o'clock, `SUSTAIN` around noon, `RELEASE` around 11 o'clock: the trombone.
+3. Tremolo: pick the `AMP` destination of LFO 2 (above the `MOD` wheel), set `LFO 2 RATE` around noon and push the `MOD` wheel: it scales the LFO, a controller controlling another.
+4. Same wheel, `CUTOFF` destination: the LFO changes target, the sound no longer makes a tremolo but a regular “wah”.
+
+</div>
+<div slot="xd">
+
+1. Spot the families. Sources: `VCO 1`, `VCO 2`, `MULTI ENGINE`. Modifiers: `FILTER`, the amplifier, the effects. Controllers: `AMP EG` (which drives the amplifier), `EG`, `LFO`, joystick.
+2. `AMP EG`: `ATTACK` at 0, `SUSTAIN` at 1023, `RELEASE` at 0 for the organ; `ATTACK` around 300, `DECAY` around 400, `SUSTAIN` around 600, `RELEASE` around 300 for the trombone.
+3. The minilogue XD's `LFO` does not reach the volume: `TARGET` on `CUTOFF`, `RATE` around 500, then raise `INT`: the filter opens and closes in rhythm.
+4. Raise `EG INT` (with the `EG`'s `TARGET` on `CUTOFF`): you scale a controller's action on a modifier.
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Every synth reads as three families: **sources**, **modifiers**, **controllers**.
+- Envelopes and LFOs are **control voltages**: they replace the hand on the knobs.
+- A signal is audio or control only through its **destination**.
+
+</Takeaway>

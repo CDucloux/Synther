@@ -26,6 +26,8 @@ export interface EarQuestion {
   resonance?: number;
   /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
+  /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
+  tremolo?: number;
   /** Coup de percussion (modes et bruit filtré, `percussion.ts`) au lieu d'une note. */
   hit?: Hit;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
@@ -201,7 +203,67 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('sources-modifiers', 'Sources, modificateurs, contrôleurs', 'Sources, modifiers, controllers', { requires: ['sound'] }),
+      {
+        slug: 'sources-modifiers',
+        title: { fr: 'Sources, modificateurs, contrôleurs', en: 'Sources, modifiers, controllers' },
+        subtitle: { fr: 'Tension de commande, enveloppe, LFO', en: 'Control voltage, envelope, LFO' },
+        minutes: 12,
+        available: true,
+        requires: ['sound'],
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            envelope: { attack: 0.09, decay: 0.3, sustain: 0.6, release: 0.15, target: 'amp' },
+            seconds: 1.8,
+            prompt: { fr: 'Quel contour de volume ?', en: 'Which loudness contour?' },
+            options: [
+              { fr: 'Orgue : rectangle', en: 'Organ: a rectangle' },
+              { fr: 'Trombone : pic puis palier', en: 'Trombone: peak then plateau' },
+              { fr: 'Tonnerre : lente montée, longue extinction', en: 'Thunder: slow rise, long fade' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Le son culmine après une courte montée, redescend à un niveau tenu, puis s’éteint vite : le contour du trombone.',
+              en: 'The sound peaks after a short rise, drops back to a held level, then fades fast: the trombone contour.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            envelope: { attack: 0.005, decay: 0.05, sustain: 1, release: 0.03, target: 'amp' },
+            seconds: 1.5,
+            prompt: { fr: 'Et celui-ci ?', en: 'And this one?' },
+            options: [
+              { fr: 'Orgue : rectangle', en: 'Organ: a rectangle' },
+              { fr: 'Trombone : pic puis palier', en: 'Trombone: peak then plateau' },
+              { fr: 'Tonnerre : lente montée, longue extinction', en: 'Thunder: slow rise, long fade' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'Plein volume d’un coup, tenu, puis coupé net : l’enveloppe d’orgue.',
+              en: 'Full level at once, held, then cut cleanly: the organ envelope.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            tremolo: 5,
+            seconds: 2,
+            prompt: { fr: 'Quel contrôleur agit sur le volume ?', en: 'Which controller acts on the volume?' },
+            options: [
+              { fr: 'Aucun : son statique', en: 'None: a static sound' },
+              { fr: 'Un LFO : trémolo', en: 'An LFO: tremolo' },
+              { fr: 'Une enveloppe', en: 'An envelope' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Le volume bat régulièrement, cinq fois par seconde : un LFO branché sur le VCA.',
+              en: 'The volume pulses steadily, five times a second: an LFO patched to the VCA.',
+            },
+          },
+        ],
+      },
       {
         slug: 'oscillator',
         part: part('Les modules', 'The modules'),

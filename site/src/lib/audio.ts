@@ -741,6 +741,49 @@ export class EnvelopedNote {
   }
 }
 
+/** Note de dent de scie au volume balancé par un LFO sinusoïdal (trémolo) pendant `seconds`. */
+export function playTremolo(freq: number, rate: number, seconds: number, level = 0.14): Playing | null {
+  const ctx = audioContext();
+  if (!ctx) return null;
+  const now = ctx.currentTime + 0.01;
+  const osc = ctx.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.value = freq;
+  const tone = ctx.createBiquadFilter();
+  tone.type = 'lowpass';
+  tone.frequency.value = 2400;
+  const vca = ctx.createGain();
+  vca.gain.value = 0;
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = rate;
+  const depth = ctx.createGain();
+  depth.gain.value = 0.5;
+  const offset = ctx.createConstantSource();
+  offset.offset.value = 0.5;
+  const out = ctx.createGain();
+  out.gain.setValueAtTime(0, now);
+  out.gain.linearRampToValueAtTime(level, now + 0.01);
+  out.gain.setValueAtTime(level, now + seconds - 0.05);
+  out.gain.linearRampToValueAtTime(0, now + seconds);
+  lfo.connect(depth).connect(vca.gain);
+  offset.connect(vca.gain);
+  osc.connect(tone).connect(vca).connect(out).connect(roomOutput(ctx));
+  const nodes = [osc, lfo, offset];
+  for (const node of nodes) {
+    node.start(now);
+    node.stop(now + seconds + 0.05);
+  }
+  osc.onended = () => out.disconnect();
+  return {
+    stop(): void {
+      const at = ctx.currentTime;
+      out.gain.cancelScheduledValues(at);
+      out.gain.setTargetAtTime(0, at, 0.015);
+      for (const node of nodes) node.stop(at + 0.1);
+    },
+  };
+}
+
 /** Démarre une note à enveloppe, ou null sans audio. */
 export function startEnvelopedNote(env: Adsr, target: EnvelopeTarget, freq: number): EnvelopedNote | null {
   const ctx = audioContext();

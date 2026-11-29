@@ -1,0 +1,137 @@
+---
+lesson: sources-modifiers
+lang: fr
+sections: [wave, bulb, mixer, envelope, loop, stack, list, knob]
+description: "La carte de tout synthé : des sources qui font le son, des modificateurs qui le transforment, des contrôleurs qui les pilotent. Et le secret de Reid : c'est la destination d'un signal, pas son origine, qui dit ce qu'il est."
+sources:
+  - text: "Gordon Reid, « Modifiers & Controllers », Synth Secrets, partie 3, Sound On Sound, juillet 1999 : fil de la leçon (son statique, tension de commande, VCA, enveloppes orgue, trombone et tonnerre, LFO et trémolo, signal entendu ou signal qui commande)."
+    url: "https://www.soundonsound.com/techniques/modifiers-controllers"
+  - text: "Gordon Reid, « The Secret Of The Big Red Button », Synth Secrets, partie 63, Sound On Sound, juillet 2004 : sources, modificateurs et contrôleurs ; un module change de rôle selon sa place ; contrôler les contrôleurs ; jouer avec les commandes physiques."
+    url: "https://www.soundonsound.com/techniques/secret-big-red-button"
+  - text: "Moog, Messenger User's Manual : LFO 1 et LFO 2 (environ 0,05 à 12 Hz ; LFO 2 vers PITCH, CUTOFF ou AMP, dosé par la molette MOD), LFO 1 DEPTH et DESTINATION, enveloppes."
+  - text: "Korg, minilogue xd Owner's Manual : LFO (0,05 à 28 Hz, cibles CUTOFF, SHAPE, PITCH, réglage INT), EG (cibles PITCH, PITCH 2, CUTOFF, réglage EG INT), AMP EG."
+---
+
+import ControlLab from '../../../islands/ControlLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Connaître les harmoniques d'un son ne suffit pas à le recréer : il faut aussi savoir comment il **change dans le temps**. C'est le travail des modificateurs et des contrôleurs. Cette leçon suit les parties 3 et 63 de *Synth Secrets* : la première pose les bases, la dernière en tire une façon de penser tout synthé.
+
+## Un son qui ne bouge pas
+
+Aucun son naturel ne reste identique. Il commence, il finit, et entre les deux son volume et son timbre évoluent. Un son qui ne change jamais est dit **statique** : seul un générateur électronique en produit, et l'oreille s'en lasse vite.
+
+<Callout lang="fr" kind="tip">
+  Si un son se résumait à sa liste d'harmoniques, remarque Reid, les fabricants ne mettraient ni filtres ni enveloppes dans leurs synthés. Tout ce qui suit sert à faire bouger le son.
+</Callout>
+
+## La tension qui commande
+
+Imagine un oscillateur branché sur un ampli de chaîne hi-fi. Tourne le volume vers le haut puis vers le bas pendant que le son joue : tu viens de modeler le son à la main. Mais à la main, ce n'est ni précis, ni reproductible.
+
+Un synthé analogique remplace ta main par une tension électrique : la **tension de commande**.
+
+<Term lang="fr" term="CV (control voltage), tension de commande">
+  Tension qui règle un module au lieu de passer dans le haut-parleur. Exemple de Reid : 0 V, le son est coupé ; 10 V, il est au plus fort.
+</Term>
+
+<Term lang="fr" term="VCA (voltage controlled amplifier)">
+  Amplificateur commandé en tension : son gain suit la CV qu'il reçoit. C'est le bouton de volume, tourné par une tension au lieu d'une main.
+</Term>
+
+## Sources, modificateurs, contrôleurs
+
+Reid range tous les modules d'un synthé en trois familles. Les **sources** fabriquent un signal, les **modificateurs** le transforment, les **contrôleurs** pilotent les deux.
+
+Joue avec la chaîne ci-dessous. Le trait vert est le signal qu'on **entend** ; le trait en pointillés, celui qui **commande**. Change le contrôleur du VCA et regarde le volume entendu.
+
+<ControlLab client:visible lang="fr" title="Une source, un VCA, un contrôleur" />
+
+<Table title="Les trois familles (d'après Synth Secrets 63)">
+
+| Famille | Rôle | Exemples |
+|---|---|---|
+| Source | fabrique le signal | oscillateurs, sous-oscillateur, bruit, entrée externe |
+| Modificateur | transforme le signal | filtres, VCA, modulateur en anneau, réverbération, chorus |
+| Contrôleur | pilote les autres | enveloppes, LFO, molettes, joystick, clavier |
+
+</Table>
+
+## L'enveloppe : un contour qui se répète
+
+Le premier contrôleur qui remplace la main est le **générateur d'enveloppe** (EG, envelope generator). À chaque note, il redessine le même contour de tension : la même forme, aux mêmes vitesses.
+
+<Term lang="fr" term="ADSR">
+  Enveloppe en quatre étapes : Attack (montée), Decay (descente), Sustain (niveau tenu tant que la touche est enfoncée), Release (extinction au relâchement). Trois durées et un niveau.
+</Term>
+
+Reid compare trois contours. L'**orgue** : montée immédiate, plein volume tenu, arrêt net, un rectangle. Le **trombone** : il « parle » plus lentement, culmine, redescend à un niveau tenu. Le **tonnerre** : il enfle lentement puis s'éteint longuement, sans palier. Essaie les trois dans la carte, avec la source « Bruit » pour le tonnerre.
+
+Les enveloppes ont leurs propres leçons ; ici, retiens seulement leur rôle : un contrôleur qui se déclenche à chaque note.
+
+## Le LFO : un contrôleur qui oscille
+
+Balance le volume de l'ampli d'avant en arrière, une ou deux fois par seconde : c'est un **trémolo**. Un oscillateur trop lent pour être entendu comme une note, qui pilote le volume.
+
+<Term lang="fr" term="LFO (low frequency oscillator)">
+  Oscillateur basse fréquence : il oscille lentement et sert de contrôleur, pas de source. Branché sur le VCA, il fait un trémolo ; sur la hauteur, un vibrato.
+</Term>
+
+<Stats items={[{ value: '0,05 à 12 Hz', label: 'LFO 1 et LFO 2 du Messenger (manuel)' }, { value: '0,05 à 28 Hz', label: 'LFO du minilogue XD (manuel)' }]} />
+
+Dans la carte, choisis « LFO » et monte la vitesse jusqu'au bout. Passé une certaine vitesse, on n'entend plus le volume battre : le timbre lui-même change, de nouvelles fréquences apparaissent. Le contrôleur est devenu une source de son, et ce sera le sujet des leçons sur l'AM et la FM.
+
+## Ce qui compte, c'est la destination
+
+Pour un synthé analogique, un signal audio et une tension de commande sont exactement la même chose : des tensions qui varient. Rien ne les distingue, sauf l'endroit où on les envoie.
+
+D'où le secret que Reid juge parmi les plus importants : **ce n'est pas l'origine d'un signal qui dit ce qu'il est, c'est sa destination.** Un même module change de famille selon sa place.
+
+- Deux oscillateurs vers le mixer : deux **sources**. Le second branché sur la hauteur du premier : il devient un **contrôleur**.
+- Un filtre poussé en résonance jusqu'à siffler tout seul : ce modificateur devient une **source**.
+- Une enveloppe qui boucle de plus en plus vite : un contrôleur qui finit dans l'audible, donc une source possible.
+
+<QuickCheck client:visible lang="fr" question="L'OSC 2 est branché sur la hauteur de l'OSC 1, sans passer par le mixer. L'OSC 2 est…" options={['une source', 'un modificateur', 'un contrôleur']} answer={2} explain="On ne l'entend pas directement : il commande la hauteur de l'OSC 1. Sa destination en fait un contrôleur." />
+
+## Contrôler les contrôleurs
+
+Un contrôleur peut lui-même être dosé par un autre. Entre l'enveloppe et le filtre, un petit VCA règle combien l'enveloppe agit : c'est le bouton `EG AMOUNT` du Messenger ou `EG INT` du minilogue XD. La molette de modulation, elle, dose un LFO.
+
+<Callout lang="fr" kind="tip">
+  La force des enveloppes et des LFO, dit Reid, c'est que tout est reproductible ; leur faiblesse, c'est que toutes les notes sonnent pareil. Molettes, joystick, vélocité et aftertouch sont des contrôleurs aussi : joue avec eux pour que chaque note parle à sa façon.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Repérer les trois familles">
+<div slot="messenger">
+
+1. Maintiens `PANEL` une seconde, puis repère les familles. Sources : `OSCILLATORS`, et `SUB OSC` et `NOISE` dans le `MIXER`. Modificateurs : `FILTER` et l'amplificateur. Contrôleurs : `LFO 1`, `ENVELOPES`, molettes.
+2. Contrôleur du VCA : l'`AMPLITUDE ENVELOPE`. `ATTACK` à 7 h, `SUSTAIN` à 17 h, `RELEASE` à 7 h : l'orgue. Puis `ATTACK` vers 11 h, `SUSTAIN` vers midi, `RELEASE` vers 11 h : le trombone.
+3. Trémolo : choisis la destination `AMP` du LFO 2 (au-dessus de la molette `MOD`), règle `LFO 2 RATE` vers midi et pousse la molette `MOD` : elle dose le LFO, un contrôleur qui en contrôle un autre.
+4. Même molette, destination `CUTOFF` : le LFO change de cible, le son ne fait plus un trémolo mais un « wah » régulier.
+
+</div>
+<div slot="xd">
+
+1. Repère les familles. Sources : `VCO 1`, `VCO 2`, `MULTI ENGINE`. Modificateurs : `FILTER`, l'amplificateur, les effets. Contrôleurs : `AMP EG` (qui pilote l'amplificateur), `EG`, `LFO`, joystick.
+2. `AMP EG` : `ATTACK` à 0, `SUSTAIN` à 1023, `RELEASE` à 0 pour l'orgue ; `ATTACK` vers 300, `DECAY` vers 400, `SUSTAIN` vers 600, `RELEASE` vers 300 pour le trombone.
+3. Le `LFO` du minilogue XD ne vise pas le volume : `TARGET` sur `CUTOFF`, `RATE` vers 500, puis monte `INT` : le filtre s'ouvre et se ferme en rythme.
+4. Monte `EG INT` (avec `TARGET` de l'`EG` sur `CUTOFF`) : tu doses l'action d'un contrôleur sur un modificateur.
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Tout synthé se lit en trois familles : **sources**, **modificateurs**, **contrôleurs**.
+- Enveloppes et LFO sont des **tensions de commande** : elles remplacent la main sur les boutons.
+- Un signal n'est audio ou commande que par sa **destination**.
+
+</Takeaway>
