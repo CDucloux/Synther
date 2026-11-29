@@ -1,0 +1,60 @@
+# Cadrage et sources du site
+
+Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voir la grille dans `site/CLAUDE.md`.
+
+## Module 1 : synthèse soustractive
+
+### Acoustique et perception
+- **Rossing, Moore & Wheeler, *The Science of Sound*, 3e éd., Pearson / Addison Wesley, 2002.** N2. Audition, hauteur, timbre, gammes, musique électronique. Payant.
+- **Sethares, *Tuning, Timbre, Spectrum, Scale*, 2e éd., Springer, 2005.** N2. Consonance et dissonance dépendent du timbre : pont entre synthèse et théorie. Brouillon 2004 sur le site de l'auteur : https://sethares.engr.wisc.edu/ttss.html
+
+### Synthèse soustractive : théorie et pédagogie
+- **Gordon Reid, *Synth Secrets*, Sound On Sound, 63 parties (1999 à 2004).** N4, colonne vertébrale pédagogique. https://www.soundonsound.com/series/synth-secrets-sound-sound . Parties clés : 1 (ondes, harmoniques), 3 (modificateurs, contrôleurs), 4 à 6 (filtres, résonance), 7 (enveloppes). Notes d'étude du dépôt : `knowledge/sources/`.
+- **Jim Michmerhuizen, manuel de l'ARP 2600 (1971).** N3/N4, longtemps manuel d'enseignement. Original chez Korg ; chapitre d'initiation de l'auteur dans le manuel gratuit du TimewARP 2600.
+- **Curtis Roads, *The Computer Music Tutorial*, 2e éd., MIT Press, 2023.** N2, encyclopédie, chapitre virtual analog. Payant.
+- **Miller Puckette, *The Theory and Technique of Electronic Music*, World Scientific, 2007.** N2, gratuit : https://msp.ucsd.edu/techniques.htm
+
+### Histoire et source primaire
+- **Robert Moog, « Voltage-Controlled Electronic Music Modules », *Journal of the AES* 13(3), juillet 1965, p. 200-206.** N1. Préprint 1964 gratuit : https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf
+- **Pinch & Trocco, *Analog Days*, Harvard University Press, 2002.** N2, histoire du Moog, d'ARP, d'EMS.
+
+### Code : recréer l'analogique dans le navigateur
+- **W3C, *Web Audio API*, Recommandation du 17 juin 2021.** N1. https://www.w3.org/TR/webaudio/
+- **Stilson & Smith, « Alias-Free Digital Synthesis of Classic Analog Waveforms », ICMC 1996.** N1 (repliement de spectre des ondes naïves).
+- **Välimäki & Huovilainen, « Oscillator and Filter Algorithms for Virtual Analog Synthesis », *Computer Music Journal* 30(2), 2006, p. 19-31.** N1.
+- **Stilson & Smith, « Analyzing the Moog VCF with Considerations for Digital Implementation », 1996.** N1 (filtre Moog linéaire).
+- **Huovilainen, « Non-Linear Digital Implementation of the Moog Ladder Filter », DAFx 2004.** N1. https://dafx.de/paper-archive/2004/P_061.PDF
+- **Vadim Zavalishin, *The Art of VA Filter Design*, rév. 2.1, Native Instruments.** N2, gratuit.
+- **Julius O. Smith, livres en ligne du CCRMA (Stanford)** : *Introduction to Digital Filters*, *Physical Audio Signal Processing*, *Spectral Audio Signal Processing*. N2, gratuits : https://ccrma.stanford.edu/~jos/
+
+### Matériel de l'utilisateur
+- **Moog, *Messenger User's Manual*** (N3, `manuals/`) et le banc d'essai de Gordon Reid, Sound On Sound, septembre 2025 (N4).
+- **Korg, *minilogue xd Owner's Manual*** (N3, `manuals/`, existe en français).
+
+## Module 2 : théorie musicale
+
+Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
+
+### Manuels
+- **Open Music Theory, version 2 (Gotham, Gullings, Hamm, Hughes, Jarvis, Lavengood, Peterson).** N2, gratuit, licence CC BY-SA (tout passage adapté : citer et garder la licence). https://viva.pressbooks.pub/openmusictheory/
+- **Abromont & de Montalembert, *Guide de la théorie de la musique*, Fayard / Henry Lemoine, 2001.** N2, référence française : fixe la terminologie FR.
+- **Danhauser, *Théorie de la musique*, Lemoine, 1889.** N2 historique, domaine public (Wikisource) : vocabulaire seulement.
+- **Aldwell, Schachter & Cadwallader, *Harmony and Voice Leading*, 5e éd., Cengage, 2019.** N2, harmonie classique, pour approfondir.
+
+### Rock et musique populaire
+- **Temperley, *The Musical Language of Rock*, Oxford University Press, 2018.** N2, approche par corpus.
+- **de Clercq & Temperley, « A corpus analysis of rock harmony », *Popular Music* 30(1), 2011, p. 47-70.** N1. https://rockcorpus.midside.com/2011_paper/declercq_temperley_2011.pdf
+- **Everett, « Making Sense of Rock's Tonal Systems », *Music Theory Online* 10(4), 2004.** N1, libre accès : six systèmes tonaux du rock. https://mtosmt.org/issues/mto.04.10.4/mto.04.10.4.w_everett.php
+- **Biamonte, « Triadic Modal and Pentatonic Patterns in Rock Music », *Music Theory Spectrum*.** N1 (année à vérifier).
+- **Everett, *The Foundations of Rock*, Oxford University Press, 2009.** N2, organisé par instrument, basse comprise.
+
+### Jazz (extension éventuelle)
+- **Levine, *The Jazz Theory Book*, Sher Music, 1995.** N4, existe en français.
+
+### Rythme et perception
+- **London, *Hearing in Time*, 2e éd., Oxford University Press, 2012.** N2.
+- **Huron, *Sweet Anticipation*, MIT Press, 2006.** N2.
+
+## Module 3 : basse électrique
+
+À cadrer. Pistes notées au départ (à vérifier) : méthodes de Carol Kaye et de Chuck Rainey, *Standing in the Shadows of Motown* (Allan Slutsky, sur James Jamerson), *Music Theory for the Bass Player* (Ariane Cap), *The Foundations of Rock* (Everett).

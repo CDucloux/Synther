@@ -1,0 +1,61 @@
+# Console nuit : charte du site
+
+Repris du design system « Console nuit » (claude.ai, 2026-11-29). Les valeurs vivent dans `src/styles/tokens.css` ; ce fichier dit comment les utiliser.
+
+## Contenu et ton
+
+- **Clair, concis, pédagogue.** Une idée par écran. Pas de paragraphe de remplissage. Phrases de moins de 25 mots.
+- **Tutoiement**, ton direct : « Change d'onde : écoute, et regarde ses harmoniques. »
+- **Chaque sigle est défini** à sa première apparition, le jargon expliqué en mots simples.
+- **Bilingue FR / EN.** Notes en noms latins en français (Do, Ré, La3 = 440 Hz), en lettres en anglais (A4 = 440 Hz).
+- **Chaque notion s'entend** : un bouton d'écoute ou un labo par leçon.
+- **Sources visibles** en bas de leçon, repliées par défaut.
+- Pas d'emoji, pas de points d'exclamation à la chaîne.
+
+## Couleurs : deux rôles à ne pas mélanger
+
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--bg-0` | #0E0F12 | fond de page (thème sombre unique) |
+| `--surface-1` | #17191E | cartes, boutons d'icône |
+| `--surface-2` | #23262D | pistes des contrôles segmentés, badges de mesure |
+| `--border` | #262A31 | filets, pistes de progression, harmoniques éteintes |
+| `--ink` | #F2F3F5 | titres ; fond des surfaces inversées |
+| `--ink-2` | #DCDFE4 | texte courant des leçons |
+| `--muted` | #9097A3 | texte secondaire (6:1 sur le fond) |
+| `--ink-inverse` | #17191E | texte sur surface inversée |
+| `--accent` | #8B7CFF | **ce que l'on touche** : boutons, progression, curseur, état choisi |
+| `--accent-ink` | #0E0F12 | texte sur `--accent` |
+| `--accent-deep` | #5B4BD6 | accent sur surface inversée (libellé « À RETENIR ») |
+| `--signal` | #C6F432 | **ce que l'on entend** : tracés, harmoniques allumées ; jamais texte ni bouton |
+| `--hint-bg` / `--hint-ink` | #1E1B33 / #D9D4FF | cartes d'explication |
+
+Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Continuer » et la carte « À retenir ».
+
+## Typographie
+
+- **Manrope** : `display` 44/44 700 (titre de leçon), `title` 28/32 700, `headline` 17/24 600, `body` 16/25, `body-s` 14/20, `caption` 13/18 600.
+- **IBM Plex Mono** : mesures seulement, `readout` 12/16 (« La1 · 110 Hz »), `micro` 10/12 (numéros d'harmoniques).
+
+## Mise en page
+
+- Écran mobile, contenu limité à 560 px de large, marges 20 px, écart vertical 12 px entre blocs.
+- Cartes `--surface-1`, coins 14 px, marge intérieure 16 px. Pas d'ombre, pas de dégradé.
+- Une action principale par écran, en bas, pleine largeur, 56 px de haut, coins 16 px.
+- Arrondis : 9 px (segment choisi), 12 px (boutons d'icône, pistes), 14 px (cartes), 16 px (gros bouton), 999 px (bouton d'écoute rond).
+
+## Composants (classes de `global.css`, îlots Svelte)
+
+- **Barre du haut** (`.topbar`) : bouton d'icône 44 × 44 à gauche (carte du parcours, retour ou fermer), titre ou position « 1 / 6 » au centre, bascule FR / EN (`LangSwitch.astro`) à droite.
+- **Barre de navigation du bas** (`TabBar.astro`) : Accueil, Parcours, Labos ; sur les écrans principaux seulement, pas dans une leçon, un labo ou un test.
+- **Progression** (`.progress`) : piste 4 px, remplissage `--accent`.
+- **Contrôle segmenté** (`.seg`, `.seg--large`) : segments de 44 px, choisi en `--surface-1`.
+- **Bouton d'écoute** (`.play`) : disque `--accent` de 52 px (64 px dans un test).
+- **Carte d'écoute** (`ListenCard.svelte`), **oscilloscope** et **spectre** (`OscLab.svelte`), **carte d'explication** (`.hint`), **À retenir** (`Takeaway.astro`), **sources repliables** (`.sources`), **lignes de liste** (`.row`, `.row--soon` en pointillés pour « À venir »).
+
+## Accessibilité
+
+- Cibles tactiles ≥ 44 px ; texte ≥ 4,5:1.
+- `--signal` ne porte jamais seul une information : un tracé a toujours son libellé et sa mesure en texte.
+- Boutons d'icône avec `aria-label` ; segments avec `aria-pressed` ; page courante de la navigation avec `aria-current`.
+- Pas de son sur iPhone en mode silencieux : le rappeler près des labos (`soundNote`).

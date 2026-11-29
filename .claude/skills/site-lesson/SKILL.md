@@ -1,0 +1,75 @@
+---
+name: site-lesson
+description: Écrire ou réécrire une leçon du site d'apprentissage Synther (site/), en FR et EN, avec sources de haute qualité, cartes d'écoute, carte À retenir et test d'oreille, puis vérifier et mettre en ligne. Utiliser dès que l'utilisateur demande « fais la leçon 2 », « écris la leçon sur le filtre », « corrige la leçon… » ou parle du contenu pédagogique du site.
+---
+
+# Écrire une leçon du site
+
+Lire d'abord `site/CLAUDE.md` (choix de l'utilisateur, grille des sources, design) et `site/docs/cadrage.md` (sources retenues par module).
+
+## 1. Situer la leçon
+
+- Trouver la leçon dans `site/src/lib/course.ts` (module, rang, slug, prérequis = leçon précédente).
+- Relire la leçon précédente (`site/src/content/lessons/fr/<slug>.mdx`) pour la continuité : ne pas réexpliquer ce qui est acquis, s'appuyer dessus.
+- Fixer **une seule idée centrale** et 3 à 5 notions au plus. Ce qui dépasse va dans une leçon suivante.
+
+## 2. Sources (avant d'écrire une ligne)
+
+- Partir des sources N1 et N2 de `site/docs/cadrage.md` pour le sujet ; les notes `knowledge/sources/` (Synth Secrets) et `knowledge/synthesis/` du dépôt sont une matière première à recouper.
+- **Lire réellement** les passages utilisés (web, PDF de l'utilisateur dans `original-sources/`, manuels de `manuals/`). Jamais de mémoire pour un chiffre, une date, une formule.
+- Toute affirmation chiffrée : au moins une source N1 à N3. Blogs, forums, vidéos : exclus. Wikipédia : point d'entrée seulement.
+- Deux sources qui divergent : le dire dans le texte.
+- Faits propres au Moog Messenger ou au Korg minilogue XD : manuels de `manuals/` et `knowledge/machines/`, notation du `CLAUDE.md` racine (heures d'horloge pour le Messenger, valeurs écran pour le minilogue XD).
+- Dire à l'utilisateur ce que les sources ont donné, et ce qui manque.
+
+## 3. Écrire le texte (FR puis EN)
+
+Fichiers `site/src/content/lessons/fr/<slug>.mdx` et `site/src/content/lessons/en/<slug>.mdx`, même structure. Front matter :
+
+```yaml
+lesson: <slug>            # identique à course.ts
+lang: fr                  # ou en
+description: "Une phrase : ce que la leçon apprend."
+sources:
+  - text: "Auteur, titre, éditeur, année : partie utilisée."
+    url: "https://..."    # optionnel
+```
+
+Corps :
+- Paragraphe d'ouverture : la notion en deux ou trois phrases, sans préambule.
+- Sections `##` courtes (titres concrets, pas « Introduction »). Paragraphes de 3 phrases au plus, phrases de moins de 25 mots, tutoiement.
+- Après chaque notion qui s'entend : une carte d'écoute
+  `<ListenCard client:visible lang="fr" label="Écoute un La3" />`
+  (props : `wave` = `sine` | `triangle` | `square` | `sawtooth`, `freqs={[110, 220, 440]}` pour comparer). Besoin d'un autre type d'écoute (filtre, enveloppe) : créer ou étendre un îlot avec le skill **site-lab**.
+- Quand c'est pertinent, un encadré « À faire sur ton synthé » sur le Messenger ou le minilogue XD (positions réelles, notation du dépôt).
+- Fin : `<Takeaway lang="fr"><p>…</p></Takeaway>`, deux phrases au plus.
+- Sigles définis à leur première apparition, jargon vulgarisé. Aucun emoji. **Aucun tiret quadratin ni demi-cadratin.**
+- Notes : La3 = 440 Hz en FR, A4 = 440 Hz en EN.
+- Imports en tête du MDX :
+  ```
+  import ListenCard from '../../../islands/ListenCard.svelte';
+  import Takeaway from '../../../components/Takeaway.astro';
+  ```
+- Texte **rédigé avec nos mots** : jamais de phrase recopiée d'une source (au plus une très courte citation, entre guillemets, sourcée).
+
+## 4. Brancher la leçon dans le plan
+
+Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille** `{ wave, freq, explain: { fr, en } }`, explication d'une phrase qui dit pourquoi ça sonne ainsi. Si le test doit porter sur autre chose qu'une forme d'onde (coupure de filtre, attaque d'enveloppe), étendre `EarQuestion` et `EarTest.svelte` (skill **site-lab**).
+
+## 5. Vérifier
+
+```bash
+cd site && npm run build
+npx astro preview --port 4321 &
+for p in fr/lecon/<slug>/ en/lecon/<slug>/ fr/test/<slug>/ fr/parcours/; do
+  google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
+    --screenshot=/tmp/$(echo $p | tr / _).png "http://localhost:4321/Synther/$p"
+done
+grep -rnP "\x{2014}|\x{2013}" src || echo ok
+```
+
+Regarder les captures (lisibilité, rien de coupé, cartes d'écoute présentes). Relire les deux langues côte à côte : même contenu, même ordre.
+
+## 6. Mettre en ligne
+
+`git pull origin main`, commit (message en français, sans tiret long), `git push origin main`, puis `gh run list --workflow site.yml --limit 1` jusqu'à `success`. Mettre à jour la liste « À faire » de `site/CLAUDE.md`. Donner à l'utilisateur le lien de la leçon : `https://cducloux.github.io/Synther/fr/lecon/<slug>/`.

@@ -1,0 +1,86 @@
+# Site Synther (site/)
+
+Site web d'apprentissage, **pour l'utilisateur seul** (pas de public) : synthèse sonore analogique, puis théorie musicale, puis basse électrique.
+En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`).
+Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadratin ni demi-cadratin** (code, textes, commits, réponses), travail **directement sur `main`**.
+
+## Ce que veut l'utilisateur (choix validés, ne pas changer sans demander)
+
+- **Mobile d'abord**, qualité soignée, **zéro remplissage** (« pas d'AI slop ») : clair, concis, pédagogue. Une idée par écran, phrases courtes, pas de paragraphe creux.
+- **Très interactif** : chaque notion s'**entend** (bouton d'écoute, labo). Les labos jouent vraiment le son (Web Audio).
+- **UX : l'utilisateur ne doit jamais être perdu** : carte du parcours accessible partout, prérequis affichés en tête de leçon, progression visible, une seule action principale en bas d'écran.
+- **Bilingue FR/EN** avec bascule sur chaque page. Notes : convention française en FR (**La3 = 440 Hz**), anglaise en EN (**A4 = 440 Hz**). Jamais mélanger.
+- **Sources de haute qualité uniquement** (grille ci-dessous). Textes **rédigés avec nos mots**, jamais recopiés.
+- **Style « Console nuit »** (sombre, moderne). L'utilisateur a écarté les directions rétro années 80 et ne veut **pas** de touche rétro ajoutée.
+- Vocabulaire : définir chaque sigle à sa première apparition dans une leçon et vulgariser le jargon.
+- Nom du site : **Synther** (provisoire, changeable).
+
+## Grille de qualité des sources
+
+| Niveau | Type | Peut fonder |
+|---|---|---|
+| N1 | Sources primaires, articles évalués par des pairs (AES, DAFx, ICMC, Computer Music Journal, IEEE, Music Theory Online, Popular Music), spécifications (W3C) | une affirmation technique seule |
+| N2 | Ouvrages universitaires de référence (MIT Press, Springer, Pearson, OUP, livres en ligne de chercheurs) | une affirmation technique seule |
+| N3 | Documentation constructeur, manuels (dossier `manuals/` du dépôt) | un fait sur un instrument précis |
+| N4 | Pédagogues reconnus, presse technique de référence (Synth Secrets de Gordon Reid, Sound On Sound) | une explication ; chiffres recoupés en N1 à N3 |
+| Exclu | Blogs, forums, vidéos, contenu généré ; Wikipédia = point d'entrée, jamais cité | rien |
+
+Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources divergent, la page le dit ; chaque leçon liste ses sources dans son front matter (`sources`). Liste complète des sources retenues : `site/docs/cadrage.md`. Les notes `knowledge/` du dépôt (Synth Secrets notamment) sont une matière première utilisable, à recouper.
+
+## Plan du parcours
+
+Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : leçon 1 « Le son » rédigée, le reste marqué `available: false`.
+
+- **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur).
+- **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, double vue clavier + manche de basse) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. À trancher avec l'utilisateur : jazz en extension facultative ? mini-cours de lecture de portée en annexe ?
+- **Module 3, basse électrique** : pas encore cadré.
+
+Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, accès au labo, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « À faire sur ton synthé » quand c'est pertinent.
+
+## Design : Console nuit
+
+Valeurs dans `src/styles/tokens.css` (copie du design system), règles complètes dans `site/docs/design.md`. L'essentiel :
+- **Violet `--accent` = ce que l'on touche** (boutons, progression, curseurs, état choisi). **Vert `--signal` = ce que l'on entend** (tracés, spectres), jamais du texte ni un bouton.
+- Fond `--bg-0`, cartes `--surface-1`, pistes `--surface-2`, filets `--border`. Surface inversée (fond `--ink`) réservée au bouton « Continuer » et à la carte « À retenir ».
+- Manrope pour le texte, IBM Plex Mono pour les mesures seulement (« La1 · 110 Hz »).
+- Cibles tactiles ≥ 44 px, contraste texte ≥ 4,5:1, icônes au trait (composant `Icon.svelte`), **jamais d'emoji**.
+- Aucune couleur, taille ou arrondi en dur : toujours les variables CSS de `tokens.css`. Classes communes dans `src/styles/global.css` (`.card`, `.cta`, `.seg`, `.hint`, `.takeaway`, `.row`…).
+
+## Code
+
+Astro 5 (pages statiques) + Svelte 5 pour les îlots interactifs + MDX pour les leçons. Détails et arborescence : `site/README.md`.
+- `src/lib/course.ts` : plan, leçons, questions des tests. `src/content/lessons/{fr,en}/<slug>.mdx` : textes.
+- `src/lib/audio.ts` : moteur audio (voix = oscillateur, filtre passe-bas, amplificateur, rampes anti-clic). Tout son passe par lui.
+- `src/lib/waves.ts` : formes d'onde, harmoniques, noms de notes (FR/EN). `src/lib/progress.ts` : progression (localStorage). `src/lib/i18n.ts` : textes d'interface.
+- `src/islands/*.svelte` : parties interactives (runes Svelte 5 : `$state`, `$props`, `$derived`). Les textes propres à un îlot y sont définis en FR et EN.
+- Liens internes toujours via `href()` / `langHref()` de `src/lib/paths.ts` (préfixe `/Synther/`).
+
+## Workflows → skills
+
+- Écrire ou réécrire une leçon → skill **site-lesson**.
+- Créer ou modifier un labo interactif → skill **site-lab**.
+
+## Vérifier avant de pousser
+
+```bash
+cd site && npm ci && npm run build      # astro check (types) puis compilation
+npx astro preview --port 4321 &          # http://localhost:4321/Synther/
+google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
+  --screenshot=/tmp/page.png "http://localhost:4321/Synther/fr/<page>/"   # puis regarder le PNG
+grep -rnP "\x{2014}|\x{2013}" src public README.md CLAUDE.md docs || echo ok   # tirets interdits
+```
+Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `success`.
+
+## Références (artefacts claude.ai de l'utilisateur, hors dépôt)
+
+- Doc de cadrage et sources : https://claude.ai/artifact/4Ysp7dcLQx1z5cKjdLmNc9 (contenu repris dans `site/docs/cadrage.md`)
+- Maquettes (pages Rétro, Modernes, « Console nuit : écrans ») : https://claude.ai/artifact/LTC43CRZVeaSw7iH2Phcxk
+- Design system Console nuit : https://claude.ai/artifact/SJY7cBzLQRaGqG4yqJXutC (repris dans `site/docs/design.md` et `tokens.css`)
+
+## À faire
+
+- [ ] Leçon 2 « L'oscillateur » (sources N1/N2, encadré Messenger et minilogue XD).
+- [ ] Labo filtre (coupure, résonance) pour la leçon 3, puis labo enveloppe.
+- [ ] Composants du design system codés avec aperçu (aujourd'hui décrits seulement).
+- [ ] Module 2 : trancher jazz et lecture de portée, puis leçon 1.
+- [ ] Module 3 basse : cadrage et sources.

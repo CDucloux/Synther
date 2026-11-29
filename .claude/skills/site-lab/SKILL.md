@@ -1,0 +1,50 @@
+---
+name: site-lab
+description: Créer ou modifier un labo interactif du site Synther (site/) : îlot Svelte qui joue du son avec le moteur audio maison (oscillateur, filtre, enveloppe) et montre ce qu'on entend (oscilloscope, spectre, courbe). Utiliser pour « fais le labo filtre », « ajoute une écoute de l'enveloppe à la leçon », « le curseur du labo ne marche pas ».
+---
+
+# Créer un labo interactif
+
+Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `site/src/islands/OscLab.svelte` (labo complet) et `ListenCard.svelte` (écoute insérée dans une leçon).
+
+## 1. Ce que le labo doit montrer
+
+- **Une notion**, celle de la leçon qu'il accompagne. Deux à quatre réglages au plus (contrôle segmenté, curseur).
+- Chaque réglage change **à la fois** ce qu'on entend et ce qu'on voit (tracé, spectre, courbe d'enveloppe, réponse du filtre) : l'oreille et l'œil apprennent ensemble.
+- Une carte d'explication (`.hint`) dont le texte change avec le réglage : pourquoi ça sonne ainsi, en une ou deux phrases.
+- Valeurs physiques justes, d'après les sources N1/N2 de `site/docs/cadrage.md` (formules de filtre, pentes en dB par octave, etc.), jamais approximées de mémoire.
+
+## 2. Le son : toujours par le moteur
+
+- `site/src/lib/audio.ts` : `startVoice({ wave, freq, cutoff, level })` renvoie une `Voice` (`setWave`, `setFreq`, `setCutoff`, `stop`) ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
+- Besoin d'un nouveau module (résonance du filtre, enveloppe ADSR = attaque, déclin, maintien, relâchement, LFO = oscillateur basse fréquence) : l'ajouter **dans `audio.ts`** (méthode de `Voice` ou nouvelle fonction), jamais de `AudioContext` créé dans un îlot.
+- Le son ne démarre qu'après un geste de l'utilisateur (bouton). Arrêter la voix dans `onDestroy`.
+- Volume de sortie modeste (`level` ≈ 0,1) : l'utilisateur écoute souvent au casque.
+- Garder la phrase `t(lang, 'soundNote')` (mode silencieux de l'iPhone) sous le bouton d'écoute.
+
+## 3. L'affichage
+
+- Tracés et spectres en `var(--signal)`, ligne zéro en `var(--border)` ; contrôles en `var(--accent)`. Aucune couleur en dur.
+- Calculs partagés (forme d'onde, harmoniques, réponse d'un filtre, courbe d'enveloppe) dans `site/src/lib/` (par exemple `waves.ts`, ou un nouveau `filter.ts`), pas dans l'îlot.
+- Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »).
+- Mesures affichées avec leur unité, en mono. Noms de notes par `noteName(freq, lang)`.
+- Cibles tactiles ≥ 44 px ; `aria-pressed` sur les segments, `<label for>` sur les curseurs, `aria-live="polite"` sur la mesure qui change.
+- Textes de l'îlot en FR et EN dans l'îlot (objet `{ fr, en }`), interface commune dans `src/lib/i18n.ts`.
+
+## 4. La page
+
+- Labo autonome : `site/src/pages/[lang]/labo/<nom>.astro` sur le modèle de `oscillateur.astro` (barre du haut avec retour vers les labos, `client:load`), puis l'ajouter à la liste de `site/src/pages/[lang]/labos.astro` (retirer « À venir »).
+- Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course.ts`.
+- Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible`.
+
+## 5. Vérifier et mettre en ligne
+
+```bash
+cd site && npm run build
+npx astro preview --port 4321 &
+google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
+  --screenshot=/tmp/lab.png "http://localhost:4321/Synther/fr/labo/<nom>/"
+grep -rnP "\x{2014}|\x{2013}" src || echo ok
+```
+
+Regarder la capture (tout tient, rien de coupé à 390 px de large). Dire à l'utilisateur ce qui n'a pas pu être testé ici (le son lui-même, le comportement au doigt), pour qu'il l'essaie sur son téléphone. Puis commit sur `main`, push, `gh run list --workflow site.yml --limit 1` jusqu'à `success`, et mettre à jour « À faire » dans `site/CLAUDE.md`.

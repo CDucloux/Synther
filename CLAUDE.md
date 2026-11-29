@@ -21,7 +21,7 @@ scripts/build.py    point d'entrée : valide les YAML, compile en PDF (CLI typst
 scripts/synther/    le code : yamlfile.py (lecture YAML) · schema.py (schéma de machine validé, `machines()`) · models.py (modèles pydantic des fiches, générés depuis le schéma) · validate.py (load_sheet) · errors.py (erreurs pydantic en français) · tous les chemins en pathlib.Path, relatifs à la racine (constantes dans __init__.py) · sheet.py (fiche validée, nommage) · compiler.py (Typst, partagé avec la théorie) · readme.py · audio/ (analyse audio : signal, pitch, envelope, spectrum, space, report)
 tests/              pytest : toutes les fiches valides, compilées par Typst en 2 pages, garde-fous du template, messages d'erreur, README
 .github/workflows/  CI : ruff, mypy, pytest à chaque push
-.claude/skills/     sound-sheet · adjust-sheet · add-synth
+.claude/skills/     sound-sheet · adjust-sheet · add-synth · site-lesson · site-lab
 site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR/EN), voir site/README.md ; mis en ligne sur GitHub Pages par .github/workflows/site.yml
 ```
 
@@ -40,6 +40,7 @@ site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR
 - Nouveau son (« fais la fiche de… », titre + artiste) → skill **sound-sheet**.
 - Retour d'essai / correction d'une fiche → skill **adjust-sheet**.
 - Nouveau synthé ou manuel ajouté → skill **add-synth**.
+- Site d'apprentissage (`site/`) : leçon → skill **site-lesson** ; labo interactif → skill **site-lab**. Règles du site : `site/CLAUDE.md`.
 
 ## Règles du projet
 
