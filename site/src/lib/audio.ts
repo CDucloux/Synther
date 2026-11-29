@@ -6,7 +6,7 @@ import { CURVE, heldLevel, type Adsr } from './envelope';
 import { pulseCoefficients, type WaveType } from './waves';
 import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
 import { roomOutput } from './room';
-import { bassLoaded, bassMidi, loadBass, sampledBass } from './bass-samples';
+import { bassLoaded, bassMidi, loadBass, sampledBass, SampledVoice, type Link } from './bass-samples';
 
 export { PIANO, type PianoSound } from './piano';
 
@@ -291,10 +291,14 @@ export interface StringSound {
   ghost?: boolean;
   /** Force de l'attaque, de 0 à 1 (1 par défaut) : plus douce = moins forte et plus sombre. */
   velocity?: number;
-  /** Ornement : la corde part de `semitones` demi-tons plus bas (ou haut), puis hammer-on ou glissé. */
-  grace?: { semitones: number; kind: 'hammer' | 'slide' };
+  /** Ornement : petite note à `semitones` demi-tons, puis hammer-on, pull-off ou glissé vers la note. */
+  grace?: { semitones: number; kind: Link };
+  /** Note liée à la précédente (hammer-on, pull-off, glissé) au lieu d'être pincée. */
+  link?: Link;
   /** Glissé vers le grave en fin de note (la main glisse en relâchant). */
   slideOut?: boolean;
+  /** Silence après la note : la main l'étouffe (bruit de relâcher enregistré). */
+  damped?: boolean;
   at?: number;
   length?: number;
 }
@@ -532,7 +536,7 @@ export class StringNote implements Playing {
       // de hauteur et léger regain) ou glisse (montée continue) jusqu'à la note écrite.
       const cents = grace.semitones * 100;
       this.source.detune.setValueAtTime(cents, start);
-      if (grace.kind === 'hammer') {
+      if (grace.kind !== 'slide') {
         this.source.detune.setValueAtTime(0, start + GRACE);
         this.amp.gain.setValueAtTime(level * 1.12, start + GRACE);
         this.amp.gain.setTargetAtTime(level, start + GRACE, 0.08);
@@ -601,7 +605,7 @@ export class StringNote implements Playing {
  * Note de basse : l'enregistrement d'une vraie basse jouée aux doigts (`bass-samples.ts`) quand il
  * est chargé, sinon la corde calculée (pour ne jamais être en retard).
  */
-function bassNote(ctx: AudioContext, freq: number, sound: StringSound): Playing {
+function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Playing | null): Playing {
   const ghost = sound.ghost ?? false;
   const sampled = sampledBass(
     ctx,
@@ -612,7 +616,10 @@ function bassNote(ctx: AudioContext, freq: number, sound: StringSound): Playing 
       velocity: sound.velocity ?? 1,
       ghost,
       grace: sound.grace,
+      link: sound.link,
+      from: from instanceof SampledVoice ? from : undefined,
       slideOut: sound.slideOut,
+      damped: sound.damped,
       at: sound.at,
       length: sound.length,
     },
@@ -672,11 +679,12 @@ function startSound(
   sound: Sound,
   at?: number,
   length?: number,
-  extra: Pick<StringSound, 'fret' | 'ghost' | 'velocity' | 'grace' | 'slideOut'> = {},
+  extra: Pick<StringSound, 'fret' | 'ghost' | 'velocity' | 'grace' | 'link' | 'slideOut' | 'damped'> = {},
+  from?: Playing | null,
 ): Playing {
   if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length });
   return isString(sound)
-    ? bassNote(ctx, freq, { ...sound, ...extra, at, length })
+    ? bassNote(ctx, freq, { ...sound, ...extra, at, length }, from)
     : new Voice(ctx, { ...sound, freq, at, length });
 }
 
@@ -689,9 +697,10 @@ export interface SequenceNote {
   /** Corde de basse : case jouée (timbre) et note étouffée. */
   fret?: number;
   ghost?: boolean;
-  /** Corde de basse : force d'attaque (0 à 1), ornement, glissé de fin. */
+  /** Corde de basse : force d'attaque (0 à 1), ornement, liaison avec la note précédente, glissé de fin. */
   velocity?: number;
-  grace?: { semitones: number; kind: 'hammer' | 'slide' };
+  grace?: { semitones: number; kind: Link };
+  link?: Link;
   slideOut?: boolean;
 }
 
@@ -743,18 +752,34 @@ export function playSequence(
   const lead = start - ctx.currentTime;
   const voices: Playing[] = [];
   const timers: number[] = [];
+  let previous: Playing | null = null;
   notes.forEach((note, index) => {
     if (note) {
-      voices.push(
-        startSound(
-          ctx,
-          note.freq,
-          { ...sound, level: note.level ?? sound.level },
-          start + index * step,
-          step * (note.gate ?? 0.92),
-          { fret: note.fret, ghost: note.ghost, velocity: note.velocity, grace: note.grace, slideOut: note.slideOut },
-        ),
+      const gate = note.gate ?? 0.92;
+      // La note suivante est-elle liée à celle-ci (hammer-on, pull-off, glissé) ? Alors c'est elle qui
+      // prend le relais : pas d'étouffement ici. Suivie d'un silence : la main l'étouffe (relâcher).
+      const after = index + Math.max(1, Math.round(gate));
+      const next = notes[after];
+      const linkedNext = Boolean(next?.link);
+      const voice = startSound(
+        ctx,
+        note.freq,
+        { ...sound, level: note.level ?? sound.level },
+        start + index * step,
+        linkedNext ? undefined : step * gate,
+        {
+          fret: note.fret,
+          ghost: note.ghost,
+          velocity: note.velocity,
+          grace: note.grace,
+          link: note.link,
+          slideOut: note.slideOut,
+          damped: !next,
+        },
+        note.link ? previous : null,
       );
+      voices.push(voice);
+      previous = voice;
     }
     timers.push(window.setTimeout(() => onStep?.(index), (lead + index * step) * 1000));
   });

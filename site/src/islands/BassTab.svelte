@@ -115,6 +115,7 @@
             ghost: item.ghost,
             velocity: accent(index),
             grace: item.grace ? { semitones: item.grace.fret - item.fret, kind: item.grace.kind } : undefined,
+            link: item.link,
             slideOut: item.slideOut,
           };
     });
@@ -188,6 +189,9 @@
     if (repeat) clearTimeout(repeat);
     repeat = 0;
   }
+
+  /** Signe écrit d'une liaison (comme sur les tablatures imprimées). */
+  const LINK_MARK = { hammer: 'h', pull: 'p', slide: '/' } as const;
 
   /** Vrai entre le clic sur lecture et l'arrivée des échantillons de basse. */
   let waiting = false;
@@ -263,7 +267,9 @@
           >
             {#if item.string === line.id}
               <span class="tab__fret" class:tab__fret--ghost={item.ghost}
-                >{#if item.grace}<span class="tab__grace">{item.grace.fret}{item.grace.kind === 'hammer' ? 'h' : '/'}</span>{/if}{item.ghost
+                >{#if item.link}<span class="tab__grace">{LINK_MARK[item.link]}</span>{/if}{#if item.grace}<span class="tab__grace"
+                    >{item.grace.fret}{LINK_MARK[item.grace.kind]}</span
+                  >{/if}{item.ghost
                   ? 'x'
                   : item.fret}{#if item.slideOut}<span class="tab__grace">\</span>{/if}</span
               >

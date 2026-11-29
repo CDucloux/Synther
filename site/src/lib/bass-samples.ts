@@ -1,21 +1,41 @@
 // Basse échantillonnée, jouée aux doigts : « Black And Blue Basses » de Karoryfer Samples (basse
-// « darkblack », caisse creuse, 5 cordes, pincée aux doigts), licence CC0. Une note par demi-ton de
-// Mi1 (MIDI 28) à Ré4 (MIDI 62), deux nuances (p = mp, f) et deux prises par nuance, plus des notes
-// étouffées (x). Fichiers dans public/audio/bass/ : « 40f1.mp3 » = MIDI 40, nuance f, prise 1.
-// Rien n'est transposé hors ornements : chaque note est jouée par son propre enregistrement.
+// « darkblack », Washburn AB-95 à caisse creuse, pincée aux doigts, micro manche), licence CC0.
+// Fichiers dans public/audio/bass/, produits par tools/convert_bass.py : « <midi><couche><prise>.mp3 »,
+// MIDI 28 (Mi1) à 62 (Ré4), deux prises par couche :
+//   a, b, c, d = pincé p, mp, mf, f · y, x = étouffé p, f · r = bruit de relâcher (la main étouffe).
+// Chaque note pincée commence par 20 ms de bruit du doigt qui se pose : on la lance 20 ms plus tôt.
+//
+// Ce que la banque n'a pas enregistré (hammer-on, pull-off, glissé) est construit à partir des vraies
+// notes : la note d'arrivée démarre après son attaque (pas de nouveau pincement), en fondu enchaîné avec
+// la note de départ ; un hammer-on ajoute le petit choc du doigt sur la touche (note étouffée douce),
+// un glissé fait monter ou descendre la hauteur de la note de départ et ajoute le frottement du doigt
+// sur le filet de la corde.
 import { asset } from './paths';
 
 export const BASS_FIRST = 28;
 export const BASS_LAST = 62;
 
-type Layer = 'p' | 'f' | 'x';
+/** Bruit du doigt avant l'attaque, gardé dans chaque note pincée (s). */
+const PREROLL = 0.02;
+/** Note de départ et d'arrivée se croisent sur ce temps (s). */
+const CROSSFADE = 0.008;
+/** Durée de la petite note d'ornement (s). */
+const GRACE = 0.07;
+/** Durée d'un glissé entre deux notes liées (s), au plus. */
+const SLIDE = 0.09;
+/** Constante de temps de l'étouffement par la main (s). */
+const MUTE = 0.022;
+
+export type Link = 'hammer' | 'pull' | 'slide';
+
+type Layer = 'a' | 'b' | 'c' | 'd' | 'x' | 'y' | 'r';
+const PLUCK_LAYERS: Layer[] = ['a', 'b', 'c', 'd'];
 
 const buffers = new Map<string, AudioBuffer>();
 const loading = new Map<string, Promise<AudioBuffer | null>>();
-/** Prise suivante pour chaque note et nuance (alternance, comme une main qui ne rejoue jamais pareil). */
 const nextTake = new Map<string, number>();
 
-function key(midi: number, layer: Layer, take: number): string {
+function fileKey(midi: number, layer: Layer, take: number): string {
   return `${midi}${layer}${take}`;
 }
 
@@ -43,132 +63,292 @@ export function bassMidi(freq: number): number | null {
   return midi >= BASS_FIRST && midi <= BASS_LAST ? midi : null;
 }
 
-/** Précharge les échantillons (deux nuances, deux prises, notes étouffées si demandé) de ces notes. */
+/** Précharge tout ce qu'il faut pour jouer ces notes (nuances, prises, étouffées, relâchers). */
 export function loadBass(ctx: AudioContext, notes: { midi: number; ghost?: boolean }[]): Promise<unknown> {
   const names = new Set<string>();
   for (const note of notes) {
     if (note.midi < BASS_FIRST || note.midi > BASS_LAST) continue;
-    const layers: Layer[] = note.ghost ? ['x'] : ['p', 'f'];
-    for (const layer of layers) for (const take of [1, 2]) names.add(key(note.midi, layer, take));
+    const layers: Layer[] = note.ghost ? ['x', 'y'] : [...PLUCK_LAYERS, 'y', 'r'];
+    for (const layer of layers) for (const take of [1, 2]) names.add(fileKey(note.midi, layer, take));
   }
   return Promise.all([...names].map((name) => load(ctx, name)));
 }
 
-/** Vrai si les échantillons de cette note sont déjà chargés (nuance f, ou étouffée). */
+/** Vrai si les échantillons principaux de cette note sont chargés. */
 export function bassLoaded(midi: number, ghost = false): boolean {
-  return buffers.has(key(midi, ghost ? 'x' : 'f', 1));
+  return ghost ? buffers.has(fileKey(midi, 'x', 1)) : PLUCK_LAYERS.every((layer) => buffers.has(fileKey(midi, layer, 1)));
 }
 
-/** Nuance enregistrée la plus proche de la force d'attaque (0 à 1), et prise suivante. */
-function pick(midi: number, velocity: number, ghost: boolean): { buffer: AudioBuffer; layer: Layer } | null {
-  const order: Layer[] = ghost ? ['x'] : velocity >= 0.84 ? ['f', 'p'] : ['p', 'f'];
-  for (const layer of order) {
+/** Une prise de la couche voulue (en alternant), ou d'une couche voisine si elle manque. */
+function take(midi: number, layers: Layer[]): AudioBuffer | null {
+  for (const layer of layers) {
     const turn = `${midi}${layer}`;
-    const take = nextTake.get(turn) ?? 1;
-    const buffer = buffers.get(key(midi, layer, take)) ?? buffers.get(key(midi, layer, take === 1 ? 2 : 1));
+    const next = nextTake.get(turn) ?? 1;
+    const buffer = buffers.get(fileKey(midi, layer, next)) ?? buffers.get(fileKey(midi, layer, next === 1 ? 2 : 1));
     if (buffer) {
-      nextTake.set(turn, take === 1 ? 2 : 1);
-      return { buffer, layer };
+      nextTake.set(turn, next === 1 ? 2 : 1);
+      return buffer;
     }
   }
   return null;
 }
 
-/** Réglages d'une note échantillonnée (mêmes champs que la corde calculée). */
+/** Couches pincées de la plus proche à la plus lointaine pour une force d'attaque (0 à 1). */
+function pluckOrder(velocity: number): Layer[] {
+  const index = velocity < 0.45 ? 0 : velocity < 0.65 ? 1 : velocity < 0.85 ? 2 : 3;
+  return [...PLUCK_LAYERS].sort((left, right) => Math.abs(PLUCK_LAYERS.indexOf(left) - index) - Math.abs(PLUCK_LAYERS.indexOf(right) - index));
+}
+
+let noiseBuffer: AudioBuffer | null = null;
+
+function whiteNoise(ctx: AudioContext): AudioBuffer {
+  if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
+  const buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let index = 0; index < data.length; index++) data[index] = Math.random() * 2 - 1;
+  noiseBuffer = buffer;
+  return buffer;
+}
+
+/**
+ * Frottement du doigt qui glisse sur une corde filée : souffle dans les aigus, haché au rythme des
+ * spires franchies (environ 35 par case), d'autant plus vite que le glissé est rapide.
+ */
+function slideNoise(ctx: AudioContext, output: AudioNode, start: number, end: number, frets: number, level: number): void {
+  const duration = Math.max(0.02, end - start);
+  const noise = ctx.createBufferSource();
+  noise.buffer = whiteNoise(ctx);
+  noise.loop = true;
+  const band = ctx.createBiquadFilter();
+  band.type = 'bandpass';
+  band.frequency.value = 2200;
+  band.Q.value = 0.9;
+  const chop = ctx.createGain();
+  chop.gain.value = 0.5;
+  const windings = ctx.createOscillator();
+  windings.type = 'sawtooth';
+  windings.frequency.value = Math.min(1800, (Math.abs(frets) * 35) / duration);
+  const depth = ctx.createGain();
+  depth.gain.value = 0.5;
+  windings.connect(depth).connect(chop.gain);
+  const envelope = ctx.createGain();
+  envelope.gain.setValueAtTime(0, start);
+  envelope.gain.linearRampToValueAtTime(level, start + Math.min(0.015, duration / 3));
+  envelope.gain.setValueAtTime(level, Math.max(start, end - 0.02));
+  envelope.gain.linearRampToValueAtTime(0, end + 0.01);
+  noise.connect(band).connect(chop).connect(envelope).connect(output);
+  noise.start(start);
+  windings.start(start);
+  noise.stop(end + 0.05);
+  windings.stop(end + 0.05);
+  noise.onended = () => envelope.disconnect();
+}
+
+/** Réglages d'une note échantillonnée. */
 export interface SampledBassOptions {
   level: number;
   velocity: number;
   ghost: boolean;
-  grace?: { semitones: number; kind: 'hammer' | 'slide' };
+  /** Ornement : petite note juste avant, liée à celle-ci. */
+  grace?: { semitones: number; kind: Link };
+  /** Note liée à la précédente (`from`) au lieu d'être pincée. */
+  link?: Link;
+  from?: SampledVoice;
+  /** Glissé vers le grave en relâchant. */
   slideOut?: boolean;
+  /** Silence après la note : la main l'étouffe (bruit de relâcher). Sinon la note suivante la coupe. */
+  damped?: boolean;
   at?: number;
   length?: number;
 }
 
-/** Durée de la petite note d'ornement, en secondes. */
-const GRACE = 0.06;
-/** Constante de temps de l'étouffement par la main, en secondes. */
-const MUTE = 0.025;
+/** Une note qui sonne : on peut la couper, la faire glisser, l'arrêter. */
+export class SampledVoice {
+  readonly midi: number;
+  private readonly ctx: AudioContext;
+  private readonly source: AudioBufferSourceNode;
+  private readonly amp: GainNode;
+  private readonly output: AudioNode;
+  private readonly level: number;
+  private end: number;
+  private stopped = false;
+
+  constructor(ctx: AudioContext, midi: number, buffer: AudioBuffer, level: number, start: number, offset: number, output: AudioNode, fadeIn = 0) {
+    this.ctx = ctx;
+    this.midi = midi;
+    this.output = output;
+    this.level = level;
+    this.source = ctx.createBufferSource();
+    this.source.buffer = buffer;
+    this.amp = ctx.createGain();
+    if (fadeIn > 0) {
+      this.amp.gain.setValueAtTime(0, start);
+      this.amp.gain.linearRampToValueAtTime(level, start + fadeIn);
+    } else {
+      this.amp.gain.setValueAtTime(level, start);
+    }
+    this.source.connect(this.amp).connect(output);
+    this.source.start(start, Math.min(offset, buffer.duration - 0.05));
+    this.end = start + buffer.duration - offset;
+    this.source.stop(this.end);
+    this.source.onended = () => {
+      this.source.disconnect();
+      this.amp.disconnect();
+    };
+  }
+
+  /** Hauteur décalée de `cents` à partir de `time` (glissé linéaire jusqu'à `until`). */
+  glide(fromTime: number, until: number, cents: number): void {
+    this.source.detune.setValueAtTime(0, fromTime);
+    this.source.detune.linearRampToValueAtTime(cents, until);
+  }
+
+  /** Saut de hauteur instantané (le doigt frappe ou quitte une case). */
+  jump(time: number, cents: number): void {
+    this.source.detune.setValueAtTime(cents, time);
+  }
+
+  /** Fondu de sortie court : une autre note prend le relais (note liée). */
+  handOver(time: number): void {
+    this.amp.gain.setValueAtTime(this.level, Math.max(this.ctx.currentTime, time - 0.001));
+    this.amp.gain.linearRampToValueAtTime(0, time + CROSSFADE);
+    this.finish(time + CROSSFADE + 0.01);
+  }
+
+  /** La main étouffe la corde à `time`. */
+  mute(time: number, constant = MUTE): void {
+    this.amp.gain.setTargetAtTime(0, time, constant);
+    this.finish(time + constant * 8);
+  }
+
+  /** Baisse de volume linéaire (glissé de fin). */
+  fade(fromTime: number, until: number, ratio: number): void {
+    this.amp.gain.setValueAtTime(this.level, fromTime);
+    this.amp.gain.linearRampToValueAtTime(this.level * ratio, until);
+  }
+
+  private finish(time: number): void {
+    if (time >= this.end) return;
+    this.end = time;
+    try {
+      this.source.stop(time);
+    } catch {
+      // Déjà arrêtée.
+    }
+  }
+
+  /** Arrêt immédiat (lecture interrompue), sans bruit de relâcher. */
+  stop(): void {
+    if (this.stopped) return;
+    this.stopped = true;
+    const now = this.ctx.currentTime;
+    this.amp.gain.cancelScheduledValues(now);
+    this.amp.gain.setValueAtTime(this.amp.gain.value, now);
+    this.amp.gain.setTargetAtTime(0, now, MUTE);
+    this.finish(now + MUTE * 8);
+  }
+
+  get destination(): AudioNode {
+    return this.output;
+  }
+}
+
+/** Joue un échantillon court (choc, relâcher), sans suivi. */
+function oneShot(ctx: AudioContext, buffer: AudioBuffer, level: number, start: number, output: AudioNode, offset = 0): void {
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const amp = ctx.createGain();
+  amp.gain.value = level;
+  source.connect(amp).connect(output);
+  const when = Math.max(ctx.currentTime, start);
+  source.start(when, Math.min(buffer.duration - 0.01, offset + (when - start)));
+  source.onended = () => amp.disconnect();
+}
+
+/** Note d'arrivée d'une liaison : démarre après l'attaque, sans nouveau pincement. */
+const LEGATO = {
+  hammer: { skip: 0.035, level: 0.74, tap: 0.32 },
+  pull: { skip: 0.012, level: 0.82, tap: 0.14 },
+  slide: { skip: 0.04, level: 0.86, tap: 0 },
+};
 
 /**
- * Une note de basse échantillonnée. Renvoie null si l'échantillon n'est pas encore chargé
- * (l'appelant joue alors la corde calculée, pour rester à l'heure).
+ * Note d'arrivée liée à `from` (déjà en train de sonner) à l'instant `at` : glissé de hauteur pour un
+ * glissé, puis fondu enchaîné vers l'enregistrement de la note d'arrivée pris après son attaque.
  */
-export function sampledBass(ctx: AudioContext, freq: number, options: SampledBassOptions, output: AudioNode): { stop(): void } | null {
+function arrive(ctx: AudioContext, midi: number, kind: Link, from: SampledVoice, at: number, level: number, velocity: number): SampledVoice | null {
+  const buffer = take(midi, pluckOrder(velocity));
+  if (!buffer) return null;
+  const output = from.destination;
+  const cents = (midi - from.midi) * 100;
+  const shape = LEGATO[kind];
+  if (kind === 'slide') {
+    const begin = Math.max(ctx.currentTime, at - SLIDE);
+    from.glide(begin, at, cents);
+    slideNoise(ctx, output, begin, at, midi - from.midi, level * 0.05);
+  } else {
+    from.jump(at, cents);
+    const tap = take(midi, ['y', 'x']);
+    if (tap && shape.tap > 0) oneShot(ctx, tap, level * shape.tap, at - PREROLL, output);
+  }
+  from.handOver(at);
+  return new SampledVoice(ctx, midi, buffer, level * shape.level, at, PREROLL + shape.skip, output, CROSSFADE);
+}
+
+/** Une note pincée : le bruit du doigt qui se pose arrive juste avant `at`. */
+function pluck(ctx: AudioContext, midi: number, layers: Layer[], level: number, at: number, output: AudioNode): SampledVoice | null {
+  const buffer = take(midi, layers);
+  if (!buffer) return null;
+  const start = at - PREROLL;
+  const now = ctx.currentTime;
+  return start >= now
+    ? new SampledVoice(ctx, midi, buffer, level, start, 0, output)
+    : new SampledVoice(ctx, midi, buffer, level, now, now - start, output);
+}
+
+/**
+ * Une note de basse échantillonnée. Renvoie null si l'échantillon manque (l'appelant joue alors la
+ * corde calculée, pour rester à l'heure).
+ */
+export function sampledBass(ctx: AudioContext, freq: number, options: SampledBassOptions, output: AudioNode): SampledVoice | null {
   const midi = bassMidi(freq);
   if (midi === null) return null;
-  const chosen = pick(midi, options.velocity, options.ghost);
-  if (!chosen) return null;
-  const source = ctx.createBufferSource();
-  source.buffer = chosen.buffer;
-  // Accordage fin : la fréquence demandée peut différer de la note tempérée de quelques cents.
-  const exact = 1200 * Math.log2(freq / (440 * Math.pow(2, (midi - 69) / 12)));
-  const amp = ctx.createGain();
-  // Dans une même nuance, la force restante module encore un peu le volume.
-  const within = chosen.layer === 'f' ? 0.8 + 0.2 * Math.min(1, options.velocity) : 0.7 + 0.45 * Math.min(1, options.velocity);
-  const level = options.level * within * (0.94 + Math.random() * 0.1);
-  const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
-  amp.gain.setValueAtTime(level, start);
-  source.detune.setValueAtTime(exact, start);
-  if (options.grace && !options.ghost) {
-    const cents = options.grace.semitones * 100 + exact;
-    source.detune.setValueAtTime(cents, start);
-    if (options.grace.kind === 'hammer') {
-      source.detune.setValueAtTime(exact, start + GRACE);
-    } else {
-      source.detune.setValueAtTime(cents, start + GRACE * 0.4);
-      source.detune.linearRampToValueAtTime(exact, start + GRACE * 1.4);
-    }
+  const at = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
+  const velocity = Math.min(1, Math.max(0, options.velocity));
+  // Dans une même nuance, la force restante module encore un peu le volume ; jamais deux fois pareil.
+  const level = options.level * (0.86 + 0.14 * velocity) * (0.95 + Math.random() * 0.08);
+
+  if (options.ghost) return pluck(ctx, midi, velocity >= 0.6 ? ['x', 'y'] : ['y', 'x'], level, at, output);
+
+  let voice: SampledVoice | null = null;
+  if (options.link && options.from) {
+    voice = arrive(ctx, midi, options.link, options.from, at, level, velocity);
+  } else if (options.grace) {
+    // Petite note pincée, puis liaison vers la note écrite.
+    const graceMidi = midi + options.grace.semitones;
+    const first = graceMidi >= BASS_FIRST && graceMidi <= BASS_LAST ? pluck(ctx, graceMidi, pluckOrder(velocity), level, at, output) : null;
+    voice = first ? arrive(ctx, midi, options.grace.kind, first, at + GRACE, level, velocity) : null;
   }
-  source.connect(amp).connect(output);
-  source.start(start);
-  let end = start + chosen.buffer.duration;
-  const mute = (time: number, constant = MUTE): void => {
-    amp.gain.setTargetAtTime(0, time, constant);
-    end = Math.min(end, time + constant * 8);
-  };
-  if (options.length !== undefined && !options.ghost) {
-    const lift = start + Math.max(0.03, options.length);
+  voice ??= pluck(ctx, midi, pluckOrder(velocity), level, at, output);
+  if (!voice) return null;
+
+  if (options.length !== undefined) {
+    const lift = at + Math.max(0.03, options.length);
     if (options.slideOut) {
-      const from = Math.max(start + 0.05, lift - 0.16);
-      source.detune.setValueAtTime(exact, from);
-      source.detune.linearRampToValueAtTime(exact - 700, lift + 0.06);
-      amp.gain.setValueAtTime(level, from);
-      amp.gain.linearRampToValueAtTime(level * 0.35, lift);
-      mute(lift, 0.04);
+      const from = Math.max(at + 0.05, lift - 0.18);
+      voice.glide(from, lift + 0.04, -700);
+      voice.fade(from, lift, 0.3);
+      slideNoise(ctx, output, from, lift, -7, level * 0.05);
+      voice.mute(lift, 0.035);
+    } else if (options.damped) {
+      // La main étouffe la corde : l'enregistrement du relâcher (fin de vibration et bruit de doigt)
+      // prend le relais, d'autant plus doux que la note a été tenue longtemps (4 dB par seconde).
+      const release = take(midi, ['r']);
+      if (release) oneShot(ctx, release, level * 0.55 * Math.pow(10, (-4 * (lift - at)) / 20), lift, output);
+      voice.mute(lift, release ? 0.012 : MUTE);
     } else {
-      mute(lift);
+      voice.mute(lift);
     }
   }
-  source.stop(end);
-  source.onended = () => {
-    source.disconnect();
-    amp.disconnect();
-  };
-  let stopped = false;
-  return {
-    stop(): void {
-      if (stopped) return;
-      stopped = true;
-      const now = ctx.currentTime;
-      if (now < start) {
-        amp.gain.cancelScheduledValues(now);
-        amp.gain.setValueAtTime(0, now);
-        try {
-          source.stop(now);
-        } catch {
-          // Déjà arrêtée.
-        }
-        return;
-      }
-      amp.gain.cancelScheduledValues(now);
-      amp.gain.setValueAtTime(amp.gain.value, now);
-      amp.gain.setTargetAtTime(0, now, MUTE);
-      try {
-        source.stop(now + MUTE * 8);
-      } catch {
-        // Déjà arrêtée.
-      }
-    },
-  };
+  return voice;
 }

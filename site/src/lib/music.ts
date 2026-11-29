@@ -77,16 +77,20 @@ export interface TabStep {
   fret: number | null;
   ghost: boolean;
   tie: boolean;
-  /** Petite note d'ornement juste avant, liée par un hammer-on (`h`) ou un glissé (`/`). */
-  grace?: { fret: number; kind: 'hammer' | 'slide' };
+  /** Petite note d'ornement juste avant, liée par un hammer-on (`h`), un pull-off (`p`) ou un glissé (`/`). */
+  grace?: { fret: number; kind: 'hammer' | 'pull' | 'slide' };
+  /** Note liée à la précédente au lieu d'être pincée : hammer-on, pull-off ou glissé. */
+  link?: 'hammer' | 'pull' | 'slide';
   /** Glissé vers le grave à la fin de la note (`\\`). */
   slideOut?: boolean;
 }
 
 /**
  * Lit une ligne de tablature écrite « E0 E0 A2 - D2. G4 » (un pas par mot) : « - » silence,
- * « ~ » note tenue, « . » note étouffée, « G9h11 » hammer-on de 9 vers 11, « G12/13 » glissé de 12
- * vers 13, « D11\\ » glissé vers le grave en fin de note.
+ * « ~ » note tenue, « . » note étouffée.
+ * Liaisons avec la note précédente (préfixe) : « hA7 » hammer-on, « pA5 » pull-off, « /A9 » glissé.
+ * Ornement (petite note juste avant) : « G9h11 » hammer-on de 9 vers 11, « G11p9 » pull-off,
+ * « G12/13 » glissé. Suffixe « \\ » : glissé vers le grave en relâchant.
  */
 export function parseTab(source: string): TabStep[] {
   return source
@@ -94,11 +98,13 @@ export function parseTab(source: string): TabStep[] {
     .split(/\s+/)
     .map((word) => {
       if (word === '~') return { string: null, fret: null, ghost: false, tie: true };
-      const match = /^([EADG])(?:(\d{1,2})([h/]))?(\d{1,2})(\.|\\)?$/.exec(word);
+      const match = /^([hp/])?([EADG])(?:(\d{1,2})([hp/]))?(\d{1,2})(\.|\\)?$/.exec(word);
       if (!match) return { string: null, fret: null, ghost: false, tie: false };
-      const step: TabStep = { string: match[1] as BassString, fret: Number(match[4]), ghost: match[5] === '.', tie: false };
-      if (match[2]) step.grace = { fret: Number(match[2]), kind: match[3] === 'h' ? 'hammer' : 'slide' };
-      if (match[5] === '\\') step.slideOut = true;
+      const kind = (mark: string) => (mark === 'h' ? 'hammer' : mark === 'p' ? 'pull' : 'slide') as 'hammer' | 'pull' | 'slide';
+      const step: TabStep = { string: match[2] as BassString, fret: Number(match[5]), ghost: match[6] === '.', tie: false };
+      if (match[1]) step.link = kind(match[1]);
+      if (match[3]) step.grace = { fret: Number(match[3]), kind: kind(match[4]) };
+      if (match[6] === '\\') step.slideOut = true;
       return step;
     });
 }
