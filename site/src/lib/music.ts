@@ -154,3 +154,45 @@ export function stepLabel(semitones: number, lang: Lang): string {
   if (semitones === 2) return lang === 'fr' ? 'T' : 'W';
   return '1½';
 }
+
+/**
+ * Une position de main sur la basse : la note à `semitones` de la fondamentale (corde, case), sur
+ * la corde la plus grave qui la place à deux cases au plus de la fondamentale.
+ */
+export function handPosition(string: BassString, fret: number, semitones: number): { string: BassString; fret: number } {
+  const order: BassString[] = ['E', 'A', 'D', 'G'];
+  const first = order.indexOf(string);
+  for (let index = first; index < order.length; index += 1) {
+    const target = fret + semitones - (index - first) * 5;
+    if (target >= Math.max(0, fret - 2) && target <= fret + 2) return { string: order[index], fret: target };
+  }
+  return { string: 'G', fret: fret + semitones - (order.length - 1 - first) * 5 };
+}
+
+/** Fondamentale jouable (corde Mi ou La, case 1 à 7) pour la classe de hauteur `pc` (0 = Do). */
+export function bassRoot(pc: number): { string: BassString; fret: number } {
+  const onE = (pc - 4 + 12) % 12;
+  if (onE >= 1 && onE <= 7) return { string: 'E', fret: onE };
+  return { string: 'A', fret: (pc - 9 + 12) % 12 || 12 };
+}
+
+/** Accords d'une tonalité majeure (Hutchinson 7.2 : M m m M M m °), plus ♭VII, courant dans le rock (9.6). */
+export const DIATONIC = [
+  { roman: 'I', degree: 0, quality: 'major' },
+  { roman: 'ii', degree: 2, quality: 'minor' },
+  { roman: 'iii', degree: 4, quality: 'minor' },
+  { roman: 'IV', degree: 5, quality: 'major' },
+  { roman: 'V', degree: 7, quality: 'major' },
+  { roman: 'vi', degree: 9, quality: 'minor' },
+  { roman: 'vii°', degree: 11, quality: 'dim' },
+  { roman: '♭VII', degree: 10, quality: 'major' },
+] as const;
+
+/** Demi-tons de la fondamentale à la tierce et à la quinte. */
+export const QUALITY_STEPS = { major: [0, 4, 7], minor: [0, 3, 7], dim: [0, 3, 6] } as const;
+
+/** Nom d'accord : « Do », « Rém », « Si° » en français ; « C », « Dm », « B° » en anglais. */
+export function chordName(pc: number, quality: keyof typeof QUALITY_STEPS, lang: Lang): string {
+  const root = pitchName(pc, lang, true);
+  return root + (quality === 'minor' ? 'm' : quality === 'dim' ? '°' : '');
+}

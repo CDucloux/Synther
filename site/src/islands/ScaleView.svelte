@@ -6,7 +6,7 @@
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, playSequence } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
-  import { SCALES, TRIADS, degreeLabel, midiToFreq, pitchName, stepLabel, type BassString } from '../lib/music';
+  import { SCALES, TRIADS, degreeLabel, handPosition, midiToFreq, pitchName, stepLabel } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
   import Keyboard from './Keyboard.svelte';
 
@@ -32,17 +32,7 @@
   const set = $derived(sets.find((item) => item.id === chosen) ?? sets[0]);
   const notes = $derived(set.semitones.map((semitones) => ROOT + semitones));
   const steps = $derived(set.semitones.slice(1).map((semitones, index) => semitones - set.semitones[index]));
-  // Une seule position de main : chaque note sur la corde la plus grave qui la place à deux cases
-  // au plus de la fondamentale (cases 1 à 5 depuis le Do de la corde de La).
-  const STRINGS: BassString[] = ['A', 'D', 'G'];
-  function position(semitones: number): { string: BassString; fret: number } {
-    for (const [index, string] of STRINGS.entries()) {
-      const fret = BASS_ROOT.fret + semitones - index * 5;
-      if (fret >= BASS_ROOT.fret - 2 && fret <= BASS_ROOT.fret + 2) return { string, fret };
-    }
-    return { string: 'G', fret: BASS_ROOT.fret + semitones - 10 };
-  }
-  const marks = $derived(set.semitones.map((semitones) => ({ ...position(semitones), label: degreeLabel(semitones) })));
+  const marks = $derived(set.semitones.map((semitones) => ({ ...handPosition(BASS_ROOT.string, BASS_ROOT.fret, semitones), label: degreeLabel(semitones) })));
   const playing = $derived(current >= 0);
   const ui = {
     onBass: { fr: 'Sur la basse, depuis le Do de la corde de La', en: 'On the bass, from C on the A string' },

@@ -52,6 +52,12 @@ Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), le
 - **Larousse, *Dictionnaire de la musique*** : « tonique », « médiante » (mi-chemin entre tonique et dominante), « sous-dominante », « sensible », « sous-tonique », « sus-dominante » (terme peu employé, écarté de la leçon).
 - **Everett, *Music Theory Online* 10(4), 2004**, lu § 16-17, 19-24 : pentatonique mineure sans triton ni demi-ton, d'où sa facilité d'improvisation ; dans le blues-rock, mélodie pentatonique sur une basse et un piano en majeur (Chuck Berry, « School Days »).
 
+### Sources lues (théorie 4 « Accords », basse 4 « Approches »)
+- **Hutchinson** 7.1 (chiffres romains), 7.2 (motif M m m M M m °), 7.3, 9.6 (♭VII, omniprésent dans le rock, souvent ♭VII-IV-I), 10.1 (neuf notes étrangères classées par arrivée et départ ; accentuée, non accentuée, chromatique).
+- **de Clercq & Temperley, *Popular Music* 30(1), 2011** (PDF lu) : 100 chansons ; I, puis IV, V, ♭VII, VI = 87 % ; IV le plus fréquent avant et après I.
+- **Larousse** : « triade » (accord parfait = quinte juste), « broderie » (note réelle quittée et retrouvée par degré conjoint, diatonique ou chromatique).
+- Approche chromatique à la basse : **aucune source N1-N3 spécifique trouvée** ; la leçon s'appuie sur la classification de Hutchinson et des exercices originaux.
+
 Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
 
 ### Manuels

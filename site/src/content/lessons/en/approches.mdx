@@ -1,0 +1,84 @@
+---
+lesson: approches
+lang: en
+sections: [arrow, stairs, sharp, clock]
+description: "Connecting chord tones: non-chord tones, passing tone, neighbor tone, half-step chromatic approach, and their place on the weak part of the beat."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound: section 10.1 (non-chord tones, classified by how they are approached and left; passing tone, neighbor tone; accented or not, chromatic)."
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - text: "Dictionnaire de la musique, Larousse, entry \"broderie\" (neighbor tone): leave a chord tone by step and return to it, without changing harmony; diatonic or chromatic, upper or lower."
+    url: "https://www.larousse.fr/encyclopedie/musdico/broderie/166454"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Arpeggios give the safe notes. Between two chord tones, other notes can pass: they create motion and announce the next chord.
+
+## Chord tones and non-chord tones
+
+<Term lang="en" term="Non-chord tone">
+  A note that does not belong to the chord being played. In contrast, the chord's own notes are the **chord tones**.
+</Term>
+
+A non-chord tone is classified by how you reach it and how you leave it: by the same note, by step (a whole or half step), or by leap.
+
+<Table title="The two most useful on bass" icon="arrow">
+
+| Note | Reached | Left |
+|---|---|---|
+| passing tone | by step | by step, same direction |
+| neighbor tone | by step | by step, coming back |
+
+</Table>
+
+## From one chord tone to the next
+
+A **passing tone** fills the gap between two chord tones: C, D, E climbs from the root to the third of C. A **neighbor tone** leaves a note and comes back: C, D, C.
+
+<BassTab client:visible lang="en" title="C: passing (D) then neighbor (D)" tab="A3 - A5 - D2 - A5 - A3 - A5 - A3 - - -" bpm={80} />
+
+<QuickCheck client:visible lang="en" question="Over a G chord: G, A, G. The A is…" options={['A passing tone', 'A neighbor tone', 'A chord tone']} answer={1} explain="You leave G by step and come back: a neighbor tone. A is not in G B D." />
+
+## The chromatic approach
+
+A non-chord tone can also be **chromatic**: outside the scale. Here it is used as an **approach note**: played just before the chord change, a half step below (or above) the next root, it resolves to it by step.
+
+In Hutchinson's classification, a note reached by leap and left by step is an appoggiatura; the name matters less than the effect, a tension that resolves.
+
+<BassTab client:visible lang="en" title="Roots only" tab="A3 A3 A3 A3 A3 A3 A3 A3 E5 E5 E5 E5 E5 E5 E5 E5 E1 E1 E1 E1 E1 E1 E1 E1 E3 E3 E3 E3 E3 E3 E3 E3" bpm={90} />
+
+<BassTab client:visible lang="en" title="With a half-step approach" tab="A3 A3 A3 A3 A3 A3 A3 E4 E5 E5 E5 E5 E5 E5 E5 E0 E1 E1 E1 E1 E1 E1 E1 E2 E3 E3 E3 E3 E3 E3 E3 A2" bpm={90} />
+
+<Callout lang="en" kind="tip">
+  On the neck, the approach from below is always the previous fret. Before A (E string, 5th fret) it is G♯, 4th fret. Before F (1st fret) it is the open E.
+</Callout>
+
+## On the weak part of the beat
+
+A non-chord tone can fall on the beat (**accented**) or between beats (**unaccented**). Here the approach is the bar's last eighth note: the chord tone lands back on beat one.
+
+<Exercise title="One progression, four approaches" icon="clock">
+
+1. Play the second line at 70 BPM with the metronome; the approach note is the eighth before beat 1.
+2. Replace each approach with the one above (next fret): B♭ before A, F♯ before F, and so on.
+3. Mix: from below for the first two chords, from above for the last two.
+
+</Exercise>
+
+<Callout lang="en" kind="warning">
+  These lines go down to the open E, 41 Hz: use headphones or an amp, a phone speaker will not reproduce them.
+</Callout>
+
+<Takeaway lang="en">
+
+- A **non-chord tone** is classified by how you reach it and how you leave it.
+- **Passing tone**: keep going the same way; **neighbor tone**: come back to the starting note.
+- **Chromatic approach**: a half step below the next root, on the weak part of the beat.
+
+</Takeaway>
