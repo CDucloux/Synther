@@ -118,6 +118,7 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - **Sweet Emotion** (Aerosmith), Thomas Meinlschmidt, bonedo, 6/3/2023, PDF « Sweet_Emotion_Bassline » : couplet (La case 5 corde de Mi, octave case 7 corde de Ré, Sol case 3 lié) dans « Le manche » ; intro (autour de La7) dans « Arpèges ». GW écrit le couplet case 12 et corde à vide : mêmes notes, autre doigté, dit dans la leçon.
 - **Good Times** (Chic), Thomas Meinlschmidt, « Play-Alike Bernard Edwards », bonedo, 6/2/2025, PDF du couplet : mesures 1-2 (Mim7, Mi7sus4), noires piquées, dans « Placement » (version piquée transcrite, puis la même tenue). Tempo du site (100) choisi pour l'exercice, pas celui du disque.
 - **Hysteria** (Muse), Oliver Poschmann, bonedo, 2/7/2019, PDF du couplet (93 BPM, accords Lam Mim Rém Lam) : mesures 3-4 (descente chromatique Do Si Si♭ vers La) dans « Approches ».
+- **Tempos figés** (tablatures de transcription, `locked`) : Hysteria 93 (bonedo) ; Sweet Emotion 96 à la noire (Jaime Vazquez, Bass Musician Magazine, septembre 2014) ; Good Times 116 (partition officielle Warner Chappell, fiche Musicnotes MN0095939 ; d'autres éditions donnent 110 à 112).
 - PDF refusés (accès refusé par le stockage, non contournés) : « Ramble On » (Led Zeppelin), autres exemples Edwards (« We Are Family »…). Restent des exercices originaux : notes étouffées, syncope, boogie, ligne Motown, formes d'arpèges.
 
 ### Plan du module (mis à jour le 2026-11-29)
