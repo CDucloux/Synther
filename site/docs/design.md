@@ -51,7 +51,34 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 - **Progression** (`.progress`) : piste 4 px, remplissage `--accent`.
 - **Contrôle segmenté** (`.seg`, `.seg--large`) : segments de 44 px, choisi en `--surface-1`.
 - **Bouton d'écoute** (`.play`) : disque `--accent` de 52 px (64 px dans un test).
-- **Carte d'écoute** (`ListenCard.svelte`), **oscilloscope** et **spectre** (`OscLab.svelte`), **carte d'explication** (`.hint`), **À retenir** (`Takeaway.astro`), **sources repliables** (`.sources`), **lignes de liste** (`.row`, `.row--soon` en pointillés pour « À venir »).
+- **Carte d'écoute** (`ListenCard.svelte`), **oscilloscope** et **spectre** (`OscLab.svelte`), **carte d'explication** (`.hint`), **sources repliables** (`.sources`, icône livre), **lignes de liste** (`.row`, `.row--soon` en pointillés pour « À venir »).
+
+### Page de leçon (maquettes validées par l'utilisateur le 2026-11-29 : https://claude.ai/artifact/JDgCHgQWstCsLpKDMqjr9v)
+
+- **En-tête collant** (`.lesson-bar`, script `src/lib/lesson-nav.ts`) : en haut de page, module et « Leçon 2 / 6 » ; une fois le titre passé, fond vitré, titre de la leçon et **section en cours** (icône, nom, « 2 / 5 »), barre de **progression de lecture** (3 px, `--accent`), bouton **sommaire** qui ouvre un volet glissant du bas (`<dialog class="sheet">`).
+- **Héros** : pastille d'icône du module, titre, sous-titre, **pastilles** (`.pill` : durée, nombre d'écoutes, labo, prérequis), carte **« Dans cette leçon »** (`.toc`, une ligne par section avec son icône).
+- **Titres de section** (`.section-title`) : pastille d'icône (`.chip-icon`, violet sur `--hint-bg`) devant chaque `##`. Icônes dans le front matter `sections` du MDX, une par `##`, dans l'ordre (la compilation échoue sinon).
+- **Fin de leçon** : « À retenir », sources, « Et maintenant » (labo, leçon suivante), puis le bouton « Faire le test d'oreille » (surface inversée, icône casque, nombre de questions).
+- **Plus d'icônes partout** (choix de l'utilisateur) : chaque encadré, chaque carte, chaque ligne a sa pastille d'icône au trait (`Icon.svelte`).
+
+### Composants du texte des leçons (MDX)
+
+| Composant | Rôle | Usage |
+|---|---|---|
+| `Takeaway.astro` | **À retenir, piste A** : carte sombre, bandeau violet (icône marque-page), idées en liste cochée, « 3 idées » | liste Markdown `- idée` à l'intérieur, trois idées au plus |
+| `lesson/Term.astro` | Définition : terme, unité, une ou deux phrases | `<Term lang term unit>` |
+| `lesson/Table.astro` + `lesson/Wave.astro` | Tableau titré (tableau Markdown dedans) ; petit tracé d'onde vert dans une cellule | `<Table title icon>` ligne vide, tableau, ligne vide |
+| `lesson/Stats.astro` | Chiffres clés (2 ou 3) | `items={[{ value, label }]}` |
+| `lesson/Callout.astro` | Astuce (violet, ampoule) ou Piège courant (neutre, filet, triangle) | `kind="tip" \| "warning"` |
+| `lesson/Formula.astro` | Formule à chasse fixe, `<b>` en violet, légende | courte : elle ne doit pas se couper |
+| `lesson/OnYourSynth.astro` | Sur ton synthé : onglets Messenger / minilogue XD (pastille qui glisse, sans JS), étapes numérotées, contrôles en `code` | `<div slot="messenger">` et `<div slot="xd">` |
+| `OctaveLadder.svelte` | Échelle d'octaves à écouter | `client:visible`, `freqs`, `badge` |
+| `Spectrum.svelte` | Harmoniques de 2 à 4 ondes, bascule, écoute | `waves={[…]}` |
+| `PulseWidth.svelte` | Largeur d'impulsion : curseur, tracé, harmoniques qui s'éteignent | leçon 2 |
+| `DetuneCard.svelte` | Deux oscillateurs désaccordés : écart, cents, battements/s, courbe de volume | leçon 2 |
+| `QuickCheck.svelte` | Question éclair dans le texte, explication après le choix | `question options answer explain mono` |
+
+Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).
 
 ## Mouvement (choix de l'utilisateur)
 

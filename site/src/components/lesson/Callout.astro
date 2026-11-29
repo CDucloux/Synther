@@ -1,0 +1,21 @@
+---
+// Encadré « Astuce » (violet) ou « Piège courant » (neutre, filet) dans le texte d'une leçon.
+import Icon from '../Icon.svelte';
+import { t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  kind?: 'tip' | 'warning';
+  /** Titre propre ; par défaut « Astuce » ou « Piège courant ». */
+  title?: string;
+}
+const { lang, kind = 'tip', title } = Astro.props;
+---
+
+<aside class:list={['callout', `callout--${kind}`]}>
+  <span class="callout__icon"><Icon name={kind === 'tip' ? 'bulb' : 'alert'} size={18} stroke={1.9} /></span>
+  <div class="callout__body">
+    <span class="callout__title">{title ?? t(lang, kind === 'tip' ? 'tip' : 'warning')}</span>
+    <slot />
+  </div>
+</aside>

@@ -1,0 +1,120 @@
+---
+lesson: oscillateur
+lang: en
+sections: [keys, saw, pulse, detune, knob]
+description: "What a synth oscillator does: voltage-controlled pitch, octaves in feet, choosing the wave, pulse width, two oscillators and beats."
+sources:
+  - text: "Robert A. Moog, \"Voltage-Controlled Electronic Music Modules\", AES preprint no. 346, 16th convention, October 1964 (published in the Journal of the AES 13(3), 1965): pp. 3-4, voltage-controlled oscillator, sawtooth, triangle and pulse waves, pulse width from 10 to 50%."
+    url: "https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf"
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 10 (classical waveforms: a rectangle wave is the sum of two shifted sawtooth waves)."
+    url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node187.html"
+  - text: "William A. Sethares, Tuning, Timbre, Spectrum, Scale, 2nd ed., Springer, 2005, chapter 3 \"Sound on Sound\" (beats: rate equal to the frequency gap, then roughness, then two distinct sounds)."
+    url: "https://sethares.engr.wisc.edu/ttss.html"
+  - text: "Moog Music, Messenger User's Manual: p. 10 (getting started), pp. 14-16 (OSCILLATORS, MIXER), 1 volt per octave CV IN jack."
+  - text: "Korg, minilogue xd Owner's Manual: p. 16 (VCO 1 / VCO 2: WAVE, OCTAVE, PITCH, SHAPE)."
+---
+
+import Spectrum from '../../../islands/Spectrum.svelte';
+import PulseWidth from '../../../islands/PulseWidth.svelte';
+import DetuneCard from '../../../islands/DetuneCard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The oscillator is the synth's source: it makes a wave that repeats, and therefore a note. Everything else (filter, amplifier) only sculpts this raw material.
+
+## A voltage for pitch
+
+<Term lang="en" term="VCO" unit="V">
+  *Voltage-Controlled Oscillator*: its frequency follows an electrical voltage. The keyboard sends a voltage, the oscillator turns it into a note.
+</Term>
+
+Robert Moog described this idea in 1964: modules controlled by voltages, produced by the player's gestures (keyboard, controllers). Your Messenger follows today's convention, "1 volt per octave" on its CV (control voltage) input.
+
+<Formula caption="Messenger CV IN jack">+1 V → f × <b>2</b> → +1 octave</Formula>
+
+On the panel, the `OCTAVE` switch reads in feet, like organ stops. Halving the length takes you up one octave.
+
+<Table title="Feet, in octaves" icon="octave">
+
+| Setting | The note |
+|---|---|
+| 16' | one octave lower |
+| 8' | reference |
+| 4' | one octave higher |
+| 2' | two octaves higher |
+
+</Table>
+
+<QuickCheck client:visible lang="en" question="You switch OCTAVE from 8' to 4': the note…" options={['goes down', 'stays put', 'goes up an octave']} answer={2} explain="4' is half as long as 8': the frequency doubles, the note goes up one octave." />
+
+## Choosing the wave
+
+The wave decides the harmonics, and so the timbre (lesson 1). Moog already offered three outputs in 1964: sawtooth, triangle and pulse. Both your synths keep this trio.
+
+<Spectrum client:visible lang="en" title="Your VCO's waves" waves={['triangle', 'square', 'sawtooth']} />
+
+The minilogue XD switches waves with a `WAVE` switch. The Messenger has a continuous `WAVESHAPE` knob instead: you glide from one wave to the next.
+
+## Pulse width
+
+<Term lang="en" term="Duty cycle" unit="%">
+  The share of the period where the rectangle wave stays high. At 50%, high and low are equal: that is the square.
+</Term>
+
+Lowering this ratio gives a narrower and narrower pulse. Moog's module went from 10 to 50%; the Messenger goes down to about 2%.
+
+<PulseWidth client:visible lang="en" title="Play with the width" />
+
+Why do some harmonics vanish? A rectangle wave is the sum of two shifted sawtooth waves. When that shift lands exactly on a period of a harmonic, the two sawtooths cancel out for it.
+
+<Callout lang="en" kind="tip">
+  Beyond 50%, a pulse sounds like its mirror: 75% has the same harmonics as 25%, the wave is just flipped.
+</Callout>
+
+## Two oscillators
+
+Mixing two oscillators thickens the sound. Tuned exactly, they merge into one sound. Slightly detuned, they start to **beat**: the volume swells and fades.
+
+<Formula caption="Sethares, chapter 3">beats/s = <b>|f1 − f2|</b></Formula>
+
+With 220 Hz and 221 Hz, the sound swells once per second. The gap is often counted in **cents**: 100 cents make a semitone.
+
+<DetuneCard client:visible lang="en" title="Two oscillators, almost in tune" />
+
+<Callout lang="en" kind="warning">
+  This rule holds for small gaps. Around 20 to 30 beats per second, you no longer hear a pulse but a rough sound, then two separate notes.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Make two oscillators beat">
+  <div slot="messenger">
+
+1. In the `MIXER`, raise `OSC 1` and `OSC 2`.
+2. Set both `WAVESHAPE` knobs to noon: sawtooth.
+3. Turn `OSC 2 FREQ` just right of noon: beats appear. Further, they speed up.
+4. For the pulse: `WAVESHAPE` around 1 o'clock gives the square (1:30 on another page of the manual), then the pulse narrows up to fully clockwise.
+
+  </div>
+  <div slot="xd">
+
+1. Set the `WAVE` switch of both VCOs to `SAW`.
+2. In the `MIXER`, raise `VCO 1` and `VCO 2`.
+3. Set VCO 2's `PITCH` a few cents off (the display shows the value): beats appear.
+4. For the pulse: `WAVE` on `SQR`, then turn `SHAPE`, which sets the duty cycle.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **VCO** sets the pitch: a voltage controls its frequency, 1 volt per octave today.
+- **Pulse width** changes the timbre: narrower, thinner.
+- Two detuned oscillators **beat** at the rate of their frequency gap.
+
+</Takeaway>

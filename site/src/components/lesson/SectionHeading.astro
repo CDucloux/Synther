@@ -1,0 +1,18 @@
+---
+// Titre de section `##` d'une leçon : pastille d'icône puis texte.
+// Branché sur les `##` du MDX par la page de leçon (components={{ h2 }}) ;
+// l'icône vient du front matter `sections`, transmise par Astro.locals.
+import Icon, { icons, type IconName } from '../Icon.svelte';
+
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+const wanted = id ? Astro.locals.sectionIcons?.get(id) : undefined;
+const name: IconName = wanted && wanted in icons ? (wanted as IconName) : 'wave';
+---
+
+<h2 id={id} class="section-title">
+  <span class="chip-icon" data-section-icon><Icon name={name} size={17} stroke={1.9} /></span>
+  <span><slot /></span>
+</h2>

@@ -1,0 +1,38 @@
+---
+// Encadré « Sur ton synthé » : un onglet par synthé de l'utilisateur (Moog Messenger, Korg minilogue XD),
+// sans JavaScript (boutons radio + :has) ; la pastille glisse d'un onglet à l'autre.
+// Usage MDX : <div slot="messenger"> étapes </div> et <div slot="xd"> étapes </div>.
+import Icon from '../Icon.svelte';
+import { t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+}
+const { lang, title } = Astro.props;
+const group = `synth-${Math.random().toString(36).slice(2, 9)}`;
+const tabs = [
+  { id: 'messenger', label: 'Messenger' },
+  { id: 'xd', label: 'minilogue XD' },
+];
+---
+
+<section class="synth-box">
+  <header class="data-card__head">
+    <span class="chip-icon"><Icon name="knob" size={18} stroke={1.9} /></span>
+    <span class="data-card__title">{title ?? t(lang, 'onYourSynth')}</span>
+  </header>
+  <div class="seg seg--large synth-box__tabs" role="radiogroup" aria-label={t(lang, 'synth')} style="--seg-count: 2">
+    <span class="seg__thumb" aria-hidden="true"></span>
+    {
+      tabs.map((tab, index) => (
+        <label class="seg__item">
+          <input class="visually-hidden" type="radio" name={group} value={tab.id} checked={index === 0} />
+          {tab.label}
+        </label>
+      ))
+    }
+  </div>
+  <div class="synth-box__panel" data-synth="messenger"><slot name="messenger" /></div>
+  <div class="synth-box__panel" data-synth="xd"><slot name="xd" /></div>
+</section>

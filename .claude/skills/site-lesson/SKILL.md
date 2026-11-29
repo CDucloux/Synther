@@ -29,6 +29,7 @@ Fichiers `site/src/content/lessons/fr/<slug>.mdx` et `site/src/content/lessons/e
 ```yaml
 lesson: <slug>            # identique à course.ts
 lang: fr                  # ou en
+sections: [wave, octave]  # une icône (noms de Icon.svelte) par section « ## », dans l'ordre
 description: "Une phrase : ce que la leçon apprend."
 sources:
   - text: "Auteur, titre, éditeur, année : partie utilisée."
@@ -41,20 +42,25 @@ Corps :
 - Après chaque notion qui s'entend : une carte d'écoute
   `<ListenCard client:visible lang="fr" label="Écoute un La3" />`
   (props : `wave` = `sine` | `triangle` | `square` | `sawtooth`, `freqs={[110, 220, 440]}` pour comparer). Besoin d'un autre type d'écoute (filtre, enveloppe) : créer ou étendre un îlot avec le skill **site-lab**.
-- Quand c'est pertinent, un encadré « À faire sur ton synthé » sur le Messenger ou le minilogue XD (positions réelles, notation du dépôt).
-- Fin : `<Takeaway lang="fr"><p>…</p></Takeaway>`, deux phrases au plus.
+- **Pas de texte plat** : chaque section a au moins un composant (liste et usage dans `site/docs/design.md`, « Composants du texte des leçons ») : `Term` (définition), `Table` + `Wave` (tableau), `Stats` (chiffres clés), `Formula`, `Callout` (astuce, piège), `QuickCheck` (question éclair), `OctaveLadder`, `Spectrum`, ou un îlot propre à la leçon. Pas deux composants identiques à la suite ; un paragraphe de texte entre deux.
+- Quand c'est pertinent, une section « Sur ton synthé » avec `<OnYourSynth lang="fr" title="…">` : `<div slot="messenger">` et `<div slot="xd">` contenant chacun une liste numérotée Markdown (lignes vides autour), contrôles en `code` (positions réelles, notation du dépôt).
+- Fin : `<Takeaway lang="fr">` contenant une liste Markdown de trois idées au plus (`- …`, lignes vides autour), un mot clé en gras par idée.
 - Sigles définis à leur première apparition, jargon vulgarisé. Aucun emoji. **Aucun tiret quadratin ni demi-cadratin.**
 - Notes : La3 = 440 Hz en FR, A4 = 440 Hz en EN.
 - Imports en tête du MDX :
   ```
   import ListenCard from '../../../islands/ListenCard.svelte';
   import Takeaway from '../../../components/Takeaway.astro';
+  import Term from '../../../components/lesson/Term.astro';   // etc. : seulement ceux utilisés
   ```
+- Les chiffres d'un composant (Stats, Formula, Table) obéissent aux mêmes règles de sources que le texte.
 - Texte **rédigé avec nos mots** : jamais de phrase recopiée d'une source (au plus une très courte citation, entre guillemets, sourcée).
 
 ## 4. Brancher la leçon dans le plan
 
-Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille** `{ wave, freq, explain: { fr, en } }`, explication d'une phrase qui dit pourquoi ça sonne ainsi. Si le test doit porter sur autre chose qu'une forme d'onde (coupure de filtre, attaque d'enveloppe), étendre `EarQuestion` et `EarTest.svelte` (skill **site-lab**).
+Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille**, explication d'une phrase qui dit pourquoi ça sonne ainsi.
+- Reconnaître une onde : `{ wave, freq, explain }` (réponses = les quatre ondes).
+- Autre question : `{ wave, freq, pulse?, detuneHz?, seconds?, prompt, options: [{ fr, en }…], answer, explain }` (impulsion, désaccord, etc.). Besoin d'un autre son (coupure de filtre, attaque d'enveloppe) : étendre le moteur et `EarQuestion` (skill **site-lab**).
 
 ## 5. Vérifier
 

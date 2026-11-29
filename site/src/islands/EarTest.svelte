@@ -41,14 +41,15 @@
     failed: { fr: 'Encore un essai', en: 'One more try' },
     score: { fr: 'bonnes réponses', en: 'correct answers' },
     passedText: {
-      fr: 'Ton oreille reconnaît déjà les quatre ondes de base. La leçon est cochée sur ton parcours.',
-      en: 'Your ear already tells the four basic waves apart. The lesson is ticked on your course map.',
+      fr: 'Ton oreille a validé la leçon. Elle est cochée sur ton parcours.',
+      en: 'Your ear passed the lesson. It is ticked on your course map.',
     },
     failedText: {
-      fr: 'Repasse par le labo pour comparer les ondes à l’oreille, puis retente le test.',
-      en: 'Go back to the lab to compare the waves by ear, then try the test again.',
+      fr: 'Réécoute les exemples de la leçon ou passe par le labo, puis retente le test.',
+      en: 'Listen to the lesson’s examples again or try the lab, then retake the test.',
     },
     retry: { fr: 'Refaire le test', en: 'Retake the test' },
+    review: { fr: 'Revoir la leçon', en: 'Review the lesson' },
     toCourse: { fr: 'Retour au parcours', en: 'Back to the course' },
     leave: { fr: 'Quitter le test', en: 'Leave the test' },
     clip: { fr: 's', en: 's' },
@@ -56,27 +57,32 @@
 
   const DURATION = 1.5;
   let step = $state(0);
-  let picked = $state<WaveType | null>(null);
+  let picked = $state<number | null>(null);
   let score = $state(0);
   let finished = $state(false);
   let playing = $state(false);
   let voice: Voice | null = null;
 
   const question = $derived(questions[step]);
+  // Réponses de la question : celles qu'elle donne, sinon les quatre ondes.
+  const options = $derived(question.options?.map((option) => option[lang]) ?? waveTypes.map((type) => labels[type][lang]));
+  const answer = $derived(question.answer ?? waveTypes.indexOf(question.wave));
+  const seconds = $derived(question.seconds ?? DURATION);
   const answered = $derived(picked !== null);
   const last = $derived(step === questions.length - 1);
   const passed = $derived(score >= Math.ceil((questions.length * 2) / 3));
 
   function play(): void {
     voice?.stop();
-    voice = playNote({ wave: question.wave, freq: question.freq }, DURATION, () => (playing = false));
+    const { wave, freq, pulse, detuneHz } = question;
+    voice = playNote({ wave, freq, pulse, detuneHz }, seconds, () => (playing = false));
     playing = voice !== null;
   }
 
-  function pick(type: WaveType): void {
+  function pick(index: number): void {
     if (answered) return;
-    picked = type;
-    if (type === question.wave) score += 1;
+    picked = index;
+    if (index === answer) score += 1;
   }
 
   function advance(): void {
@@ -119,29 +125,29 @@
 </div>
 
 {#if !finished}
-  <h1 class="title" style="margin-top: 12px">{ui.question[lang]}</h1>
+  <h1 class="title" style="margin-top: 12px">{question.prompt?.[lang] ?? ui.question[lang]}</h1>
   <div class="clip">
     <button class="play play--big" onclick={play} aria-label={ui.listenClip[lang]}><PlayIcon {playing} size={24} /></button>
     <div class="clip__text">
       <span class="clip__title">{ui.listenClip[lang]}</span>
-      <span class="mono" style="color: var(--muted)">{noteName(question.freq, lang)} · {question.freq} Hz · {DURATION.toLocaleString(lang)} {ui.clip[lang]}</span>
+      <span class="mono" style="color: var(--muted)">{noteName(question.freq, lang)} · {question.freq} Hz · {seconds.toLocaleString(lang)} {ui.clip[lang]}</span>
       <span class="clip__sub">{ui.replay[lang]}</span>
     </div>
   </div>
 
-  <div class="choices" role="group" aria-label={ui.question[lang]}>
-    {#each waveTypes as type (type)}
-      {@const isRight = answered && type === question.wave}
-      {@const isWrong = answered && type === picked && type !== question.wave}
+  <div class="choices" role="group" aria-label={question.prompt?.[lang] ?? ui.question[lang]}>
+    {#each options as option, index (index)}
+      {@const isRight = answered && index === answer}
+      {@const isWrong = answered && index === picked && index !== answer}
       <button
         class="choice"
         class:choice--right={isRight}
         class:choice--wrong={isWrong}
         class:choice--dim={answered && !isRight && !isWrong}
-        aria-pressed={picked === type}
-        onclick={() => pick(type)}
+        aria-pressed={picked === index}
+        onclick={() => pick(index)}
       >
-        <span>{labels[type][lang]}</span>
+        <span>{option}</span>
         {#if isRight}<span class="mark mark--right" in:scale={pop()}><Icon name="check" size={20} stroke={2.4} /><span class="visually-hidden">{ui.right[lang]}</span></span>{/if}
         {#if isWrong}<span class="mark" in:scale={pop()}><Icon name="close" size={20} stroke={2.4} /><span class="visually-hidden">{ui.wrong[lang]}</span></span>{/if}
       </button>
@@ -151,7 +157,7 @@
   {#if answered}
     <div class="hint" role="status" in:fly={rise()}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 11v2" /></svg>
-      <span><strong class="verdict">{picked === question.wave ? ui.right[lang] : ui.wrong[lang]}</strong> {question.explain[lang]}</span>
+      <span><strong class="verdict">{picked === answer ? ui.right[lang] : ui.wrong[lang]}</strong> {question.explain[lang]}</span>
     </div>
   {/if}
 
@@ -171,7 +177,7 @@
     <a class="cta cta--inverse push-bottom" href={langHref(lang, 'parcours')}>{ui.toCourse[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
   {:else}
     <button class="cta cta--inverse push-bottom" onclick={restart}>{ui.retry[lang]}<Icon name="arrow" size={20} stroke={2.2} /></button>
-    <a class="cta cta--quiet" href={langHref(lang, 'labo/oscillateur')}>{t(lang, 'openLab')}<Icon name="arrow" size={20} stroke={2.2} /></a>
+    <a class="cta cta--quiet" href={langHref(lang, `lecon/${slug}`)}>{ui.review[lang]}<Icon name="arrow" size={20} stroke={2.2} /></a>
   {/if}
 {/if}
 

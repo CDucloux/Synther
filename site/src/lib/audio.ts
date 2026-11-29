@@ -1,8 +1,8 @@
 // Moteur audio du site, sur l'interface audio intégrée au navigateur (Web Audio API).
-// Une voix = oscillateur, puis filtre passe-bas, puis amplificateur.
+// Une voix = un ou deux oscillateurs (onde classique ou impulsion), puis filtre passe-bas, puis amplificateur.
 // Les montées et descentes de volume sont courtes mais jamais instantanées, pour éviter les clics.
 
-import type { WaveType } from './waves';
+import { pulseCoefficients, type WaveType } from './waves';
 
 let context: AudioContext | null = null;
 
@@ -23,44 +23,82 @@ export interface VoiceOptions {
   cutoff?: number;
   /** Volume de sortie, de 0 à 1. */
   level?: number;
+  /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
+  pulse?: number;
+  /** Second oscillateur, même onde, à `freq + detuneHz` hertz (désaccord, battements). */
+  detuneHz?: number;
 }
 
 const ATTACK = 0.01;
 const RELEASE = 0.06;
 
-/** Une voix de synthé qui joue tant qu'on ne l'arrête pas. */
+/** Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés. */
 export class Voice {
   private readonly ctx: AudioContext;
-  private readonly osc: OscillatorNode;
+  private readonly oscillators: OscillatorNode[];
+  private readonly mix: GainNode;
   private readonly filter: BiquadFilterNode;
   private readonly amp: GainNode;
   private readonly level: number;
+  private freq: number;
+  private detuneHz: number;
   private stopped = false;
 
   constructor(ctx: AudioContext, options: VoiceOptions) {
     this.ctx = ctx;
     this.level = options.level ?? 0.12;
-    this.osc = ctx.createOscillator();
-    this.osc.type = options.wave;
-    this.osc.frequency.value = options.freq;
+    this.freq = options.freq;
+    this.detuneHz = options.detuneHz ?? 0;
+    const count = options.detuneHz === undefined ? 1 : 2;
+    this.mix = ctx.createGain();
+    this.mix.gain.value = 1 / count;
+    this.oscillators = Array.from({ length: count }, (_, index) => {
+      const osc = ctx.createOscillator();
+      osc.frequency.value = options.freq + (index === 1 ? this.detuneHz : 0);
+      osc.connect(this.mix);
+      return osc;
+    });
+    if (options.pulse !== undefined) this.setPulse(options.pulse);
+    else this.setWave(options.wave);
     this.filter = ctx.createBiquadFilter();
     this.filter.type = 'lowpass';
     this.filter.frequency.value = options.cutoff ?? 20000;
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
-    this.osc.connect(this.filter).connect(this.amp).connect(ctx.destination);
+    this.mix.connect(this.filter).connect(this.amp).connect(ctx.destination);
     const now = ctx.currentTime;
     this.amp.gain.setValueAtTime(0, now);
     this.amp.gain.linearRampToValueAtTime(this.level, now + ATTACK);
-    this.osc.start(now);
+    for (const osc of this.oscillators) osc.start(now);
   }
 
   setWave(wave: WaveType): void {
-    this.osc.type = wave;
+    for (const osc of this.oscillators) osc.type = wave;
+  }
+
+  /** Passe en impulsion de rapport cyclique `duty` (0,01 à 0,5). */
+  setPulse(duty: number): void {
+    const { real, imag } = pulseCoefficients(Math.min(0.5, Math.max(0.01, duty)));
+    const shape = this.ctx.createPeriodicWave(real, imag);
+    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
   }
 
   setFreq(freq: number): void {
-    this.osc.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.01);
+    this.freq = freq;
+    this.retune();
+  }
+
+  /** Écart du second oscillateur, en hertz (voix créée avec `detuneHz`). */
+  setDetune(detuneHz: number): void {
+    this.detuneHz = detuneHz;
+    this.retune();
+  }
+
+  private retune(): void {
+    this.oscillators.forEach((osc, index) => {
+      const target = this.freq + (index === 1 ? this.detuneHz : 0);
+      osc.frequency.setTargetAtTime(target, this.ctx.currentTime, 0.01);
+    });
   }
 
   setCutoff(cutoff: number): void {
@@ -75,9 +113,10 @@ export class Voice {
     this.amp.gain.cancelScheduledValues(now);
     this.amp.gain.setValueAtTime(this.amp.gain.value, now);
     this.amp.gain.linearRampToValueAtTime(0, now + RELEASE);
-    this.osc.stop(now + RELEASE + 0.02);
-    this.osc.onended = () => {
-      this.osc.disconnect();
+    for (const osc of this.oscillators) osc.stop(now + RELEASE + 0.02);
+    this.oscillators[0].onended = () => {
+      for (const osc of this.oscillators) osc.disconnect();
+      this.mix.disconnect();
       this.filter.disconnect();
       this.amp.disconnect();
     };

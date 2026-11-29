@@ -9,6 +9,8 @@ const lessons = defineCollection({
     lesson: z.string(),
     lang: z.enum(['fr', 'en']),
     description: z.string(),
+    /** Icône de chaque section `##`, dans l'ordre (noms de Icon.svelte). */
+    sections: z.array(z.string()).default([]),
     sources: z.array(z.object({ text: z.string(), url: z.string().url().optional() })).min(1),
   }),
 });

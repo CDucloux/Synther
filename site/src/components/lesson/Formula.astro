@@ -1,0 +1,12 @@
+---
+// Formule centrée en police à chasse fixe ; <b> dans la formule = valeur mise en avant (violet).
+interface Props {
+  caption?: string;
+}
+const { caption } = Astro.props;
+---
+
+<section class="formula">
+  <p class="formula__expr"><slot /></p>
+  {caption && <p class="formula__caption">{caption}</p>}
+</section>

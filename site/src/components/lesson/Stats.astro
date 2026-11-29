@@ -1,0 +1,18 @@
+---
+// Chiffres clés : deux ou trois valeurs (police à chasse fixe) avec leur légende.
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="stats" style={`--stats-count: ${items.length}`}>
+  {
+    items.map((item) => (
+      <div class="stats__item">
+        <span class="stats__value">{item.value}</span>
+        <span class="stats__label">{item.label}</span>
+      </div>
+    ))
+  }
+</section>

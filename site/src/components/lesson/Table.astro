@@ -1,0 +1,19 @@
+---
+// Tableau de leçon : carte titrée qui entoure un tableau Markdown (GFM).
+// Usage MDX : <Table title="Les quatre ondes"> ligne vide, tableau, ligne vide </Table>
+import Icon, { type IconName } from '../Icon.svelte';
+
+interface Props {
+  title: string;
+  icon?: IconName;
+}
+const { title, icon = 'table' } = Astro.props;
+---
+
+<section class="data-card">
+  <header class="data-card__head">
+    <span class="chip-icon"><Icon name={icon} size={16} stroke={1.9} /></span>
+    <span class="data-card__title">{title}</span>
+  </header>
+  <div class="data-table"><slot /></div>
+</section>

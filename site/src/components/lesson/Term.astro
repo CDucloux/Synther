@@ -1,0 +1,22 @@
+---
+// Carte « Définition » : un terme, son unité éventuelle, sa définition en une ou deux phrases.
+import Icon from '../Icon.svelte';
+import { t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  term: string;
+  unit?: string;
+}
+const { lang, term, unit } = Astro.props;
+---
+
+<section class="term">
+  <header class="term__head">
+    <span class="chip-icon chip-icon--plain"><Icon name="book" size={16} stroke={1.9} /></span>
+    <span class="label-caps">{t(lang, 'definition')}</span>
+    {unit && <span class="term__unit mono">{unit}</span>}
+  </header>
+  <p class="term__word">{term}</p>
+  <div class="term__text"><slot /></div>
+</section>

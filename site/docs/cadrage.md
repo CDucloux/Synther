@@ -6,16 +6,16 @@ Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voi
 
 ### Acoustique et perception
 - **Rossing, Moore & Wheeler, *The Science of Sound*, 3e éd., Pearson / Addison Wesley, 2002.** N2. Audition, hauteur, timbre, gammes, musique électronique. Payant.
-- **Sethares, *Tuning, Timbre, Spectrum, Scale*, 2e éd., Springer, 2005.** N2. Consonance et dissonance dépendent du timbre : pont entre synthèse et théorie. Brouillon 2004 sur le site de l'auteur : https://sethares.engr.wisc.edu/ttss.html
+- **Sethares, *Tuning, Timbre, Spectrum, Scale*, 2e éd., Springer, 2005.** N2. Chapitre 3 lu (battements = écart des fréquences, rugosité vers 20 à 30 battements/s). Consonance et dissonance dépendent du timbre : pont entre synthèse et théorie. Brouillon 2004 sur le site de l'auteur : https://sethares.engr.wisc.edu/ttss.html
 
 ### Synthèse soustractive : théorie et pédagogie
 - **Gordon Reid, *Synth Secrets*, Sound On Sound, 63 parties (1999 à 2004).** N4, colonne vertébrale pédagogique. https://www.soundonsound.com/series/synth-secrets-sound-sound . Parties clés : 1 (ondes, harmoniques), 3 (modificateurs, contrôleurs), 4 à 6 (filtres, résonance), 7 (enveloppes). Notes d'étude du dépôt : `knowledge/sources/`.
 - **Jim Michmerhuizen, manuel de l'ARP 2600 (1971).** N3/N4, longtemps manuel d'enseignement. Original chez Korg ; chapitre d'initiation de l'auteur dans le manuel gratuit du TimewARP 2600.
 - **Curtis Roads, *The Computer Music Tutorial*, 2e éd., MIT Press, 2023.** N2, encyclopédie, chapitre virtual analog. Payant.
-- **Miller Puckette, *The Theory and Technique of Electronic Music*, World Scientific, 2007.** N2, gratuit : https://msp.ucsd.edu/techniques.htm
+- **Miller Puckette, *The Theory and Technique of Electronic Music*, World Scientific, 2007.** N2, gratuit : https://msp.ucsd.edu/techniques.htm (en https, le certificat est refusé ici : lire en http). Chapitre 10 lu (ondes classiques, impulsion = deux dents de scie décalées).
 
 ### Histoire et source primaire
-- **Robert Moog, « Voltage-Controlled Electronic Music Modules », *Journal of the AES* 13(3), juillet 1965, p. 200-206.** N1. Préprint 1964 gratuit : https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf
+- **Robert Moog, « Voltage-Controlled Electronic Music Modules », *Journal of the AES* 13(3), juillet 1965, p. 200-206.** N1. Préprint 1964 gratuit (scan, à lire en images) : https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf . Lu le 2026-11-29 : l'oscillateur y suit la tension de façon **linéaire** (pas de « 1 V/octave » dans ce texte) ; sorties dent de scie, triangle, impulsion ; PULSE WIDTH de 10 à 50 % (p. 4).
 - **Pinch & Trocco, *Analog Days*, Harvard University Press, 2002.** N2, histoire du Moog, d'ARP, d'EMS.
 
 ### Code : recréer l'analogique dans le navigateur

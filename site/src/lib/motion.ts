@@ -21,7 +21,8 @@ function reducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function token(name: string): string {
+/** Valeur brute d'une variable CSS de tokens.css (courbe, couleur). */
+export function token(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 

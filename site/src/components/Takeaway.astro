@@ -1,14 +1,22 @@
 ---
-// Carte « À retenir » (surface inversée) à placer dans le texte d'une leçon.
+// Carte « À retenir » (piste A validée) : bandeau violet, puis les idées en liste cochée.
+// Usage MDX : liste Markdown (« - idée ») dans <Takeaway lang="fr">…</Takeaway>, trois idées au plus.
+import Icon from './Icon.svelte';
 import { t, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const html = await Astro.slots.render('default');
+const count = (html.match(/<li[\s>]/g) ?? []).length;
 ---
 
 <aside class="takeaway">
-  <span class="takeaway__label">{t(lang, 'takeaway')}</span>
-  <slot />
+  <header class="takeaway__head">
+    <span class="takeaway__icon"><Icon name="bookmark" size={16} stroke={2.2} /></span>
+    <span class="takeaway__label">{t(lang, 'takeaway')}</span>
+    {count > 0 && <span class="takeaway__count mono">{count} {t(lang, count > 1 ? 'ideas' : 'idea')}</span>}
+  </header>
+  <div class="takeaway__body"><Fragment set:html={html} /></div>
 </aside>

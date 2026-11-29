@@ -16,7 +16,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 ## 2. Le son : toujours par le moteur
 
-- `site/src/lib/audio.ts` : `startVoice({ wave, freq, cutoff, level })` renvoie une `Voice` (`setWave`, `setFreq`, `setCutoff`, `stop`) ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
+- `site/src/lib/audio.ts` : `startVoice({ wave, freq, cutoff, level, pulse, detuneHz })` renvoie une `Voice` (`setWave`, `setPulse`, `setFreq`, `setDetune`, `setCutoff`, `stop`) ; `pulse` = impulsion de rapport cyclique donné, `detuneHz` = second oscillateur désaccordé ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
 - Besoin d'un nouveau module (résonance du filtre, enveloppe ADSR = attaque, déclin, maintien, relâchement, LFO = oscillateur basse fréquence) : l'ajouter **dans `audio.ts`** (méthode de `Voice` ou nouvelle fonction), jamais de `AudioContext` créé dans un îlot.
 - Le son ne démarre qu'après un geste de l'utilisateur (bouton). Arrêter la voix dans `onDestroy`.
 - Volume de sortie modeste (`level` ≈ 0,1) : l'utilisateur écoute souvent au casque.
@@ -26,7 +26,8 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 - Tracés et spectres en `var(--signal)`, ligne zéro en `var(--border)` ; contrôles en `var(--accent)`. Aucune couleur en dur.
 - Calculs partagés (forme d'onde, harmoniques, réponse d'un filtre, courbe d'enveloppe) dans `site/src/lib/` (par exemple `waves.ts`, ou un nouveau `filter.ts`), pas dans l'îlot.
-- Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »).
+- Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »), `.range` (curseur 44 px).
+- Îlot inséré dans une leçon : carte `.data-card` avec en-tête `.data-card__head` (pastille `.chip-icon` + titre `.data-card__title` + bouton `.play play--small`), note `.data-card__note` qui change avec le réglage. Modèles : `PulseWidth.svelte`, `DetuneCard.svelte`, `Spectrum.svelte`.
 - Mouvement (`site/docs/design.md`, section Mouvement) : tout élément touchable reçoit le ripple, une onde visible et pas d'effet de pression (classe existante ou `data-ripple`) ; contrôle segmenté avec sa pastille `<span class="seg__thumb">` et `--seg-count` / `--seg-index` sur le `.seg`, changements d'état animés avec les jetons `--dur-*` / `--ease-*`, apparitions avec `in:fly={rise()}` de `src/lib/motion.ts`. Pas de durée en dur.
 - Mesures affichées avec leur unité, en mono. Noms de notes par `noteName(freq, lang)`.
 - Cibles tactiles ≥ 44 px ; `aria-pressed` sur les segments, `<label for>` sur les curseurs, `aria-live="polite"` sur la mesure qui change.

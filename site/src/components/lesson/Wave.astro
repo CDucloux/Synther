@@ -1,0 +1,14 @@
+---
+// Petit dessin d'une forme d'onde (vert : ce que l'on entend), à placer dans un texte ou un tableau.
+import { wavePath, type WaveType } from '../../lib/waves';
+
+interface Props {
+  type: WaveType;
+}
+const { type } = Astro.props;
+---
+
+<svg class="wave-glyph" width="40" height="20" viewBox="0 0 40 20" aria-hidden="true">
+  <path d={wavePath(type, 2, 40, 20, 160)} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+  ></path>
+</svg>

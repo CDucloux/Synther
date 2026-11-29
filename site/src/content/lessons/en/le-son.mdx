@@ -1,6 +1,7 @@
 ---
 lesson: le-son
 lang: en
+sections: [wave, octave, harmonics, saw]
 description: "What a sound is, frequency, the octave, timbre and harmonics, and the four waveforms of a synth."
 sources:
   - text: "Thomas D. Rossing, F. Richard Moore and Paul A. Wheeler, The Science of Sound, 3rd ed., Addison Wesley, 2002: parts I and II (vibrations, waves, pitch and timbre)."
@@ -11,39 +12,71 @@ sources:
 ---
 
 import ListenCard from '../../../islands/ListenCard.svelte';
+import OctaveLadder from '../../../islands/OctaveLadder.svelte';
+import Spectrum from '../../../islands/Spectrum.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Wave from '../../../components/lesson/Wave.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
 
 A sound is air that vibrates: its pressure rises and falls around the ambient pressure, over and over. Your eardrum follows these changes, and your brain hears them as sound.
 
 ## Frequency
 
-The number of pressure cycles per second is called the **frequency**, measured in hertz (Hz). At 440 Hz, the air vibrates 440 times per second. Human hearing covers roughly 20 Hz to 20,000 Hz.
+<Term lang="en" term="Frequency" unit="Hz">
+  The number of pressure cycles per second, measured in hertz (Hz). At 440 Hz, the air vibrates 440 times per second.
+</Term>
+
+Human hearing covers roughly 20 Hz to 20,000 Hz.
+
+<Stats items={[{ value: '20 Hz', label: 'lowest limit, roughly' }, { value: '20 kHz', label: 'highest limit, roughly' }]} />
 
 <ListenCard client:visible lang="en" label="Listen to an A4" />
 
 ## High, low, octave
 
-The higher the frequency, the higher the sound seems. When you **double** the frequency, you go up one **octave**: the note keeps its name but sounds higher. 110, 220 and 440 Hz are three As, each one octave above the last.
+The higher the frequency, the higher the sound seems. When you **double** the frequency, you go up one **octave**: the note keeps its name but sounds higher.
 
-<ListenCard client:visible lang="en" label="Compare three As" freqs={[110, 220, 440]} />
+<OctaveLadder client:visible lang="en" title="Three As, three octaves" badge="×2 per step" />
+
+<Callout lang="en" kind="warning">
+  Louder does not mean higher: loudness depends on the amplitude of the vibration, pitch on its frequency.
+</Callout>
+
+<QuickCheck client:visible lang="en" mono question="One octave above 440 Hz?" options={['220 Hz', '660 Hz', '880 Hz']} answer={2} explain="Going up one octave doubles the frequency: 2 × 440 = 880 Hz." />
 
 ## Timbre and harmonics
 
-An A played on a piano and the same A played on a guitar have the same frequency, yet you can tell them apart. What differs is the **timbre**.
+An A played on a piano and the same A played on a guitar have the same frequency, yet you can tell them apart. What changes is the **timbre**.
 
-An instrument's sound is almost never a simple vibration. It is a sum of simple vibrations, sine waves: the **fundamental**, which gives the note, and **harmonics** at 2, 3, 4 times its frequency, and so on. The mix of these harmonics makes the timbre.
+An instrument's sound is almost always a sum of simple vibrations, sines: the **fundamental**, which gives the note, and **harmonics** at 2, 3, 4 times its frequency. The balance of these harmonics makes the timbre.
 
-## The four synth waveforms
+<Spectrum client:visible lang="en" title="Two harmonic recipes" waves={['square', 'sawtooth']} />
 
-The oscillators of an analog synth produce simple waveforms, each with its own mix of harmonics:
+## The four synth waves
 
-- **sine**: the fundamental alone, a soft sound;
-- **triangle**: the odd harmonics, which fade fast, soft and slightly hollow;
-- **square**: the odd harmonics, hollow and nasal;
-- **sawtooth**: every harmonic, rich and bright.
+The oscillators of an analog synth produce simple waveforms, each with its own balance of harmonics.
 
-**Subtractive** synthesis starts from a rich wave, such as the sawtooth, and removes harmonics with a filter. That is what the next lessons cover.
+<Table title="The four waves">
+
+| Wave | Harmonics | Sound |
+|---|---|---|
+| <Wave type="sine" />Sine | none | soft, pure |
+| <Wave type="triangle" />Triangle | odd, weak | soft, a bit hollow |
+| <Wave type="square" />Square | odd | hollow, nasal |
+| <Wave type="sawtooth" />Saw | all | rich, bright |
+
+</Table>
+
+**Subtractive** synthesis starts from a rich wave, like the sawtooth, and removes harmonics with a filter. That is the topic of the next lessons.
 
 <Takeaway lang="en">
-  <p>Higher frequency, higher sound; doubling the frequency takes you up an octave. Timbre comes from the harmonics, and each waveform has its own mix.</p>
+
+- Higher frequency, **higher** sound.
+- Doubling the frequency takes you up one **octave**.
+- **Timbre** comes from harmonics; each wave has its own recipe.
+
 </Takeaway>

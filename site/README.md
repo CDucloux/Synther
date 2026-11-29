@@ -19,7 +19,8 @@ src/lib/audio.ts           moteur audio (oscillateur, filtre, amplificateur)
 src/lib/waves.ts           formes d'onde, harmoniques, noms de notes
 src/lib/progress.ts        progression enregistrée dans le navigateur
 src/lib/i18n.ts            textes de l'interface FR/EN
-src/islands/               parties interactives (Svelte) : labo, écoutes, test, carte du parcours
+src/components/lesson/      composants du texte des leçons (définition, tableau, encadrés, Sur ton synthé…)
+src/islands/               parties interactives (Svelte) : labo, écoutes, spectre, impulsion, désaccord, question éclair, test, carte du parcours
 src/pages/                 pages (Astro)
 public/                    icônes, manifeste, service worker (hors ligne)
 ```

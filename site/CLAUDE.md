@@ -29,19 +29,21 @@ Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources diverge
 
 ## Plan du parcours
 
-Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : leçon 1 « Le son » rédigée, le reste marqué `available: false`.
+Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : leçons 1 « Le son » et 2 « L'oscillateur » rédigées, le reste marqué `available: false`.
 
 - **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur).
 - **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, double vue clavier + manche de basse) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. À trancher avec l'utilisateur : jazz en extension facultative ? mini-cours de lecture de portée en annexe ?
 - **Module 3, basse électrique** : pas encore cadré.
 
-Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, accès au labo, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « À faire sur ton synthé » quand c'est pertinent.
+Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, accès au labo, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « Sur ton synthé » quand c'est pertinent.
+**Pas de texte « plat »** (choix de l'utilisateur) : chaque section porte au moins un composant (définition, tableau, chiffres clés, écoute, question éclair, astuce, formule…), voir la liste dans `site/docs/design.md`.
 
 ## Design : Console nuit
 
 Valeurs dans `src/styles/tokens.css` (copie du design system), règles complètes dans `site/docs/design.md`. L'essentiel :
 - **Violet `--accent` = ce que l'on touche** (boutons, progression, curseurs, état choisi). **Vert `--signal` = ce que l'on entend** (tracés, spectres), jamais du texte ni un bouton.
-- Fond `--bg-0`, cartes `--surface-1`, pistes `--surface-2`, filets `--border`. Surface inversée (fond `--ink`) réservée au bouton « Continuer » et à la carte « À retenir ».
+- Fond `--bg-0`, cartes `--surface-1`, pistes `--surface-2`, filets `--border`. Surface inversée (fond `--ink`) réservée au bouton d'action principal.
+- **Page de leçon (maquettes validées le 2026-11-29)** : en-tête collant (section en cours, progression de lecture, sommaire en volet), pastilles et « Dans cette leçon » en tête, **icône devant chaque titre de section**, **« À retenir » = piste A** (carte sombre, bandeau violet, idées cochées), composants MDX listés dans `site/docs/design.md`. **Beaucoup d'icônes** partout (choix de l'utilisateur).
 - Manrope pour le texte, IBM Plex Mono pour les mesures seulement (« La1 · 110 Hz »).
 - Cibles tactiles ≥ 44 px, contraste texte ≥ 4,5:1, icônes au trait (composant `Icon.svelte`), **jamais d'emoji**.
 - **Mouvement (choix de l'utilisateur)** : **effet ripple** au toucher sur mobile sur tous les boutons et éléments touchables, une **vraie onde** qui part du doigt et s'étend (on voit son bord avancer), **jamais d'effet « pressable »** (rien ne se resserre). **Contrôles segmentés qui glissent** (pastille `.seg__thumb`, y compris FR / EN d'une page à l'autre). **Animations fluides** partout (couleurs, apparitions, changement de page). Tout nouvel élément touchable prend une classe existante (`.cta`, `.row`, `.seg__item`…) ou l'attribut `data-ripple` ; rien n'apparaît ni ne change d'état sans transition. Jetons `--ease-*` / `--dur-*`, code dans `src/lib/motion.ts` ; règles dans `site/docs/design.md`, section Mouvement. Vérifier une animation en la mesurant image par image (Playwright), pas sur une capture isolée.
@@ -51,8 +53,9 @@ Valeurs dans `src/styles/tokens.css` (copie du design system), règles complète
 
 Astro 5 (pages statiques) + Svelte 5 pour les îlots interactifs + MDX pour les leçons. Détails et arborescence : `site/README.md`.
 - `src/lib/course.ts` : plan, leçons, questions des tests. `src/content/lessons/{fr,en}/<slug>.mdx` : textes.
-- `src/lib/audio.ts` : moteur audio (voix = oscillateur, filtre passe-bas, amplificateur, rampes anti-clic). Tout son passe par lui.
+- `src/lib/audio.ts` : moteur audio (voix = un ou deux oscillateurs, onde classique ou impulsion à rapport cyclique, filtre passe-bas, amplificateur, rampes anti-clic). Tout son passe par lui.
 - `src/lib/waves.ts` : formes d'onde, harmoniques, noms de notes (FR/EN). `src/lib/progress.ts` : progression (localStorage). `src/lib/i18n.ts` : textes d'interface.
+- `src/components/lesson/*.astro` : composants du texte des leçons (sans JS) ; `src/lib/lesson-nav.ts` : en-tête collant de la leçon.
 - `src/islands/*.svelte` : parties interactives (runes Svelte 5 : `$state`, `$props`, `$derived`). Les textes propres à un îlot y sont définis en FR et EN.
 - Liens internes toujours via `href()` / `langHref()` de `src/lib/paths.ts` (préfixe `/Synther/`).
 
@@ -77,10 +80,12 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - Doc de cadrage et sources : https://claude.ai/artifact/4Ysp7dcLQx1z5cKjdLmNc9 (contenu repris dans `site/docs/cadrage.md`)
 - Maquettes (pages Rétro, Modernes, « Console nuit : écrans ») : https://claude.ai/artifact/LTC43CRZVeaSw7iH2Phcxk
 - Design system Console nuit : https://claude.ai/artifact/SJY7cBzLQRaGqG4yqJXutC (repris dans `site/docs/design.md` et `tokens.css`)
+- Maquettes de la page de leçon (validées, piste A) : https://claude.ai/artifact/JDgCHgQWstCsLpKDMqjr9v
 
 ## À faire
 
-- [ ] Leçon 2 « L'oscillateur » (sources N1/N2, encadré Messenger et minilogue XD).
+- [x] Leçon 2 « L'oscillateur » (Moog 1964, Puckette, Sethares, manuels).
+- [x] Composants de leçon (maquettes validées, piste A pour « À retenir »).
 - [ ] Labo filtre (coupure, résonance) pour la leçon 3, puis labo enveloppe.
 - [ ] Composants du design system codés avec aperçu (aujourd'hui décrits seulement).
 - [ ] Module 2 : trancher jazz et lecture de portée, puis leçon 1.

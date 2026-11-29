@@ -6,6 +6,14 @@ export type WaveType = 'sine' | 'triangle' | 'square' | 'sawtooth';
 
 export const waveTypes: WaveType[] = ['sine', 'triangle', 'square', 'sawtooth'];
 
+/** Nom de chaque onde, en français et en anglais. */
+export const waveLabels: Record<WaveType, { fr: string; en: string }> = {
+  sine: { fr: 'Sinus', en: 'Sine' },
+  triangle: { fr: 'Triangle', en: 'Triangle' },
+  square: { fr: 'Carré', en: 'Square' },
+  sawtooth: { fr: 'Scie', en: 'Saw' },
+};
+
 /** Valeur de l'onde `type` à la phase `phase` (0 à 1), entre -1 et 1. */
 export function waveValue(type: WaveType, phase: number): number {
   const local = phase - Math.floor(phase);
@@ -47,6 +55,52 @@ export function harmonicAmplitudes(type: WaveType, count = 12): number[] {
     else amplitudes.push(odd ? 1 / (rank * rank) : 0);
   }
   return amplitudes;
+}
+
+/**
+ * Onde rectangulaire (impulsion) de rapport cyclique `duty` (part haute de la période, 0 à 1).
+ * Elle vaut la somme de deux dents de scie décalées de `duty` période (Puckette, ch. 10) :
+ * l'harmonique k a une amplitude proportionnelle à |sin(π k duty)| / k, nulle quand k × duty est entier.
+ */
+export function pulseAmplitudes(duty: number, count = 12): number[] {
+  const raw: number[] = [];
+  for (let rank = 1; rank <= count; rank++) {
+    const value = Math.abs(Math.sin(Math.PI * rank * duty)) / rank;
+    raw.push(value < 1e-9 ? 0 : value);
+  }
+  const top = Math.max(...raw);
+  return raw.map((value) => (top > 0 ? value / top : 0));
+}
+
+/** Coefficients de Fourier (cosinus, sinus) d'une impulsion, pour PeriodicWave du Web Audio. */
+export function pulseCoefficients(duty: number, count = 128): { real: Float32Array; imag: Float32Array } {
+  const real = new Float32Array(count + 1);
+  const imag = new Float32Array(count + 1);
+  for (let rank = 1; rank <= count; rank++) {
+    real[rank] = Math.sin(2 * Math.PI * rank * duty) / (Math.PI * rank);
+    imag[rank] = (1 - Math.cos(2 * Math.PI * rank * duty)) / (Math.PI * rank);
+  }
+  return { real, imag };
+}
+
+/** Chemin SVG de `periods` périodes d'une impulsion de rapport cyclique `duty`. */
+export function pulsePath(duty: number, periods: number, width: number, height: number): string {
+  const high = (height / 2 - height * 0.38).toFixed(1);
+  const low = (height / 2 + height * 0.38).toFixed(1);
+  const period = width / periods;
+  const parts: string[] = [`M0 ${low}`];
+  for (let index = 0; index < periods; index++) {
+    const start = (index * period).toFixed(1);
+    const fall = (index * period + duty * period).toFixed(1);
+    const end = ((index + 1) * period).toFixed(1);
+    parts.push(`L${start} ${low}`, `L${start} ${high}`, `L${fall} ${high}`, `L${fall} ${low}`, `L${end} ${low}`);
+  }
+  return parts.join(' ');
+}
+
+/** Écart en cents entre `freq` et `freq + offset` (100 cents = un demi-ton, 1 200 = une octave). */
+export function centsBetween(freq: number, offset: number): number {
+  return 1200 * Math.log2((freq + offset) / freq);
 }
 
 const noteNames = {
