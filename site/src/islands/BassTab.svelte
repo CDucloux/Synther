@@ -5,7 +5,7 @@
   import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, warmStrings } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
   import { dotted, rhythmCells } from '../lib/rhythm';
@@ -189,9 +189,27 @@
     repeat = 0;
   }
 
+  /** Vrai entre le clic sur lecture et l'arrivée des échantillons de basse. */
+  let waiting = false;
+
   function toggle(): void {
-    if (playing) halt();
-    else start();
+    if (playing || waiting) {
+      waiting = false;
+      halt();
+      return;
+    }
+    // Les enregistrements de la basse doivent être chargés avant la première note (sinon la corde
+    // calculée jouerait à leur place) : on les attend, brièvement, puis on lance.
+    waiting = true;
+    playing = true;
+    const notes = steps
+      .filter((item) => item.string !== null && item.fret !== null)
+      .map((item) => ({ freq: midiToFreq(bassNote(item.string!, item.fret!)), ghost: item.ghost }));
+    void prepareBass(notes).then(() => {
+      if (!waiting) return;
+      waiting = false;
+      start();
+    });
   }
 
   // Dès que la tablature est visible, ses notes sont calculées en tâche de fond.

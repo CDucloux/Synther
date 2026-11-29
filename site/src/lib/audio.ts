@@ -6,6 +6,7 @@ import { CURVE, heldLevel, type Adsr } from './envelope';
 import { pulseCoefficients, type WaveType } from './waves';
 import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
 import { roomOutput } from './room';
+import { bassLoaded, bassMidi, loadBass, sampledBass } from './bass-samples';
 
 export { PIANO, type PianoSound } from './piano';
 
@@ -447,6 +448,7 @@ function prepareString(ctx: AudioContext, freq: number, sound: StringSound, fret
 export function warmStrings(notes: { freq: number; fret?: number; ghost?: boolean }[]): void {
   const ctx = audioContext();
   if (!ctx) return;
+  void loadBassNotes(ctx, notes);
   const queue = [...notes];
   const work = (): void => {
     const note = queue.shift();
@@ -595,6 +597,66 @@ export class StringNote implements Playing {
   }
 }
 
+/**
+ * Note de basse : l'enregistrement d'une vraie basse jouée aux doigts (`bass-samples.ts`) quand il
+ * est chargé, sinon la corde calculée (pour ne jamais être en retard).
+ */
+function bassNote(ctx: AudioContext, freq: number, sound: StringSound): Playing {
+  const ghost = sound.ghost ?? false;
+  const sampled = sampledBass(
+    ctx,
+    freq,
+    {
+      // Les notes étouffées enregistrées sont déjà plus douces : on ne les baisse pas deux fois.
+      level: (sound.level ?? 0.5) * (ghost ? 1.6 : 1) * SAMPLE_GAIN,
+      velocity: sound.velocity ?? 1,
+      ghost,
+      grace: sound.grace,
+      slideOut: sound.slideOut,
+      at: sound.at,
+      length: sound.length,
+    },
+    bassOutput(ctx),
+  );
+  return sampled ?? new StringNote(ctx, freq, sound);
+}
+
+/** Gain des échantillons pour sonner aussi fort que la corde calculée. */
+const SAMPLE_GAIN = 1.1;
+
+/** Charge les échantillons de ces notes de basse ; résolu quand ils sont prêts (ou en échec). */
+function loadBassNotes(ctx: AudioContext, notes: { freq: number; ghost?: boolean }[]): Promise<unknown> {
+  const wanted = notes.flatMap((note) => {
+    const midi = bassMidi(note.freq);
+    return midi === null ? [] : [{ midi, ghost: note.ghost }];
+  });
+  return loadBass(ctx, wanted);
+}
+
+/** Vrai si toutes ces notes de basse (dans l'étendue enregistrée) ont leurs échantillons chargés. */
+function bassReady(notes: { freq: number; ghost?: boolean }[]): boolean {
+  return notes.every((note) => {
+    const midi = bassMidi(note.freq);
+    return midi === null || bassLoaded(midi, note.ghost);
+  });
+}
+
+/** Attente maximale des échantillons de basse avant de jouer quand même (corde calculée), en ms. */
+const BASS_WAIT = 2500;
+
+/**
+ * Charge les échantillons de ces notes de basse avant de jouer ; résolu au plus tard après
+ * `BASS_WAIT` (on joue alors la corde calculée pour ce qui manque).
+ */
+export function prepareBass(notes: { freq: number; ghost?: boolean }[]): Promise<void> {
+  const ctx = audioContext();
+  if (!ctx || bassReady(notes)) return Promise.resolve();
+  return Promise.race([
+    loadBassNotes(ctx, notes).then(() => undefined),
+    new Promise<void>((resolve) => window.setTimeout(resolve, BASS_WAIT)),
+  ]);
+}
+
 function isString(sound: Sound): sound is StringSound {
   return 'string' in sound;
 }
@@ -614,7 +676,7 @@ function startSound(
 ): Playing {
   if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length });
   return isString(sound)
-    ? new StringNote(ctx, freq, { ...sound, ...extra, at, length })
+    ? bassNote(ctx, freq, { ...sound, ...extra, at, length })
     : new Voice(ctx, { ...sound, freq, at, length });
 }
 
@@ -661,6 +723,19 @@ export function playSequence(
 ): (() => void) | null {
   const ctx = audioContext();
   if (!ctx) return null;
+  // Basse : si des échantillons manquent et que rien n'impose l'instant de départ, on les attend.
+  const bassNotes = isString(sound) ? notes.filter((note): note is SequenceNote => note !== null) : [];
+  if (isString(sound) && timing.at === undefined && !bassReady(bassNotes)) {
+    let cancelled = false;
+    let inner: (() => void) | null = null;
+    void prepareBass(bassNotes).then(() => {
+      if (!cancelled) inner = playSequence(notes, step, sound, onStep, onEnd, { ...timing, at: 0 });
+    });
+    return () => {
+      cancelled = true;
+      inner?.();
+    };
+  }
   if (isString(sound)) {
     for (const note of notes) if (note) prepareString(ctx, note.freq, sound, note.fret, note.ghost);
   }
@@ -700,11 +775,34 @@ export function playNote(
 ): Playing | null {
   const ctx = audioContext();
   if (!ctx) return null;
+  if ('string' in options && !bassReady([options])) {
+    // Échantillon pas encore chargé : on l'attend (court), puis on joue.
+    let cancelled = false;
+    let inner: Playing | null = null;
+    void prepareBass([options]).then(() => {
+      if (!cancelled) inner = playNoteNow(ctx, options, duration, onEnd);
+    });
+    return {
+      stop(): void {
+        cancelled = true;
+        inner?.stop();
+      },
+    };
+  }
+  return playNoteNow(ctx, options, duration, onEnd);
+}
+
+function playNoteNow(
+  ctx: AudioContext,
+  options: VoiceOptions | ((StringSound | PianoSound) & { freq: number }),
+  duration: number,
+  onEnd?: () => void,
+): Playing {
   const voice: Playing =
     'piano' in options
       ? new PianoNote(ctx, options.freq, options)
       : 'string' in options
-        ? new StringNote(ctx, options.freq, options)
+        ? bassNote(ctx, options.freq, options)
         : new Voice(ctx, options);
   window.setTimeout(() => {
     voice.stop();
