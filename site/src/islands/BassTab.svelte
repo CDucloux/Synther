@@ -40,12 +40,12 @@
 
   function start(): void {
     const step = 60 / tempo / perBeat;
-    const notes = steps.map((item) =>
+    const notes = steps.map((item, index) =>
       item.string === null || item.fret === null
         ? null
         : {
             freq: midiToFreq(bassNote(item.string, item.fret)),
-            gate: item.ghost ? 0.15 : gate,
+            gate: item.ghost ? 0.15 : gate + tiesAfter(index),
             level: item.ghost ? 0.06 : undefined,
           },
     );
@@ -70,6 +70,21 @@
           CLICK,
         )
       : null;
+  }
+
+  /** Nombre de liaisons « ~ » qui prolongent la note du pas `index`. */
+  function tiesAfter(index: number): number {
+    let count = 0;
+    while (steps[index + count + 1]?.tie) count += 1;
+    return count;
+  }
+
+  /** Corde de la note que prolonge la liaison du pas `index`. */
+  function tiedString(index: number): string | null {
+    for (let back = index - 1; back >= 0; back -= 1) {
+      if (!steps[back].tie) return steps[back].string;
+    }
+    return null;
   }
 
   function halt(): void {
@@ -108,6 +123,8 @@
           >
             {#if item.string === line.id}
               <span class="tab__fret" class:tab__fret--ghost={item.ghost}>{item.ghost ? 'x' : item.fret}</span>
+            {:else if item.tie && tiedString(index) === line.id}
+              <span class="tab__fret tab__fret--ghost">~</span>
             {/if}
           </span>
         {/each}

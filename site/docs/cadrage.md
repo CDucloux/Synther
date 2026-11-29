@@ -63,6 +63,10 @@ Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), le
 - **Larousse** : « triade » (accord parfait = quinte juste), « broderie » (note réelle quittée et retrouvée par degré conjoint, diatonique ou chromatique).
 - Approche chromatique à la basse : **aucune source N1-N3 spécifique trouvée** ; la leçon s'appuie sur la classification de Hutchinson et des exercices originaux.
 
+### Sources lues (théorie 5 « Tonalité et degrés »)
+- **Hutchinson** 2.3 (15 armures, ordre des dièses et des bémols, cycle des quintes), 3.2 (relative, homonyme), 9.4 (quatre fonctions : tonique, prolongation, préparation, dominante), 9.7-9.8 (I-V-vi-IV, i-VII-VI-VII).
+- **de Clercq & Temperley 2011** : IV le plus fréquent avant et après I, puis V et ♭VII.
+
 Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
 
 ### Manuels
@@ -95,6 +99,12 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 
 - **Senn, Kilchenmann, von Georgi & Bullerjahn, *Frontiers in Psychology* 7:1487, 2016** et **Kilchenmann & Senn, *Frontiers in Psychology* 6:1232, 2015.** N1, libre accès (PMC). Microtiming en funk et swing : version recalée et version jouée jugées aussi groovy, écarts exagérés pénalisés ; basse pas systématiquement en avance ou en retard (médianes −10 ms basse, −8 ms batterie).
 - **Bass Musician Magazine** (Kevin Guin, 2020) et **No Treble** (Marek Bero, 2026). N4 : notes étouffées (technique, rôle rythmique), sans chiffres. Pas de source N1-N3 trouvée sur cette technique ; blogs de cours exclus.
+
+### Sources lues pour la leçon 5 « Grooves rock et Motown »
+- **Académie française, 9e éd., « syncope »** (définition musicale).
+- **Everett, MTO 2004, § 16** : boogie de la basse et du piano en majeur dans le blues-rock ; septième mineure d'ornement sur I et IV.
+- **Chris Jisi, Guitar World 2024**, reprise du dossier *Bass Player* de février 2007 (Rainey, Chen, Armstrong, Babbitt, Jamerson Jr.). N4 : fondamentale-quinte-octave, demi-tons chromatiques sur temps faible, cordes à vide en tonalité à bémols, dialogue avec la grosse caisse. Aucune source N1-N3 trouvée sur le style de Jamerson : l'article du *Journal of the Society for American Music* (2019) traite de qui a joué quoi, pas du style ; le mémoire de Texas State n'était pas accessible (erreur de certificat) et reste un travail d'étudiant ; *Standing in the Shadows of Motown* (Slutsky) n'est pas en ligne.
+- Lignes de la leçon : exercices originaux. La tablature accepte maintenant `~` (liaison) pour écrire une syncope.
 
 ### Pistes (non lues à ce jour)
 À cadrer. Pistes notées au départ (à vérifier) : méthodes de Carol Kaye et de Chuck Rainey, *Standing in the Shadows of Motown* (Allan Slutsky, sur James Jamerson), *Music Theory for the Bass Player* (Ariane Cap), *The Foundations of Rock* (Everett).

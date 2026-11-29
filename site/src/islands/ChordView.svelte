@@ -14,19 +14,25 @@
     title: string;
     /** Ajoute ♭VII, l'accord emprunté si courant dans le rock. */
     rock?: boolean;
+    /** Tonalités proposées (classes de hauteur, 0 = Do) ; une seule = pas de choix affiché. */
+    tonics?: number[];
   }
-  let { lang, title, rock = false }: Props = $props();
+  let { lang, title, rock = false, tonics = [0] }: Props = $props();
 
   const TONIC = 48;
   const chords = $derived(DIATONIC.filter((chord) => rock || chord.roman !== '♭VII'));
   let chosen = $state(0);
+  let tonic = $state(tonics[0] ?? 0);
+  /** Tonalités à bémols (Fa, Si♭, Mi♭, La♭) et Do (pour Si♭ de ♭VII) : noms en bémols. */
+  const flats = $derived([0, 5, 10, 3, 8].includes(tonic));
+  const pcOf = (degree: number): number => (tonic + degree) % 12;
   let voices: Voice[] = [];
   let stopArpeggio: (() => void) | null = null;
 
   const chord = $derived(chords[chosen] ?? chords[0]);
   const steps = $derived(QUALITY_STEPS[chord.quality]);
-  const notes = $derived(steps.map((semitones) => TONIC + chord.degree + semitones));
-  const root = $derived(bassRoot(chord.degree % 12));
+  const notes = $derived(steps.map((semitones) => TONIC + pcOf(chord.degree) + semitones));
+  const root = $derived(bassRoot(pcOf(chord.degree)));
   const marks = $derived(
     [...steps, 12].map((semitones) => ({ ...handPosition(root.string, root.fret, semitones), label: degreeLabel(semitones) })),
   );
@@ -39,9 +45,10 @@
   const ui = {
     onBass: { fr: 'Sur la basse : fondamentale, tierce, quinte, octave', en: 'On the bass: root, third, fifth, octave' },
     borrowed: {
-      fr: '♭VII n’est pas dans la gamme majeure : il vient de la mineure (Si♭ au lieu de Si).',
-      en: '♭VII is not in the major scale: it comes from minor (B♭ instead of B).',
+      fr: (low: string, high: string) => `♭VII n’est pas dans la gamme majeure : il vient de la mineure (${low} au lieu de ${high}).`,
+      en: (low: string, high: string) => `♭VII is not in the major scale: it comes from minor (${low} instead of ${high}).`,
     },
+    key: { fr: 'Tonalité', en: 'Key' },
   };
 
   function silence(): void {
@@ -78,22 +85,32 @@
     <span class="chip-icon"><Icon name="stack" size={17} stroke={1.9} /></span>
     <span class="data-card__title">{title}</span>
   </header>
+  {#if tonics.length > 1}
+    <div class="seg" role="group" aria-label={ui.key[lang]} style="--seg-count: {tonics.length}; --seg-index: {tonics.indexOf(tonic)}">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      {#each tonics as value (value)}
+        <button class="seg__item" aria-pressed={value === tonic} onclick={() => ((tonic = value), play())}>
+          {pitchName(value, lang, [5, 10, 3, 8].includes(value))}
+        </button>
+      {/each}
+    </div>
+  {/if}
   <div class="chips" style="--count: {chords.length}" role="group" aria-label={title}>
     {#each chords as item, index (item.roman)}
       <button class="chip" data-ripple aria-pressed={index === chosen} onclick={() => choose(index)}>
         <span class="chip__roman">{item.roman}</span>
-        <span class="chip__name">{chordName(item.degree % 12, item.quality, lang)}</span>
+        <span class="chip__name">{chordName(pcOf(item.degree), item.quality, lang, flats)}</span>
       </button>
     {/each}
   </div>
   <div class="chord__info" aria-live="polite">
-    <span class="chord__name">{chordName(chord.degree % 12, chord.quality, lang)} · {qualities[chord.quality][lang]}</span>
-    <span class="mono">{notes.map((midi) => pitchName(midi, lang, true)).join(' · ')}</span>
+    <span class="chord__name">{chordName(pcOf(chord.degree), chord.quality, lang, flats)} · {qualities[chord.quality][lang]}</span>
+    <span class="mono">{notes.map((midi) => pitchName(midi, lang, flats)).join(' · ')}</span>
   </div>
   {#if chord.roman === '♭VII'}
-    <p class="data-card__note">{ui.borrowed[lang]}</p>
+    <p class="data-card__note">{ui.borrowed[lang](pitchName(pcOf(10), lang, flats), pitchName(pcOf(11), lang, flats))}</p>
   {/if}
-  <Keyboard {lang} title="" bare from={TONIC} span={24} marks={notes} labels="marks" flats />
+  <Keyboard {lang} title="" bare from={TONIC} span={24} marks={notes} labels="marks" {flats} />
   <p class="data-card__note">{ui.onBass[lang]}</p>
   <Fretboard {lang} title="" bare frets={9} {marks} />
 </section>

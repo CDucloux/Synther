@@ -84,7 +84,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `Subdivision.svelte` | Labo de subdivision : 4 temps en noires, croches, doubles ou triolets, métronome, grille qui s'allume, tempo | `divisions`, `bpm` |
 | `ScaleView.svelte` | Explorateur de gammes (majeure, mineure naturelle, pentatonique mineure) ou d'arpèges (majeur, mineur, diminué) depuis Do : degrés qui s'allument à l'écoute, écarts T / ½, clavier + une position de main sur le manche | `kind` (`scales` ou `triads`), `start`, `bass` (son de basse) |
 | `FilterLab.svelte` | Labo filtre (leçon et page `/labo/filtre/`) : dent de scie à 110 Hz dans un passe-bas 2 ou 4 pôles, coupure et résonance ; réponse calculée par le navigateur (`src/lib/filter.ts`), harmoniques atténuées, son en direct | `cutoff`, `resonance` (0 à 1), `poles` |
-| `ChordView.svelte` | Accords de Do majeur : un bouton par degré (I à vii°, ♭VII en option), accord plaqué puis arpégé, clavier + forme sur le manche | `rock` (ajoute ♭VII) |
+| `ChordView.svelte` | Accords de Do majeur : un bouton par degré (I à vii°, ♭VII en option), accord plaqué puis arpégé, clavier + forme sur le manche | `rock` (ajoute ♭VII), `tonics` (tonalités proposées, classes de hauteur) |
 | `EnvLab.svelte` | Labo enveloppe (leçon et page `/labo/enveloppe/`) : ADSR réglable vers le volume ou le filtre, préréglages, bouton à maintenir (gate), courbe jouée et point qui la suit (`src/lib/envelope.ts`, `EnvelopedNote` dans `audio.ts`) | `target` (`amp` ou `cutoff`), `preset` |
 | `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 

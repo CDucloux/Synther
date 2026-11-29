@@ -1,0 +1,100 @@
+---
+lesson: rock-motown
+lang: fr
+sections: [clock, bass, keys, headphones]
+description: "Deux façons de faire groover une basse : la syncope, le boogie du blues-rock en majeur, et les ingrédients de James Jamerson à la Motown (fondamentale, quinte, octave, notes chromatiques de passage, cordes à vide, réponse à la grosse caisse)."
+sources:
+  - text: "Dictionnaire de l'Académie française, 9e édition, « syncope » (musique) : note émise sur un temps faible et prolongée sur le temps fort suivant, ou de la partie faible à la partie forte d'un temps ; déplacement de l'accent."
+    url: "https://www.dictionnaire-academie.fr/article/A9S3885"
+  - text: "Walter Everett, « Making Sense of Rock's Tonal Systems », Music Theory Online 10(4), 2004, § 16 : dans le blues-rock, la basse et le piano jouent un boogie en majeur ; les accords de tonique et de sous-dominante prennent une septième mineure d'ornement."
+    url: "https://mtosmt.org/issues/mto.04.10.4/mto.04.10.4.w_everett.php"
+  - text: "Chris Jisi, « James Jamerson: inside the Motown master's sound and style », Guitar World, 2024, reprise d'un dossier de Bass Player (février 2007) où Chuck Rainey, Phil Chen, Ralphe Armstrong, Bob Babbitt et James Jamerson Jr. analysent son jeu. Source de presse spécialisée (N4) : explications, aucun chiffre."
+    url: "https://www.guitarworld.com/features/the-sound-and-style-of-motown-master-james-jamerson"
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, section 10.1 (notes de passage, accentuées ou non, chromatiques)."
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Tu as les notes (arpèges, approches) et la grille (placement). Un groove, c'est la façon de les assembler. Cette leçon en prend deux : le boogie du blues-rock, et la basse de la Motown.
+
+## La syncope
+
+<Term lang="fr" term="Syncope">
+  Une note jouée sur un temps faible (ou la partie faible d'un temps) et **tenue** sur le temps fort qui suit. L'accent se déplace : le temps fort n'est pas attaqué.
+</Term>
+
+Écoute la même note, d'abord sur les temps, puis attaquée sur le « et » du 2 et tenue sur le 3 (la liaison s'écrit `~`).
+
+<BassTab client:visible lang="fr" title="Sur les temps" tab="E5 - E5 - E5 - E5 -" bpm={90} />
+
+<BassTab client:visible lang="fr" title="Syncopé : attaqué sur 2-et, tenu sur 3" tab="E5 - - E5 ~ - E5 -" bpm={90} />
+
+## Le boogie du blues-rock
+
+Dans le blues-rock, la mélodie emprunte souvent la pentatonique mineure, mais la basse reste en **majeur**. Elle parcourt l'accord et sa gamme, avec une septième mineure en ornement.
+
+<Table title="Un motif boogie sur La (exercice original)" icon="bass">
+
+| Degré | 1 | 3 | 5 | 6 | ♭7 | 6 | 5 | 3 |
+|---|---|---|---|---|---|---|---|---|
+| Note | La | Do♯ | Mi | Fa♯ | Sol | Fa♯ | Mi | Do♯ |
+
+</Table>
+
+<BassTab client:visible lang="fr" title="Boogie sur La puis Ré (exercice original)" tab="E5 A4 A7 D4 D5 D4 A7 A4 A5 D4 D7 G4 G5 G4 D7 D4" bpm={100} />
+
+<QuickCheck client:visible lang="fr" question="Ce boogie sur La utilise Do♯. Pourquoi pas Do ?" options={['Do♯ est la tierce majeure de La', 'Do sonnerait trop aigu', 'Do♯ est une note étouffée']} answer={0} explain="La basse du boogie reste en majeur : La, Do♯, Mi est l'accord de La majeur." />
+
+## La basse de la Motown
+
+James Jamerson a joué la basse de nombreux disques de la Motown dans les années 1960. Des bassistes qui l'ont côtoyé (Chuck Rainey, Phil Chen, Ralphe Armstrong, Bob Babbitt, son fils James Jamerson Jr.) ont décrit ses ingrédients dans le magazine *Bass Player* (2007). En résumé : les notes de l'accord sur les temps forts, des demi-tons chromatiques sur les temps faibles, des cordes à vide pour passer d'un accord à l'autre.
+
+<Table title="Les ingrédients, selon ceux qui l'ont connu" icon="list">
+
+| Ingrédient | Décrit par |
+|---|---|
+| fondamentale, quinte, octave | Rainey |
+| demi-ton sur le temps faible | Chen |
+| cordes à vide en tonalité ♭ | Armstrong, Jr. |
+| réponses à la grosse caisse | Babbitt |
+
+</Table>
+
+Voici un exercice original qui assemble ces idées en Fa : fondamentale, quinte et octave, une syncope, et une corde à vide qui approche l'accord suivant par un demi-ton.
+
+<BassTab client:visible lang="fr" title="Fa puis Si♭, à la manière Motown (exercice original)" tab="E1 - - E1 ~ A3 D3 A0 A1 - - A1 ~ D3 G3 E0" bpm={85} />
+
+<Callout lang="fr" kind="tip">
+  En Fa, le La à vide mène à Si♭ et le Mi à vide mène à Fa : un demi-ton dessous, sans bouger la main. C'est ce type d'usage des cordes à vide en tonalité à bémols que décrivent Armstrong et Jamerson Jr.
+</Callout>
+
+## Jouer avec le batteur
+
+Bob Babbitt décrit un dialogue : Jamerson frappait le premier temps avec le batteur, attendait le coup de grosse caisse suivant, puis y répondait par une petite figure.
+
+<Exercise title="Question, réponse" icon="headphones">
+
+1. Joue la ligne Motown à 70 BPM, métronome actif.
+2. Écoute où tombent la syncope (le « et » du 2) et l'approche (le « et » du 4).
+3. Invente ta propre réponse sur les temps 3 et 4, en gardant le 1 sur la fondamentale.
+
+</Exercise>
+
+<Callout lang="fr" kind="warning">
+  Le Fa grave sonne à 44 Hz : au casque ou sur un ampli, le téléphone ne le rend pas.
+</Callout>
+
+<Takeaway lang="fr">
+
+- La **syncope** attaque un temps faible et tient sur le temps fort : l'accent se déplace.
+- Le **boogie** du blues-rock reste en majeur : 1, 3, 5, 6, ♭7.
+- À la **Motown**, Jamerson partait de fondamentale, quinte, octave, et reliait les accords par des demi-tons.
+
+</Takeaway>

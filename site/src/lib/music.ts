@@ -68,11 +68,15 @@ export function fretPosition(fret: number): number {
   return 1 - Math.pow(2, -fret / 12);
 }
 
-/** Pas d'une ligne de basse : « E3 » = corde Mi, case 3 ; « - » = silence ; « E3. » = note étouffée. */
+/**
+ * Pas d'une ligne de basse : « E3 » = corde Mi, case 3 ; « - » = silence ; « E3. » = note étouffée ;
+ * « ~ » = la note précédente continue (liaison, pour une syncope).
+ */
 export interface TabStep {
   string: BassString | null;
   fret: number | null;
   ghost: boolean;
+  tie: boolean;
 }
 
 /** Lit une ligne de tablature écrite « E0 E0 A2 - D2. G4 » (un pas par mot). */
@@ -81,9 +85,10 @@ export function parseTab(source: string): TabStep[] {
     .trim()
     .split(/\s+/)
     .map((word) => {
+      if (word === '~') return { string: null, fret: null, ghost: false, tie: true };
       const match = /^([EADG])(\d{1,2})(\.)?$/.exec(word);
-      if (!match) return { string: null, fret: null, ghost: false };
-      return { string: match[1] as BassString, fret: Number(match[2]), ghost: Boolean(match[3]) };
+      if (!match) return { string: null, fret: null, ghost: false, tie: false };
+      return { string: match[1] as BassString, fret: Number(match[2]), ghost: Boolean(match[3]), tie: false };
     });
 }
 
@@ -192,7 +197,7 @@ export const DIATONIC = [
 export const QUALITY_STEPS = { major: [0, 4, 7], minor: [0, 3, 7], dim: [0, 3, 6] } as const;
 
 /** Nom d'accord : « Do », « Rém », « Si° » en français ; « C », « Dm », « B° » en anglais. */
-export function chordName(pc: number, quality: keyof typeof QUALITY_STEPS, lang: Lang): string {
-  const root = pitchName(pc, lang, true);
+export function chordName(pc: number, quality: keyof typeof QUALITY_STEPS, lang: Lang, flats = true): string {
+  const root = pitchName(pc, lang, flats);
   return root + (quality === 'minor' ? 'm' : quality === 'dim' ? '°' : '');
 }

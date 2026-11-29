@@ -1,0 +1,92 @@
+---
+lesson: tonalite
+lang: en
+sections: [sharp, octave, list, keys]
+description: "Keys: a tonic and its scale, key signatures and the circle of fifths, chord functions (tonic, pre-dominant, dominant), the relative minor, and what rock does with them."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound: sections 2.3 (15 key signatures, order of sharps and flats, circle of fifths), 3.2 (relative and parallel minor), 9.4 (harmonic function), 9.8 (i-VII-VI-VII progression)."
+    url: "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html"
+  - text: "Dictionnaire de la musique, Larousse, entries \"tonique\" (it names the key; a tonal piece ends on the tonic in the bass) and \"sensible\" (French terms)."
+    url: "https://www.larousse.fr/encyclopedie/musdico/tonique/170410"
+  - text: "Trevor de Clercq and David Temperley, \"A corpus analysis of rock harmony\", Popular Music 30(1), 2011: IV precedes and follows I more often than V; little evidence of classical progression rules."
+    url: "https://rockcorpus.midside.com/2011_paper/declercq_temperley_2011.pdf"
+---
+
+import ChordView from '../../../islands/ChordView.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+A song has a centre: a note, and the chord built on it, that everything returns to. That is its **key**. Knowing it means knowing which notes and chords are “at home”.
+
+## A tonic, a scale
+
+<Term lang="en" term="Key">
+  A **tonic** (the note that names the key) and the scale built on it. In G major the tonic is G and the scale is G A B C D E F♯.
+</Term>
+
+Change the tonic, keep the same scale pattern: only the names change, the degrees stay. Pick a key and tap the degrees.
+
+<ChordView client:visible lang="en" title="Same degrees, four keys" tonics={[0, 7, 2, 5]} />
+
+## The circle of fifths
+
+Each major key has its own set of sharps or flats, its **key signature**: there are fifteen. Go up a fifth and you gain a sharp; go down a fifth and you gain a flat.
+
+<Table title="The most common key signatures" icon="sharp">
+
+| Key | Signature | Altered notes |
+|---|---|---|
+| C | none | none |
+| G | 1 sharp | F♯ |
+| D | 2 sharps | F♯ C♯ |
+| A | 3 sharps | F♯ C♯ G♯ |
+| E | 4 sharps | F♯ C♯ G♯ D♯ |
+| F | 1 flat | B♭ |
+| B♭ | 2 flats | B♭ E♭ |
+
+</Table>
+
+Sharps always arrive in the same order: F, C, G, D, A, E, B. Flats in the reverse order: B, E, A, D, G, C, F.
+
+## Rest, preparation, tension
+
+The chords of a key do not all play the same role. We speak of **functions**.
+
+<Table title="Chord functions" icon="list">
+
+| Function | Chords | Role |
+|---|---|---|
+| tonic | I | rest, nothing forces a move |
+| prolongation | vi, iii | extend I (two notes in common) |
+| pre-dominant | IV, ii | lead to the dominant |
+| dominant | V, vii° | pull towards I (they contain the leading tone) |
+
+</Table>
+
+<Formula caption="the typical classical progression">I → <b>IV</b> → V → I</Formula>
+
+<Callout lang="en" kind="tip">
+  Rock follows these rules loosely. In a study of a hundred songs, IV leads to I more often than V does; and right after I come mostly IV, V and ♭VII, in that order.
+</Callout>
+
+<QuickCheck client:visible lang="en" question="In D major, which chord has dominant function?" options={['G', 'A', 'Bm']} answer={1} explain="D, E, F♯, G, A: the 5th degree is A. V contains C♯, D's leading tone." />
+
+## The relative minor
+
+The C major and A minor scales share the same notes, hence the same key signature: A minor is the **relative minor** of C. It starts on the 6th degree, three half steps below the major tonic.
+
+So the same progression can be heard as major or minor: it all depends on which chord sounds like rest. Am-G-F-G (i-VII-VI-VII) circles around A, not C.
+
+<QuickCheck client:visible lang="en" question="What is the relative minor of G major?" options={['E minor', 'G minor', 'D minor']} answer={0} explain="G major's 6th degree is E: E minor has the same F♯ in its signature." />
+
+<Takeaway lang="en">
+
+- A **key** = a tonic and its scale; its **key signature** says which notes are altered.
+- Chords have **functions**: rest (I), preparation (IV, ii), tension towards I (V).
+- The **relative minor** shares the major's notes, starting from the 6th degree.
+
+</Takeaway>

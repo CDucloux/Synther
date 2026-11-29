@@ -29,7 +29,7 @@ Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources diverge
 
 ## Plan du parcours
 
-Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : synthèse leçons 1 à 4 (labos oscillateur, filtre, enveloppe), théorie leçons 1 à 4 (« Notes et octaves », « Intervalles », « Gammes », « Accords »), basse leçons 1 à 4 (« Le manche, carte en main », « Placement rythmique », « Arpèges et notes de l'accord », « Notes de passage et approches ») rédigées ; le reste marqué `available: false`.
+Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : synthèse leçons 1 à 4 (labos oscillateur, filtre, enveloppe), théorie leçons 1 à 5 (jusqu'à « Tonalité et degrés »), basse leçons 1 à 5 (jusqu'à « Grooves rock et Motown ») rédigées ; le reste marqué `available: false`.
 
 - **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur).
 - **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, **double vue clavier + manche de basse** : composants `Keyboard` et `Fretboard`) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. **Extension jazz facultative** (choix de l'utilisateur, `extension: true`) : Accords de septième · Le II-V-I · Le blues jazz. **Pas de lecture de portée** (choix de l'utilisateur) : tout se montre sur clavier et manche, avec les noms des notes.
@@ -96,4 +96,5 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Théorie 2 « Intervalles », basse 2 « Placement rythmique ».
 - [x] Théorie 3 « Gammes », basse 3 « Arpèges et notes de l'accord » (îlot `ScaleView`).
 - [x] Théorie 4 « Accords » (îlot `ChordView`), basse 4 « Notes de passage et approches ».
-- [ ] Suite : théorie 5 « Tonalité et degrés », basse 5 « Grooves rock et Motown », synthèse 5 « La modulation » (labo LFO).
+- [x] Théorie 5 « Tonalité et degrés » (ChordView à tonalités), basse 5 « Grooves rock et Motown » (liaison `~` dans BassTab).
+- [ ] Suite : synthèse 5 « La modulation » (labo LFO), théorie 6 « Modes dans le rock », basse 6 « Funk et doubles croches ».
