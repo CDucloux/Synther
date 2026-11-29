@@ -18,5 +18,5 @@ const lessonLabel = `${t(lang, 'lesson')} ${index + 1}`;
 ---
 
 <Base lang={lang} title={`${lesson.title[lang]} · test`}>
-  <EarTest client:load lang={lang} slug={lesson.slug} lessonLabel={lessonLabel} questions={questions} bass={found.module.id === 'bass'} />
+  <EarTest client:load lang={lang} slug={lesson.slug} lessonLabel={lessonLabel} questions={questions} bass={found.module.id === 'bass'} piano={found.module.id === 'theory'} />
 </Base>

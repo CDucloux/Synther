@@ -1,10 +1,10 @@
 <script lang="ts">
   // Explorateur de gammes ou d'arpèges : choix de l'ensemble, écoute montante avec les degrés qui
   // s'allument, écarts entre notes voisines, double vue clavier et manche de basse (depuis Do).
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, playSequence } from '../lib/audio';
+  import { BASS_PLUCK, PIANO, playSequence, warmPiano } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { SCALES, TRIADS, degreeLabel, handPosition, midiToFreq, pitchName, stepLabel } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -47,7 +47,7 @@
 
   function play(): void {
     halt();
-    const sound = bass ? BASS_PLUCK : { wave: 'triangle' as const, decay: 0.9, level: 0.14 };
+    const sound = bass ? BASS_PLUCK : PIANO;
     const octave = bass ? -12 : 0;
     stop = playSequence(
       notes.map((midi) => ({ freq: midiToFreq(midi + octave) })),
@@ -66,6 +66,9 @@
     play();
   }
 
+  onMount(() => {
+    if (!bass) warmPiano();
+  });
   onDestroy(halt);
 </script>
 

@@ -1,9 +1,9 @@
 <script lang="ts">
   // Explorateur d'intervalles : choix de l'intervalle, écoute mélodique (l'une après l'autre) ou
   // harmonique (ensemble), et double vue : clavier et forme sur le manche de basse.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { playNote, playSequence, type Voice } from '../lib/audio';
+  import { PIANO, playNote, playSequence, warmPiano, type Playing } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { INTERVALS, fullName, intervalShape, midiToFreq, pitchName } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -22,7 +22,7 @@
   const ROOT = 60;
   const BASS_ROOT = { string: 'A' as const, fret: 3 };
   let semitones = $state(start);
-  let voices: Voice[] = [];
+  let voices: Playing[] = [];
   let stopMelody: (() => void) | null = null;
 
   const interval = $derived(INTERVALS[semitones]);
@@ -53,15 +53,15 @@
     stopMelody = playSequence(
       [{ freq: midiToFreq(ROOT) }, { freq: midiToFreq(target) }],
       0.7,
-      { wave: 'triangle', decay: 1.2, level: 0.14 },
+      PIANO,
     );
   }
 
   function harmonic(): void {
     silence();
     voices = [ROOT, target]
-      .map((midi) => playNote({ wave: 'triangle', freq: midiToFreq(midi), decay: 1.6, level: 0.1 }, 1.6))
-      .filter((voice): voice is Voice => voice !== null);
+      .map((midi) => playNote({ ...PIANO, freq: midiToFreq(midi) }, 1.8))
+      .filter((voice): voice is Playing => voice !== null);
   }
 
   function choose(value: number): void {
@@ -69,6 +69,7 @@
     melodic();
   }
 
+  onMount(() => warmPiano());
   onDestroy(silence);
 </script>
 

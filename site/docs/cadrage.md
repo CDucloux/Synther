@@ -4,6 +4,19 @@ Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voi
 
 ## Module 1 : synthèse soustractive
 
+### Refonte sur Synth Secrets (proposition du 2026-11-29, à valider par l'utilisateur)
+Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Sound, **Synth Secrets** de Gordon Reid (63 parties, mai 1999 à juillet 2004), et aller en profondeur ; réordonner si utile. Les 63 articles ont été téléchargés et lus en texte intégral le 2026-11-29 (`original-sources/sos/`, exclu de git : texte protégé, à reformuler avec nos mots). Numéros entre parenthèses = parties de la série (SS).
+
+- **Partie 1, Le son** : 1 Ondes et harmoniques (SS1) · 2 Sons sans hauteur : modes et bruit (SS2) · 3 Sources, modificateurs, contrôleurs : la carte d'un synthé (SS3, SS63).
+- **Partie 2, Les modules** : 4 L'oscillateur (SS1, manuels) · 5 Phase et filtres (SS4) · 6 Pentes et pôles (SS5) · 7 Coupure, résonance, auto-oscillation (SS6) · 8 Enveloppes, gates et triggers (SS7) · 9 Au-delà de l'ADSR (SS8) · 10 Le VCA (SS9) · 11 Le LFO et la modulation (SS10).
+- **Partie 3, Au-delà du soustractif** : 12 AM et modulateur en anneau (SS11) · 13 La FM (SS12, SS13) · 14 L'additive (SS14) · 15 Formants et voix (SS23) · 16 Vocodeur et sons extérieurs (SS15).
+- **Partie 4, Jouer et contrôler** : 17 Sample and hold, horloges, séquenceurs (SS16, SS17) · 18 Clavier mono : priorités, déclenchements, glide (SS18) · 19 Duophonie et polyphonie (SS19 à SS21) · 20 Effets : délais, chorus, réverbération (SS22, SS60 à SS62).
+- **Partie 5, Imiter des instruments** (chaque recette refaite sur le Messenger et le minilogue XD ; Reid utilise Minimoog, SH101, Axxe, MS20, JX10) : 21 Cuivres (SS24 à SS27) · 22 Cordes pincées et guitare (SS28 à SS30) · 23 Timbales, grosse caisse, caisse claire (SS31 à SS36) · 24 Cymbales, cloches, cowbell, claves (SS37 à SS41) · 25 Piano (SS42 à SS45) · 26 Ensembles de cordes et PWM (SS46, SS47) · 27 Cordes frottées et articulation (SS48 à SS51) · 28 Flûtes (SS52 à SS54) · 29 Orgue Hammond et Leslie (SS55 à SS59).
+- **Partie 6, Conclure** : 30 Le gros bouton rouge : penser un patch, puis assemblage sur les deux synthés (SS63).
+
+Écarts avec l'ordre de la série : le sample and hold rejoint le jeu et les séquenceurs, les effets (SS22, SS60 à SS62) sont réunis, les formants viennent avec l'additive, les leçons en ligne (Le son, L'oscillateur, Le filtre, Amplificateur et enveloppe) sont réécrites plus en profondeur et découpées (filtre en 3, enveloppe et VCA en 3). Chiffres techniques recoupés en N1 à N3 comme le veut la grille.
+
+
 ### Acoustique et perception
 - **Rossing, Moore & Wheeler, *The Science of Sound*, 3e éd., Pearson / Addison Wesley, 2002.** N2. Audition, hauteur, timbre, gammes, musique électronique. Payant.
 - **Sethares, *Tuning, Timbre, Spectrum, Scale*, 2e éd., Springer, 2005.** N2. Chapitre 3 lu (battements = écart des fréquences, rugosité vers 20 à 30 battements/s). Consonance et dissonance dépendent du timbre : pont entre synthèse et théorie. Brouillon 2004 sur le site de l'auteur : https://sethares.engr.wisc.edu/ttss.html

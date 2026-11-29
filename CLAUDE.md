@@ -117,7 +117,7 @@ ruff check scripts tests && ruff format --check scripts tests && python3 -m mypy
 
 - [x] Template Messenger + 3 fiches de démo.
 - [x] Template minilogue XD + 1 fiche de démo (Jump Brass).
-- [ ] Notes d'étude Synth Secrets n°1 à 3 (`knowledge/sources/synth-secrets-01.md` à `-03.md`). Bloqué le 2026-10-14 : `www.soundonsound.com` refusé par le proxy ; l'utilisateur a mis à jour l'environnement, à vérifier dans une nouvelle session.
+- [ ] Notes d'étude Synth Secrets n°1 à 3 (`knowledge/sources/synth-secrets-01.md` à `-03.md`). Débloqué le 2026-11-29 : soundonsound.com répond ; les 63 articles sont téléchargés en texte intégral dans `original-sources/sos/` (exclu de git), base de la refonte du module synthèse du site (`site/docs/cadrage.md`).
 - [ ] Puis réécrire la fiche de théorie 01 en version longue à partir de `synth-secrets-01.md`.
 - [ ] Calibration position → valeur (`knowledge/calibration/`).
 - [x] Analyse audio d'un extrait (`scripts/analyze.py`, partie 2).

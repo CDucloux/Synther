@@ -1,9 +1,9 @@
 <script lang="ts">
   // Les accords d'une tonalité majeure (Do par défaut) : un bouton par degré en chiffres romains,
   // l'accord sonne plaqué puis arpégé, ses notes sur le clavier et sa forme sur le manche de basse.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { playNote, playSequence, type Voice } from '../lib/audio';
+  import { PIANO, playNote, playSequence, warmPiano, type Playing } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { DIATONIC, QUALITY_STEPS, bassRoot, chordName, degreeLabel, handPosition, midiToFreq, pitchName } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -26,7 +26,7 @@
   /** Tonalités à bémols (Fa, Si♭, Mi♭, La♭) et Do (pour Si♭ de ♭VII) : noms en bémols. */
   const flats = $derived([0, 5, 10, 3, 8].includes(tonic));
   const pcOf = (degree: number): number => (tonic + degree) % 12;
-  let voices: Voice[] = [];
+  let voices: Playing[] = [];
   let stopArpeggio: (() => void) | null = null;
 
   const chord = $derived(chords[chosen] ?? chords[0]);
@@ -61,13 +61,13 @@
   function play(): void {
     silence();
     voices = notes
-      .map((midi) => playNote({ wave: 'triangle', freq: midiToFreq(midi), decay: 1.4, level: 0.08 }, 1.2))
-      .filter((voice): voice is Voice => voice !== null);
+      .map((midi) => playNote({ ...PIANO, level: 0.55, freq: midiToFreq(midi) }, 1.2))
+      .filter((voice): voice is Playing => voice !== null);
     window.setTimeout(() => {
       stopArpeggio = playSequence(
         notes.map((midi) => ({ freq: midiToFreq(midi) })),
         0.3,
-        { wave: 'triangle', decay: 0.8, level: 0.12 },
+        PIANO,
       );
     }, 1200);
   }
@@ -77,6 +77,7 @@
     play();
   }
 
+  onMount(() => warmPiano());
   onDestroy(silence);
 </script>
 

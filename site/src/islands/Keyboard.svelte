@@ -1,8 +1,8 @@
 <script lang="ts">
   // Clavier d'une octave (ou plus) : touches jouables, notes repérées en violet, nom de la note jouée.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { playNote, type Voice } from '../lib/audio';
+  import { PIANO, playNote, warmPiano, type Playing } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { fullName, isBlack, midiToFreq, pitchName } from '../lib/music';
 
@@ -26,11 +26,12 @@
   const notes = $derived(Array.from({ length: span + 1 }, (_, index) => from + index));
   const whites = $derived(notes.filter((midi) => !isBlack(midi)));
   let last = $state<number | null>(null);
-  let voice: Voice | null = null;
+  let voice: Playing | null = null;
+  onMount(() => warmPiano(notes));
 
   function play(midi: number): void {
     voice?.stop();
-    voice = playNote({ wave: 'triangle', freq: midiToFreq(midi), decay: 1.2 }, 0.9);
+    voice = playNote({ ...PIANO, freq: midiToFreq(midi) }, 1.4);
     last = midi;
   }
 

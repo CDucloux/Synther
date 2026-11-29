@@ -20,4 +20,21 @@ const initial = (Astro.params.module ?? 'synth') as CourseModule['id'];
     <LangSwitch lang={lang} />
   </header>
   <CourseMap client:load lang={lang} initial={initial} />
+  <p class="credit">
+    {lang === 'fr' ? 'Piano :' : 'Piano:'}
+    <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Salamander Grand Piano</a>, Alexander Holm (CC BY 3.0).
+  </p>
 </Base>
+
+<style>
+  .credit {
+    margin: var(--space-6) 0 var(--space-4);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .credit a {
+    color: inherit;
+  }
+</style>

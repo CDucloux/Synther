@@ -4,6 +4,16 @@
 
 import { CURVE, heldLevel, type Adsr } from './envelope';
 import { pulseCoefficients, type WaveType } from './waves';
+import { loadPiano, PianoNote, type PianoSound } from './piano';
+import { roomOutput } from './room';
+
+export { PIANO, type PianoSound } from './piano';
+
+/** Précharge les échantillons de piano des notes `midis` (Do2 à Do6 par défaut), en tâche de fond. */
+export function warmPiano(midis?: number[]): void {
+  const ctx = audioContext();
+  if (ctx) loadPiano(ctx, midis);
+}
 
 let context: AudioContext | null = null;
 
@@ -54,7 +64,39 @@ export function resonanceQ(resonance: number): number {
 export const FLAT_Q = -3;
 const RELEASE = 0.06;
 
-/** Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés. */
+/** Courbe de saturation douce (tangente hyperbolique) : l'étage de sortie d'un synthé analogique. */
+let driveCurve: Float32Array<ArrayBuffer> | null = null;
+function softClip(): Float32Array<ArrayBuffer> {
+  if (driveCurve) return driveCurve;
+  const size = 2048;
+  const drive = 1.3;
+  driveCurve = new Float32Array(size);
+  for (let index = 0; index < size; index += 1) {
+    const input = (index / (size - 1)) * 2 - 1;
+    driveCurve[index] = Math.tanh(drive * input) / Math.tanh(drive);
+  }
+  return driveCurve;
+}
+
+/**
+ * Dérive lente d'un oscillateur analogique : quelques cents, à une fréquence au hasard sous 0,4 Hz,
+ * plus un petit écart fixe. Deux oscillateurs ne sont donc jamais exactement d'accord.
+ */
+function drift(ctx: AudioContext, target: AudioParam): OscillatorNode {
+  const wobble = ctx.createOscillator();
+  wobble.frequency.value = 0.07 + Math.random() * 0.3;
+  const depth = ctx.createGain();
+  depth.gain.value = 1.5 + Math.random() * 1.5;
+  target.value = (Math.random() * 2 - 1) * 1.5;
+  wobble.connect(depth).connect(target);
+  return wobble;
+}
+
+/**
+ * Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés.
+ * Pour un son moins « numérique » : dérive lente de la hauteur, saturation douce après le filtre
+ * (sauf pour la sinusoïde, qui reste pure), sortie commune avec un peu de pièce (`room.ts`).
+ */
 export class Voice {
   private readonly ctx: AudioContext;
   private readonly oscillators: OscillatorNode[];
@@ -63,6 +105,8 @@ export class Voice {
   /** Second étage : passe-bas en 4 pôles, passe-tout (sans effet sur le volume) en 2 pôles. */
   private readonly stage: BiquadFilterNode;
   private readonly amp: GainNode;
+  private readonly shaper: WaveShaperNode;
+  private readonly wobbles: OscillatorNode[];
   private readonly level: number;
   private freq: number;
   private detuneHz: number;
@@ -82,6 +126,9 @@ export class Voice {
       osc.connect(this.mix);
       return osc;
     });
+    this.wobbles = this.oscillators.map((osc) => drift(ctx, osc.detune));
+    this.shaper = ctx.createWaveShaper();
+    this.shaper.oversample = '2x';
     if (options.pulse !== undefined) this.setPulse(options.pulse);
     else this.setWave(options.wave);
     this.filter = ctx.createBiquadFilter();
@@ -94,14 +141,14 @@ export class Voice {
     this.setPoles(options.poles ?? 2);
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
-    this.mix.connect(this.filter).connect(this.stage).connect(this.amp).connect(ctx.destination);
+    this.mix.connect(this.filter).connect(this.stage).connect(this.shaper).connect(this.amp).connect(roomOutput(ctx));
     const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
     this.amp.gain.setValueAtTime(0, start);
     this.amp.gain.linearRampToValueAtTime(this.level, start + ATTACK);
     if (options.decay) {
       this.amp.gain.setTargetAtTime(0, start + ATTACK, options.decay / 4);
     }
-    for (const osc of this.oscillators) osc.start(start);
+    for (const osc of [...this.oscillators, ...this.wobbles]) osc.start(start);
     if (options.length !== undefined) {
       const end = start + Math.max(ATTACK, options.length);
       this.amp.gain.setValueAtTime(0, end + RELEASE);
@@ -109,14 +156,15 @@ export class Voice {
         this.amp.gain.setValueAtTime(this.level, end);
         this.amp.gain.linearRampToValueAtTime(0, end + RELEASE);
       }
-      for (const osc of this.oscillators) osc.stop(end + RELEASE + 0.02);
+      for (const osc of [...this.oscillators, ...this.wobbles]) osc.stop(end + RELEASE + 0.02);
       this.stopped = true;
       this.oscillators[0].onended = () => this.disconnect();
     }
   }
 
   private disconnect(): void {
-    for (const osc of this.oscillators) osc.disconnect();
+    for (const osc of [...this.oscillators, ...this.wobbles]) osc.disconnect();
+    this.shaper.disconnect();
     this.mix.disconnect();
     this.filter.disconnect();
     this.stage.disconnect();
@@ -125,6 +173,7 @@ export class Voice {
 
   setWave(wave: WaveType): void {
     for (const osc of this.oscillators) osc.type = wave;
+    this.shaper.curve = wave === 'sine' ? null : softClip();
   }
 
   /** Passe en impulsion de rapport cyclique `duty` (0,01 à 0,5). */
@@ -132,6 +181,7 @@ export class Voice {
     const { real, imag } = pulseCoefficients(Math.min(0.5, Math.max(0.01, duty)));
     const shape = this.ctx.createPeriodicWave(real, imag);
     for (const osc of this.oscillators) osc.setPeriodicWave(shape);
+    this.shaper.curve = softClip();
   }
 
   setFreq(freq: number): void {
@@ -175,7 +225,7 @@ export class Voice {
     this.amp.gain.cancelScheduledValues(now);
     this.amp.gain.setValueAtTime(this.amp.gain.value, now);
     this.amp.gain.linearRampToValueAtTime(0, now + RELEASE);
-    for (const osc of this.oscillators) osc.stop(now + RELEASE + 0.02);
+    for (const osc of [...this.oscillators, ...this.wobbles]) osc.stop(now + RELEASE + 0.02);
     this.oscillators[0].onended = () => this.disconnect();
   }
 }
@@ -219,7 +269,7 @@ export interface StringSound {
 /** Son de basse pincée aux doigts, micro type P. */
 export const BASS_PLUCK: StringSound = { string: true, level: 0.5, pluck: 0.14, pickup: 0.17, tone: 2600 };
 
-export type Sound = Omit<VoiceOptions, 'freq'> | StringSound;
+export type Sound = Omit<VoiceOptions, 'freq'> | StringSound | PianoSound;
 
 /** Ce qui sonne et peut être arrêté (voix de synthé ou corde). */
 export interface Playing {
@@ -463,6 +513,10 @@ function isString(sound: Sound): sound is StringSound {
   return 'string' in sound;
 }
 
+function isPiano(sound: Sound): sound is PianoSound {
+  return 'piano' in sound;
+}
+
 /** Démarre une voix de synthé ou une corde selon `sound`. */
 function startSound(
   ctx: AudioContext,
@@ -472,6 +526,7 @@ function startSound(
   length?: number,
   extra: { fret?: number; ghost?: boolean } = {},
 ): Playing {
+  if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length });
   return isString(sound)
     ? new StringNote(ctx, freq, { ...sound, ...extra, at, length })
     : new Voice(ctx, { ...sound, freq, at, length });
@@ -547,11 +602,20 @@ export function playSequence(
 
 /** Joue une note de `duration` secondes ; appelle `onEnd` à la fin. */
 export function playNote(options: VoiceOptions, duration: number, onEnd?: () => void): Voice | null;
-export function playNote(options: StringSound & { freq: number }, duration: number, onEnd?: () => void): Playing | null;
-export function playNote(options: VoiceOptions | (StringSound & { freq: number }), duration: number, onEnd?: () => void): Playing | null {
+export function playNote(options: (StringSound | PianoSound) & { freq: number }, duration: number, onEnd?: () => void): Playing | null;
+export function playNote(
+  options: VoiceOptions | ((StringSound | PianoSound) & { freq: number }),
+  duration: number,
+  onEnd?: () => void,
+): Playing | null {
   const ctx = audioContext();
   if (!ctx) return null;
-  const voice = isString(options) ? new StringNote(ctx, options.freq, options) : new Voice(ctx, options);
+  const voice: Playing =
+    'piano' in options
+      ? new PianoNote(ctx, options.freq, options)
+      : 'string' in options
+        ? new StringNote(ctx, options.freq, options)
+        : new Voice(ctx, options);
   window.setTimeout(() => {
     voice.stop();
     onEnd?.();
@@ -575,6 +639,8 @@ export class EnvelopedNote {
   private readonly osc: OscillatorNode;
   private readonly filter: BiquadFilterNode;
   private readonly amp: GainNode;
+  private readonly wobble: OscillatorNode;
+  private readonly shaper: WaveShaperNode;
   private readonly start: number;
   private released = false;
 
@@ -592,7 +658,11 @@ export class EnvelopedNote {
     this.filter = ctx.createBiquadFilter();
     this.filter.type = 'lowpass';
     this.amp = ctx.createGain();
-    this.osc.connect(this.filter).connect(this.amp).connect(ctx.destination);
+    this.wobble = drift(ctx, this.osc.detune);
+    this.shaper = ctx.createWaveShaper();
+    this.shaper.curve = softClip();
+    this.shaper.oversample = '2x';
+    this.osc.connect(this.filter).connect(this.shaper).connect(this.amp).connect(roomOutput(ctx));
     this.start = ctx.currentTime + 0.01;
     const shaped = target === 'amp' ? this.amp.gain : this.filter.frequency;
     if (target === 'amp') {
@@ -605,6 +675,7 @@ export class EnvelopedNote {
     shaped.linearRampToValueAtTime(this.value(1), this.start + Math.max(env.attack, 0.002));
     shaped.setTargetAtTime(this.value(env.sustain), this.start + Math.max(env.attack, 0.002), Math.max(env.decay, 0.001) / CURVE);
     this.osc.start(this.start);
+    this.wobble.start(this.start);
   }
 
   /** Valeur du paramètre piloté pour un niveau d'enveloppe de 0 à 1. */
@@ -635,8 +706,11 @@ export class EnvelopedNote {
       this.amp.gain.setTargetAtTime(0, now, tail / CURVE);
     }
     this.osc.stop(now + tail + 0.1);
+    this.wobble.stop(now + tail + 0.1);
     this.osc.onended = () => {
       this.osc.disconnect();
+      this.wobble.disconnect();
+      this.shaper.disconnect();
       this.filter.disconnect();
       this.amp.disconnect();
     };
