@@ -2,7 +2,7 @@
   // Accueil : carte « Reprendre » et liste des modules, d'après la progression enregistrée.
   import { onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { course } from '../lib/course';
+  import { course, prerequisiteLabel } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { langHref } from '../lib/paths';
   import { doneLessons, onProgress } from '../lib/progress';
@@ -36,9 +36,7 @@
     {#if next.available}
       <p class="eyebrow" style="font-weight: 500">
         ≈ {next.minutes} {t(lang, 'minutes')} ·
-        {nextIndex === 0
-          ? t(lang, 'noPrereq')
-          : `${t(lang, 'prereq')} : ${synth.lessons[nextIndex - 1].title[lang]}`}
+        {prerequisiteLabel(next.slug, lang)}
       </p>
       <div class="progress" style="margin-top: 4px">
         <div class="progress__fill" style="width: {(doneCount / total) * 100}%"></div>

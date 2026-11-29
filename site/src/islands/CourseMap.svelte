@@ -2,7 +2,7 @@
   // Carte du parcours : choix du module, leçons reliées par une ligne, état de chacune.
   import { onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { course, type CourseModule } from '../lib/course';
+  import { course, prerequisiteLabel, type CourseModule } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { langHref } from '../lib/paths';
   import { doneLessons, onProgress } from '../lib/progress';
@@ -18,7 +18,8 @@
 
   const module = $derived(course.find((item) => item.id === selected) ?? course[0]);
   const doneCount = $derived(module.lessons.filter((lesson) => done.includes(lesson.slug)).length);
-  const currentIndex = $derived(module.lessons.findIndex((lesson) => !done.includes(lesson.slug)));
+  /** Prochaine leçon conseillée : la première rédigée et pas encore réussie (toutes restent ouvertes). */
+  const currentIndex = $derived(module.lessons.findIndex((lesson) => lesson.available && !done.includes(lesson.slug)));
 
   function choose(id: CourseModule['id']): void {
     selected = id;
@@ -73,22 +74,20 @@
       </div>
       <div class="box" class:box--current={isCurrent}>
         <div class="box__text">
-          <span class="box__title" class:box__title--dim={!isDone && !isCurrent}>{lesson.title[lang]}</span>
+          <span class="box__title" class:box__title--dim={!lesson.available}>{lesson.title[lang]}</span>
           <span class="box__sub">
             {#if isDone}
               {t(lang, 'doneSub')}
-            {:else if isCurrent && lesson.available}
-              {t(lang, index === 0 ? 'noPrereq' : 'current')}
             {:else if !lesson.available}
               {lesson.extension ? `${t(lang, 'extension')} · ` : ''}{t(lang, 'soon')}
             {:else}
-              {t(lang, 'prereq')} : {module.lessons[index - 1].title[lang]}
+              {isCurrent ? `${t(lang, 'current')} · ` : ''}{prerequisiteLabel(lesson.slug, lang)}
             {/if}
           </span>
         </div>
         {#if isCurrent && lesson.available}
           <a class="resume" href={langHref(lang, `lecon/${lesson.slug}`)}>{t(lang, 'resume')}</a>
-        {:else if isDone && lesson.available}
+        {:else if lesson.available}
           <a class="icon-btn" href={langHref(lang, `lecon/${lesson.slug}`)} aria-label={lesson.title[lang]}>
             <Icon name="chevron" size={18} stroke={2} />
           </a>

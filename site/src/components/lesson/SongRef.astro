@@ -1,0 +1,111 @@
+---
+// Morceau de référence : un vrai titre où entendre la notion, avec ce qu'il faut écouter.
+// Le site ne diffuse pas l'enregistrement (droits) : liens de recherche vers Spotify et YouTube,
+// construits d'après l'artiste et le titre (jamais d'identifiant de vidéo inventé).
+// Ce que dit le texte (jeu, matériel) doit venir d'une source citée dans la leçon.
+import Icon from '../Icon.svelte';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  artist: string;
+  title: string;
+  year?: number;
+  /** Musicien qui joue la partie (bassiste, en général). */
+  player?: string;
+  /** Moment à écouter (« intro », « refrain », « 0:45 » seulement si vérifié). */
+  at?: string;
+}
+const { lang, artist, title, year, player, at } = Astro.props;
+const query = encodeURIComponent(`${artist} ${title}`);
+const ui = {
+  listen: { fr: 'À écouter', en: 'Listen to' },
+  at: { fr: 'Moment', en: 'Where' },
+};
+---
+
+<aside class="song">
+  <span class="song__icon"><Icon name="note" size={18} stroke={1.9} /></span>
+  <div class="song__body">
+    <span class="song__eyebrow">{ui.listen[lang]}{at ? ` · ${at}` : ''}</span>
+    <span class="song__title">{artist} · « {title} »{year ? ` (${year})` : ''}</span>
+    {player && <span class="song__player">{player}</span>}
+    <div class="song__text"><slot /></div>
+    <div class="song__links">
+      <a class="song__link" data-ripple href={`https://open.spotify.com/search/${query}`} target="_blank" rel="noopener">
+        Spotify <Icon name="external" size={14} stroke={2} />
+      </a>
+      <a class="song__link" data-ripple href={`https://www.youtube.com/results?search_query=${query}`} target="_blank" rel="noopener">
+        YouTube <Icon name="external" size={14} stroke={2} />
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .song {
+    display: flex;
+    gap: var(--space-3);
+    padding: 14px var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+  }
+  .song__icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--signal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .song__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .song__eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .song__title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .song__player {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--muted);
+  }
+  .song__text :global(p) {
+    margin: 0;
+  }
+  .song__links {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+  .song__link {
+    min-height: var(--tap-min);
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+</style>

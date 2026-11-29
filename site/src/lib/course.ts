@@ -1,7 +1,7 @@
 // Plan du parcours : modules, leçons, test d'oreille de chaque leçon.
 // Une leçon `available` a son texte dans src/content/lessons/<lang>/<slug>.mdx.
 
-import type { Lang, Localized } from './i18n';
+import { t, type Lang, type Localized } from './i18n';
 import type { WaveType } from './waves';
 
 export interface EarQuestion {
@@ -49,6 +49,11 @@ export interface Lesson {
   extension?: boolean;
   /** Cette leçon ouvre une partie du module : titre affiché sur la carte du parcours. */
   part?: Localized;
+  /**
+   * Prérequis conseillés (slugs, tous modules). Par défaut : la leçon précédente de la même partie.
+   * Indicatifs seulement : toute leçon rédigée s'ouvre à tout moment.
+   */
+  requires?: string[];
   test?: EarQuestion[];
 }
 
@@ -60,16 +65,16 @@ export interface CourseModule {
   lessons: Lesson[];
 }
 
-const soon = (slug: string, fr: string, en: string, extension = false, part?: Localized): Lesson => ({
-  slug,
-  title: { fr, en },
-  available: false,
-  ...(extension ? { extension } : {}),
-  ...(part ? { part } : {}),
-});
+/** Leçon à venir : titre, et au besoin extension, début de partie, prérequis. */
+const soon = (
+  slug: string,
+  fr: string,
+  en: string,
+  options: { extension?: boolean; part?: Localized; requires?: string[] } = {},
+): Lesson => ({ slug, title: { fr, en }, available: false, ...options });
 
-/** Leçon à venir qui ouvre une partie du module. */
-const opens = (fr: string, en: string): Localized => ({ fr, en });
+/** Titre d'une partie de module. */
+const part = (fr: string, en: string): Localized => ({ fr, en });
 
 /** Fréquence d'une note MIDI (pour les tests d'oreille). */
 const hz = (midi: number): number => Math.round(440 * Math.pow(2, (midi - 69) / 12) * 100) / 100;
@@ -606,9 +611,9 @@ export const course: CourseModule[] = [
       soon('modes', 'Modes dans le rock', 'Modes in rock'),
       soon('rythme', 'Rythme et mesure', 'Rhythm and meter'),
       soon('forme', 'Forme', 'Form'),
-      soon('septiemes', 'Accords de septième', 'Seventh chords', true),
-      soon('ii-v-i', 'Le II-V-I', 'The II-V-I', true),
-      soon('blues-jazz', 'Le blues jazz', 'The jazz blues', true),
+      soon('septiemes', 'Accords de septième', 'Seventh chords', { extension: true }),
+      soon('ii-v-i', 'Le II-V-I', 'The II-V-I', { extension: true }),
+      soon('blues-jazz', 'Le blues jazz', 'The jazz blues', { extension: true }),
     ],
   },
   {
@@ -920,42 +925,69 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('main-gauche', 'Main gauche : doigtés et déplacements', 'Fretting hand: fingering and shifts', false, opens('Technique', 'Technique')),
-      soon('main-droite', 'Main droite : doigts et médiator', 'Plucking hand: fingers and pick'),
-      soon('etouffer', 'Étouffer les cordes', 'Muting the strings'),
-      soon('legato', 'Liés, glissés, vibrato', 'Hammer-ons, slides, vibrato'),
-      soon('harmoniques', 'Les harmoniques', 'Harmonics'),
-      soon('double-cordes', 'Double cordes et accords', 'Double stops and chords'),
-      soon('tapping', 'Le tapping', 'Tapping'),
-      soon('micros', 'Les micros', 'Pickups', false, opens('Le son de la basse', 'The bass sound')),
-      soon('attaque', 'Où et comment attaquer', 'Where and how to pluck'),
+      soon('main-gauche', 'Main gauche : doigtés et déplacements', 'Fretting hand: fingering and shifts', {
+        part: part('Technique', 'Technique'),
+        requires: ['manche'],
+      }),
+      soon('main-droite', 'Main droite : doigts et médiator', 'Plucking hand: fingers and pick', { requires: ['manche'] }),
+      soon('etouffer', 'Étouffer les cordes', 'Muting the strings', { requires: ['main-droite'] }),
+      soon('legato', 'Liés, glissés, vibrato', 'Hammer-ons, slides, vibrato', { requires: ['main-gauche'] }),
+      soon('harmoniques', 'Les harmoniques', 'Harmonics', { requires: ['manche', 'le-son'] }),
+      soon('double-cordes', 'Double cordes et accords', 'Double stops and chords', { requires: ['intervalles'] }),
+      soon('aigu', 'Jouer mélodique dans l’aigu', 'Melodic playing up high', { requires: ['main-gauche', 'gammes'] }),
+      soon('tapping', 'Le tapping', 'Tapping', { requires: ['legato'] }),
+      soon('micros', 'Les micros', 'Pickups', { part: part('L’instrument et l’ampli', 'The instrument and the amp'), requires: ['le-son'] }),
+      soon('attaque', 'Où et comment attaquer', 'Where and how to pluck', { requires: ['micros', 'main-droite'] }),
       soon('cordes-reglages', 'Cordes et réglages', 'Strings and setup'),
-      soon('ampli', 'L’ampli', 'The amp'),
-      soon('egaliseur', 'Égaliser la basse', 'EQ for bass'),
-      soon('compression', 'La compression', 'Compression'),
-      soon('effets', 'Les effets', 'Effects'),
+      soon('ampli', 'L’ampli', 'The amp', { requires: ['micros'] }),
+      soon('egaliseur', 'Égaliser la basse', 'EQ for bass', { requires: ['ampli', 'filtre'] }),
+      soon('studio-scene', 'En studio et sur scène', 'In the studio and on stage', { requires: ['ampli'] }),
+      soon('pedales', 'Comment marche une pédale', 'How a pedal works', { part: part('Les effets', 'Effects'), requires: ['ampli'] }),
+      soon('compression', 'Compression et dynamique', 'Compression and dynamics', { requires: ['pedales', 'enveloppe'] }),
+      soon('saturation', 'Saturation, distorsion, fuzz', 'Overdrive, distortion, fuzz', { requires: ['pedales'] }),
+      soon('effets-filtres', 'Filtre d’enveloppe, wah, synthé basse', 'Envelope filter, wah, bass synth', {
+        requires: ['pedales', 'filtre', 'enveloppe'],
+      }),
+      soon('octaver', 'Octaver et effets de hauteur', 'Octaver and pitch effects', { requires: ['pedales'] }),
+      soon('effets-modulation', 'Chorus, flanger, phaser, trémolo', 'Chorus, flanger, phaser, tremolo', {
+        requires: ['pedales', 'modulation'],
+      }),
+      soon('delai', 'Délai, réverbération et looper', 'Delay, reverb and looper', { requires: ['pedales'] }),
       soon('chaine', 'Chaîne et boucle d’effets', 'Signal chain and effects loop'),
-      soon('studio-scene', 'En studio et sur scène', 'In the studio and on stage'),
-      soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes', false, opens('Styles et grooves', 'Styles and grooves')),
-      soon('shuffle', 'Shuffle, swing et blues', 'Shuffle, swing and blues'),
-      soon('reggae', 'Reggae et dub', 'Reggae and dub'),
-      soon('disco', 'Disco et octaves', 'Disco and octaves'),
-      soon('punk-metal', 'Punk et metal au médiator', 'Punk and metal with a pick'),
-      soon('latin', 'Grooves latins', 'Latin grooves'),
-      soon('slap', 'Le slap', 'Slap'),
-      soon('impaires', 'Mesures impaires', 'Odd meters'),
-      soon('ballade', 'Ballades et espace', 'Ballads and space'),
-      soon('grille', 'Lire une grille', 'Reading a chord chart', false, opens('Construire et improviser', 'Building and improvising')),
-      soon('construire', 'Écrire une ligne sur une grille', 'Writing a line over changes'),
-      soon('pedale', 'Pédale, renversements et basses slash', 'Pedal points, inversions and slash chords'),
-      soon('fills', 'Fills et transitions', 'Fills and transitions'),
-      soon('modes-basse', 'Les modes à la basse', 'Modes on bass'),
-      soon('relever', 'Relever une ligne à l’oreille', 'Transcribing a line by ear'),
-      soon('solo', 'Le solo de basse', 'The bass solo'),
-      soon('walking', 'La walking bass', 'Walking bass', true),
-      soon('batteur', 'Jouer avec le batteur', 'Locking with the drummer', false, opens('Pratique', 'Practice')),
-      soon('travail', 'Travailler son temps', 'Practicing time'),
-      soon('posture', 'Posture et santé', 'Posture and health'),
+      soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes', {
+        part: part('Styles et grooves', 'Styles and grooves'),
+        requires: ['placement'],
+      }),
+      soon('disco', 'Disco et octaves', 'Disco and octaves', { requires: ['funk'] }),
+      soon('slap', 'Funk rock et slap', 'Funk rock and slap', { requires: ['funk'] }),
+      soon('fusion', 'Rap metal et fusion', 'Rap metal and fusion', { requires: ['funk', 'saturation'] }),
+      soon('hip-hop', 'Hip-hop et jazz rap', 'Hip-hop and jazz rap', { requires: ['funk'] }),
+      soon('hard-rock', 'Hard rock, blues rock et shuffle', 'Hard rock, blues rock and shuffle', { requires: ['rock-motown', 'rythme'] }),
+      soon('post-punk', 'Post-punk et new wave', 'Post-punk and new wave', { requires: ['main-droite', 'effets-modulation'] }),
+      soon('indie', 'Indie et post-punk revival', 'Indie and post-punk revival', { requires: ['post-punk'] }),
+      soon('grunge', 'Grunge et rock alternatif', 'Grunge and alternative rock', { requires: ['rock-motown', 'saturation'] }),
+      soon('stoner', 'Stoner et fuzz', 'Stoner and fuzz', { requires: ['saturation', 'octaver'] }),
+      soon('prog', 'Prog et mesures impaires', 'Prog and odd meters', { requires: ['rythme'] }),
+      soon('psyche', 'Rock psyché et électro', 'Psych and electronic rock', { requires: ['effets-filtres'] }),
+      soon('country-rock', 'Country rock et soft rock', 'Country rock and soft rock', { requires: ['arpeges'] }),
+      soon('reggae', 'Reggae et dub', 'Reggae and dub', { requires: ['placement'] }),
+      soon('latin', 'Grooves latins', 'Latin grooves', { requires: ['placement'] }),
+      soon('ballade', 'Ballades et espace', 'Ballads and space', { requires: ['arpeges'] }),
+      soon('grille', 'Lire une grille', 'Reading a chord chart', {
+        part: part('Construire et improviser', 'Building and improvising'),
+        requires: ['tonalite'],
+      }),
+      soon('construire', 'Écrire une ligne sur une grille', 'Writing a line over changes', { requires: ['grille', 'approches'] }),
+      soon('basse-pedale', 'Pédale, renversements et basses slash', 'Pedal points, inversions and slash chords', { requires: ['construire'] }),
+      soon('fills', 'Fills et transitions', 'Fills and transitions', { requires: ['construire'] }),
+      soon('arrangement', 'La basse dans l’arrangement', 'Bass in the arrangement', { requires: ['construire', 'egaliseur'] }),
+      soon('modes-basse', 'Les modes à la basse', 'Modes on bass', { requires: ['modes'] }),
+      soon('relever', 'Relever une ligne à l’oreille', 'Transcribing a line by ear', { requires: ['intervalles'] }),
+      soon('solo', 'Le solo de basse', 'The bass solo', { requires: ['modes-basse', 'aigu'] }),
+      soon('walking', 'La walking bass', 'Walking bass', { extension: true, requires: ['septiemes', 'approches'] }),
+      soon('batteur', 'Jouer avec le batteur', 'Locking with the drummer', { part: part('Pratique', 'Practice'), requires: ['placement'] }),
+      soon('travail', 'Travailler son temps', 'Practicing time', { requires: ['placement'] }),
+      soon('posture', 'Posture et santé', 'Posture and health', { requires: [] }),
     ],
   },
 ];
@@ -967,6 +999,28 @@ export function findLesson(slug: string): { module: CourseModule; lesson: Lesson
     if (index >= 0) return { module, lesson: module.lessons[index], index };
   }
   return undefined;
+}
+
+/** Prérequis conseillés de `slug` : `requires`, sinon la leçon précédente de la même partie. */
+export function prerequisites(slug: string): Lesson[] {
+  const found = findLesson(slug);
+  if (!found) return [];
+  const { module, lesson, index } = found;
+  if (lesson.requires) {
+    return lesson.requires.map((required) => {
+      const target = findLesson(required);
+      if (!target) throw new Error(`Prérequis inconnu dans ${slug} : ${required}`);
+      return target.lesson;
+    });
+  }
+  return index === 0 || lesson.part ? [] : [module.lessons[index - 1]];
+}
+
+/** « Prérequis : A, B » ou « Aucun prérequis ». */
+export function prerequisiteLabel(slug: string, lang: Lang): string {
+  const list = prerequisites(slug);
+  if (!list.length) return t(lang, 'noPrereq');
+  return `${t(lang, list.length > 1 ? 'prereqs' : 'prereq')} : ${list.map((lesson) => lesson.title[lang]).join(', ')}`;
 }
 
 /** Toutes les leçons rédigées, pour générer leurs pages. */

@@ -38,6 +38,7 @@
     stack: ['M12 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
     stairs: ['M3 20h4v-3h4v-3h4v-3h4V8h2', 'M3 20h18'],
     mixer: ['M6 4v16M12 4v16M18 4v16', 'M4 9h4M10 15h4M16 7h4'],
+    external: ['M14 4h6v6M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
   } as const;
 
   export type IconName = keyof typeof icons;

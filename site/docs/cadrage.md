@@ -107,14 +107,32 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - Lignes de la leçon : exercices originaux. La tablature accepte maintenant `~` (liaison) pour écrire une syncope.
 
 ### Plan du module (mis à jour le 2026-11-29)
-Demande de l'utilisateur : être **exhaustif**, son de la basse compris (micros, position de la main, ampli, effets, boucle d'effets). 41 leçons en six parties (ordre et titres dans `course.ts`) :
+Demandes de l'utilisateur : être **exhaustif**, son de la basse compris ; plusieurs leçons d'effets (rock, post-punk, indie en utilisent beaucoup) ; accès libre à toutes les leçons ; illustrer chaque son par de vrais morceaux. 55 leçons en sept parties (titres, ordre et prérequis dans `course.ts`) :
 
 - **Les bases** (en ligne) : manche, placement, arpèges, approches, grooves rock et Motown.
-- **Technique** : main gauche (un doigt par case, démanchés, extensions) · main droite (doigts alternés, ratissage, médiator, pouce) · étouffer les cordes (deux mains) · liés, glissés, vibrato · harmoniques naturelles et artificielles (pont avec « Le son ») · double cordes et accords (dixièmes, quintes) · tapping.
-- **Le son de la basse** : micros (simple et double bobinage, P et J, position : filtre en peigne, labo envisagé) · où et comment attaquer (chevalet ou manche, même physique) · cordes et réglages (filées rondes ou plates, tirant, action, courbure, intonation) · l'ampli (préampli, saturation, puissance, haut-parleurs, DI) · égaliser la basse (zones de fréquences, place dans le mix) · compression · effets (saturation, filtre d'enveloppe en pont avec la synthèse, octaver, chorus) · chaîne et boucle d'effets (ordre, send et return) · en studio et sur scène (DI, micro devant le baffle, retours).
-- **Styles et grooves** : funk · shuffle, swing et blues 12 mesures · reggae et dub · disco et octaves · punk et metal au médiator · grooves latins · slap · mesures impaires · ballades et espace.
-- **Construire et improviser** : lire une grille (accords, chiffrage en degrés) · écrire une ligne sur une grille · pédale, renversements et basses slash · fills et transitions · modes à la basse · relever une ligne à l'oreille · solo · walking bass (extension jazz).
-- **Pratique** : jouer avec le batteur (grosse caisse) · travailler son temps · posture et santé (troubles musculo-squelettiques des musiciens : sources médicales N1 à chercher).
+- **Technique** : main gauche · main droite (doigts, ratissage, médiator, pouce) · étouffer les cordes (bruits parasites, à distinguer des notes étouffées rythmiques de « Placement ») · liés, glissés, vibrato · harmoniques (pont avec « Le son ») · double cordes et accords · jouer mélodique dans l'aigu · tapping.
+- **L'instrument et l'ampli** : micros (filtre en peigne, labo envisagé) · où et comment attaquer (le timbre ; le geste est dans « Main droite ») · cordes et réglages · ampli · égaliser la basse · en studio et sur scène.
+- **Les effets** : comment marche une pédale (bypass, buffer, alimentation, mélange clair et traité pour garder le grave) · compression et dynamique (compresseur, limiteur, noise gate) · saturation, distorsion, fuzz (et mélange en parallèle) · filtre d'enveloppe, wah, synthé basse (pont avec le filtre et l'enveloppe) · octaver et hauteur · chorus, flanger, phaser, trémolo (pont avec le LFO) · délai, réverbération et looper · chaîne et boucle d'effets.
+- **Styles et grooves** (chaque leçon a un encadré « le son du style » : micro, attaque, ampli, effets, sourcé) : funk · disco · funk rock et slap · rap metal et fusion · hip-hop et jazz rap · hard rock, blues rock et shuffle · post-punk et new wave · indie et post-punk revival · grunge et rock alternatif · stoner et fuzz · prog et mesures impaires · rock psyché et électro · country rock et soft rock · reggae et dub · grooves latins · ballades.
+- **Construire et improviser** : lire une grille · écrire une ligne · pédale, renversements, basses slash · fills · la basse dans l'arrangement · modes à la basse · relever à l'oreille · solo · walking bass (extension jazz).
+- **Pratique** : jouer avec le batteur · travailler son temps · posture et santé (études médicales N1 à chercher).
+
+### Morceaux de référence (artistes de l'utilisateur, répartition provisoire)
+À confirmer leçon par leçon avec une source (interview, transcription, manuel) avant d'écrire quoi que ce soit sur le jeu ou le matériel ; le morceau précis se choisit à ce moment-là.
+- Disco : Chic (Bernard Edwards), Sister Sledge.
+- Funk rock et slap : Red Hot Chili Peppers (Flea).
+- Rap metal et fusion : Rage Against the Machine (Tim Commerford).
+- Hip-hop et jazz rap : Digable Planets.
+- Hard rock, blues rock, shuffle : Led Zeppelin (John Paul Jones), Aerosmith (Tom Hamilton).
+- Post-punk et new wave : Joy Division (Peter Hook), David Bowie.
+- Indie et post-punk revival : The Strokes (Nikolai Fraiture), Franz Ferdinand, The Killers, Blur (Alex James), Kasabian.
+- Grunge et rock alternatif : Nirvana (Krist Novoselic), Pixies (Kim Deal), Alice in Chains, Radiohead (Colin Greenwood).
+- Stoner et fuzz : Queens of the Stone Age, Royal Blood (Mike Kerr), Muse (Chris Wolstenholme).
+- Prog et mesures impaires : Tool (Justin Chancellor), King Crimson (Tony Levin).
+- Rock psyché et électro : MGMT, Kasabian.
+- Country rock et soft rock : Eagles.
+- Leçons d'effets et de son : les mêmes artistes, selon ce que les sources documentent (fuzz, octaver, chorus, médiator…).
+- Leçons déjà en ligne (bases, et aussi synthèse et théorie) : morceaux à ajouter après coup, même règle de sources.
 
 Sources à chercher (pistes, non lues) : Fletcher et Rossing, *The Physics of Musical Instruments* (N2, corde pincée, point d'attaque) ; articles de l'*American Journal of Physics* et du *JASA* sur le micro magnétique (N1) ; Zölzer, *DAFX: Digital Audio Effects* (N2, compression, distorsion, filtres) ; manuels d'amplis et de pédales de basse (N3).
 

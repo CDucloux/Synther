@@ -6,7 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import LangSwitch from '../../../components/LangSwitch.astro';
 import Icon, { icons, type IconName } from '../../../components/Icon.svelte';
 import SectionHeading from '../../../components/lesson/SectionHeading.astro';
-import { course, findLesson } from '../../../lib/course';
+import { course, findLesson, prerequisiteLabel } from '../../../lib/course';
 import { t, type Lang } from '../../../lib/i18n';
 import { langHref } from '../../../lib/paths';
 
@@ -22,7 +22,7 @@ if (!found) throw new Error(`Leçon absente du plan : ${entry.data.lesson}`);
 const { module, lesson, index } = found;
 const { Content, headings } = await render(entry);
 const total = module.lessons.length;
-const prereq = index === 0 ? t(lang, 'noPrereq') : `${t(lang, 'prereq')} : ${module.lessons[index - 1].title[lang]}`;
+const prereq = prerequisiteLabel(lesson.slug, lang);
 const next = module.lessons[index + 1];
 const moduleNumber = course.indexOf(module) + 1;
 
