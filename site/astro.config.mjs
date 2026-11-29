@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
+import offline from './integrations/offline.mjs';
 
 export default defineConfig({
   site: 'https://cducloux.github.io',
@@ -10,5 +11,5 @@ export default defineConfig({
   trailingSlash: 'always',
   // Pages chargées d'avance dès que leur lien est visible : navigation sans attente.
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
-  integrations: [svelte(), mdx()],
+  integrations: [svelte(), mdx(), offline()],
 });

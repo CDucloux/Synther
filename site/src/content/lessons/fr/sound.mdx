@@ -1,19 +1,24 @@
 ---
 lesson: sound
 lang: fr
-sections: [wave, octave, harmonics, saw]
-description: "Ce qu'est un son, la fréquence, l'octave, le timbre et les harmoniques, et les quatre formes d'onde des synthés."
+sections: [wave, tuning, harmonics, stairs, stack, saw, filter, knob]
+description: "D'où viennent les harmoniques (la corde vibrante), pourquoi une forme d'onde et ses harmoniques sont la même chose (Fourier), et comment on fabrique un son en en retirant : la synthèse soustractive."
 sources:
-  - text: "Thomas D. Rossing, F. Richard Moore et Paul A. Wheeler, The Science of Sound, 3e éd., Addison Wesley, 2002 : parties I et II (vibrations, ondes, hauteur et timbre)."
-  - text: "Gordon Reid, « What's In A Sound? », Synth Secrets, partie 1, Sound On Sound."
-    url: "https://www.soundonsound.com/series/synth-secrets-sound-sound"
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapitre 1 (sinusoïdes, amplitude, fréquence)."
-    url: "https://msp.ucsd.edu/techniques.htm"
+  - text: "Gordon Reid, « What's In A Sound? », Synth Secrets, partie 1, Sound On Sound, mai 1999 : fil de la leçon (Pythagore, corde vibrante, série harmonique, Fourier, scie réduite à cinq harmoniques)."
+    url: "https://www.soundonsound.com/techniques/whats-sound"
+  - text: "Joe Wolfe, Music Acoustics, University of New South Wales : « Strings, standing waves and harmonics » (série f, 2f, 3f ; seules les octaves sont exactes) et « Hearing curves » (sensibilité maximale vers 1 à 4 kHz)."
+    url: "https://newt.phys.unsw.edu.au/jw/strings.html"
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, section 10.4 : séries de Fourier de la dent de scie (toutes les harmoniques, 1/n), du carré (impaires, 1/n) et du triangle (impaires, 1/n²)."
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node188.html"
+  - text: "Moog, Messenger User's Manual, et Korg, minilogue xd Owner's Manual : commandes citées dans « Sur ton synthé »."
 ---
 
 import ListenCard from '../../../islands/ListenCard.svelte';
 import OctaveLadder from '../../../islands/OctaveLadder.svelte';
+import RatioListen from '../../../islands/RatioListen.svelte';
+import StringModes from '../../../islands/StringModes.svelte';
 import Spectrum from '../../../islands/Spectrum.svelte';
+import HarmonicBuilder from '../../../islands/HarmonicBuilder.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
@@ -21,62 +26,148 @@ import Wave from '../../../components/lesson/Wave.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Stats from '../../../components/lesson/Stats.astro';
 import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-Un son, c'est de l'air qui vibre : sa pression monte et descend autour de la pression ambiante, encore et encore. Ton tympan suit ces variations, et ton cerveau les entend comme un son.
+Un synthé soustractif part d'un son très riche et lui **retire** des harmoniques. Pour comprendre ce qu'il retire, il faut savoir ce qu'est une harmonique, d'où elle vient, et ce qu'elle a à voir avec la forme d'onde. Cette leçon suit la première partie de *Synth Secrets*, la série de Gordon Reid dans *Sound On Sound*.
 
-## La fréquence
+## Un son, c'est une vibration
+
+Un son, c'est de l'air dont la pression monte et descend très vite autour de la pression ambiante. Ton tympan suit ces variations ; ton cerveau en fait un son.
 
 <Term lang="fr" term="Fréquence" unit="Hz">
-  Nombre d'allers-retours de pression par seconde, mesuré en hertz (Hz). À 440 Hz, l'air vibre 440 fois par seconde.
+  Nombre de cycles de vibration par seconde, en hertz (Hz). À 440 Hz, l'air fait 440 allers-retours par seconde : c'est le La3 du diapason.
 </Term>
 
-L'oreille humaine perçoit à peu près de 20 Hz à 20 000 Hz.
+L'oreille n'entend pas toutes les fréquences pareil. Elle est la plus fine au milieu du spectre, et l'aigu extrême se perd avec l'âge.
 
-<Stats items={[{ value: '20 Hz', label: 'limite grave, environ' }, { value: '20 kHz', label: 'limite aiguë, environ' }]} />
+<Stats items={[{ value: '1 à 4 kHz', label: 'zone où l’oreille est la plus sensible' }, { value: '16 kHz', label: 'encore assez bien entendu par les enfants' }]} />
 
 <ListenCard client:visible lang="fr" label="Écoute un La3" />
 
-## Aigu, grave, octave
-
-Plus la fréquence est haute, plus le son paraît aigu. Quand on **double** la fréquence, on monte d'une **octave** : la note garde son nom mais sonne plus haut.
+Plus la fréquence est haute, plus le son paraît aigu. **Doubler** la fréquence fait monter d'une **octave** : la note garde son nom, un étage plus haut.
 
 <OctaveLadder client:visible lang="fr" title="Trois La, trois octaves" badge="×2 à chaque marche" />
 
-<Callout lang="fr" kind="warning">
-  Plus fort ne veut pas dire plus aigu : le volume dépend de l'amplitude de la vibration, la hauteur de sa fréquence.
+## L'énigme de Pythagore
+
+Une découverte est attribuée à Pythagore, il y a 2 500 ans (beaucoup de ce qu'on lui prête relève de la légende). Deux cordes de même tension sonnent bien ensemble quand leurs longueurs sont dans un **rapport de nombres entiers simples**.
+
+Une corde deux fois plus courte (1:2) : agréable. Un rapport 2:3 : agréable aussi. Un rapport quelconque, comme 1:1,21 : ça frotte. Écoute les trois.
+
+<RatioListen client:visible lang="fr" title="Deux cordes ensemble" />
+
+Pourquoi les nombres entiers ? La réponse est dans la manière dont une corde peut vibrer.
+
+## La corde vibrante
+
+Une corde est fixée à ses deux bouts. Pincée au milieu, elle vibre d'un seul ventre : c'est une **onde stationnaire**. Elle ne court pas le long de la corde comme une vague, elle oscille sur place.
+
+<Term lang="fr" term="Mode de vibration">
+  Une des façons dont la corde peut vibrer. Ses deux bouts ne bougent jamais, alors elle ne peut se couper qu'en parties égales : 2, 3, 4… Le mode n vibre n fois plus vite que le mode 1.
+</Term>
+
+Pose un doigt au milieu de la corde, sans l'appuyer, et pince-la : elle vibre en deux moitiés, deux fois plus vite. Au tiers, en trois parties, trois fois plus vite. Une fraction non entière est impossible : un bout devrait bouger.
+
+<StringModes client:visible lang="fr" title="Les modes d'une corde" />
+
+<Callout lang="fr" kind="tip">
+  Ce n'est pas propre aux cordes. L'air d'une pièce ne peut pas bouger contre les murs, d'où ses résonances ; l'air d'un tuyau d'orgue suit la même règle.
 </Callout>
 
-<QuickCheck client:visible lang="fr" mono question="Une octave au-dessus de 440 Hz ?" options={['220 Hz', '660 Hz', '880 Hz']} answer={2} explain="Monter d'une octave, c'est doubler la fréquence : 2 × 440 = 880 Hz." />
+## La série harmonique
 
-## Le timbre et les harmoniques
+Ces modes sont les **harmoniques** de la corde. La première, la **fondamentale** f, donne la note entendue. Les suivantes sont à 2f, 3f, 4f… : c'est la **série harmonique**.
 
-Un La joué au piano et le même La joué à la guitare ont la même fréquence, et pourtant on les distingue. Ce qui change, c'est le **timbre**.
+<Table title="Les huit premières harmoniques de La1 (110 Hz)">
 
-Un son d'instrument est presque toujours une somme de vibrations simples, des sinus : la **fondamentale**, qui donne la note, et des **harmoniques** à 2, 3, 4 fois sa fréquence. Le dosage de ces harmoniques fait le timbre.
-
-<Spectrum client:visible lang="fr" title="Deux dosages d'harmoniques" waves={['square', 'sawtooth']} />
-
-## Les quatre ondes du synthé
-
-Les oscillateurs d'un synthé analogique produisent des formes d'onde simples, chacune avec son dosage d'harmoniques.
-
-<Table title="Les quatre ondes">
-
-| Onde | Harmoniques | Son |
-|---|---|---|
-| <Wave type="sine" />Sinus | aucune | doux, pur |
-| <Wave type="triangle" />Triangle | impaires, faibles | doux, un peu creux |
-| <Wave type="square" />Carré | impaires | creux, nasillard |
-| <Wave type="sawtooth" />Scie | toutes | riche, brillant |
+| Rang | Fréquence | Note | Par rapport à la fondamentale |
+|---|---|---|---|
+| 1 | 110 Hz | La1 | la note elle-même |
+| 2 | 220 Hz | La2 | une octave |
+| 3 | 330 Hz | Mi3 | une octave et une quinte, 2 cents haut |
+| 4 | 440 Hz | La3 | deux octaves |
+| 5 | 550 Hz | Do♯4 | deux octaves et une tierce, 14 cents bas |
+| 6 | 660 Hz | Mi4 | deux octaves et une quinte, 2 cents haut |
+| 7 | 770 Hz | Sol4 | deux octaves et une septième, 31 cents bas |
+| 8 | 880 Hz | La4 | trois octaves |
 
 </Table>
 
-La synthèse **soustractive** part d'une onde riche, comme la dent de scie, et lui retire des harmoniques avec un filtre. C'est le sujet des prochaines leçons.
+Les octaves tombent juste. Les autres harmoniques s'écartent un peu des notes du piano, accordé en tempérament égal. On mesure ces écarts en **cents** (centièmes de demi-ton) :
+
+<Formula caption="écart en cents entre deux fréquences f₁ et f₂">cents = 1200 × log₂(f₂ / f₁)</Formula>
+
+Voilà l'énigme résolue. La 3e harmonique de la corde longue est à la même fréquence que la 2e de la corde courte (rapport 2:3). Les deux sons partagent des harmoniques, et c'est ce partage qu'on entend comme agréable.
+
+<QuickCheck client:visible lang="fr" mono question="La 3e harmonique d'une note à 100 Hz ?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="L'harmonique n est à n fois la fondamentale : 3 × 100 = 300 Hz, une octave et une quinte au-dessus." />
+
+## Fourier : l'onde et ses harmoniques
+
+Dans la vraie vie, une corde ne joue jamais une seule harmonique. Elle en joue beaucoup à la fois, chacune avec son volume, et leur somme donne une forme d'onde compliquée.
+
+Le mathématicien français Joseph Fourier a montré que **toute** vibration périodique se décompose en harmoniques. Et l'inverse : un jeu d'harmoniques (avec leurs amplitudes et leurs phases) donne une seule forme d'onde.
+
+<Callout lang="fr" kind="tip">
+  Forme d'onde et harmoniques sont deux façons de décrire la même chose. Quand ton synthé affiche « scie » ou « carré », il veut dire : telle recette d'harmoniques.
+</Callout>
+
+<Spectrum client:visible lang="fr" title="Deux recettes d'harmoniques" waves={['square', 'sawtooth']} />
+
+## Les ondes du synthé
+
+Les oscillateurs des synthés analogiques produisent quatre formes classiques. Chacune a sa recette, calculée par la série de Fourier.
+
+<Table title="Les quatre ondes et leur recette">
+
+| Onde | Harmoniques | Amplitude de l'harmonique n | Son |
+|---|---|---|---|
+| <Wave type="sine" />Sinus | la fondamentale seule | 0 au-delà de n = 1 | doux, pur |
+| <Wave type="triangle" />Triangle | impaires | 1/n² | doux, un peu creux |
+| <Wave type="square" />Carré | impaires | 1/n | creux, nasillard |
+| <Wave type="sawtooth" />Scie | toutes | 1/n | riche, brillant |
+
+</Table>
+
+La dent de scie est la plus riche : toutes les harmoniques, de plus en plus faibles. Presque tous les synthés jamais construits en proposent une approximation.
+
+<ListenCard client:visible lang="fr" label="Écoute une dent de scie" wave="sawtooth" freqs={[110, 220]} />
+
+## Soustraire des harmoniques
+
+Prends une dent de scie et ne garde que ses cinq premières harmoniques. La forme d'onde change, et le son aussi. Tu viens de faire de la **synthèse soustractive** : l'outil qui retire des harmoniques s'appelle un **filtre**.
+
+<HarmonicBuilder client:visible lang="fr" title="Garder les N premières harmoniques" />
+
+<Callout lang="fr" kind="warning">
+  Ici on coupe net au-delà d'un rang. Un vrai filtre atténue en douceur, et pas de la même façon selon sa conception : c'est l'objet des leçons sur le filtre.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Entendre la soustraction">
+<div slot="messenger">
+
+1. Maintiens `PANEL` une seconde : le patch repart d'une scie sur l'OSC 1.
+2. `RESONANCE` au minimum (7 h), `EG AMOUNT` à midi (aucun effet de l'enveloppe sur le filtre).
+3. `CUTOFF` à fond (17 h) et tiens un La grave : toutes les harmoniques passent.
+4. Descends lentement le `CUTOFF` vers 10 h : les harmoniques aiguës partent les unes après les autres, le son s'arrondit.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` en `WAVE` scie ; dans le `MIXER`, `VCO 1` au maximum, `VCO 2` et `MULTI` à 0.
+2. `RESONANCE` à 0, `EG INT` à 0 % (l'enveloppe ne touche pas le filtre).
+3. `CUTOFF` à 1023 et tiens un La grave : toutes les harmoniques passent.
+4. Descends lentement le `CUTOFF` vers 300 : le son s'assombrit à mesure que les harmoniques aiguës disparaissent.
+
+</div>
+</OnYourSynth>
 
 <Takeaway lang="fr">
 
-- Fréquence plus haute, son plus **aigu**.
-- Doubler la fréquence, c'est monter d'une **octave**.
-- Le **timbre** vient des harmoniques ; chaque onde a son dosage.
+- Une corde fixée aux deux bouts ne vibre qu'en **parties égales** : ses harmoniques sont à f, 2f, 3f…
+- **Forme d'onde et harmoniques**, c'est la même chose vue de deux côtés (Fourier).
+- La **synthèse soustractive** part d'une onde riche, la scie, et lui retire des harmoniques avec un filtre.
 
 </Takeaway>

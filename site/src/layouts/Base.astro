@@ -44,6 +44,16 @@ const path = Astro.url.pathname;
     <link rel="icon" type="image/svg+xml" href={asset('icon.svg')} />
     <link rel="apple-touch-icon" href={asset('icon-192.png')} />
     <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <!-- Hors ligne : service worker qui garde tout le site en cache (integrations/offline.mjs). -->
+    <script is:inline define:vars={{ sw: asset('sw.js'), scope: import.meta.env.BASE_URL, prod: import.meta.env.PROD }}>
+      if (prod && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register(sw, { scope: scope.endsWith('/') ? scope : scope + '/' }).catch(() => {});
+      }
+      const mark = () => document.documentElement.classList.toggle('offline', !navigator.onLine);
+      mark();
+      addEventListener('online', mark);
+      addEventListener('offline', mark);
+    </script>
   </head>
   <body>
     <main class:list={['screen', { 'screen--tabbed': tabbed }]}>

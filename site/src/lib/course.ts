@@ -90,17 +90,24 @@ export const course: CourseModule[] = [
         slug: 'sound',
         title: { fr: 'Le son', en: 'Sound' },
         part: part('Le son', 'Sound'),
-        subtitle: { fr: 'Onde, fréquence, harmoniques', en: 'Wave, frequency, harmonics' },
-        minutes: 6,
+        subtitle: { fr: 'Corde vibrante, harmoniques, Fourier', en: 'Vibrating string, harmonics, Fourier' },
+        minutes: 15,
         available: true,
         lab: 'oscillator',
         test: [
           {
-            wave: 'square',
+            wave: 'sawtooth',
             freq: 110,
+            cutoff: 450,
+            prompt: { fr: 'Cette dent de scie a-t-elle toutes ses harmoniques ?', en: 'Does this sawtooth have all its harmonics?' },
+            options: [
+              { fr: 'Oui, toutes', en: 'Yes, all of them' },
+              { fr: 'Non, les aiguës ont été retirées', en: 'No, the high ones were removed' },
+            ],
+            answer: 1,
             explain: {
-              fr: 'C’était un carré. Il sonne creux, nasillard : il ne garde que les harmoniques impaires.',
-              en: 'It was a square. It sounds hollow and nasal: it only keeps the odd harmonics.',
+              fr: 'Un filtre a retiré les harmoniques aiguës : le son est sourd, arrondi. C’est la synthèse soustractive.',
+              en: 'A filter removed the high harmonics: the sound is dull and rounded. That is subtractive synthesis.',
             },
           },
           {

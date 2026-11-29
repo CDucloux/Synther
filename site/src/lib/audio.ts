@@ -40,6 +40,8 @@ export interface VoiceOptions {
   level?: number;
   /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
   pulse?: number;
+  /** Onde faite sur mesure : amplitude de chaque harmonique (index 0 = fondamentale), au lieu de `wave`. */
+  harmonics?: number[];
   /** Second oscillateur, même onde, à `freq + detuneHz` hertz (désaccord, battements). */
   detuneHz?: number;
   /** Début, en temps du contexte audio (secondes) ; par défaut tout de suite. */
@@ -129,7 +131,8 @@ export class Voice {
     this.wobbles = this.oscillators.map((osc) => drift(ctx, osc.detune));
     this.shaper = ctx.createWaveShaper();
     this.shaper.oversample = '2x';
-    if (options.pulse !== undefined) this.setPulse(options.pulse);
+    if (options.harmonics) this.setHarmonics(options.harmonics);
+    else if (options.pulse !== undefined) this.setPulse(options.pulse);
     else this.setWave(options.wave);
     this.filter = ctx.createBiquadFilter();
     this.filter.type = 'lowpass';
@@ -182,6 +185,15 @@ export class Voice {
     const shape = this.ctx.createPeriodicWave(real, imag);
     for (const osc of this.oscillators) osc.setPeriodicWave(shape);
     this.shaper.curve = softClip();
+  }
+
+  /** Onde sur mesure : `amplitudes[k]` = amplitude de l'harmonique k + 1 (synthèse additive). */
+  setHarmonics(amplitudes: number[]): void {
+    const real = new Float32Array(amplitudes.length + 1);
+    const imag = new Float32Array([0, ...amplitudes]);
+    const shape = this.ctx.createPeriodicWave(real, imag);
+    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
+    this.shaper.curve = amplitudes.filter((value) => value > 0).length > 1 ? softClip() : null;
   }
 
   setFreq(freq: number): void {

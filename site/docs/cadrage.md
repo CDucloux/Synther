@@ -27,6 +27,13 @@ Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Soun
 - **Curtis Roads, *The Computer Music Tutorial*, 2e éd., MIT Press, 2023.** N2, encyclopédie, chapitre virtual analog. Payant.
 - **Miller Puckette, *The Theory and Technique of Electronic Music*, World Scientific, 2007.** N2, gratuit : https://msp.ucsd.edu/techniques.htm (en https, le certificat est refusé ici : lire en http). Chapitre 10 lu (ondes classiques, impulsion = deux dents de scie décalées).
 
+### Sources lues pour la leçon 1 « Le son » (réécrite le 2026-11-29)
+- **Synth Secrets n° 1** (« What's In A Sound? », mai 1999), texte intégral : fil de la leçon (Pythagore et les rapports 1:2 et 2:3, attribution en partie légendaire ; corde fixée, ondes stationnaires, modes entiers ; série harmonique f à 8f ; résonances d'une pièce et tuyaux d'orgue ; Fourier ; scie à 1/n réduite à cinq harmoniques).
+- **Joe Wolfe (UNSW)**, « Strings, standing waves and harmonics » : série f, 2f, 3f ; seules les octaves sont justes, 7e et 11e harmoniques entre deux notes tempérées. « Hearing curves » : oreille la plus sensible vers 1 à 4 kHz, les enfants entendent encore 16 kHz, l'aigu baisse avec l'âge. Les « 20 Hz à 20 kHz » de l'ancienne version ne sont pas repris (non confirmés par une source lue).
+- **Puckette**, section 10.4 (équations lues en image) : scie = somme de sin(nωt)/n ; carré = impaires en 1/n ; triangle = impaires en 1/n².
+- Écarts en cents de la série harmonique calculés (1200 × log₂) : 3e et 6e +2, 5e −14, 7e −31.
+- Pas de morceau de référence (`SongRef`) dans cette leçon : aucune source lue ne relie un titre des artistes de l'utilisateur à ces notions.
+
 ### Sources lues pour la leçon 3 « Le filtre »
 - **Synth Secrets n° 5 et 6** lus le 2026-11-29 (soundonsound.com accessible) : coupure à −3 dB, 6 dB/octave par étage, 4 pôles avec zones à 6, 12, 18 dB, chaque filtre sonne différemment ; passe-haut, passe-bande, résonance et Q, léger creux du grave, auto-oscillation.
 - **Julius O. Smith, *Introduction to Digital Filters*** (CCRMA) : Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = −3 dB.

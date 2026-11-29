@@ -1,19 +1,24 @@
 ---
 lesson: sound
 lang: en
-sections: [wave, octave, harmonics, saw]
-description: "What a sound is, frequency, the octave, timbre and harmonics, and the four waveforms of a synth."
+sections: [wave, tuning, harmonics, stairs, stack, saw, filter, knob]
+description: "Where harmonics come from (the vibrating string), why a waveform and its harmonics are the same thing (Fourier), and how you make a sound by taking some away: subtractive synthesis."
 sources:
-  - text: "Thomas D. Rossing, F. Richard Moore and Paul A. Wheeler, The Science of Sound, 3rd ed., Addison Wesley, 2002: parts I and II (vibrations, waves, pitch and timbre)."
-  - text: "Gordon Reid, \"What's In A Sound?\", Synth Secrets, part 1, Sound On Sound."
-    url: "https://www.soundonsound.com/series/synth-secrets-sound-sound"
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 1 (sinusoids, amplitude, frequency)."
-    url: "https://msp.ucsd.edu/techniques.htm"
+  - text: "Gordon Reid, “What's In A Sound?”, Synth Secrets, part 1, Sound On Sound, May 1999: the thread of the lesson (Pythagoras, vibrating string, harmonic series, Fourier, sawtooth cut down to five harmonics)."
+    url: "https://www.soundonsound.com/techniques/whats-sound"
+  - text: "Joe Wolfe, Music Acoustics, University of New South Wales: “Strings, standing waves and harmonics” (series f, 2f, 3f; only octaves are exact) and “Hearing curves” (most sensitive around 1 to 4 kHz)."
+    url: "https://newt.phys.unsw.edu.au/jw/strings.html"
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, section 10.4: Fourier series of the sawtooth (every harmonic, 1/n), square (odd, 1/n) and triangle (odd, 1/n²)."
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node188.html"
+  - text: "Moog, Messenger User's Manual, and Korg, minilogue xd Owner's Manual: controls named in “On your synth”."
 ---
 
 import ListenCard from '../../../islands/ListenCard.svelte';
 import OctaveLadder from '../../../islands/OctaveLadder.svelte';
+import RatioListen from '../../../islands/RatioListen.svelte';
+import StringModes from '../../../islands/StringModes.svelte';
 import Spectrum from '../../../islands/Spectrum.svelte';
+import HarmonicBuilder from '../../../islands/HarmonicBuilder.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
@@ -21,62 +26,148 @@ import Wave from '../../../components/lesson/Wave.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Stats from '../../../components/lesson/Stats.astro';
 import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-A sound is air that vibrates: its pressure rises and falls around the ambient pressure, over and over. Your eardrum follows these changes, and your brain hears them as sound.
+A subtractive synth starts from a very rich sound and **takes harmonics away**. To understand what it removes, you need to know what a harmonic is, where it comes from, and what it has to do with the waveform. This lesson follows the first part of *Synth Secrets*, Gordon Reid's series in *Sound On Sound*.
 
-## Frequency
+## A sound is a vibration
+
+A sound is air whose pressure rises and falls very fast around the ambient pressure. Your eardrum follows these changes; your brain turns them into sound.
 
 <Term lang="en" term="Frequency" unit="Hz">
-  The number of pressure cycles per second, measured in hertz (Hz). At 440 Hz, the air vibrates 440 times per second.
+  Number of vibration cycles per second, in hertz (Hz). At 440 Hz, the air goes back and forth 440 times a second: the A4 of a tuning fork.
 </Term>
 
-Human hearing covers roughly 20 Hz to 20,000 Hz.
+The ear does not hear every frequency equally. It is sharpest in the middle of the spectrum, and the very top fades with age.
 
-<Stats items={[{ value: '20 Hz', label: 'lowest limit, roughly' }, { value: '20 kHz', label: 'highest limit, roughly' }]} />
+<Stats items={[{ value: '1 to 4 kHz', label: 'where the ear is most sensitive' }, { value: '16 kHz', label: 'still heard fairly well by children' }]} />
 
 <ListenCard client:visible lang="en" label="Listen to an A4" />
 
-## High, low, octave
+The higher the frequency, the higher the pitch. **Doubling** the frequency takes you up an **octave**: the note keeps its name, one floor up.
 
-The higher the frequency, the higher the sound seems. When you **double** the frequency, you go up one **octave**: the note keeps its name but sounds higher.
+<OctaveLadder client:visible lang="en" title="Three As, three octaves" badge="×2 at each step" />
 
-<OctaveLadder client:visible lang="en" title="Three As, three octaves" badge="×2 per step" />
+## Pythagoras's puzzle
 
-<Callout lang="en" kind="warning">
-  Louder does not mean higher: loudness depends on the amplitude of the vibration, pitch on its frequency.
+A discovery is credited to Pythagoras, 2,500 years ago (much of what he is credited with is legend). Two strings at the same tension sound good together when their lengths are in a **ratio of small whole numbers**.
+
+A string half as long (1:2): pleasant. A 2:3 ratio: pleasant too. Any other ratio, like 1:1.21: it grates. Listen to all three.
+
+<RatioListen client:visible lang="en" title="Two strings together" />
+
+Why whole numbers? The answer lies in how a string can vibrate.
+
+## The vibrating string
+
+A string is fixed at both ends. Plucked in the middle, it vibrates in a single loop: a **standing wave**. It does not run along the string like a sea wave, it swings in place.
+
+<Term lang="en" term="Mode of vibration">
+  One of the ways the string can vibrate. Its two ends never move, so it can only split into equal parts: 2, 3, 4… Mode n vibrates n times faster than mode 1.
+</Term>
+
+Rest a finger on the middle of the string, without pressing, and pluck: it vibrates in two halves, twice as fast. At one third, in three parts, three times as fast. A non-whole fraction is impossible: one end would have to move.
+
+<StringModes client:visible lang="en" title="The modes of a string" />
+
+<Callout lang="en" kind="tip">
+  This is not just about strings. The air in a room cannot move against the walls, hence its resonances; the air in an organ pipe follows the same rule.
 </Callout>
 
-<QuickCheck client:visible lang="en" mono question="One octave above 440 Hz?" options={['220 Hz', '660 Hz', '880 Hz']} answer={2} explain="Going up one octave doubles the frequency: 2 × 440 = 880 Hz." />
+## The harmonic series
 
-## Timbre and harmonics
+These modes are the string's **harmonics**. The first one, the **fundamental** f, gives the note you hear. The next ones sit at 2f, 3f, 4f…: the **harmonic series**.
 
-An A played on a piano and the same A played on a guitar have the same frequency, yet you can tell them apart. What changes is the **timbre**.
+<Table title="The first eight harmonics of A2 (110 Hz)">
 
-An instrument's sound is almost always a sum of simple vibrations, sines: the **fundamental**, which gives the note, and **harmonics** at 2, 3, 4 times its frequency. The balance of these harmonics makes the timbre.
-
-<Spectrum client:visible lang="en" title="Two harmonic recipes" waves={['square', 'sawtooth']} />
-
-## The four synth waves
-
-The oscillators of an analog synth produce simple waveforms, each with its own balance of harmonics.
-
-<Table title="The four waves">
-
-| Wave | Harmonics | Sound |
-|---|---|---|
-| <Wave type="sine" />Sine | none | soft, pure |
-| <Wave type="triangle" />Triangle | odd, weak | soft, a bit hollow |
-| <Wave type="square" />Square | odd | hollow, nasal |
-| <Wave type="sawtooth" />Saw | all | rich, bright |
+| Rank | Frequency | Note | Relative to the fundamental |
+|---|---|---|---|
+| 1 | 110 Hz | A2 | the note itself |
+| 2 | 220 Hz | A3 | one octave |
+| 3 | 330 Hz | E4 | an octave and a fifth, 2 cents sharp |
+| 4 | 440 Hz | A4 | two octaves |
+| 5 | 550 Hz | C♯5 | two octaves and a third, 14 cents flat |
+| 6 | 660 Hz | E5 | two octaves and a fifth, 2 cents sharp |
+| 7 | 770 Hz | G5 | two octaves and a seventh, 31 cents flat |
+| 8 | 880 Hz | A5 | three octaves |
 
 </Table>
 
-**Subtractive** synthesis starts from a rich wave, like the sawtooth, and removes harmonics with a filter. That is the topic of the next lessons.
+The octaves land exactly. The other harmonics drift a little from the piano's notes, tuned in equal temperament. These gaps are measured in **cents** (hundredths of a semitone):
+
+<Formula caption="gap in cents between two frequencies f₁ and f₂">cents = 1200 × log₂(f₂ / f₁)</Formula>
+
+That solves the puzzle. The 3rd harmonic of the long string sits at the same frequency as the 2nd harmonic of the short one (2:3 ratio). The two sounds share harmonics, and we hear that sharing as pleasant.
+
+<QuickCheck client:visible lang="en" mono question="The 3rd harmonic of a 100 Hz note?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="Harmonic n is at n times the fundamental: 3 × 100 = 300 Hz, an octave and a fifth above." />
+
+## Fourier: the wave and its harmonics
+
+In real life a string never plays a single harmonic. It plays many at once, each at its own level, and their sum is a complicated waveform.
+
+The French mathematician Joseph Fourier showed that **any** periodic vibration breaks down into harmonics. And the reverse: a set of harmonics (with their amplitudes and phases) gives a single waveform.
+
+<Callout lang="en" kind="tip">
+  Waveform and harmonics are two ways of describing the same thing. When your synth says “saw” or “square”, it means: this recipe of harmonics.
+</Callout>
+
+<Spectrum client:visible lang="en" title="Two harmonic recipes" waves={['square', 'sawtooth']} />
+
+## The synth's waveforms
+
+Analogue synth oscillators produce four classic shapes. Each has its recipe, given by the Fourier series.
+
+<Table title="The four waves and their recipe">
+
+| Wave | Harmonics | Amplitude of harmonic n | Sound |
+|---|---|---|---|
+| <Wave type="sine" />Sine | the fundamental alone | 0 beyond n = 1 | soft, pure |
+| <Wave type="triangle" />Triangle | odd | 1/n² | soft, slightly hollow |
+| <Wave type="square" />Square | odd | 1/n | hollow, nasal |
+| <Wave type="sawtooth" />Saw | all | 1/n | rich, bright |
+
+</Table>
+
+The sawtooth is the richest: every harmonic, each weaker than the last. Almost every synth ever built offers an approximation of it.
+
+<ListenCard client:visible lang="en" label="Listen to a sawtooth" wave="sawtooth" freqs={[110, 220]} />
+
+## Taking harmonics away
+
+Take a sawtooth and keep only its first five harmonics. The waveform changes, and so does the sound. You have just done **subtractive synthesis**: the tool that removes harmonics is called a **filter**.
+
+<HarmonicBuilder client:visible lang="en" title="Keep the first N harmonics" />
+
+<Callout lang="en" kind="warning">
+  Here the cut is clean above one rank. A real filter attenuates gradually, and differently depending on its design: that is the subject of the filter lessons.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Hear the subtraction">
+<div slot="messenger">
+
+1. Hold `PANEL` for one second: the patch starts again from a saw on OSC 1.
+2. `RESONANCE` at minimum (7 o'clock), `EG AMOUNT` at noon (no envelope on the filter).
+3. `CUTOFF` fully up (5 o'clock) and hold a low A: every harmonic gets through.
+4. Slowly lower `CUTOFF` towards 10 o'clock: the high harmonics go one after another, the sound rounds off.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` with `WAVE` on saw; in the `MIXER`, `VCO 1` at maximum, `VCO 2` and `MULTI` at 0.
+2. `RESONANCE` at 0, `EG INT` at 0 % (the envelope leaves the filter alone).
+3. `CUTOFF` at 1023 and hold a low A: every harmonic gets through.
+4. Slowly lower `CUTOFF` towards 300: the sound darkens as the high harmonics disappear.
+
+</div>
+</OnYourSynth>
 
 <Takeaway lang="en">
 
-- Higher frequency, **higher** sound.
-- Doubling the frequency takes you up one **octave**.
-- **Timbre** comes from harmonics; each wave has its own recipe.
+- A string fixed at both ends only vibrates in **equal parts**: its harmonics are at f, 2f, 3f…
+- **Waveform and harmonics** are the same thing seen from two sides (Fourier).
+- **Subtractive synthesis** starts from a rich wave, the saw, and removes harmonics with a filter.
 
 </Takeaway>

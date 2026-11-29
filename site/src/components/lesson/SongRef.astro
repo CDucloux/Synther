@@ -80,6 +80,10 @@ const meta = [player, at].filter(Boolean).join(' · ');
     color-scheme: normal;
     background: var(--surface-2);
   }
+  /* Hors ligne : le lecteur Spotify ne peut pas se charger, on le masque (le texte reste). */
+  :global(html.offline) .song__embed {
+    display: none;
+  }
   .song__link {
     align-self: flex-start;
     min-height: var(--tap-min);
