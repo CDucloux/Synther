@@ -4,7 +4,7 @@
 
 import { CURVE, heldLevel, type Adsr } from './envelope';
 import { pulseCoefficients, type WaveType } from './waves';
-import { loadPiano, PianoNote, type PianoSound } from './piano';
+import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
 import { roomOutput } from './room';
 
 export { PIANO, type PianoSound } from './piano';
@@ -246,6 +246,12 @@ export class Voice {
 export function startVoice(options: VoiceOptions): Voice | null {
   const ctx = audioContext();
   return ctx ? new Voice(ctx, options) : null;
+}
+
+/** Note de piano tenue tant qu'on ne l'arrête pas (`stop()` = étouffoirs) : pour jouer au clavier. */
+export function holdPiano(freq: number): Playing | null {
+  const ctx = audioContext();
+  return ctx ? new PianoNote(ctx, freq, PIANO) : null;
 }
 
 /** Clic de métronome : bref, aigu ; plus aigu sur le premier temps. */
