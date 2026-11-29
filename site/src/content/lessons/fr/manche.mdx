@@ -1,0 +1,90 @@
+---
+lesson: manche
+lang: fr
+sections: [tuning, octave, bookmark, bass]
+description: "Le manche de la basse 4 cordes comme une carte : accordage standard et fréquences, une case par demi-ton, repères de la 12e case et réglage de l'octave, formes d'octave à jouer."
+sources:
+  - text: "Fender, Owner's Manual for Fender Bass Guitars : accordage (4 cordes : E, A, D, G ; harmonique de la 12e case au milieu exact de la corde) et réglage de l'intonation (harmonique contre note frettée à la 12e case). Copie consultée sur archive.org."
+    url: "https://archive.org/download/manualsonline-id-f8a8e51e-b02a-4fd8-8817-e302a81fe817/f8a8e51e-b02a-4fd8-8817-e302a81fe817.pdf"
+  - text: "Joe Wolfe, « Strings, standing waves and harmonics », Music Acoustics, University of New South Wales : 12e case et octave, frette un peu avant le milieu de la corde."
+    url: "https://newt.phys.unsw.edu.au/jw/strings.html"
+  - text: "Joe Wolfe, « Note names, MIDI numbers and frequencies », Music Acoustics, University of New South Wales : tempérament égal, rapport 2^(1/12) par demi-ton, La = 440 Hz."
+    url: "https://newt.phys.unsw.edu.au/jw/notes.html"
+---
+
+import Fretboard from '../../../islands/Fretboard.svelte';
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Tu joues déjà : cette leçon range ce que tes doigts savent. Le manche devient une carte, avec des repères fixes et une seule forme à retenir pour l'octave.
+
+## L'accordage standard
+
+Une basse 4 cordes s'accorde Mi, La, Ré, Sol, de la corde la plus grave à la plus aiguë. Les fréquences se calculent depuis le La à 440 Hz, un demi-ton valant un rapport de 2^(1/12).
+
+<Table title="Les quatre cordes à vide" icon="tuning">
+
+| Corde | Note (FR) | Anglais | Fréquence |
+|---|---|---|---|
+| 4 (grave) | Mi0 | E1 | 41,2 Hz |
+| 3 | La0 | A1 | 55 Hz |
+| 2 | Ré1 | D2 | 73,4 Hz |
+| 1 (aiguë) | Sol1 | G2 | 98 Hz |
+
+</Table>
+
+D'une corde à la suivante, il y a toujours cinq demi-tons. D'où l'accordage par la case 5 : la case 5 d'une corde sonne comme la corde suivante à vide.
+
+<Callout lang="fr" kind="tip">
+  Le grave d'une basse descend sous ce qu'un haut-parleur de téléphone sait rendre : pour les écoutes de cette leçon, prends un casque.
+</Callout>
+
+## Une case, un demi-ton
+
+Chaque case monte d'un demi-ton. Douze cases plus loin, la fréquence a doublé : c'est l'octave.
+
+<Formula caption="tempérament égal">case n = fréquence à vide × 2^(<b>n</b>/12)</Formula>
+
+Chaque case raccourcit la corde dans le même rapport : les cases se resserrent donc vers l'aigu. Le dessin du manche ci-dessous respecte ces proportions.
+
+<Fretboard client:visible lang="fr" title="Toutes les notes, cases 0 à 12" names />
+
+## Les repères du manche
+
+Trois cases servent de repères. La 5 et la 7 se retrouvent d'une corde à l'autre, et la 12 est le repère maître : elle rejoue chaque corde une octave plus haut.
+
+<Fretboard client:visible lang="fr" title="Cases 5, 7 et 12" marks={[{ string: 'E', fret: 5 }, { string: 'E', fret: 7 }, { string: 'E', fret: 12 }, { string: 'A', fret: 5 }, { string: 'A', fret: 7 }, { string: 'A', fret: 12 }, { string: 'D', fret: 5 }, { string: 'D', fret: 7 }, { string: 'D', fret: 12 }, { string: 'G', fret: 5 }, { string: 'G', fret: 7 }, { string: 'G', fret: 12 }]} />
+
+L'harmonique de la 12e case naît au milieu exact de la corde. La frette 12, elle, est placée un peu avant ce milieu : en appuyant, tu tends légèrement la corde, et la facture compense.
+
+<Exercise title="Vérifie l'octave de ta basse" icon="tuning">
+
+1. Branche un accordeur et accorde la corde sur son harmonique de 12e case (effleure la corde au-dessus de la frette, sans appuyer).
+2. Appuie maintenant la corde à la 12e case et compare.
+3. Même note : l'intonation est bonne. Note frettée plus basse : il faut avancer le pontet de cette corde. Plus haute : le reculer.
+4. Réaccorde après chaque réglage, corde par corde.
+
+</Exercise>
+
+## Les formes d'octave
+
+L'octave d'une note se trouve **deux cordes plus haut et deux cases plus loin**. Même forme partout sur le manche : une seule chose à retenir.
+
+<Fretboard client:visible lang="fr" title="Sol, Do, Ré et leurs octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
+
+<BassTab client:visible lang="fr" title="Octaves en croches : Sol, Do, Ré" tab="E3 D5 E3 D5 E3 D5 E3 D5 A3 G5 A3 G5 A5 G7 A5 G7" bpm={80} />
+
+<QuickCheck client:visible lang="fr" question="Do à la case 3 de la corde de La : son octave ?" options={['Corde Sol, case 5', 'Corde Ré, case 5', 'Corde Sol, case 3']} answer={0} explain="Deux cordes plus haut (La vers Sol) et deux cases plus loin (3 vers 5)." />
+
+<Takeaway lang="fr">
+
+- Accordage **Mi La Ré Sol** : cinq demi-tons d'une corde à l'autre, d'où l'accordage par la **case 5**.
+- Une case = **un demi-ton** ; la **12e case** donne l'octave et sert à vérifier l'intonation.
+- Octave = **deux cordes plus haut, deux cases plus loin**.
+
+</Takeaway>

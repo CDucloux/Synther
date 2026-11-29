@@ -77,6 +77,10 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `PulseWidth.svelte` | Largeur d'impulsion : curseur, tracé, harmoniques qui s'éteignent | leçon 2 |
 | `DetuneCard.svelte` | Deux oscillateurs désaccordés : écart, cents, battements/s, courbe de volume | leçon 2 |
 | `QuickCheck.svelte` | Question éclair dans le texte, explication après le choix | `question options answer explain mono` |
+| `Keyboard.svelte` | Clavier jouable (une octave ou plus), notes repérées en violet, nom et fréquence de la note jouée | `from` (MIDI, 60 = Do3 / C4), `span`, `marks`, `labels`, `flats` |
+| `Fretboard.svelte` | Manche de basse 4 cordes **vertical** (tient sur un téléphone), cases aux proportions réelles, repères violets, cases jouables | `marks={[{ string, fret, label? }]}`, `pitchClasses`, `names`, `frets` |
+| `BassTab.svelte` | Ligne de basse en tablature, jouable, tempo, boucle, curseur de lecture | `tab="E3 D5 - A3."` (corde + case, `-` silence, `.` note étouffée), `bpm`, `perBeat` |
+| `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 
 Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).
 

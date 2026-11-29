@@ -5,7 +5,7 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { playNote, type Voice } from '../lib/audio';
+  import { playNote, playSequence, type Voice } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
@@ -72,9 +72,24 @@
   const last = $derived(step === questions.length - 1);
   const passed = $derived(score >= Math.ceil((questions.length * 2) / 3));
 
+  let stopSequence: (() => void) | null = null;
+
   function play(): void {
     voice?.stop();
-    const { wave, freq, pulse, detuneHz } = question;
+    stopSequence?.();
+    const { wave, freq, pulse, detuneHz, sequence } = question;
+    if (sequence) {
+      // Notes l'une après l'autre, chacune la moitié de la durée de l'extrait.
+      stopSequence = playSequence(
+        sequence.map((note) => ({ freq: note })),
+        seconds / sequence.length,
+        { wave, decay: 1.2, level: 0.14 },
+        undefined,
+        () => (playing = false),
+      );
+      playing = stopSequence !== null;
+      return;
+    }
     voice = playNote({ wave, freq, pulse, detuneHz }, seconds, () => (playing = false));
     playing = voice !== null;
   }
@@ -88,6 +103,7 @@
   function advance(): void {
     if (!answered) return;
     voice?.stop();
+    stopSequence?.();
     playing = false;
     if (last) {
       finished = true;
@@ -105,7 +121,10 @@
     finished = false;
   }
 
-  onDestroy(() => voice?.stop());
+  onDestroy(() => {
+    voice?.stop();
+    stopSequence?.();
+  });
 
   /** Apparition des marques juste / faux : léger zoom. */
   function pop(): { start: number; duration: number; easing: (p: number) => number } {

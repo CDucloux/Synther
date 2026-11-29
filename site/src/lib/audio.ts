@@ -27,6 +27,12 @@ export interface VoiceOptions {
   pulse?: number;
   /** Second oscillateur, même onde, à `freq + detuneHz` hertz (désaccord, battements). */
   detuneHz?: number;
+  /** Début, en temps du contexte audio (secondes) ; par défaut tout de suite. */
+  at?: number;
+  /** Durée : la voix s'arrête seule à `at + length` secondes. */
+  length?: number;
+  /** Extinction naturelle (corde pincée) : le volume décroît en `decay` secondes. */
+  decay?: number;
 }
 
 const ATTACK = 0.01;
@@ -66,10 +72,31 @@ export class Voice {
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
     this.mix.connect(this.filter).connect(this.amp).connect(ctx.destination);
-    const now = ctx.currentTime;
-    this.amp.gain.setValueAtTime(0, now);
-    this.amp.gain.linearRampToValueAtTime(this.level, now + ATTACK);
-    for (const osc of this.oscillators) osc.start(now);
+    const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
+    this.amp.gain.setValueAtTime(0, start);
+    this.amp.gain.linearRampToValueAtTime(this.level, start + ATTACK);
+    if (options.decay) {
+      this.amp.gain.setTargetAtTime(0, start + ATTACK, options.decay / 4);
+    }
+    for (const osc of this.oscillators) osc.start(start);
+    if (options.length !== undefined) {
+      const end = start + Math.max(ATTACK, options.length);
+      this.amp.gain.setValueAtTime(0, end + RELEASE);
+      if (!options.decay) {
+        this.amp.gain.setValueAtTime(this.level, end);
+        this.amp.gain.linearRampToValueAtTime(0, end + RELEASE);
+      }
+      for (const osc of this.oscillators) osc.stop(end + RELEASE + 0.02);
+      this.stopped = true;
+      this.oscillators[0].onended = () => this.disconnect();
+    }
+  }
+
+  private disconnect(): void {
+    for (const osc of this.oscillators) osc.disconnect();
+    this.mix.disconnect();
+    this.filter.disconnect();
+    this.amp.disconnect();
   }
 
   setWave(wave: WaveType): void {
@@ -114,12 +141,7 @@ export class Voice {
     this.amp.gain.setValueAtTime(this.amp.gain.value, now);
     this.amp.gain.linearRampToValueAtTime(0, now + RELEASE);
     for (const osc of this.oscillators) osc.stop(now + RELEASE + 0.02);
-    this.oscillators[0].onended = () => {
-      for (const osc of this.oscillators) osc.disconnect();
-      this.mix.disconnect();
-      this.filter.disconnect();
-      this.amp.disconnect();
-    };
+    this.oscillators[0].onended = () => this.disconnect();
   }
 }
 
@@ -127,6 +149,56 @@ export class Voice {
 export function startVoice(options: VoiceOptions): Voice | null {
   const ctx = audioContext();
   return ctx ? new Voice(ctx, options) : null;
+}
+
+/** Son de basse pincée : dent de scie filtrée qui s'éteint seule. */
+export const BASS_PLUCK = { wave: 'sawtooth', cutoff: 900, decay: 1.6, level: 0.16 } as const;
+
+/** Une note d'une suite : fréquence, et réglages propres (note étouffée plus courte et plus douce). */
+export interface SequenceNote {
+  freq: number;
+  /** Part du pas jouée (0 à 1) ; 0,92 par défaut. */
+  gate?: number;
+  level?: number;
+}
+
+/**
+ * Joue une suite de notes (`null` = silence), une par pas de `step` secondes, calée sur l'horloge
+ * audio (pas de décalage même si la page est chargée). `onStep(index)` à chaque pas.
+ * Renvoie une fonction qui arrête la suite.
+ */
+export function playSequence(
+  notes: (SequenceNote | null)[],
+  step: number,
+  sound: Omit<VoiceOptions, 'freq'>,
+  onStep?: (index: number) => void,
+  onEnd?: () => void,
+): (() => void) | null {
+  const ctx = audioContext();
+  if (!ctx) return null;
+  const lead = 0.05;
+  const start = ctx.currentTime + lead;
+  const voices: Voice[] = [];
+  const timers: number[] = [];
+  notes.forEach((note, index) => {
+    if (note) {
+      voices.push(
+        new Voice(ctx, {
+          ...sound,
+          freq: note.freq,
+          level: note.level ?? sound.level,
+          at: start + index * step,
+          length: step * (note.gate ?? 0.92),
+        }),
+      );
+    }
+    timers.push(window.setTimeout(() => onStep?.(index), (lead + index * step) * 1000));
+  });
+  timers.push(window.setTimeout(() => onEnd?.(), (lead + notes.length * step) * 1000));
+  return () => {
+    for (const timer of timers) window.clearTimeout(timer);
+    for (const voice of voices) voice.stop();
+  };
 }
 
 /** Joue une note de `duration` secondes ; appelle `onEnd` à la fin. */

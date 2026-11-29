@@ -46,7 +46,9 @@ Corps :
 - Quand c'est pertinent, une section « Sur ton synthé » avec `<OnYourSynth lang="fr" title="…">` : `<div slot="messenger">` et `<div slot="xd">` contenant chacun une liste numérotée Markdown (lignes vides autour), contrôles en `code` (positions réelles, notation du dépôt).
 - Fin : `<Takeaway lang="fr">` contenant une liste Markdown de trois idées au plus (`- …`, lignes vides autour), un mot clé en gras par idée.
 - Sigles définis à leur première apparition, jargon vulgarisé. Aucun emoji. **Aucun tiret quadratin ni demi-cadratin.**
-- Notes : La3 = 440 Hz en FR, A4 = 440 Hz en EN.
+- Notes : La3 = 440 Hz en FR, A4 = 440 Hz en EN. Dans un tableau qui donne les deux, la colonne de l'autre langue suit (`fullName` de `src/lib/music.ts` calcule les noms).
+- **Théorie** : chaque notion se voit sur clavier (`Keyboard`) **et** sur manche de basse (`Fretboard`), jamais de portée (choix de l'utilisateur). **Basse** : niveau intermédiaire, lignes en tablature (`BassTab`), exercices pratiques (`Exercise`), rappel du casque pour le grave ; grooves originaux, ou transcription trouvée et citée.
+- Sources lues réellement : quand un site refuse la lecture automatique (403), chercher une autre source N1-N3, ne pas contourner le refus. Sources déjà validées par module : `site/docs/cadrage.md`.
 - Imports en tête du MDX :
   ```
   import ListenCard from '../../../islands/ListenCard.svelte';
@@ -60,7 +62,7 @@ Corps :
 
 Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille**, explication d'une phrase qui dit pourquoi ça sonne ainsi.
 - Reconnaître une onde : `{ wave, freq, explain }` (réponses = les quatre ondes).
-- Autre question : `{ wave, freq, pulse?, detuneHz?, seconds?, prompt, options: [{ fr, en }…], answer, explain }` (impulsion, désaccord, etc.). Besoin d'un autre son (coupure de filtre, attaque d'enveloppe) : étendre le moteur et `EarQuestion` (skill **site-lab**).
+- Autre question : `{ wave, freq, pulse?, detuneHz?, sequence?, seconds?, prompt, options: [{ fr, en }…], answer, explain }` (impulsion, désaccord, notes jouées l'une après l'autre avec `sequence` pour un intervalle ; `hz(midi)` dans `course.ts` donne la fréquence). Besoin d'un autre son (coupure de filtre, attaque d'enveloppe) : étendre le moteur et `EarQuestion` (skill **site-lab**).
 
 ## 5. Vérifier
 

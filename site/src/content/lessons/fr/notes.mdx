@@ -1,0 +1,114 @@
+---
+lesson: notes
+lang: fr
+sections: [keys, octave, sharp, table, bass]
+description: "Les sept noms et les douze notes, le demi-ton et le ton, dièses, bémols et enharmonie, la numérotation des octaves en français et en anglais, et les mêmes notes sur le manche de basse."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound : sections 1.1 (hauteur), 1.3 (registres d'octave), 1.4 (altérations), 1.5 (notes enharmoniques), 2.1 (demi-tons et tons)."
+    url: "https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html"
+  - text: "Joe Wolfe, « Note names, MIDI numbers and frequencies », Music Acoustics, University of New South Wales : tempérament égal, 12 demi-tons égaux par octave, rapport 2^(1/12)."
+    url: "https://newt.phys.unsw.edu.au/jw/notes.html"
+  - text: "Joe Wolfe, « Strings, standing waves and harmonics », Music Acoustics, University of New South Wales : la 12e case donne l'octave."
+    url: "https://newt.phys.unsw.edu.au/jw/strings.html"
+  - text: "Dictionnaire de la musique, Larousse, article « diapason » : le son de référence est le la3, 440 Hz (norme de 1953)."
+    url: "https://www.larousse.fr/encyclopedie/musdico/diapason/167216"
+---
+
+import Keyboard from '../../../islands/Keyboard.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Avant les gammes et les accords, il faut savoir nommer chaque son. Bonne nouvelle : douze notes suffisent, et elles reviennent d'octave en octave.
+
+## Sept noms, douze notes
+
+Les touches blanches portent sept noms. Après Si, on retrouve Do, une octave plus haut : la même note, en plus aigu.
+
+<Table title="Les sept noms" icon="keys">
+
+| Français | Anglais |
+|---|---|
+| Do | C |
+| Ré | D |
+| Mi | E |
+| Fa | F |
+| Sol | G |
+| La | A |
+| Si | B |
+
+</Table>
+
+Les cinq touches noires complètent la série : douze notes en tout avant de retrouver la première. Touche une note pour l'entendre.
+
+<Keyboard client:visible lang="fr" title="Une octave, de Do à Do" from={60} />
+
+## Le demi-ton et le ton
+
+<Term lang="fr" term="Demi-ton">
+  L'écart entre une note et sa voisine la plus proche, touche noire comprise. C'est le plus petit pas de notre musique.
+</Term>
+
+L'octave compte douze demi-tons, tous égaux : c'est le **tempérament égal**. Un **ton** vaut deux demi-tons.
+
+<Formula caption="tempérament égal, 12 pas par octave">demi-ton = fréquence × <b>1,059</b></Formula>
+
+Mi-Fa et Si-Do n'ont pas de touche noire entre elles : ce sont des demi-tons. Partout ailleurs, deux touches blanches voisines sont à un ton.
+
+<Keyboard client:visible lang="fr" title="Mi-Fa et Si-Do : des demi-tons" from={60} marks={[64, 65, 71, 72]} />
+
+<QuickCheck client:visible lang="fr" question="De Do à Ré, combien de demi-tons ?" options={['1', '2', '3']} answer={1} mono explain="Do, Do♯, Ré : deux pas d'une touche, soit un ton." />
+
+## Dièses, bémols, enharmonie
+
+Le **dièse** (♯) monte une note d'un demi-ton, le **bémol** (♭) la descend d'un demi-ton. Une touche noire a donc deux noms : Do♯ et Ré♭ désignent le même son.
+
+<Term lang="fr" term="Enharmonie">
+  Deux noms pour un même son, comme Do♯ et Ré♭. Le nom dépend de la gamme où l'on se trouve.
+</Term>
+
+<Keyboard client:visible lang="fr" title="Les touches noires, côté bémols" from={60} labels="all" flats />
+
+<Callout lang="fr" kind="tip">
+  Lequel choisir ? Cela dépend du contexte, et surtout de la gamme jouée : la leçon « Gammes » montrera comment trancher.
+</Callout>
+
+## Numéroter les octaves
+
+Pour dire *quel* La, on ajoute un numéro d'octave. Le numéro change au Do : Si2 est suivi de Do3.
+
+<Table title="Un son, deux numérotations" icon="table">
+
+| Son | Français | Anglais |
+|---|---|---|
+| 220 Hz | La2 | A3 |
+| 261,6 Hz | Do3 (do central) | C4 (middle C) |
+| 440 Hz | La3 | A4 |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  La France et le monde anglophone décalent les numéros d'une unité : le La à 440 Hz est La3 en français, A4 en anglais. Un manuel ou un logiciel anglais affiche donc un chiffre de plus.
+</Callout>
+
+<QuickCheck client:visible lang="fr" question="La3, en notation anglaise ?" options={['A3', 'A4', 'A5']} answer={1} mono explain="Même son à 440 Hz : La3 en français, A4 en anglais." />
+
+## Sur le manche
+
+Sur une basse, chaque case monte d'un demi-ton. Douze cases font une octave : la 12e case rejoue la note à vide, une octave plus haut.
+
+<Fretboard client:visible lang="fr" title="Tous les Do du manche" pitchClasses={[0]} />
+
+Repère la forme : l'octave d'une note se trouve deux cordes plus haut et deux cases plus loin. Touche les cases pour l'entendre.
+
+<Takeaway lang="fr">
+
+- L'octave compte **douze demi-tons** égaux ; un **ton** vaut deux demi-tons.
+- **Dièse** et **bémol** déplacent d'un demi-ton : Do♯ et Ré♭ sont le même son.
+- Le La à 440 Hz est **La3** en français, **A4** en anglais.
+
+</Takeaway>

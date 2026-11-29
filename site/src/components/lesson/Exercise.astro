@@ -1,0 +1,18 @@
+---
+// Encadré « Exercice » (à la basse, au clavier…) : icône, titre, étapes numérotées (liste Markdown).
+import Icon, { type IconName } from '../Icon.svelte';
+
+interface Props {
+  title: string;
+  icon?: IconName;
+}
+const { title, icon = 'bass' } = Astro.props;
+---
+
+<section class="synth-box">
+  <header class="data-card__head">
+    <span class="chip-icon"><Icon name={icon} size={18} stroke={1.9} /></span>
+    <span class="data-card__title">{title}</span>
+  </header>
+  <div class="exercise__body"><slot /></div>
+</section>

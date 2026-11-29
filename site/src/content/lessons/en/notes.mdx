@@ -1,0 +1,114 @@
+---
+lesson: notes
+lang: en
+sections: [keys, octave, sharp, table, bass]
+description: "Seven letter names and twelve notes, half steps and whole steps, sharps, flats and enharmonics, octave numbering in French and English, and the same notes on the bass neck."
+sources:
+  - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, University of Puget Sound: sections 1.1 (pitch), 1.3 (octave registers), 1.4 (accidentals), 1.5 (enharmonic notes), 2.1 (half steps and whole steps)."
+    url: "https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html"
+  - text: "Joe Wolfe, \"Note names, MIDI numbers and frequencies\", Music Acoustics, University of New South Wales: equal temperament, 12 equal semitones per octave, ratio 2^(1/12)."
+    url: "https://newt.phys.unsw.edu.au/jw/notes.html"
+  - text: "Joe Wolfe, \"Strings, standing waves and harmonics\", Music Acoustics, University of New South Wales: the 12th fret gives the octave."
+    url: "https://newt.phys.unsw.edu.au/jw/strings.html"
+  - text: "Dictionnaire de la musique, Larousse, entry \"diapason\": the reference pitch is la3 (French naming), 440 Hz (1953 standard)."
+    url: "https://www.larousse.fr/encyclopedie/musdico/diapason/167216"
+---
+
+import Keyboard from '../../../islands/Keyboard.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Before scales and chords, you need to name every sound. Good news: twelve notes are enough, and they come back octave after octave.
+
+## Seven names, twelve notes
+
+The white keys carry seven letter names. After B comes C again, one octave higher: the same note, higher up.
+
+<Table title="The seven names" icon="keys">
+
+| English | French |
+|---|---|
+| C | Do |
+| D | Ré |
+| E | Mi |
+| F | Fa |
+| G | Sol |
+| A | La |
+| B | Si |
+
+</Table>
+
+The five black keys complete the series: twelve notes in all before the first one returns. Tap a note to hear it.
+
+<Keyboard client:visible lang="en" title="One octave, C to C" from={60} />
+
+## Half steps and whole steps
+
+<Term lang="en" term="Half step">
+  The distance from a note to its nearest neighbour, black keys included. It is the smallest step in our music.
+</Term>
+
+The octave holds twelve half steps, all equal: that is **equal temperament**. A **whole step** is two half steps.
+
+<Formula caption="equal temperament, 12 steps per octave">half step = frequency × <b>1.059</b></Formula>
+
+E-F and B-C have no black key between them: they are half steps. Everywhere else, two neighbouring white keys are a whole step apart.
+
+<Keyboard client:visible lang="en" title="E-F and B-C: half steps" from={60} marks={[64, 65, 71, 72]} />
+
+<QuickCheck client:visible lang="en" question="From C to D, how many half steps?" options={['1', '2', '3']} answer={1} mono explain="C, C♯, D: two one-key steps, so a whole step." />
+
+## Sharps, flats, enharmonics
+
+A **sharp** (♯) raises a note by a half step, a **flat** (♭) lowers it by a half step. So a black key has two names: C♯ and D♭ are the same sound.
+
+<Term lang="en" term="Enharmonic">
+  Two names for one sound, like C♯ and D♭. The name depends on the scale you are in.
+</Term>
+
+<Keyboard client:visible lang="en" title="The black keys, flat side" from={60} labels="all" flats />
+
+<Callout lang="en" kind="tip">
+  Which one to pick? It depends on the context, above all the scale being played: the "Scales" lesson will show how to decide.
+</Callout>
+
+## Numbering octaves
+
+To say *which* A, you add an octave number. The number changes at C: B3 is followed by C4.
+
+<Table title="One sound, two numberings" icon="table">
+
+| Sound | English | French |
+|---|---|---|
+| 220 Hz | A3 | La2 |
+| 261.6 Hz | C4 (middle C) | Do3 (do central) |
+| 440 Hz | A4 | La3 |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  France and the English-speaking world shift the numbers by one: the 440 Hz A is A4 in English, La3 in French. A French manual or app shows one number less.
+</Callout>
+
+<QuickCheck client:visible lang="en" question="A4, in French notation?" options={['La3', 'La4', 'La5']} answer={0} mono explain="Same 440 Hz sound: A4 in English, La3 in French." />
+
+## On the neck
+
+On a bass, each fret goes up one half step. Twelve frets make an octave: the 12th fret replays the open note, one octave higher.
+
+<Fretboard client:visible lang="en" title="Every C on the neck" pitchClasses={[0]} />
+
+Spot the shape: a note's octave sits two strings up and two frets further. Tap the frets to hear it.
+
+<Takeaway lang="en">
+
+- The octave holds **twelve half steps**; a **whole step** is two half steps.
+- **Sharp** and **flat** move by a half step: C♯ and D♭ are the same sound.
+- The 440 Hz A is **A4** in English, **La3** in French.
+
+</Takeaway>

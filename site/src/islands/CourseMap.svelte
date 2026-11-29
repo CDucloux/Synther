@@ -77,7 +77,7 @@
             {:else if isCurrent && lesson.available}
               {t(lang, index === 0 ? 'noPrereq' : 'current')}
             {:else if !lesson.available}
-              {t(lang, 'soon')}
+              {lesson.extension ? `${t(lang, 'extension')} · ` : ''}{t(lang, 'soon')}
             {:else}
               {t(lang, 'prereq')} : {module.lessons[index - 1].title[lang]}
             {/if}

@@ -29,11 +29,13 @@ Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources diverge
 
 ## Plan du parcours
 
-Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : leçons 1 « Le son » et 2 « L'oscillateur » rédigées, le reste marqué `available: false`.
+Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : synthèse leçons 1 et 2, théorie leçon 1 « Notes et octaves », basse leçon 1 « Le manche, carte en main » rédigées ; le reste marqué `available: false`.
 
 - **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur).
-- **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, double vue clavier + manche de basse) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. À trancher avec l'utilisateur : jazz en extension facultative ? mini-cours de lecture de portée en annexe ?
-- **Module 3, basse électrique** : pas encore cadré.
+- **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, **double vue clavier + manche de basse** : composants `Keyboard` et `Fretboard`) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. **Extension jazz facultative** (choix de l'utilisateur, `extension: true`) : Accords de septième · Le II-V-I · Le blues jazz. **Pas de lecture de portée** (choix de l'utilisateur) : tout se montre sur clavier et manche, avec les noms des notes.
+- **Module 3, basse électrique** (cadré le 2026-11-29 avec l'utilisateur) : **niveau intermédiaire** (il joue déjà : ranger, structurer, progresser, pas de cours de débutant), **basse 4 cordes** accordée Mi La Ré Sol, lignes écrites en **tablature** (`BassTab`, jamais de portée). 8 leçons : Le manche, carte en main · Placement rythmique · Arpèges et notes de l'accord · Notes de passage et approches · Grooves rock et Motown · Funk et doubles croches · Le slap · La walking bass (pont avec l'extension jazz).
+- Lignes de basse et grooves : exercices **originaux** (motifs pédagogiques) ; une ligne d'un morceau existant seulement d'après une transcription trouvée et citée, jamais de mémoire.
+- Grave et haut-parleur de téléphone : le rappeler (casque) dans les leçons de basse.
 
 Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, accès au labo, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « Sur ton synthé » quand c'est pertinent.
 **Pas de texte « plat »** (choix de l'utilisateur) : chaque section porte au moins un composant (définition, tableau, chiffres clés, écoute, question éclair, astuce, formule…), voir la liste dans `site/docs/design.md`.
@@ -88,5 +90,6 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Composants de leçon (maquettes validées, piste A pour « À retenir »).
 - [ ] Labo filtre (coupure, résonance) pour la leçon 3, puis labo enveloppe.
 - [ ] Composants du design system codés avec aperçu (aujourd'hui décrits seulement).
-- [ ] Module 2 : trancher jazz et lecture de portée, puis leçon 1.
-- [ ] Module 3 basse : cadrage et sources.
+- [x] Module 2 : jazz en extension, pas de portée ; leçon 1 « Notes et octaves ».
+- [x] Module 3 basse : cadrage (intermédiaire, 4 cordes, tablature) ; leçon 1 « Le manche, carte en main ».
+- [ ] Suite : théorie 2 « Intervalles », basse 2 « Placement rythmique », synthèse 3 « Le filtre ».

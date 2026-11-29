@@ -1151,6 +1151,14 @@ html {
   text-align: center;
 }
 
+.exercise__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 22px;
+}
+
 .synth-box__tabs label {
   cursor: pointer;
 }

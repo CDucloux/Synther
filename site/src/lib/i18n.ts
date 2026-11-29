@@ -52,6 +52,7 @@ const strings = {
   readDone: { fr: 'Lecture terminée', en: 'Finished reading' },
   andNow: { fr: 'ET MAINTENANT', en: 'WHAT’S NEXT' },
   questions: { fr: 'questions', en: 'questions' },
+  extension: { fr: 'Extension jazz', en: 'Jazz extension' },
   sources: { fr: 'Sources de la leçon', en: 'Lesson sources' },
   openLab: { fr: 'Ouvrir le labo', en: 'Open the lab' },
   takeTest: { fr: 'Faire le test d’oreille', en: 'Take the ear test' },
