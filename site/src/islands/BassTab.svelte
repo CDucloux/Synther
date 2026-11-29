@@ -86,6 +86,17 @@
    * Lance un passage à partir du pas `from`, à l'instant `at` de l'horloge audio (tout de suite par défaut).
    * En boucle, le passage suivant est programmé un peu avant la fin, calé exactement sur la fin de celui-ci.
    */
+  /**
+   * Force d'attaque selon la place dans la mesure, comme une main qui groove : premier temps appuyé,
+   * temps suivants un peu moins, contretemps et doubles croches plus légers.
+   */
+  function accent(index: number): number {
+    const inBeat = index % perBeat;
+    if (inBeat === 0) return index % bar === 0 ? 1 : 0.9;
+    if (perBeat === 4 && inBeat === 2) return 0.8;
+    return perBeat === 4 ? 0.68 : 0.78;
+  }
+
   function start(from = 0, at?: number): void {
     const now = audioNow();
     if (now === null) return;
@@ -102,6 +113,9 @@
             level: item.ghost ? (BASS_PLUCK.level ?? 0.5) * 0.55 : undefined,
             fret: item.fret,
             ghost: item.ghost,
+            velocity: accent(index),
+            grace: item.grace ? { semitones: item.grace.fret - item.fret, kind: item.grace.kind } : undefined,
+            slideOut: item.slideOut,
           };
     });
     const timing = { at: begin, ahead: AHEAD };
@@ -230,7 +244,11 @@
             data-step={row === 0 ? index : undefined}
           >
             {#if item.string === line.id}
-              <span class="tab__fret" class:tab__fret--ghost={item.ghost}>{item.ghost ? 'x' : item.fret}</span>
+              <span class="tab__fret" class:tab__fret--ghost={item.ghost}
+                >{#if item.grace}<span class="tab__grace">{item.grace.fret}{item.grace.kind === 'hammer' ? 'h' : '/'}</span>{/if}{item.ghost
+                  ? 'x'
+                  : item.fret}{#if item.slideOut}<span class="tab__grace">\</span>{/if}</span
+              >
             {:else if held && held.string === line.id}
               <span class="tab__fret tab__fret--held">({held.fret})</span>
             {/if}
@@ -451,6 +469,11 @@
   .tab__cell--now .tab__fret {
     background: var(--accent);
     color: var(--accent-ink);
+  }
+  .tab__grace {
+    font-size: 0.72em;
+    color: var(--muted);
+    letter-spacing: -0.02em;
   }
   .tab__fret--ghost {
     color: var(--muted);

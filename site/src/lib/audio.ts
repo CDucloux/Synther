@@ -288,6 +288,12 @@ export interface StringSound {
   fret?: number;
   /** Note étouffée : claquement presque sans hauteur. */
   ghost?: boolean;
+  /** Force de l'attaque, de 0 à 1 (1 par défaut) : plus douce = moins forte et plus sombre. */
+  velocity?: number;
+  /** Ornement : la corde part de `semitones` demi-tons plus bas (ou haut), puis hammer-on ou glissé. */
+  grace?: { semitones: number; kind: 'hammer' | 'slide' };
+  /** Glissé vers le grave en fin de note (la main glisse en relâchant). */
+  slideOut?: boolean;
   at?: number;
   length?: number;
 }
@@ -306,6 +312,10 @@ const STRING_SECONDS = 2.4;
 const GHOST_SECONDS = 0.3;
 /** Constante de temps de l'étouffement par la main, en secondes. */
 const DAMP = 0.018;
+/** Durée de la petite note d'ornement avant un hammer-on ou au départ d'un glissé, en secondes. */
+const GRACE = 0.06;
+/** Glissé de fin de note : jusqu'à 7 demi-tons plus bas, en fondu. */
+const SLIDE_OUT_CENTS = -700;
 /** Variantes d'attaque par note (point d'attaque et force légèrement différents). */
 const VARIANTS = [
   { pluck: 0.94, noise: 0.8 },
@@ -487,15 +497,32 @@ export class StringNote implements Playing {
     this.tone.type = 'lowpass';
     const tone = sound.tone ?? 2600;
     // Note étouffée : la main coupe les aigus, le micro ne capte plus qu'un coup sourd.
-    this.tone.frequency.value = ghost ? Math.min(tone, 1100) : tone;
+    // Une attaque plus douce sonne moins fort et plus sombre (moins d'aigus excités).
+    const velocity = Math.min(1, Math.max(0.2, sound.velocity ?? 1));
+    const bright = 0.62 + 0.38 * velocity;
+    this.tone.frequency.value = ghost ? Math.min(tone, 1100) : tone * bright;
     this.tone.Q.value = ghost ? 0.7 : 1.4;
     this.amp = ctx.createGain();
     // Une main ne frappe jamais deux fois pareil : force et instant varient un peu.
-    const level = (sound.level ?? 0.5) * (0.88 + Math.random() * 0.22);
+    const level = (sound.level ?? 0.5) * (0.45 + 0.55 * velocity) * (0.9 + Math.random() * 0.18);
     const start = Math.max(ctx.currentTime, (sound.at ?? ctx.currentTime) + (Math.random() - 0.5) * 0.005);
     this.amp.gain.setValueAtTime(level, start);
-    // Attaque : la corde, plus tendue au premier instant, sonne un peu haut puis se pose.
-    if (!ghost) {
+    const grace = ghost ? undefined : sound.grace;
+    if (grace) {
+      // Ornement : la corde est pincée sur la petite note, puis le doigt frappe (hammer-on, saut net
+      // de hauteur et léger regain) ou glisse (montée continue) jusqu'à la note écrite.
+      const cents = grace.semitones * 100;
+      this.source.detune.setValueAtTime(cents, start);
+      if (grace.kind === 'hammer') {
+        this.source.detune.setValueAtTime(0, start + GRACE);
+        this.amp.gain.setValueAtTime(level * 1.12, start + GRACE);
+        this.amp.gain.setTargetAtTime(level, start + GRACE, 0.08);
+      } else {
+        this.source.detune.setValueAtTime(cents, start + GRACE * 0.4);
+        this.source.detune.linearRampToValueAtTime(0, start + GRACE * 1.4);
+      }
+    } else if (!ghost) {
+      // Attaque : la corde, plus tendue au premier instant, sonne un peu haut puis se pose.
       this.source.detune.setValueAtTime(6 + Math.random() * 6, start);
       this.source.detune.setTargetAtTime(0, start, 0.045);
     }
@@ -504,8 +531,19 @@ export class StringNote implements Playing {
     let end = start + (ghost ? GHOST_SECONDS : STRING_SECONDS);
     if (sound.length !== undefined && !ghost) {
       const lift = start + Math.max(0.03, sound.length);
-      this.release(lift);
-      end = Math.min(end, lift + DAMP * 8);
+      if (sound.slideOut) {
+        // La main glisse vers le grave en relâchant : la hauteur tombe pendant que le son s'éteint.
+        const from = Math.max(start + 0.05, lift - 0.16);
+        this.source.detune.setValueAtTime(0, from);
+        this.source.detune.linearRampToValueAtTime(SLIDE_OUT_CENTS, lift + 0.06);
+        this.amp.gain.setValueAtTime(level, from);
+        this.amp.gain.linearRampToValueAtTime(level * 0.35, lift);
+        this.amp.gain.setTargetAtTime(0, lift, 0.04);
+        end = Math.min(end, lift + 0.3);
+      } else {
+        this.release(lift);
+        end = Math.min(end, lift + DAMP * 8);
+      }
     }
     this.source.stop(end);
     this.source.onended = () => this.disconnect();
@@ -555,7 +593,7 @@ function startSound(
   sound: Sound,
   at?: number,
   length?: number,
-  extra: { fret?: number; ghost?: boolean } = {},
+  extra: Pick<StringSound, 'fret' | 'ghost' | 'velocity' | 'grace' | 'slideOut'> = {},
 ): Playing {
   if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length });
   return isString(sound)
@@ -572,6 +610,10 @@ export interface SequenceNote {
   /** Corde de basse : case jouée (timbre) et note étouffée. */
   fret?: number;
   ghost?: boolean;
+  /** Corde de basse : force d'attaque (0 à 1), ornement, glissé de fin. */
+  velocity?: number;
+  grace?: { semitones: number; kind: 'hammer' | 'slide' };
+  slideOut?: boolean;
 }
 
 /** Calage d'une séquence sur l'horloge audio. */
@@ -618,7 +660,7 @@ export function playSequence(
           { ...sound, level: note.level ?? sound.level },
           start + index * step,
           step * (note.gate ?? 0.92),
-          { fret: note.fret, ghost: note.ghost },
+          { fret: note.fret, ghost: note.ghost, velocity: note.velocity, grace: note.grace, slideOut: note.slideOut },
         ),
       );
     }

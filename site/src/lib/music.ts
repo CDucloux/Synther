@@ -77,18 +77,29 @@ export interface TabStep {
   fret: number | null;
   ghost: boolean;
   tie: boolean;
+  /** Petite note d'ornement juste avant, liée par un hammer-on (`h`) ou un glissé (`/`). */
+  grace?: { fret: number; kind: 'hammer' | 'slide' };
+  /** Glissé vers le grave à la fin de la note (`\\`). */
+  slideOut?: boolean;
 }
 
-/** Lit une ligne de tablature écrite « E0 E0 A2 - D2. G4 » (un pas par mot). */
+/**
+ * Lit une ligne de tablature écrite « E0 E0 A2 - D2. G4 » (un pas par mot) : « - » silence,
+ * « ~ » note tenue, « . » note étouffée, « G9h11 » hammer-on de 9 vers 11, « G12/13 » glissé de 12
+ * vers 13, « D11\\ » glissé vers le grave en fin de note.
+ */
 export function parseTab(source: string): TabStep[] {
   return source
     .trim()
     .split(/\s+/)
     .map((word) => {
       if (word === '~') return { string: null, fret: null, ghost: false, tie: true };
-      const match = /^([EADG])(\d{1,2})(\.)?$/.exec(word);
+      const match = /^([EADG])(?:(\d{1,2})([h/]))?(\d{1,2})(\.|\\)?$/.exec(word);
       if (!match) return { string: null, fret: null, ghost: false, tie: false };
-      return { string: match[1] as BassString, fret: Number(match[2]), ghost: Boolean(match[3]), tie: false };
+      const step: TabStep = { string: match[1] as BassString, fret: Number(match[4]), ghost: match[5] === '.', tie: false };
+      if (match[2]) step.grace = { fret: Number(match[2]), kind: match[3] === 'h' ? 'hammer' : 'slide' };
+      if (match[5] === '\\') step.slideOut = true;
+      return step;
     });
 }
 
