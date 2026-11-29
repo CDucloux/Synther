@@ -1,7 +1,7 @@
 ---
 // Morceau de référence : un vrai titre où entendre la notion, avec ce qu'il faut écouter.
-// Le site ne diffuse pas l'enregistrement (droits) : liens de recherche vers Spotify et YouTube,
-// construits d'après l'artiste et le titre (jamais d'identifiant de vidéo inventé).
+// Lecteur Spotify intégré (extrait de 30 s, ou titre entier si connecté) quand l'identifiant du titre
+// est connu et vérifié (oEmbed Spotify : titre et artiste) ; sinon lien de recherche. Jamais d'identifiant inventé.
 // Ce que dit le texte (jeu, matériel) doit venir d'une source citée dans la leçon.
 import Icon from '../Icon.svelte';
 import type { Lang } from '../../lib/i18n';
@@ -15,8 +15,10 @@ interface Props {
   player?: string;
   /** Moment à écouter (« intro », « refrain », « 0:45 » seulement si vérifié). */
   at?: string;
+  /** Identifiant Spotify du titre (open.spotify.com/track/<id>), vérifié avant usage. */
+  spotify?: string;
 }
-const { lang, artist, title, year, player, at } = Astro.props;
+const { lang, artist, title, year, player, at, spotify } = Astro.props;
 const query = encodeURIComponent(`${artist} ${title}`);
 /** Titre entre guillemets, espaces insécables en français pour ne jamais isoler « ou » en bout de ligne. */
 const quoted = lang === 'fr' ? `«\u00a0${title}\u00a0»` : `“${title}”`;
@@ -33,10 +35,27 @@ const ui = {
     <span class="song__title">{artist} · {quoted}{year ? `\u00a0(${year})` : ''}</span>
     {player && <span class="song__player">{player}</span>}
     <div class="song__text"><slot /></div>
+    {
+      spotify && (
+        <iframe
+          class="song__player-embed"
+          title={`Spotify : ${artist}, ${title}`}
+          src={`https://open.spotify.com/embed/track/${spotify}?utm_source=generator&theme=0`}
+          width="100%"
+          height="152"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        />
+      )
+    }
     <div class="song__links">
-      <a class="song__link" data-ripple href={`https://open.spotify.com/search/${query}`} target="_blank" rel="noopener">
-        Spotify <Icon name="external" size={14} stroke={2} />
-      </a>
+      {
+        !spotify && (
+          <a class="song__link" data-ripple href={`https://open.spotify.com/search/${query}`} target="_blank" rel="noopener">
+            Spotify <Icon name="external" size={14} stroke={2} />
+          </a>
+        )
+      }
       <a class="song__link" data-ripple href={`https://www.youtube.com/results?search_query=${query}`} target="_blank" rel="noopener">
         YouTube <Icon name="external" size={14} stroke={2} />
       </a>
@@ -90,6 +109,17 @@ const ui = {
   }
   .song__text :global(p) {
     margin: 0;
+  }
+  .song__player-embed {
+    display: block;
+    width: 100%;
+    height: 152px;
+    margin-top: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    clip-path: inset(0 round var(--radius-md));
+    color-scheme: normal;
+    background: var(--surface-2);
   }
   .song__links {
     display: flex;

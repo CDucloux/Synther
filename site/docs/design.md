@@ -69,7 +69,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `lesson/Term.astro` | Définition : terme, unité, une ou deux phrases | `<Term lang term unit>` |
 | `lesson/Table.astro` + `lesson/Wave.astro` | Tableau titré (tableau Markdown dedans) ; petit tracé d'onde vert dans une cellule | `<Table title icon>` ligne vide, tableau, ligne vide |
 | `lesson/Stats.astro` | Chiffres clés (2 ou 3) | `items={[{ value, label }]}` |
-| `lesson/SongRef.astro` | Morceau de référence : artiste, titre, année, musicien, moment à écouter, ce qu'on y entend (slot, sourcé), liens de recherche Spotify et YouTube (jamais d'identifiant inventé, pas d'extrait diffusé) | `artist`, `title`, `year`, `player`, `at` |
+| `lesson/SongRef.astro` | Morceau de référence : artiste, titre, année, musicien, moment à écouter, ce qu'on y entend (slot, sourcé), lecteur Spotify intégré si `spotify` (identifiant vérifié par oEmbed), sinon lien de recherche ; lien de recherche YouTube | `artist`, `title`, `year`, `player`, `at`, `spotify` |
 | `lesson/Callout.astro` | Astuce (violet, ampoule) ou Piège courant (neutre, filet, triangle) | `kind="tip" \| "warning"` |
 | `lesson/Formula.astro` | Formule à chasse fixe, `<b>` en violet, légende | courte : elle ne doit pas se couper |
 | `lesson/OnYourSynth.astro` | Sur ton synthé : onglets Messenger / minilogue XD (pastille qui glisse, sans JS), étapes numérotées, contrôles en `code` | `<div slot="messenger">` et `<div slot="xd">` |
