@@ -82,6 +82,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `BassTab.svelte` | Ligne de basse en tablature, jouable, tempo, boucle, métronome, curseur de lecture | `tab="E3 D5 - A3."` (corde + case, `-` silence, `.` note étouffée, affichée « x »), `bpm` (multiple de 5), `perBeat`, `gate` (0,9 lié, 0,35 piqué), `click` |
 | `IntervalView.svelte` | Explorateur d'intervalles : 13 pastilles (Uni à 8ve), écoute l'une après l'autre ou ensemble, double vue clavier + forme sur le manche | `choices`, `start` (demi-tons) |
 | `Subdivision.svelte` | Labo de subdivision : 4 temps en noires, croches, doubles ou triolets, métronome, grille qui s'allume, tempo | `divisions`, `bpm` |
+| `ScaleView.svelte` | Explorateur de gammes (majeure, mineure naturelle, pentatonique mineure) ou d'arpèges (majeur, mineur, diminué) depuis Do : degrés qui s'allument à l'écoute, écarts T / ½, clavier + une position de main sur le manche | `kind` (`scales` ou `triads`), `start`, `bass` (son de basse) |
 | `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 
 Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).

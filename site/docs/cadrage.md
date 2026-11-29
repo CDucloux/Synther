@@ -41,6 +41,11 @@ Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), le
 - **Joe Wolfe, Music Acoustics, University of New South Wales.** N2, gratuit : https://newt.phys.unsw.edu.au/jw/ (notes.html : tempérament égal, 2^(1/12) ; strings.html : 12e case et octave, frette un peu avant le milieu de la corde ; musFAQ.html et tartini-temperament.html : rapports 2:1, 3:2, 4:3, 5:4, quinte tempérée 1,498, tierce 1,260).
 - **Larousse, *Dictionnaire de la musique*, article « diapason ».** N2 : le son de référence est le la3, 440 Hz (norme de 1953, à 20 °C) : fonde la convention française La3 = 440 Hz.
 
+### Sources lues (leçon 3 « Gammes », et basse 3 « Arpèges »)
+- **Hutchinson**, sections 2.2 (gamme majeure : deux tétracordes T T ½ reliés par un ton), 3.1 (mineures naturelle, harmonique, mélodique : légendes des figures), 3.3 (noms des degrés ; sensible à un demi-ton, sous-tonique à un ton), 6.1 (triade, quatre qualités, figure des tierces empilées), 6.3 (fondamentale et basse, renversements, accords slash).
+- **Larousse, *Dictionnaire de la musique*** : « tonique », « médiante » (mi-chemin entre tonique et dominante), « sous-dominante », « sensible », « sous-tonique », « sus-dominante » (terme peu employé, écarté de la leçon).
+- **Everett, *Music Theory Online* 10(4), 2004**, lu § 16-17, 19-24 : pentatonique mineure sans triton ni demi-ton, d'où sa facilité d'improvisation ; dans le blues-rock, mélodie pentatonique sur une basse et un piano en majeur (Chuck Berry, « School Days »).
+
 Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
 
 ### Manuels

@@ -116,3 +116,41 @@ export function intervalShape(string: BassString, fret: number, semitones: numbe
   const moved = target - index;
   return { string: order[target], fret: fret + semitones - moved * 5 };
 }
+
+/** Un ensemble de notes (gamme ou arpège) : demi-tons depuis la tonique, degrés affichés. */
+export interface NoteSet {
+  id: string;
+  name: Record<Lang, string>;
+  semitones: number[];
+}
+
+/** Gammes (Hutchinson 2.2 et 3.1 ; pentatonique mineure : Everett, Music Theory Online 10(4), 2004). */
+export const SCALES: NoteSet[] = [
+  { id: 'major', name: { fr: 'Majeure', en: 'Major' }, semitones: [0, 2, 4, 5, 7, 9, 11, 12] },
+  { id: 'minor', name: { fr: 'Mineure', en: 'Minor' }, semitones: [0, 2, 3, 5, 7, 8, 10, 12] },
+  { id: 'penta', name: { fr: 'Penta mineure', en: 'Minor penta' }, semitones: [0, 3, 5, 7, 10, 12] },
+];
+
+/** Arpèges des triades (Hutchinson 6.1) : fondamentale, tierce, quinte, octave. */
+export const TRIADS: NoteSet[] = [
+  { id: 'major', name: { fr: 'Majeur', en: 'Major' }, semitones: [0, 4, 7, 12] },
+  { id: 'minor', name: { fr: 'Mineur', en: 'Minor' }, semitones: [0, 3, 7, 12] },
+  { id: 'dim', name: { fr: 'Diminué', en: 'Diminished' }, semitones: [0, 3, 6] },
+];
+
+const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11];
+
+/** Degré d'une note à `semitones` de la tonique, comparé à la gamme majeure : « 3 », « ♭3 », « 8 ». */
+export function degreeLabel(semitones: number): string {
+  if (semitones === 12) return '8';
+  const exact = MAJOR_STEPS.indexOf(semitones);
+  if (exact >= 0) return String(exact + 1);
+  return `♭${MAJOR_STEPS.indexOf(semitones + 1) + 1}`;
+}
+
+/** Écart entre deux notes voisines d'une gamme : ton « T » (EN « W »), demi-ton « ½ » (« H »), « 1½ ». */
+export function stepLabel(semitones: number, lang: Lang): string {
+  if (semitones === 1) return lang === 'fr' ? '½' : 'H';
+  if (semitones === 2) return lang === 'fr' ? 'T' : 'W';
+  return '1½';
+}
