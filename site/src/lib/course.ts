@@ -933,7 +933,7 @@ export const course: CourseModule[] = [
       soon('etouffer', 'Étouffer les cordes', 'Muting the strings', { requires: ['main-droite'] }),
       soon('legato', 'Liés, glissés, vibrato', 'Hammer-ons, slides, vibrato', { requires: ['main-gauche'] }),
       soon('harmoniques', 'Les harmoniques', 'Harmonics', { requires: ['manche', 'le-son'] }),
-      soon('double-cordes', 'Double cordes et accords', 'Double stops and chords', { requires: ['intervalles'] }),
+      soon('double-cordes', 'Double cordes, accords et grattage', 'Double stops, chords and strumming', { requires: ['intervalles'] }),
       soon('aigu', 'Jouer mélodique dans l’aigu', 'Melodic playing up high', { requires: ['main-gauche', 'gammes'] }),
       soon('tapping', 'Le tapping', 'Tapping', { requires: ['legato'] }),
       soon('micros', 'Les micros', 'Pickups', { part: part('L’instrument et l’ampli', 'The instrument and the amp'), requires: ['le-son'] }),

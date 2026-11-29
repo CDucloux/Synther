@@ -8,6 +8,7 @@
   import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, warmStrings } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
+  import { dotted, rhythmCells } from '../lib/rhythm';
 
   interface Props {
     lang: Lang;
@@ -22,10 +23,16 @@
     click?: boolean;
     /** Tempo figé : transcription d'un morceau, jouée à son tempo d'origine (`bpm`). */
     locked?: boolean;
+    /** Mesure (chiffrage) : temps par mesure, valeur du temps (4 = noire). */
+    meter?: [number, number];
   }
-  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false }: Props = $props();
+  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4] }: Props = $props();
 
   const steps = $derived(parseTab(tab));
+  const rhythm = $derived(rhythmCells(steps, perBeat, meter[0]));
+  const bar = $derived(perBeat * meter[0]);
+  /** Rangée de la grille de la notation rythmique, sous les quatre cordes. */
+  const RHYTHM_ROW = 5;
   const strings = [...BASS_STRINGS].reverse();
   let tempo = $state(bpm);
   let loop = $state(true);
@@ -53,20 +60,26 @@
   $effect(() => {
     const settings = [tempo, metronome];
     void settings;
-    untrack(() => {
-      if (!playing) return;
-      const next = (current + 1) % steps.length;
-      halt();
-      start(next);
-    });
+    // Petit délai : pendant un appui long sur « + », on ne relance qu'une fois le tempo posé.
+    const timer = window.setTimeout(() =>
+      untrack(() => {
+        if (!playing) return;
+        const next = (current + 1) % steps.length;
+        halt();
+        start(next);
+      }),
+      90,
+    );
+    return () => clearTimeout(timer);
   });
-  const id = `tab-${Math.random().toString(36).slice(2, 8)}`;
 
   const ui = {
     tempo: { fr: 'Tempo', en: 'Tempo' },
     loop: { fr: 'En boucle', en: 'Loop' },
     click: { fr: 'Métronome', en: 'Metronome' },
-    original: { fr: 'tempo du disque', en: 'record tempo' },
+    original: { fr: 'Tempo du disque', en: 'Record tempo' },
+    slower: { fr: 'Plus lent', en: 'Slower' },
+    faster: { fr: 'Plus rapide', en: 'Faster' },
   };
 
   /**
@@ -131,20 +144,35 @@
     return count;
   }
 
-  /** Corde de la note que prolonge la liaison du pas `index`. */
-  function tiedString(index: number): string | null {
-    for (let back = index - 1; back >= 0; back -= 1) {
-      if (!steps[back].tie) return steps[back].string;
-    }
-    return null;
-  }
-
   function halt(): void {
     if (endTimer) clearTimeout(endTimer);
     for (const stop of stops) stop();
     stops = [];
     current = -1;
     playing = false;
+  }
+
+  const TEMPO_MIN = 50;
+  const TEMPO_MAX = 160;
+  let repeat = 0;
+
+  /** Change le tempo d'un cran ; appui long : le tempo défile, de plus en plus vite. */
+  function nudge(delta: number): void {
+    tempo = Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, tempo + delta));
+  }
+  function hold(delta: number): void {
+    nudge(delta);
+    let wait = 380;
+    const tick = (): void => {
+      nudge(delta);
+      wait = Math.max(45, wait * 0.8);
+      repeat = window.setTimeout(tick, wait);
+    };
+    repeat = window.setTimeout(tick, wait);
+  }
+  function release(): void {
+    if (repeat) clearTimeout(repeat);
+    repeat = 0;
   }
 
   function toggle(): void {
@@ -169,7 +197,10 @@
     return () => observer.disconnect();
   });
 
-  onDestroy(halt);
+  onDestroy(() => {
+    release();
+    halt();
+  });
 </script>
 
 <section class="data-card" bind:this={card}>
@@ -181,37 +212,103 @@
     </button>
   </header>
   <div class="tab__scroll" bind:this={scroller}>
-    <div class="tab" style="grid-template-columns: 22px repeat({steps.length}, minmax(19px, 1fr))">
-      {#each strings as line (line.id)}
-        <span class="tab__string">{stringName(line.id, lang)}</span>
+    <div class="tab" style="grid-template-columns: 22px 18px repeat({steps.length}, minmax(22px, 1fr))">
+      <span class="tab__meter" style="grid-row: 1 / 5; grid-column: 2" aria-label="{meter[0]}/{meter[1]}">
+        <span>{meter[0]}</span><span>{meter[1]}</span>
+      </span>
+      {#each strings as line, row (line.id)}
+        <span class="tab__string" style="grid-row: {row + 1}; grid-column: 1">{stringName(line.id, lang)}</span>
         {#each steps as item, index (index)}
+          {@const held = rhythm[index]?.held}
           <span
             class="tab__cell"
-            class:tab__cell--beat={index % perBeat === 0}
+            class:tab__cell--beat={index % perBeat === 0 && index % bar !== 0}
+            class:tab__cell--bar={index % bar === 0 && index > 0}
+            class:tab__cell--end={index === steps.length - 1}
             class:tab__cell--now={index === current}
-            data-step={line.id === strings[0].id ? index : undefined}
+            style="grid-row: {row + 1}; grid-column: {index + 3}"
+            data-step={row === 0 ? index : undefined}
           >
             {#if item.string === line.id}
               <span class="tab__fret" class:tab__fret--ghost={item.ghost}>{item.ghost ? 'x' : item.fret}</span>
-            {:else if item.tie && tiedString(index) === line.id}
-              <span class="tab__fret tab__fret--ghost">~</span>
+            {:else if held && held.string === line.id}
+              <span class="tab__fret tab__fret--held">({held.fret})</span>
             {/if}
           </span>
         {/each}
+      {/each}
+      {#each rhythm as cell, index (index)}
+        <span class="rhythm" class:tab__cell--now={index === current} style="grid-row: {RHYTHM_ROW}; grid-column: {index + 3}" aria-hidden="true">
+          {#if cell.note !== null && cell.note < 4}
+            <span class="rhythm__stem" class:rhythm__stem--half={cell.note >= 2}></span>
+          {/if}
+          {#if cell.note !== null && dotted(cell.note)}<span class="rhythm__dot"></span>{/if}
+          {#each cell.beams as beam, level (level)}
+            {#if beam.left || beam.right}
+              <span class="rhythm__beam" style="top: {level === 0 ? 21 : 16}px; left: {beam.left ? '0' : '50%'}; right: {beam.right ? '0' : '50%'}"></span>
+            {/if}
+          {/each}
+          {#if cell.flags}
+            <svg class="rhythm__flags" viewBox="0 0 8 20" width="8" height="20">
+              <path d="M0.5 19.5 Q5 17.5 7 12" />
+              {#if cell.flags === 2}<path d="M0.5 14.5 Q5 12.5 7 7" />{/if}
+            </svg>
+          {/if}
+          {#if cell.rest !== null}
+            <svg class="rhythm__rest" viewBox="0 0 12 20" width="12" height="20">
+              {#if cell.rest >= 2}
+                <rect x="1" y={cell.rest >= 4 ? 6 : 9} width="10" height="4" />
+                <line x1="0" y1={cell.rest >= 4 ? 6 : 13} x2="12" y2={cell.rest >= 4 ? 6 : 13} />
+              {:else if cell.rest >= 1}
+                <path d="M4 2 L8 7 L5 10 L8 14 Q4 13 5 18" />
+              {:else}
+                <circle cx="4" cy="5" r="1.8" />
+                <path d="M4 7 Q7 7 9 4 L5 17" />
+                {#if cell.rest === 0.25}<circle cx="3" cy="10" r="1.8" /><path d="M3 12 Q6 12 7.6 9" />{/if}
+              {/if}
+              {#if dotted(cell.rest)}<circle cx="11" cy="8" r="1.2" />{/if}
+            </svg>
+          {/if}
+        </span>
       {/each}
     </div>
   </div>
   <div class="tab__bar">
     {#if locked}
-      <span class="tab__fixed" title={ui.original[lang]}>
+      <span class="tempo tempo--locked" title={ui.original[lang]}>
         <Icon name="lock" size={14} stroke={2} />
-        <span class="mono">{tempo} BPM</span>
-        <span class="tab__fixed-note">{ui.original[lang]}</span>
+        <span class="tempo__value">{tempo}<small>BPM</small></span>
       </span>
     {:else}
-      <input id={id} class="range" type="range" min="50" max="140" step="1" aria-label={ui.tempo[lang]} bind:value={tempo} />
-      <span class="mono tab__bpm">{tempo} BPM</span>
+      <span class="tempo" role="group" aria-label={ui.tempo[lang]}>
+        <button
+          class="tempo__step"
+          aria-label={ui.slower[lang]}
+          disabled={tempo <= TEMPO_MIN}
+          onpointerdown={() => hold(-1)}
+          onpointerup={release}
+          onpointerleave={release}
+          onpointercancel={release}
+          onkeydown={(event) => (event.key === 'Enter' || event.key === ' ') && nudge(-1)}
+        >
+          <Icon name="minus" size={16} stroke={2.2} />
+        </button>
+        <span class="tempo__value" aria-live="polite">{tempo}<small>BPM</small></span>
+        <button
+          class="tempo__step"
+          aria-label={ui.faster[lang]}
+          disabled={tempo >= TEMPO_MAX}
+          onpointerdown={() => hold(1)}
+          onpointerup={release}
+          onpointerleave={release}
+          onpointercancel={release}
+          onkeydown={(event) => (event.key === 'Enter' || event.key === ' ') && nudge(1)}
+        >
+          <Icon name="plus" size={16} stroke={2.2} />
+        </button>
+      </span>
     {/if}
+    <span class="tab__spacer"></span>
     <button class="toggle" aria-pressed={loop} aria-label={ui.loop[lang]} title={ui.loop[lang]} onclick={() => (loop = !loop)}>
       <Icon name="loop" size={18} stroke={2} />
     </button>
@@ -252,8 +349,94 @@
   .tab__cell--beat {
     box-shadow: inset 1px 0 0 var(--border);
   }
+  .tab__cell--bar {
+    box-shadow: inset 1.5px 0 0 var(--muted);
+  }
+  .tab__cell--end {
+    box-shadow: inset -1.5px 0 0 var(--muted);
+  }
+  .tab__cell--beat.tab__cell--end {
+    box-shadow:
+      inset 1px 0 0 var(--border),
+      inset -1.5px 0 0 var(--muted);
+  }
+  .tab__cell--bar.tab__cell--end {
+    box-shadow:
+      inset 1.5px 0 0 var(--muted),
+      inset -1.5px 0 0 var(--muted);
+  }
   .tab__cell--now {
     background-color: var(--hint-bg);
+  }
+  /* Chiffrage de la mesure, en grand sur les quatre cordes, comme sur une tablature imprimée. */
+  .tab__meter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font: 800 22px/1 var(--font-sans);
+    color: var(--ink);
+  }
+  .tab__fret--held {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  /* Notation rythmique sous la tablature : hampes, ligatures, points, silences. */
+  .rhythm {
+    position: relative;
+    height: 30px;
+    color: var(--ink-2);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .rhythm__stem {
+    position: absolute;
+    left: calc(50% - 0.75px);
+    top: 4px;
+    width: 1.5px;
+    height: 20px;
+    background: currentColor;
+  }
+  .rhythm__stem--half {
+    top: 4px;
+    height: 10px;
+  }
+  .rhythm__beam {
+    position: absolute;
+    height: 3px;
+    background: currentColor;
+  }
+  .rhythm__flags {
+    position: absolute;
+    left: calc(50% - 0.5px);
+    top: 4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .rhythm__dot {
+    position: absolute;
+    left: calc(50% + 4px);
+    top: 10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .rhythm__rest {
+    position: absolute;
+    left: calc(50% - 6px);
+    top: 5px;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--muted);
+  }
+  .rhythm__rest path {
+    fill: none;
   }
   .tab__fret {
     position: relative;
@@ -278,32 +461,71 @@
     gap: var(--space-2);
     min-height: var(--tap-min);
   }
-  .tab__bar .range {
+  .tab__spacer {
     flex: 1;
-    min-width: 0;
   }
-  .tab__bpm {
-    min-width: 58px;
-    font-size: 13px;
-    text-align: right;
-    color: var(--ink-2);
-  }
-  .tab__fixed {
-    flex: 1;
-    min-width: 0;
-    display: flex;
+  /* Tempo : pastille compacte « − 96 BPM + », appui long pour défiler. */
+  .tempo {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--muted);
-    font-size: 13px;
+    height: 40px;
+    padding: 0 4px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--ink);
   }
-  .tab__fixed .mono {
+  .tempo--locked {
+    gap: 6px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--muted);
+  }
+  .tempo__value {
+    min-width: 62px;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    font: 600 15px/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .tempo--locked .tempo__value {
+    min-width: 0;
     color: var(--ink-2);
   }
-  .tab__fixed-note {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  .tempo__value small {
+    font: 600 10px/1 var(--font-sans);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .tempo__step {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .tempo__step:hover,
+  .tempo__step:active {
+    background: var(--hint-bg);
+    color: var(--accent);
+  }
+  .tempo__step:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
   /* Bascules discrètes : icône seule, grisée au repos, couleur d'accent quand active. */
   .toggle {

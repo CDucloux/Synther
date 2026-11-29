@@ -125,7 +125,7 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 Demandes de l'utilisateur : être **exhaustif**, son de la basse compris ; plusieurs leçons d'effets (rock, post-punk, indie en utilisent beaucoup) ; accès libre à toutes les leçons ; illustrer chaque son par de vrais morceaux. 55 leçons en sept parties (titres, ordre et prérequis dans `course.ts`) :
 
 - **Les bases** (en ligne) : manche, placement, arpèges, approches, grooves rock et Motown.
-- **Technique** : main gauche · main droite (doigts, ratissage, médiator, pouce) · étouffer les cordes (bruits parasites, à distinguer des notes étouffées rythmiques de « Placement ») · liés, glissés, vibrato · harmoniques (pont avec « Le son ») · double cordes et accords · jouer mélodique dans l'aigu · tapping.
+- **Technique** : main gauche · main droite (doigts, ratissage, médiator, pouce) · étouffer les cordes (bruits parasites, à distinguer des notes étouffées rythmiques de « Placement ») · liés, glissés, vibrato (glissés : piste « Give It Away » des Red Hot Chili Peppers, demande de l'utilisateur, à sourcer) · harmoniques (pont avec « Le son ») · double cordes, accords et grattage (accords ou cordes grattés au médiator ou aux doigts, saturés : piste « Sabotage » des Beastie Boys, demande de l'utilisateur, à sourcer) · jouer mélodique dans l'aigu · tapping.
 - **L'instrument et l'ampli** : micros (filtre en peigne, labo envisagé) · où et comment attaquer (le timbre ; le geste est dans « Main droite ») · cordes et réglages · ampli · égaliser la basse · en studio et sur scène.
 - **Les effets** : comment marche une pédale (bypass, buffer, alimentation, mélange clair et traité pour garder le grave) · compression et dynamique (compresseur, limiteur, noise gate) · saturation, distorsion, fuzz (et mélange en parallèle) · filtre d'enveloppe, wah, synthé basse (pont avec le filtre et l'enveloppe) · octaver et hauteur · chorus, flanger, phaser, trémolo (pont avec le LFO) · délai, réverbération et looper · chaîne et boucle d'effets.
 - **Styles et grooves** (chaque leçon a un encadré « le son du style » : micro, attaque, ampli, effets, sourcé) : funk · disco · funk rock et slap · rap metal et fusion · hip-hop et jazz rap · hard rock, blues rock et shuffle · post-punk et new wave · indie et post-punk revival · grunge et rock alternatif · stoner et fuzz · prog et mesures impaires · rock psyché et électro · country rock et soft rock · reggae et dub · grooves latins · ballades.
@@ -136,6 +136,7 @@ Demandes de l'utilisateur : être **exhaustif**, son de la basse compris ; plusi
 À confirmer leçon par leçon avec une source (interview, transcription, manuel) avant d'écrire quoi que ce soit sur le jeu ou le matériel ; le morceau précis se choisit à ce moment-là.
 - Disco : Chic (Bernard Edwards), Sister Sledge.
 - Funk rock et slap : Red Hot Chili Peppers (Flea).
+- Liés, glissés : Red Hot Chili Peppers (« Give It Away », Flea). Double cordes, accords et grattage : Beastie Boys (« Sabotage »).
 - Rap metal et fusion : Rage Against the Machine (Tim Commerford).
 - Hip-hop et jazz rap : Digable Planets.
 - Hard rock, blues rock, shuffle : Led Zeppelin (John Paul Jones), Aerosmith (Tom Hamilton).
