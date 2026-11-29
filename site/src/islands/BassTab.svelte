@@ -5,7 +5,7 @@
   import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence, warmStrings } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, warmStrings } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
 
@@ -42,9 +42,12 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
   });
-  let stop: (() => void) | null = null;
-  let stopClick: (() => void) | null = null;
+  /** Arrêts des passages en cours (le passage suivant est programmé avant la fin du précédent). */
+  let stops: (() => void)[] = [];
+  let endTimer = 0;
   let playing = $state(false);
+  /** Avance (s) avec laquelle le passage suivant est programmé : la boucle s'enchaîne sans trou. */
+  const AHEAD = 0.25;
 
   // Tempo ou métronome changés pendant la lecture : on reprend tout de suite au pas suivant, au nouveau réglage.
   $effect(() => {
@@ -66,9 +69,16 @@
     original: { fr: 'tempo du disque', en: 'record tempo' },
   };
 
-  /** Lance la lecture à partir du pas `from` ; la boucle repart du début. */
-  function start(from = 0): void {
+  /**
+   * Lance un passage à partir du pas `from`, à l'instant `at` de l'horloge audio (tout de suite par défaut).
+   * En boucle, le passage suivant est programmé un peu avant la fin, calé exactement sur la fin de celui-ci.
+   */
+  function start(from = 0, at?: number): void {
+    const now = audioNow();
+    if (now === null) return;
     const step = 60 / tempo / perBeat;
+    const begin = at ?? now + 0.05;
+    const end = begin + (steps.length - from) * step;
     const notes = steps.slice(from).map((item, offset) => {
       const index = from + offset;
       return item.string === null || item.fret === null
@@ -81,23 +91,21 @@
             ghost: item.ghost,
           };
     });
-    stop = playSequence(
+    const timing = { at: begin, ahead: AHEAD };
+    const stopNotes = playSequence(
       notes,
       step,
       BASS_PLUCK,
       (offset) => (current = from + offset),
       () => {
-        if (loop && stop) {
-          stopClick?.();
-          start(0);
-        } else halt();
+        if (loop) start(0, end);
+        else endTimer = window.setTimeout(halt, AHEAD * 1000);
       },
+      timing,
     );
-    playing = stop !== null;
-    if (!stop) current = -1;
-    stopClick?.();
+    if (!stopNotes) return;
     // Un clic par temps, calé sur la grille des pas (premier temps de chaque mesure plus aigu).
-    stopClick = metronome
+    const stopClick = metronome
       ? playSequence(
           steps.slice(from).map((_, offset) => {
             const index = from + offset;
@@ -106,8 +114,14 @@
           }),
           step,
           CLICK,
+          undefined,
+          undefined,
+          timing,
         )
       : null;
+    // On garde les deux derniers passages : celui qui finit de sonner et celui qui commence.
+    stops = [...stops.slice(-1), () => (stopNotes(), stopClick?.())];
+    playing = true;
   }
 
   /** Nombre de liaisons « ~ » qui prolongent la note du pas `index`. */
@@ -126,16 +140,15 @@
   }
 
   function halt(): void {
-    stop?.();
-    stop = null;
-    stopClick?.();
-    stopClick = null;
+    if (endTimer) clearTimeout(endTimer);
+    for (const stop of stops) stop();
+    stops = [];
     current = -1;
     playing = false;
   }
 
   function toggle(): void {
-    if (stop) halt();
+    if (playing) halt();
     else start();
   }
 
@@ -188,28 +201,22 @@
       {/each}
     </div>
   </div>
-  {#if locked}
-    <div class="tab__fixed">
-      <Icon name="lock" size={16} stroke={2} />
-      <span class="card__label">{ui.tempo[lang]}</span>
-      <span class="mono">{tempo} BPM</span>
-      <span class="tab__fixed-note">· {ui.original[lang]}</span>
-    </div>
-  {:else}
-    <div class="tab__controls">
-      <label for={id} class="card__label">{ui.tempo[lang]}</label>
-      <input id={id} class="range" type="range" min="50" max="140" step="1" bind:value={tempo} />
+  <div class="tab__bar">
+    {#if locked}
+      <span class="tab__fixed" title={ui.original[lang]}>
+        <Icon name="lock" size={14} stroke={2} />
+        <span class="mono">{tempo} BPM</span>
+        <span class="tab__fixed-note">{ui.original[lang]}</span>
+      </span>
+    {:else}
+      <input id={id} class="range" type="range" min="50" max="140" step="1" aria-label={ui.tempo[lang]} bind:value={tempo} />
       <span class="mono tab__bpm">{tempo} BPM</span>
-    </div>
-  {/if}
-  <div class="tab__options">
-    <button class="toggle" data-ripple aria-pressed={loop} onclick={() => (loop = !loop)}>
+    {/if}
+    <button class="toggle" aria-pressed={loop} aria-label={ui.loop[lang]} title={ui.loop[lang]} onclick={() => (loop = !loop)}>
       <Icon name="loop" size={18} stroke={2} />
-      {ui.loop[lang]}
     </button>
-    <button class="toggle" data-ripple aria-pressed={metronome} onclick={() => (metronome = !metronome)}>
+    <button class="toggle" aria-pressed={metronome} aria-label={ui.click[lang]} title={ui.click[lang]} onclick={() => (metronome = !metronome)}>
       <Icon name="metronome" size={18} stroke={2} />
-      {ui.click[lang]}
     </button>
   </div>
 </section>
@@ -265,56 +272,65 @@
   .tab__fret--ghost {
     color: var(--muted);
   }
-  .tab__controls {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  .tab__bpm {
-    min-width: 64px;
-    text-align: right;
-  }
-  .tab__fixed {
+  .tab__bar {
     display: flex;
     align-items: center;
     gap: var(--space-2);
     min-height: var(--tap-min);
+  }
+  .tab__bar .range {
+    flex: 1;
+    min-width: 0;
+  }
+  .tab__bpm {
+    min-width: 58px;
+    font-size: 13px;
+    text-align: right;
+    color: var(--ink-2);
+  }
+  .tab__fixed {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: var(--muted);
-  }
-  .tab__fixed .mono {
-    color: var(--ink);
-  }
-  .tab__fixed-note {
     font-size: 13px;
   }
-  .tab__options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+  .tab__fixed .mono {
+    color: var(--ink-2);
   }
+  .tab__fixed-note {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* Bascules discrètes : icône seule, grisée au repos, couleur d'accent quand active. */
   .toggle {
-    min-height: var(--tap-min);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
     color: var(--muted);
+    opacity: 0.6;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
     transition:
-      border-color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+  .toggle:hover {
+    opacity: 1;
   }
   .toggle[aria-pressed='true'] {
-    border-color: var(--accent);
+    color: var(--accent);
     background: var(--hint-bg);
-    color: var(--ink);
+    opacity: 1;
   }
 </style>

@@ -488,6 +488,19 @@ export interface SequenceNote {
   ghost?: boolean;
 }
 
+/** Calage d'une séquence sur l'horloge audio. */
+export interface SequenceTiming {
+  /** Début, en temps de l'horloge audio (`audioNow`) : enchaîner deux passages sans le moindre trou. */
+  at?: number;
+  /** Avance (s) avec laquelle `onEnd` est appelé : laisse le temps de programmer la suite. */
+  ahead?: number;
+}
+
+/** Temps courant de l'horloge audio (s), ou null sans audio. */
+export function audioNow(): number | null {
+  return audioContext()?.currentTime ?? null;
+}
+
 /**
  * Joue une suite de notes (`null` = silence), une par pas de `step` secondes, calée sur l'horloge
  * audio (pas de décalage même si la page est chargée). `onStep(index)` à chaque pas.
@@ -499,14 +512,15 @@ export function playSequence(
   sound: Sound,
   onStep?: (index: number) => void,
   onEnd?: () => void,
+  timing: SequenceTiming = {},
 ): (() => void) | null {
   const ctx = audioContext();
   if (!ctx) return null;
   if (isString(sound)) {
     for (const note of notes) if (note) prepareString(ctx, note.freq, sound, note.fret, note.ghost);
   }
-  const lead = 0.05;
-  const start = ctx.currentTime + lead;
+  const start = Math.max(timing.at ?? 0, ctx.currentTime + 0.05);
+  const lead = start - ctx.currentTime;
   const voices: Playing[] = [];
   const timers: number[] = [];
   notes.forEach((note, index) => {
@@ -524,7 +538,7 @@ export function playSequence(
     }
     timers.push(window.setTimeout(() => onStep?.(index), (lead + index * step) * 1000));
   });
-  timers.push(window.setTimeout(() => onEnd?.(), (lead + notes.length * step) * 1000));
+  timers.push(window.setTimeout(() => onEnd?.(), Math.max(0, lead + notes.length * step - (timing.ahead ?? 0)) * 1000));
   return () => {
     for (const timer of timers) window.clearTimeout(timer);
     for (const voice of voices) voice.stop();
