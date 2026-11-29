@@ -59,6 +59,20 @@ Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Soun
 
 Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), lecture de portée (non).
 
+### Approfondissement (proposition du 2026-11-29, à valider par l'utilisateur)
+Demande de l'utilisateur : approfondir la théorie, contrepoint compris, sur des sources reconnues, et pouvoir s'en servir **à la basse et au synthé**. Toujours sans portée : chaque exemple se voit sur clavier, manche et une vue « deux voix » (nouvel îlot à créer : deux lignes superposées, intervalles et mouvements nommés), et s'entend au piano et à la basse.
+
+Sources lisibles ici (vérifié le 2026-11-29) : **Open Music Theory v1** (Shaffer, Hughes, Moseley, Hybrid Pedagogy, 2014, CC BY-SA 4.0, https://openmusictheory.github.io/ : contrepoint par espèces 1 à 4, basse chiffrée et basse continue, notes étrangères, fonctions, syntaxe de la phrase, cadences, accords appliqués, mélange modal, modulation, progressions et forme pop/rock, syncope) ; **Hutchinson** (déjà utilisé : ch. 10 notes étrangères, 11 analyse mélodique, 12 forme pop, 13 phrases, 14 textures et lignes de basse, 16 basse chiffrée, 17-21 chromatisme) ; **Fux, *Gradus ad Parnassum*, 1725** (source primaire, latin, domaine public, IMSLP) ; **Everett 2004** et **de Clercq et Temperley 2011** (déjà lus). La v2 d'Open Music Theory (pressbooks) refuse toujours la lecture automatique (403).
+
+- **Partie 1, Les bases** : notes et octaves · intervalles · gammes · accords · tonalité et degrés (en ligne) · modes dans le rock · rythme et mesure · syncope et groove (OMT, « Syncopation in pop/rock music »).
+- **Partie 2, Ligne et contrepoint** : deux voix, quatre mouvements (OMT « Types of motion ») · consonance et dissonance (pont avec les harmoniques du module synthèse) · écrire une ligne : le cantus firmus · note contre note (1re espèce) · deux contre une : notes de passage (2e) · quatre contre une : broderies (3e) · retards et syncopes (4e) · contrepoint fleuri et notes étrangères (5e espèce d'après Fux ; Hutchinson 10).
+- **Partie 3, Harmonie et basse** : la basse comme fondation : basse chiffrée et renversements (OMT, Hutchinson 16) · fonctions et syntaxe de la phrase · cadences · accords de septième et notes à tendance (sorti de l'extension jazz) · dominantes secondaires · mélange modal · moduler · lignes de basse remarquables : pédales, descentes chromatiques, lamento (Hutchinson 14.7 et 21.7, OMT).
+- **Partie 4, Harmonie rock et pop** : progressions types (doo-wop, singer-songwriter, « puff », plagales : OMT, de Clercq et Temperley) · le blues · les systèmes tonaux du rock (Everett 2004).
+- **Partie 5, Phrase et forme** : motif et phrase (Hutchinson 11) · phrase, période, phrase-phrase (« sentence ») (Hutchinson 13, OMT) · forme couplet-refrain (Hutchinson 12, OMT).
+- **Partie 6, Appliquer** : une basse en contrepoint de la mélodie · voicings et conduite des voix au synthé (nappes, 4 voix du minilogue XD) · lignes de lead, d'arpège et de séquence · textures d'accompagnement (Hutchinson 14).
+- **Extension jazz** (inchangée, facultative) : le II-V-I · le blues jazz.
+
+
 ### Sources lues (leçons 1 et 2)
 - **Dictionnaire de l'Académie française, 9e éd.** (« quinte », « triton ») et **Larousse** (« tierce ») : noms français des intervalles.
 - **Robert Hutchinson, *Music Theory for the 21st-Century Classroom*, University of Puget Sound.** N2, gratuit : https://musictheory.pugetsound.edu/mt21c/ . Sections 1.1, 1.3 (do central = C4, le numéro change après Si), 1.4, 1.5, 2.1 ; chapitre 4 (temps, tempo BPM, division en 2 ou 3) ; chapitre 5 (intervalles, table en demi-tons, triton). À privilégier : Open Music Theory (pressbooks) refuse la lecture automatique (403).
