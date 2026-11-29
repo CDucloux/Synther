@@ -299,7 +299,16 @@ export interface StringSound {
 }
 
 /** Son de basse pincée aux doigts, micro type P. */
-export const BASS_PLUCK: StringSound = { string: true, level: 0.5, pluck: 0.14, pickup: 0.17, tone: 2600 };
+export const BASS_PLUCK: StringSound = { string: true, level: 0.5, pluck: 0.14, pickup: 0.17, tone: 2200 };
+
+/**
+ * Pincé au doigt, pas au médiator : la pulpe touche la corde sur environ 2 cm (part de la longueur
+ * à vide) et la lâche progressivement, ce qui adoucit les modes aigus (pente douce au-delà d'environ 900 Hz).
+ */
+const FINGER_WIDTH = 0.022;
+const FINGER_SOFTNESS_HZ = 900;
+/** Le doigt quitte la corde en quelques millisecondes : pas de front raide, donc pas de « clic ». */
+const FINGER_RELEASE = 0.004;
 
 export type Sound = Omit<VoiceOptions, 'freq'> | StringSound | PianoSound;
 
@@ -365,7 +374,9 @@ function stringBuffer(
     // Corde pincée en un point : harmonique n en sin(n·π·attaque) / n² ; le micro capte sin(n·π·micro),
     // et sa tension suit la vitesse de la corde (× n).
     // Note étouffée : la main qui touche la corde éteint d'abord les modes aigus ; reste un « toc » grave.
-    const amplitude = (Math.sin(n * Math.PI * pluckAt) * Math.sin(n * Math.PI * pickupAt)) / (ghost ? n * n : n);
+    const width = n * Math.PI * FINGER_WIDTH * shorter;
+    const finger = (width > 1e-6 ? Math.sin(width) / width : 1) / Math.sqrt(1 + (partial / FINGER_SOFTNESS_HZ) ** 2);
+    const amplitude = (Math.sin(n * Math.PI * pluckAt) * Math.sin(n * Math.PI * pickupAt) * finger) / (ghost ? n * n : n);
     if (Math.abs(amplitude) < 1e-4) continue;
     let tau = 1 / (0.35 + 0.9e-5 * partial * partial + 0.002 * partial);
     if (fretted) tau /= 1.12 + 0.00025 * partial;
@@ -397,14 +408,19 @@ function stringBuffer(
   }
   // Bruit d'attaque (doigt contre la corde), adouci par une moyenne glissante. Note étouffée : un coup
   // sourd et grave (la pulpe du doigt sur une corde morte, lissage vers 250 Hz), pas un souffle aigu.
-  const noiseLength = rate * (ghost ? 0.02 : 0.012);
-  const noiseLevel = (ghost ? 0.5 : 0.22) * VARIANTS[variant].noise;
-  const smooth = ghost ? Math.exp((-2 * Math.PI * 250) / rate) : 0.82;
+  // Aux doigts, ce bruit est un léger frottement de la pulpe, grave et court (lissage vers 500 Hz).
+  const noiseLength = rate * (ghost ? 0.02 : 0.01);
+  const noiseLevel = (ghost ? 0.5 : 0.08) * VARIANTS[variant].noise;
+  const smooth = Math.exp((-2 * Math.PI * (ghost ? 250 : 500)) / rate);
   let noise = 0;
   for (let index = 0; index < noiseLength; index++) {
     noise = smooth * noise + (1 - smooth) * (Math.random() * 2 - 1);
     const fall = ghost ? Math.exp(-index / (0.005 * rate)) : 1 - index / noiseLength;
     data[index] += noise * noiseLevel * (ghost ? 6 : 1) * fall;
+  }
+  if (!ghost) {
+    const release = Math.round(FINGER_RELEASE * rate);
+    for (let index = 0; index < release; index++) data[index] *= 0.5 - 0.5 * Math.cos((Math.PI * index) / release);
   }
   let peak = 0;
   for (const value of data) peak = Math.max(peak, Math.abs(value));
@@ -495,13 +511,14 @@ export class StringNote implements Playing {
     this.source.buffer = stringBuffer(ctx, freq, sound.pluck ?? 0.14, sound.pickup ?? 0.17, fret, variant, ghost);
     this.tone = ctx.createBiquadFilter();
     this.tone.type = 'lowpass';
-    const tone = sound.tone ?? 2600;
+    const tone = sound.tone ?? 2200;
     // Note étouffée : la main coupe les aigus, le micro ne capte plus qu'un coup sourd.
     // Une attaque plus douce sonne moins fort et plus sombre (moins d'aigus excités).
     const velocity = Math.min(1, Math.max(0.2, sound.velocity ?? 1));
     const bright = 0.62 + 0.38 * velocity;
     this.tone.frequency.value = ghost ? Math.min(tone, 1100) : tone * bright;
-    this.tone.Q.value = ghost ? 0.7 : 1.4;
+    // Pas de bosse dans les aigus (Q à 0,7) : une bosse de présence sonne « médiator ».
+    this.tone.Q.value = 0.7;
     this.amp = ctx.createGain();
     // Une main ne frappe jamais deux fois pareil : force et instant varient un peu.
     const level = (sound.level ?? 0.5) * (0.45 + 0.55 * velocity) * (0.9 + Math.random() * 0.18);
