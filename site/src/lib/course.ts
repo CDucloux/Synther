@@ -1,6 +1,7 @@
 // Plan du parcours : modules, leçons, test d'oreille de chaque leçon.
 // Une leçon `available` a son texte dans src/content/lessons/<lang>/<slug>.mdx.
 
+import type { Hit, Mode } from './percussion';
 import { t, type Lang, type Localized } from './i18n';
 import type { WaveType } from './waves';
 
@@ -25,6 +26,8 @@ export interface EarQuestion {
   resonance?: number;
   /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
+  /** Coup de percussion (modes et bruit filtré, `percussion.ts`) au lieu d'une note. */
+  hit?: Hit;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
   seconds?: number;
   /** Question posée ; par défaut « Quelle onde entends-tu ? ». */
@@ -66,6 +69,18 @@ export interface CourseModule {
 }
 
 /** Leçon à venir : titre, et au besoin extension, début de partie, prérequis. */
+/** Modes de la peau frappée à mi-chemin du bord (rapports de Russell, durées indicatives). */
+const SKIN: Mode[] = [
+  { ratio: 1, level: 0.5, decay: 0.07 },
+  { ratio: 1.593, level: 0.9, decay: 0.55 },
+  { ratio: 2.135, level: 0.7, decay: 0.6 },
+  { ratio: 2.295, level: 0.25, decay: 0.12 },
+  { ratio: 2.917, level: 0.35, decay: 0.4 },
+  { ratio: 3.598, level: 0.12, decay: 0.08 },
+];
+/** Corde frappée : harmoniques 1 à 6, en 1/n, les aiguës s'éteignent plus vite. */
+const STRING: Mode[] = [1, 2, 3, 4, 5, 6].map((rank) => ({ ratio: rank, level: 1 / rank, decay: 0.9 / Math.sqrt(rank) }));
+
 const soon = (
   slug: string,
   fr: string,
@@ -128,7 +143,64 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('modes-noise', 'Sons sans hauteur : modes et bruit', 'Unpitched sounds: modes and noise', { requires: ['sound'] }),
+      {
+        slug: 'modes-noise',
+        title: { fr: 'Sons sans hauteur : modes et bruit', en: 'Unpitched sounds: modes and noise' },
+        subtitle: { fr: 'Peau de tambour, bruit filtré, métal', en: 'Drum skin, filtered noise, metal' },
+        minutes: 12,
+        available: true,
+        requires: ['sound'],
+        test: [
+          {
+            wave: 'sine',
+            freq: 110,
+            hit: { freq: 110, modes: SKIN, level: 0.6 },
+            seconds: 1.5,
+            prompt: { fr: 'Ce coup vient-il d’une corde ou d’une peau ?', en: 'Does this hit come from a string or a skin?' },
+            options: [
+              { fr: 'Une corde (harmoniques)', en: 'A string (harmonics)' },
+              { fr: 'Une peau (modes non harmoniques)', en: 'A skin (non-harmonic modes)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Modes à 1 ; 1,593 ; 2,135… : pas des multiples entiers, d’où ce son de tambour sans note bien nette.',
+              en: 'Modes at 1, 1.593, 2.135…: not whole multiples, hence this drum sound with no clear note.',
+            },
+          },
+          {
+            wave: 'sine',
+            freq: 110,
+            hit: { freq: 110, modes: STRING, level: 0.6 },
+            seconds: 1.8,
+            prompt: { fr: 'Et celui-ci ?', en: 'And this one?' },
+            options: [
+              { fr: 'Une corde (harmoniques)', en: 'A string (harmonics)' },
+              { fr: 'Une peau (modes non harmoniques)', en: 'A skin (non-harmonic modes)' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'Harmoniques à 1, 2, 3… fois la fondamentale : l’oreille entend une note nette.',
+              en: 'Harmonics at 1, 2, 3… times the fundamental: the ear hears a clear note.',
+            },
+          },
+          {
+            wave: 'sine',
+            freq: 110,
+            hit: { noise: { filter: 'highpass', cutoff: 7000, level: 1, decay: 0.05 }, level: 0.3 },
+            seconds: 1,
+            prompt: { fr: 'Ce bruit a été filtré : que reste-t-il ?', en: 'This noise was filtered: what is left?' },
+            options: [
+              { fr: 'Le grave', en: 'The low end' },
+              { fr: 'L’aigu', en: 'The top' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Passe-haut à 7 kHz et coup très bref : un chuintement de cymbale fermée, le grave a disparu.',
+              en: 'High-pass at 7 kHz and a very short hit: a closed-cymbal sizzle, the low end is gone.',
+            },
+          },
+        ],
+      },
       soon('sources-modifiers', 'Sources, modificateurs, contrôleurs', 'Sources, modifiers, controllers', { requires: ['sound'] }),
       {
         slug: 'oscillator',

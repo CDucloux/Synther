@@ -110,6 +110,7 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Plans validés le 2026-11-29 : synthèse en 30 leçons d'après Synth Secrets, théorie approfondie en 36 leçons (contrepoint, harmonie et basse, rock et pop, forme, application basse et synthé), adresses en anglais.
 - [x] Synthèse 1 « Le son » réécrite d'après Synth Secrets 1 (îlots `RatioListen`, `StringModes`, `HarmonicBuilder`).
 - [x] Site hors ligne (service worker).
+- [x] Synthèse 2 « Sons sans hauteur : modes et bruit » d'après Synth Secrets 2 et Russell (Penn State) : îlots `DrumModes`, `NoiseHit`, moteur `src/lib/percussion.ts` (modes et bruit filtré, aussi dans les tests : champ `hit`).
 - [ ] Synthèse : réécrire en profondeur L'oscillateur, Le filtre (à découper : phase, pentes, coupure et résonance), Amplificateur et enveloppe (à découper : enveloppes, au-delà de l'ADSR, VCA), puis la suite du plan.
 - [ ] Théorie : îlot « deux voix » (deux lignes superposées, intervalles et mouvements nommés, piano et basse) pour la partie contrepoint.
 - [ ] **Fiches son dans le site** (demande de l'utilisateur, à terme) : afficher les PDF de `sheets/` (fiches Messenger et minilogue XD du dépôt) dans une visionneuse intégrée, pour reproduire les patchs depuis le site (copie des PDF dans le site à la compilation, liste générée depuis les YAML de `sounds/`, liens depuis les leçons « Imiter des instruments » et « Penser un patch »).

@@ -5,6 +5,7 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
+  import { strike } from '../lib/percussion';
   import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
@@ -103,6 +104,12 @@
       playing = stopSequence !== null;
       return;
     }
+    if (question.hit) {
+      voice = strike(question.hit);
+      playing = voice !== null;
+      window.setTimeout(() => (playing = false), seconds * 1000);
+      return;
+    }
     if (question.envelope) {
       const { target, ...env } = question.envelope;
       const note = startEnvelopedNote(env, target, freq);
@@ -176,7 +183,7 @@
     <button class="play play--big" onclick={play} aria-label={ui.listenClip[lang]}><PlayIcon {playing} size={24} /></button>
     <div class="clip__text">
       <span class="clip__title">{ui.listenClip[lang]}</span>
-      <span class="mono" style="color: var(--muted)">{noteName(question.freq, lang)} · {question.freq} Hz · {seconds.toLocaleString(lang)} {ui.clip[lang]}</span>
+      <span class="mono" style="color: var(--muted)">{question.hit ? '' : `${noteName(question.freq, lang)} · ${question.freq} Hz · `}{seconds.toLocaleString(lang)} {ui.clip[lang]}</span>
       <span class="clip__sub">{ui.replay[lang]}</span>
     </div>
   </div>

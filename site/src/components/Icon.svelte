@@ -1,6 +1,8 @@
 <script lang="ts" module>
   /** Icônes au trait (Console nuit) : 24 × 24, couleur héritée du texte. */
   export const icons = {
+    drum: ['M4 8c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z', 'M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8'],
+    noise: ['M3 12h2l1-5 2 10 2-12 2 14 2-9 2 6 1-4h4'],
     map: ['M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z', 'M9 4v14M15 6v14'],
     back: ['M19 12H5M11 6l-6 6 6 6'],
     close: ['M6 6l12 12M18 6 6 18'],

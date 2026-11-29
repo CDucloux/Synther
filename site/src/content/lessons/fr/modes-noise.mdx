@@ -1,0 +1,139 @@
+---
+lesson: modes-noise
+lang: fr
+sections: [drum, harmonics, table, alert, noise, filter, stack, knob]
+description: "Pourquoi une peau de tambour ne donne pas d'harmoniques mais des modes en désordre, et comment un synthé imite ces sons sans hauteur nette : bruit filtré, et modulateur en anneau pour le métal."
+sources:
+  - text: "Gordon Reid, « The Physics Of Percussion », Synth Secrets, partie 2, Sound On Sound, juin 1999 : fil de la leçon (une ou deux dimensions, modes de la membrane, bruit, boîtes à rythmes, modulateur en anneau)."
+    url: "https://www.soundonsound.com/techniques/physics-percussion"
+  - text: "Daniel A. Russell, « Vibrational Modes of a Circular Membrane », Acoustics and Vibration Animations, Graduate Program in Acoustics, Penn State University : rapports de fréquence des modes (1,593 ; 2,135 ; 2,295 ; 2,917 ; 3,598), nœud du mode (0,2) à 0,436 du rayon, rôle du point de frappe."
+    url: "https://www.acs.psu.edu/drussell/Demos/MembraneCircle/Circle.html"
+  - text: "Julius O. Smith III, Spectral Audio Signal Processing, W3K Publishing, 2011, « White Noise » : échantillons au hasard sans lien entre eux, toutes les fréquences également probables."
+    url: "https://ccrma.stanford.edu/~jos/sasp/White_Noise.html"
+  - text: "Moog, Messenger User's Manual (MIXER : générateur de bruit blanc ; FILTER : mode BAND PASS) ; Korg, minilogue xd Owner's Manual (MULTI ENGINE : bruits High, Low, Peak, Decim ; RING : sons « non tonals et métalliques »)."
+---
+
+import DrumModes from '../../../islands/DrumModes.svelte';
+import NoiseHit from '../../../islands/NoiseHit.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une corde ou un tuyau donnent des harmoniques bien rangées : 2f, 3f, 4f… Une peau de tambour, non. Ses fréquences tombent en désordre, et c'est pour ça qu'un tambour n'a pas de note nette. Cette leçon suit la partie 2 de *Synth Secrets* : d'où vient ce désordre, et comment un synthé l'imite.
+
+## Une ou deux dimensions
+
+La corde de la leçon précédente n'a qu'une dimension utile : sa longueur. Un tuyau d'orgue aussi, à peu près. Une peau de tambour en a deux : c'est une surface.
+
+<Term lang="fr" term="Membrane">
+  Surface souple tendue de façon égale, fixée sur tout son bord : la peau d'un tambour. Comme la corde, elle ne bouge pas là où elle est attachée.
+</Term>
+
+Ce passage d'une ligne à une surface change tout. Les points immobiles ne sont plus des points le long d'une ligne, mais des cercles et des diamètres sur la peau.
+
+## Les modes d'une peau
+
+Comme la corde, la peau vibre selon des **modes**. Le plus simple monte et descend d'un bloc, comme la fondamentale de la corde. Les autres découpent la peau en zones qui bougent en sens opposés.
+
+On les nomme par deux nombres (d, c) : **d** diamètres immobiles, **c** cercles immobiles, le bord compris. Choisis un mode : vert et gris bougent toujours à l'opposé l'un de l'autre.
+
+<DrumModes client:visible lang="fr" title="Les modes d'une peau de tambour" />
+
+Les cercles immobiles ne tombent pas à des fractions simples du rayon. Leur place, et la fréquence de chaque mode, viennent d'une famille de fonctions mathématiques : les **fonctions de Bessel**.
+
+<Callout lang="fr" kind="warning">
+  Pour le mode (0,2), Reid place le cercle immobile à 42,6 % du rayon. Russell (Penn State) donne 0,436 du rayon, soit 43,6 %, et c'est aussi ce que donne le calcul avec les fonctions de Bessel : la valeur de l'article est sans doute une coquille.
+</Callout>
+
+## Corde contre peau
+
+Mets côte à côte les premières fréquences d'une corde et d'une peau de même fondamentale.
+
+<Table title="Rapports à la fondamentale">
+
+| Rang | Corde | Peau (mode) |
+|---|---|---|
+| 1 | 1 | 1 (0,1) |
+| 2 | 2 | 1,593 (1,1) |
+| 3 | 3 | 2,135 (2,1) |
+| 4 | 4 | 2,295 (0,2) |
+| 5 | 5 | 2,917 (1,2) |
+| 6 | 6 | 3,598 (0,3) |
+
+</Table>
+
+La corde avance par pas égaux. La peau entasse ses modes de plus en plus serrés, à des rapports qui ne sont pas des nombres entiers. Plus haut dans le spectre, ils deviennent si nombreux qu'ils forment un paquet continu.
+
+<QuickCheck client:visible lang="fr" question="Le mode (0,2) vibre à 2,295 fois la fondamentale. Est-ce une harmonique ?" options={['Oui', 'Non']} answer={1} explain="Une harmonique est un multiple entier de la fondamentale (2, 3, 4…). 2,295 n'en est pas un : c'est un mode non harmonique." />
+
+## Pourquoi pas de note nette
+
+Les modes d'une peau ne se rangent pas en série harmonique, ils ont chacun leur volume et ils s'éteignent chacun à leur vitesse. L'oreille n'y trouve pas une hauteur simple.
+
+L'endroit où l'on frappe compte aussi. D'après Russell, les modes sans diamètre rayonnent très bien et s'éteignent vite. Frappée au centre, la peau excite surtout ceux-là : un « toc » bref. Frappée entre le centre et le bord, elle fait aussi sonner les modes à diamètres, plus longs, et une hauteur se dégage. Essaie les deux boutons « Frapper » de la carte ci-dessus.
+
+<Callout lang="fr" kind="tip">
+  Encore une complication, notée par Reid : plus on frappe fort, plus la hauteur monte au moment de l'impact. La note d'un tambour n'est donc même pas fixe.
+</Callout>
+
+## Le bruit, matière des tambours
+
+Calculer tous ces modes sur un synthé analogique ? Impossible. Reid propose un raccourci : il faut un paquet dense de fréquences sans rapport harmonique, et un module en fournit un, le générateur de bruit.
+
+<Term lang="fr" term="Bruit blanc">
+  Suite de valeurs tirées au hasard, sans aucun lien d'un instant au suivant. À l'oreille, un souffle où toutes les fréquences sont présentes à parts égales.
+</Term>
+
+Filtré et coupé court par une enveloppe, ce bruit fait une base de percussion très crédible. Reid rappelle que les boîtes à rythmes Roland CR78 et TR808, et une partie de la TR909, fabriquent leurs sons de cette façon.
+
+## Filtrer et frapper
+
+Écoute le bruit blanc, puis filtre-le : passe-bas pour le grave, passe-bande pour une région, passe-haut pour l'aigu. Raccourcis ensuite le coup : un bruit grave et bref évoque un tom, un bruit aigu et très bref une cymbale fermée.
+
+<NoiseHit client:visible lang="fr" title="Bruit filtré" />
+
+Ce ne sont que des esquisses : les leçons « Timbales, grosse caisse, caisse claire » et « Cymbales, cloches, cowbell » assemblent les vraies recettes.
+
+## Et le métal ?
+
+Cymbales, gongs et cloches obéissent aux mêmes mathématiques que la peau, mais ils sont rigides et libres sur les bords. Le bruit ne suffit plus à les imiter.
+
+Il faut alors un **modulateur en anneau** (ring modulator), qui fabrique un amas serré de fréquences non harmoniques, comme une plaque de métal. Reid note que c'est pour cela que les synthés qui en ont un (ARP Odyssey, ARP 2600) offrent beaucoup de sons « métalliques ».
+
+<Callout lang="fr" kind="tip">
+  Bilan de Reid : des oscillateurs à formes d'onde classiques pour les cordes et les vents, un générateur de bruit pour les peaux, un modulateur en anneau pour le métal. Avec ces trois sources, on couvre la base de presque tous les sons acoustiques. Le modulateur en anneau a sa propre leçon.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un coup de bruit">
+<div slot="messenger">
+
+1. Maintiens `PANEL` une seconde pour repartir d'un patch neutre.
+2. Dans le `MIXER` : `OSC 1`, `OSC 2` et `SUB OSC` à 7 h, `NOISE` à 17 h. Il ne reste que le bruit blanc.
+3. `AMPLITUDE ENVELOPE` : `ATTACK` à 7 h, `DECAY` vers 10 h, `SUSTAIN` à 7 h, `RELEASE` vers 10 h. Chaque touche donne un coup bref.
+4. `MODE` sur `BAND PASS`, `RESONANCE` à 7 h. Promène le `CUTOFF` : grave, un coup sourd ; aigu, un chuintement.
+5. Le Messenger n'a pas de modulateur en anneau : pour le métal, ce sera le minilogue XD.
+
+</div>
+<div slot="xd">
+
+1. Dans le `MIXER` : `VCO 1` et `VCO 2` à 0, `MULTI` à 1023.
+2. `MULTI ENGINE` sur `NOISE`, `TYPE` sur `High` : `SHAPE` règle la coupure de ce passe-haut (10 Hz à 21 kHz).
+3. `AMP EG` : `ATTACK` à 0, `DECAY` vers 300, `SUSTAIN` à 0, `RELEASE` vers 300. Chaque touche donne un coup bref.
+4. Monte `SHAPE` : le grave part, il ne reste qu'un chuintement de cymbale. Essaie aussi le `TYPE` `Low`.
+5. Pour le métal : `MULTI` à 0, `VCO 2` à 1023, `RING` sur `ON`, puis tourne le `PITCH` du `VCO 2` (le manuel parle de sons « non tonals et métalliques »).
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une peau de tambour a deux dimensions : ses **modes** ne sont pas des harmoniques (1 ; 1,593 ; 2,135…).
+- Modes en désordre, chacun avec son extinction : **pas de note nette**, et le son change selon l'endroit frappé.
+- Sur un synthé, le **bruit filtré** imite les peaux, le **modulateur en anneau** le métal.
+
+</Takeaway>

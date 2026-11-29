@@ -1,0 +1,139 @@
+---
+lesson: modes-noise
+lang: en
+sections: [drum, harmonics, table, alert, noise, filter, stack, knob]
+description: "Why a drum skin gives no harmonics but scattered modes, and how a synth imitates these sounds with no clear pitch: filtered noise, and a ring modulator for metal."
+sources:
+  - text: "Gordon Reid, “The Physics Of Percussion”, Synth Secrets, part 2, Sound On Sound, June 1999: the thread of the lesson (one or two dimensions, membrane modes, noise, drum machines, ring modulator)."
+    url: "https://www.soundonsound.com/techniques/physics-percussion"
+  - text: "Daniel A. Russell, “Vibrational Modes of a Circular Membrane”, Acoustics and Vibration Animations, Graduate Program in Acoustics, Penn State University: frequency ratios of the modes (1.593, 2.135, 2.295, 2.917, 3.598), node of the (0,2) mode at 0.436 of the radius, role of the strike point."
+    url: "https://www.acs.psu.edu/drussell/Demos/MembraneCircle/Circle.html"
+  - text: "Julius O. Smith III, Spectral Audio Signal Processing, W3K Publishing, 2011, “White Noise”: random samples unrelated to each other, every frequency equally likely."
+    url: "https://ccrma.stanford.edu/~jos/sasp/White_Noise.html"
+  - text: "Moog, Messenger User's Manual (MIXER: white noise generator; FILTER: BAND PASS mode); Korg, minilogue xd Owner's Manual (MULTI ENGINE: High, Low, Peak, Decim noises; RING: “non-tonal and metallic sounds”)."
+---
+
+import DrumModes from '../../../islands/DrumModes.svelte';
+import NoiseHit from '../../../islands/NoiseHit.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A string or a pipe gives neatly ordered harmonics: 2f, 3f, 4f… A drum skin does not. Its frequencies land all over the place, and that is why a drum has no clear note. This lesson follows part 2 of *Synth Secrets*: where this disorder comes from, and how a synth imitates it.
+
+## One or two dimensions
+
+The string from the last lesson has only one dimension that matters: its length. An organ pipe too, roughly. A drum skin has two: it is a surface.
+
+<Term lang="en" term="Membrane">
+  A flexible surface stretched evenly and fixed all around its edge: a drum skin. Like the string, it cannot move where it is attached.
+</Term>
+
+Going from a line to a surface changes everything. The still points are no longer points along a line, but circles and diameters across the skin.
+
+## The modes of a skin
+
+Like the string, the skin vibrates in **modes**. The simplest moves up and down in one piece, like the string's fundamental. The others split the skin into zones moving in opposite directions.
+
+They are named by two numbers (d, c): **d** still diameters, **c** still circles, the rim included. Pick a mode: green and grey always move opposite to each other.
+
+<DrumModes client:visible lang="en" title="The modes of a drum skin" />
+
+The still circles do not fall at simple fractions of the radius. Their position, and the frequency of each mode, come from a family of mathematical functions: **Bessel functions**.
+
+<Callout lang="en" kind="warning">
+  For the (0,2) mode, Reid puts the still circle at 42.6% of the radius. Russell (Penn State) gives 0.436 of the radius, that is 43.6%, which is also what the Bessel functions give: the article's figure is probably a typo.
+</Callout>
+
+## String versus skin
+
+Put the first frequencies of a string and a skin with the same fundamental side by side.
+
+<Table title="Ratios to the fundamental">
+
+| Rank | String | Skin (mode) |
+|---|---|---|
+| 1 | 1 | 1 (0,1) |
+| 2 | 2 | 1.593 (1,1) |
+| 3 | 3 | 2.135 (2,1) |
+| 4 | 4 | 2.295 (0,2) |
+| 5 | 5 | 2.917 (1,2) |
+| 6 | 6 | 3.598 (0,3) |
+
+</Table>
+
+The string moves up in equal steps. The skin packs its modes closer and closer, at ratios that are not whole numbers. Higher up the spectrum, they become so many that they form a continuous cluster.
+
+<QuickCheck client:visible lang="en" question="The (0,2) mode vibrates at 2.295 times the fundamental. Is it a harmonic?" options={['Yes', 'No']} answer={1} explain="A harmonic is a whole multiple of the fundamental (2, 3, 4…). 2.295 is not: it is a non-harmonic mode." />
+
+## Why no clear note
+
+A skin's modes do not line up in a harmonic series, each has its own level and each dies away at its own speed. The ear finds no simple pitch in them.
+
+Where you strike matters too. According to Russell, the modes without diameters radiate very well and die away fast. Struck in the centre, the skin mostly excites those: a short “thump”. Struck between the centre and the rim, it also sets off the modes with diameters, which ring longer, and a pitch emerges. Try both “Hit” buttons on the card above.
+
+<Callout lang="en" kind="tip">
+  One more complication, noted by Reid: the harder you hit, the higher the pitch at the moment of impact. So a drum's note is not even fixed.
+</Callout>
+
+## Noise, the stuff of drums
+
+Computing all these modes on an analogue synth? Impossible. Reid offers a shortcut: you need a dense cluster of frequencies with no harmonic relationship, and one module provides it, the noise generator.
+
+<Term lang="en" term="White noise">
+  A sequence of random values, with no link from one instant to the next. To the ear, a hiss in which every frequency is present in equal measure.
+</Term>
+
+Filtered and cut short by an envelope, this noise makes a very convincing basis for percussion. Reid points out that the Roland CR78 and TR808 drum machines, and part of the TR909, make their sounds this way.
+
+## Filter and hit
+
+Listen to white noise, then filter it: low-pass for the low end, band-pass for one region, high-pass for the top. Then shorten the hit: a low, short noise suggests a tom, a high, very short one a closed cymbal.
+
+<NoiseHit client:visible lang="en" title="Filtered noise" />
+
+These are only sketches: the lessons “Timpani, kick and snare” and “Cymbals, bells, cowbell” build the real recipes.
+
+## What about metal?
+
+Cymbals, gongs and bells follow the same maths as the skin, but they are rigid and free at the edges. Noise is no longer enough to imitate them.
+
+You then need a **ring modulator**, which produces a dense cluster of non-harmonic frequencies, like a metal sheet. Reid notes that this is why synths that have one (ARP Odyssey, ARP 2600) offer lots of “metallic” sounds.
+
+<Callout lang="en" kind="tip">
+  Reid's summary: oscillators with classic waveforms for strings and winds, a noise generator for skins, a ring modulator for metal. With these three sources, you cover the basis of almost every acoustic sound. The ring modulator has its own lesson.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A noise hit">
+<div slot="messenger">
+
+1. Hold `PANEL` for one second to start from a neutral patch.
+2. In the `MIXER`: `OSC 1`, `OSC 2` and `SUB OSC` at 7 o'clock, `NOISE` at 5 o'clock. Only white noise is left.
+3. `AMPLITUDE ENVELOPE`: `ATTACK` at 7 o'clock, `DECAY` around 10 o'clock, `SUSTAIN` at 7 o'clock, `RELEASE` around 10 o'clock. Each key gives a short hit.
+4. `MODE` on `BAND PASS`, `RESONANCE` at 7 o'clock. Sweep the `CUTOFF`: low, a dull thud; high, a sizzle.
+5. The Messenger has no ring modulator: for metal, use the minilogue XD.
+
+</div>
+<div slot="xd">
+
+1. In the `MIXER`: `VCO 1` and `VCO 2` at 0, `MULTI` at 1023.
+2. `MULTI ENGINE` on `NOISE`, `TYPE` on `High`: `SHAPE` sets the cutoff of this high-pass (10 Hz to 21 kHz).
+3. `AMP EG`: `ATTACK` at 0, `DECAY` around 300, `SUSTAIN` at 0, `RELEASE` around 300. Each key gives a short hit.
+4. Raise `SHAPE`: the low end goes, leaving only a cymbal-like sizzle. Try the `Low` `TYPE` too.
+5. For metal: `MULTI` at 0, `VCO 2` at 1023, `RING` on `ON`, then turn the `PITCH` of `VCO 2` (the manual speaks of “non-tonal and metallic sounds”).
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A drum skin has two dimensions: its **modes** are not harmonics (1, 1.593, 2.135…).
+- Scattered modes, each with its own decay: **no clear note**, and the sound changes with where you strike.
+- On a synth, **filtered noise** imitates skins, the **ring modulator** metal.
+
+</Takeaway>
