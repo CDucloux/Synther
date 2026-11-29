@@ -106,6 +106,14 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - **Chris Jisi, Guitar World 2024**, reprise du dossier *Bass Player* de février 2007 (Rainey, Chen, Armstrong, Babbitt, Jamerson Jr.). N4 : fondamentale-quinte-octave, demi-tons chromatiques sur temps faible, cordes à vide en tonalité à bémols, dialogue avec la grosse caisse. Aucune source N1-N3 trouvée sur le style de Jamerson : l'article du *Journal of the Society for American Music* (2019) traite de qui a joué quoi, pas du style ; le mémoire de Texas State n'était pas accessible (erreur de certificat) et reste un travail d'étudiant ; *Standing in the Shadows of Motown* (Slutsky) n'est pas en ligne.
 - Lignes de la leçon : exercices originaux. La tablature accepte maintenant `~` (liaison) pour écrire une syncope.
 
+### Morceaux ajoutés aux leçons 1 à 5 (sources lues, presse spécialisée N4 : explications, aucun chiffre)
+- **Manche** : Aerosmith « Sweet Emotion » (Tom Hamilton : La de la case 12 sur la corde de La, corde à vide, case 7 de la corde de Ré ; Nick Wells, Guitar World, 19/12/2023) ; Joy Division « Love Will Tear Us Apart » (Peter Hook joue haut car les graves étaient inaudibles sur son ampli, cordes de Ré et de Sol, Ian Curtis l'encourage ; Premier Guitar, Adam Perlmutter, 2/8/2017, et Guitar World, Nick Wells, 9/8/2025).
+- **Placement** : Chic « Everybody Dance » (thème de 4 mesures en doubles croches, pouce et index serrés ; Bill Leigh, Guitar World, 5/7/2025).
+- **Arpèges** : Muse « New Born » (arpèges dans l'intro, accord Si7/Ré♯ ; Nick Wells, Guitar World, 21/12/2022) ; citations de Tom Hamilton (Bass Player, mars 1995, repris par Guitar World 9/6/2023) et de Chris Wolstenholme sur le refus de la fondamentale seule.
+- **Approches** : Muse « Hysteria » (doubles croches, approches chromatiques ; Guitar World 2022). Année 2003 donnée par l'article.
+- **Grooves rock et Motown** : Chic « Good Times » (fondamentales, syncope, cordes de Mi et de La dans les cinq premières cases ; Guitar World 2025) ; Led Zeppelin « Ramble On » et John Paul Jones (influences Duck Dunn, Motown, Jamerson ; notes et rythmes qui complètent la batterie, Bass Player 2013 ; Nick Wells, Guitar World, 9/3/2025).
+- Pas trouvé ou pas retenu : rien de sourcé sur les notes étouffées d'un bassiste de la liste ; durées de notes chez Edwards (citation de Jerry Barnes vue seulement dans un résumé de recherche, pas lue) ; aucune source sur Fraiture (Strokes) pour les croches. Années omises quand l'article lu ne les donne pas.
+
 ### Plan du module (mis à jour le 2026-11-29)
 Demandes de l'utilisateur : être **exhaustif**, son de la basse compris ; plusieurs leçons d'effets (rock, post-punk, indie en utilisent beaucoup) ; accès libre à toutes les leçons ; illustrer chaque son par de vrais morceaux. 55 leçons en sept parties (titres, ordre et prérequis dans `course.ts`) :
 

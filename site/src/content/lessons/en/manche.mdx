@@ -10,12 +10,19 @@ sources:
     url: "https://newt.phys.unsw.edu.au/jw/strings.html"
   - text: "Joe Wolfe, \"Note names, MIDI numbers and frequencies\", Music Acoustics, University of New South Wales: equal temperament, ratio 2^(1/12) per semitone, A = 440 Hz."
     url: "https://newt.phys.unsw.edu.au/jw/notes.html"
+  - text: "Nick Wells, “The smallest element can be the basis of a cool riff…”, Guitar World, 19 December 2023: the bass patterns of Aerosmith's “Sweet Emotion”, 12th fret and open string, octave shape. Specialist press (N4)."
+    url: "https://www.guitarworld.com/features/tom-hamilton-reveals-the-inspiration-behind-sweet-emotion"
+  - text: "Adam Perlmutter, “Peter Hook's Sweet Revenge”, Premier Guitar, 2 August 2017: Peter Hook on why he played high on the neck in Joy Division (low notes inaudible on his amp). Specialist press (N4)."
+    url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
+  - text: "Nick Wells, feature on Peter Hook and Joy Division, Guitar World, 9 August 2025: D and G strings, Ian Curtis's role. Specialist press (N4)."
+    url: "https://www.guitarworld.com/artists/bassists/peter-hook-joy-division"
 ---
 
 import Fretboard from '../../../islands/Fretboard.svelte';
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Formula from '../../../components/lesson/Formula.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -62,6 +69,12 @@ Three frets act as landmarks. The 5th and 7th line up from string to string, and
 
 The 12th-fret harmonic comes from the exact midpoint of the string. The 12th fret itself sits slightly short of that midpoint: pressing stretches the string a little, and the build compensates.
 
+<SongRef lang="en" artist="Aerosmith" title="Sweet Emotion" player="Tom Hamilton" at="verse">
+
+According to *Guitar World*'s breakdown (2023), Tom Hamilton plays the A at the 12th fret of the A string, then that open string, one octave lower, then the 7th fret of the D string: the same A as the first one, somewhere else on the neck.
+
+</SongRef>
+
 <Exercise title="Check your bass's octave" icon="tuning">
 
 1. Plug in a tuner and tune the string on its 12th-fret harmonic (touch the string above the fret, without pressing).
@@ -78,6 +91,14 @@ A note's octave sits **two strings up and two frets further**. Same shape everyw
 <Fretboard client:visible lang="en" title="G, C, D and their octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
 
 <BassTab client:visible lang="en" title="Eighth-note octaves: G, C, D" tab="E3 D5 E3 D5 E3 D5 E3 D5 A3 G5 A3 G5 A5 G7 A5 G7" bpm={80} />
+
+Choosing the octave also chooses where the line sits in the band: down under the guitars, or up front.
+
+<SongRef lang="en" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook">
+
+A high, singing bass. Peter Hook explains it (*Premier Guitar*, 2017; *Guitar World*, 2025): on his amp at the time the low notes were inaudible, only the D and G strings played high sounded good. Ian Curtis pushed him to keep going.
+
+</SongRef>
 
 <QuickCheck client:visible lang="en" question="C at the 3rd fret of the A string: its octave?" options={['G string, fret 5', 'D string, fret 5', 'G string, fret 3']} answer={0} explain="Two strings up (A to G) and two frets further (3 to 5)." />
 

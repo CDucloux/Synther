@@ -8,11 +8,14 @@ sources:
     url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
   - text: "Dictionnaire de la musique, Larousse, entry \"broderie\" (neighbor tone): leave a chord tone by step and return to it, without changing harmony; diatonic or chromatic, upper or lower."
     url: "https://www.larousse.fr/encyclopedie/musdico/broderie/166454"
+  - text: "Nick Wells, “Chris Wolstenholme's 10 greatest Muse basslines”, Guitar World, 21 December 2022: “Hysteria” (sixteenth notes, chromatic approaches) and “New Born” (arpeggios, B7/D♯ chord). Specialist press (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -54,6 +57,12 @@ In Hutchinson's classification, a note reached by leap and left by step is an ap
 <BassTab client:visible lang="en" title="Roots only" tab="A3 A3 A3 A3 A3 A3 A3 A3 E5 E5 E5 E5 E5 E5 E5 E5 E1 E1 E1 E1 E1 E1 E1 E1 E3 E3 E3 E3 E3 E3 E3 E3" bpm={90} />
 
 <BassTab client:visible lang="en" title="With a half-step approach" tab="A3 A3 A3 A3 A3 A3 A3 E4 E5 E5 E5 E5 E5 E5 E5 E0 E1 E1 E1 E1 E1 E1 E1 E2 E3 E3 E3 E3 E3 E3 E3 A2" bpm={90} />
+
+<SongRef lang="en" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme">
+
+A distorted line, all sixteenth notes. *Guitar World* (2022) uses it as the example: chromatic approach notes added to scale tones are enough to make a signature riff.
+
+</SongRef>
 
 <Callout lang="en" kind="tip">
   On the neck, the approach from below is always the previous fret. Before A (E string, 5th fret) it is G♯, 4th fret. Before F (1st fret) it is the open E.

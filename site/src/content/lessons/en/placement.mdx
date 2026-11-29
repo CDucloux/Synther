@@ -14,12 +14,15 @@ sources:
     url: "https://bassmusicianmagazine.com/2020/10/dead-notes-put-some-life-into-your-bass-playing/"
   - text: "Marek Bero, \"Percussive Bass Study in A Minor: Ghost Notes, Groove, and Funk Feel\", No Treble, June 2026 (rhythmic role of muted notes)."
     url: "https://www.notreble.com/?p=116140"
+  - text: "Bill Leigh, “Nile Rodgers on what made Bernard Edwards a bass genius”, Guitar World, 5 July 2025: “Everybody Dance” (sixteenth-note theme, thumb and index pinched together) and “Good Times” (roots, syncopation, E and A strings). Specialist press (N4)."
+    url: "https://www.guitarworld.com/artists/bassists/bernard-edwards-greatest-basslines"
 ---
 
 import Subdivision from '../../../islands/Subdivision.svelte';
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Stats from '../../../components/lesson/Stats.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -41,6 +44,12 @@ Each beat divides: in two (eighth notes), in four (sixteenths), or in three (tri
 <Formula caption="notes per second">BPM ÷ 60 × <b>notes per beat</b></Formula>
 
 <QuickCheck client:visible lang="en" mono question="At 90 BPM, how many sixteenths per second?" options={['3', '4.5', '6']} answer={2} explain="90 ÷ 60 = 1.5 beats per second, × 4 sixteenths = 6 notes per second." />
+
+<SongRef lang="en" artist="Chic" title="Everybody Dance" player="Bernard Edwards" at="intro">
+
+A four-bar bass theme in sixteenth notes all the way through (*Guitar World*, 2025). Bernard Edwards plucked with thumb and index finger pinched together, as if holding a pick.
+
+</SongRef>
 
 ## Note length
 

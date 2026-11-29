@@ -8,12 +8,17 @@ sources:
     url: "https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html"
   - text: "Robert Hutchinson, same book, section 6.3 (root and bass, inversions, slash chords such as C/E)."
     url: "https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html"
+  - text: "Nick Wells, “Chris Wolstenholme's 10 greatest Muse basslines”, Guitar World, 21 December 2022: “Hysteria” (sixteenth notes, chromatic approaches) and “New Born” (arpeggios, B7/D♯ chord). Specialist press (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
+  - text: "Karl Coryat, interview with Tom Hamilton, Bass Player, March 1995, reprinted by Guitar World on 9 June 2023: refusing to play “eighth-notes on the root” all his life. Specialist press (N4)."
+    url: "https://www.guitarworld.com/features/tom-hamilton-i-thought-ill-be-damned-if-im-going-to-play-eighth-notes-on-the-root-all-my-life"
 ---
 
 import ScaleView from '../../../islands/ScaleView.svelte';
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -80,9 +85,17 @@ Third in the bass: first inversion. Fifth in the bass: second inversion. When yo
 
 <QuickCheck client:visible lang="en" question="The guitarist plays G major, you play B in the bass. Which symbol?" options={['G/B', 'B/G', 'Bm']} answer={0} explain="G chord, B in the bass: G/B. B is the third of G: first inversion." />
 
+<SongRef lang="en" artist="Muse" title="New Born" player="Chris Wolstenholme" at="intro">
+
+*Guitar World* (2022) points out arpeggios in the intro, and a wide finger stretch on the B7/D♯ chord: D♯, the third of B, in the bass. A first inversion, played by the bass.
+
+</SongRef>
+
 ## Vary without leaving the chord
 
 Once the shapes are in your hands, note order becomes a choice. Root and fifth alone do not say whether the chord is major or minor: the third does.
+
+Bassists have said so themselves. Tom Hamilton recalls that early in Aerosmith he was told to stick to the root, and refused to play “eighth-notes on the root” all his life (*Bass Player*, 1995). Chris Wolstenholme sums up Muse's approach: not a bass plugging away at root notes the whole time (*Guitar World*, 2022).
 
 <BassTab client:visible lang="en" title="C without the third, then Am with it" tab="A3 - D5 A3 G5 D5 A3 - E5 - A3 A7 D7 A7 A3 -" bpm={80} />
 

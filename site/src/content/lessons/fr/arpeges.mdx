@@ -8,12 +8,17 @@ sources:
     url: "https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html"
   - text: "Robert Hutchinson, même ouvrage, section 6.3 (fondamentale et basse, renversements, accords « slash » comme C/E, écrits ici Do/Mi)."
     url: "https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html"
+  - text: "Nick Wells, « Chris Wolstenholme's 10 greatest Muse basslines », Guitar World, 21 décembre 2022 : « Hysteria » (doubles croches, approches chromatiques) et « New Born » (arpèges, accord Si7/Ré♯). Presse spécialisée (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
+  - text: "Karl Coryat, entretien avec Tom Hamilton, Bass Player, mars 1995, repris par Guitar World le 9 juin 2023 : refus de jouer « des croches sur la fondamentale » toute sa vie. Presse spécialisée (N4)."
+    url: "https://www.guitarworld.com/features/tom-hamilton-i-thought-ill-be-damned-if-im-going-to-play-eighth-notes-on-the-root-all-my-life"
 ---
 
 import ScaleView from '../../../islands/ScaleView.svelte';
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -80,9 +85,17 @@ Tierce à la basse : premier renversement. Quinte à la basse : second renversem
 
 <QuickCheck client:visible lang="fr" question="Le guitariste joue Sol majeur, tu joues Si en bas. Quel symbole ?" options={['Sol/Si', 'Si/Sol', 'Sim']} answer={0} explain="Accord de Sol, Si à la basse : Sol/Si. Si est la tierce de Sol : premier renversement." />
 
+<SongRef lang="fr" artist="Muse" title="New Born" player="Chris Wolstenholme" at="intro">
+
+*Guitar World* (2022) relève des arpèges dans l'intro, et un grand écart des doigts sur l'accord Si7/Ré♯ : Ré♯, la tierce de Si, à la basse. Un premier renversement, joué par la basse.
+
+</SongRef>
+
 ## Varier sans quitter l'accord
 
 Une fois les formes en main, l'ordre des notes devient un choix. Fondamentale et quinte seules ne disent pas si l'accord est majeur ou mineur : c'est la tierce qui le dit.
+
+Des bassistes l'ont revendiqué. Tom Hamilton raconte qu'au début d'Aerosmith on lui demandait de s'en tenir à la fondamentale, et qu'il refusait de jouer « des croches sur la fondamentale » toute sa vie (*Bass Player*, 1995). Chris Wolstenholme résume l'approche de Muse : pas une basse qui martèle la fondamentale en permanence (*Guitar World*, 2022).
 
 <BassTab client:visible lang="fr" title="Do sans tierce, puis Lam avec" tab="A3 - D5 A3 G5 D5 A3 - E5 - A3 A7 D7 A7 A3 -" bpm={80} />
 

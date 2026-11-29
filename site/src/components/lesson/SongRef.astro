@@ -18,6 +18,8 @@ interface Props {
 }
 const { lang, artist, title, year, player, at } = Astro.props;
 const query = encodeURIComponent(`${artist} ${title}`);
+/** Titre entre guillemets, espaces insécables en français pour ne jamais isoler « ou » en bout de ligne. */
+const quoted = lang === 'fr' ? `«\u00a0${title}\u00a0»` : `“${title}”`;
 const ui = {
   listen: { fr: 'À écouter', en: 'Listen to' },
   at: { fr: 'Moment', en: 'Where' },
@@ -28,7 +30,7 @@ const ui = {
   <span class="song__icon"><Icon name="note" size={18} stroke={1.9} /></span>
   <div class="song__body">
     <span class="song__eyebrow">{ui.listen[lang]}{at ? ` · ${at}` : ''}</span>
-    <span class="song__title">{artist} · « {title} »{year ? ` (${year})` : ''}</span>
+    <span class="song__title">{artist} · {quoted}{year ? `\u00a0(${year})` : ''}</span>
     {player && <span class="song__player">{player}</span>}
     <div class="song__text"><slot /></div>
     <div class="song__links">

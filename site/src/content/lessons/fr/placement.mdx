@@ -14,12 +14,15 @@ sources:
     url: "https://bassmusicianmagazine.com/2020/10/dead-notes-put-some-life-into-your-bass-playing/"
   - text: "Marek Bero, « Percussive Bass Study in A Minor: Ghost Notes, Groove, and Funk Feel », No Treble, juin 2026 (rôle rythmique des notes étouffées)."
     url: "https://www.notreble.com/?p=116140"
+  - text: "Bill Leigh, « Nile Rodgers on what made Bernard Edwards a bass genius », Guitar World, 5 juillet 2025 : « Everybody Dance » (thème en doubles croches, attaque pouce et index serrés) et « Good Times » (fondamentales, syncope, cordes de Mi et de La). Presse spécialisée (N4)."
+    url: "https://www.guitarworld.com/artists/bassists/bernard-edwards-greatest-basslines"
 ---
 
 import Subdivision from '../../../islands/Subdivision.svelte';
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Stats from '../../../components/lesson/Stats.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -41,6 +44,12 @@ Chaque temps se divise : en deux (croches), en quatre (doubles croches), ou en t
 <Formula caption="notes par seconde">BPM ÷ 60 × <b>notes par temps</b></Formula>
 
 <QuickCheck client:visible lang="fr" mono question="À 90 BPM, combien de doubles croches par seconde ?" options={['3', '4,5', '6']} answer={2} explain="90 ÷ 60 = 1,5 temps par seconde, × 4 doubles croches = 6 notes par seconde." />
+
+<SongRef lang="fr" artist="Chic" title="Everybody Dance" player="Bernard Edwards" at="intro">
+
+Un thème de basse de quatre mesures, en doubles croches d'un bout à l'autre (*Guitar World*, 2025). Bernard Edwards attaquait avec le pouce et l'index serrés, comme s'il tenait un médiator.
+
+</SongRef>
 
 ## La durée de la note
 

@@ -8,11 +8,14 @@ sources:
     url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
   - text: "Dictionnaire de la musique, Larousse, article « broderie » : quitter une note réelle par degré conjoint et y revenir, sans changer d'harmonie ; diatonique ou chromatique, supérieure ou inférieure."
     url: "https://www.larousse.fr/encyclopedie/musdico/broderie/166454"
+  - text: "Nick Wells, « Chris Wolstenholme's 10 greatest Muse basslines », Guitar World, 21 décembre 2022 : « Hysteria » (doubles croches, approches chromatiques) et « New Born » (arpèges, accord Si7/Ré♯). Presse spécialisée (N4)."
+    url: "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -54,6 +57,12 @@ Dans la classification de Hutchinson, une note abordée par saut et quittée par
 <BassTab client:visible lang="fr" title="Fondamentales seules" tab="A3 A3 A3 A3 A3 A3 A3 A3 E5 E5 E5 E5 E5 E5 E5 E5 E1 E1 E1 E1 E1 E1 E1 E1 E3 E3 E3 E3 E3 E3 E3 E3" bpm={90} />
 
 <BassTab client:visible lang="fr" title="Avec une approche d'un demi-ton" tab="A3 A3 A3 A3 A3 A3 A3 E4 E5 E5 E5 E5 E5 E5 E5 E0 E1 E1 E1 E1 E1 E1 E1 E2 E3 E3 E3 E3 E3 E3 E3 A2" bpm={90} />
+
+<SongRef lang="fr" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme">
+
+Une ligne saturée, tout en doubles croches. *Guitar World* (2022) la donne en exemple : des notes d'approche chromatiques ajoutées aux notes de la gamme suffisent à faire un riff signature.
+
+</SongRef>
 
 <Callout lang="fr" kind="tip">
   Sur le manche, l'approche par en dessous est toujours la case d'avant. Avant La (corde de Mi, case 5), c'est Sol♯, case 4. Avant Fa (case 1), c'est Mi à vide.

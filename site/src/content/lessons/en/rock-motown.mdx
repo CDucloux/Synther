@@ -12,11 +12,16 @@ sources:
     url: "https://www.guitarworld.com/features/the-sound-and-style-of-motown-master-james-jamerson"
   - text: "Robert Hutchinson, Music Theory for the 21st-Century Classroom, section 10.1 (passing tones, accented or not, chromatic)."
     url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - text: "Bill Leigh, “Nile Rodgers on what made Bernard Edwards a bass genius”, Guitar World, 5 July 2025: “Everybody Dance” (sixteenth-note theme, thumb and index pinched together) and “Good Times” (roots, syncopation, E and A strings). Specialist press (N4)."
+    url: "https://www.guitarworld.com/artists/bassists/bernard-edwards-greatest-basslines"
+  - text: "Nick Wells, feature on John Paul Jones's approach, Guitar World, 9 March 2025: influences (Duck Dunn, Motown, James Jamerson), notes and rhythms that complement the drums (Bass Player, 2013). Specialist press (N4)."
+    url: "https://www.guitarworld.com/artists/bassists/john-paul-jones-led-zeppelin-bass-approach"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
 import Callout from '../../../components/lesson/Callout.astro';
@@ -35,6 +40,12 @@ Listen to the same note, first on the beats, then struck on the “and” of 2 a
 <BassTab client:visible lang="en" title="On the beats" tab="E5 - E5 - E5 - E5 -" bpm={90} />
 
 <BassTab client:visible lang="en" title="Syncopated: struck on 2-and, held over 3" tab="E5 - - E5 ~ - E5 -" bpm={90} />
+
+<SongRef lang="en" artist="Chic" title="Good Times" player="Bernard Edwards">
+
+Punchy roots and tight syncopation (*Guitar World*, 2025). Edwards said he stayed on the E and A strings, within the first five frets, for a fat, chunky sound.
+
+</SongRef>
 
 ## The blues-rock boogie
 
@@ -67,6 +78,8 @@ James Jamerson played bass on many Motown records in the 1960s. Bassists who kne
 
 </Table>
 
+Rock took note: John Paul Jones, Led Zeppelin's bassist, names Duck Dunn, then Motown and James Jamerson, among the bassists he listened to (*Guitar World*, 2025).
+
 Here is an original exercise combining these ideas in F: root, fifth and octave, a syncopation, and an open string approaching the next chord by a half step.
 
 <BassTab client:visible lang="en" title="F then B♭, Motown-style (original exercise)" tab="E1 - - E1 ~ A3 D3 A0 A1 - - A1 ~ D3 G3 E0" bpm={85} />
@@ -78,6 +91,12 @@ Here is an original exercise combining these ideas in F: root, fifth and octave,
 ## Playing with the drummer
 
 Bob Babbitt describes a dialogue: Jamerson hit beat one with the drummer, waited for the next kick drum hit, then answered it with a short figure.
+
+<SongRef lang="en" artist="Led Zeppelin" title="Ramble On" player="John Paul Jones">
+
+*Guitar World* cites this song for Jones's melodic side. With John Bonham, he told *Bass Player* (2013), the main thing was that his notes and rhythms complemented the drums. Listen to bass and drums together, and spot where the bass meets the kick drum.
+
+</SongRef>
 
 <Exercise title="Call, answer" icon="headphones">
 
