@@ -6,10 +6,12 @@
 // Chaque note pincée commence par 20 ms de bruit du doigt qui se pose : on la lance 20 ms plus tôt.
 //
 // Ce que la banque n'a pas enregistré (hammer-on, pull-off, glissé) est construit à partir des vraies
-// notes : la note d'arrivée démarre après son attaque (pas de nouveau pincement), en fondu enchaîné avec
-// la note de départ ; un hammer-on ajoute le petit choc du doigt sur la touche (note étouffée douce),
-// un glissé fait monter ou descendre la hauteur de la note de départ et ajoute le frottement du doigt
-// sur le filet de la corde.
+// notes. Hammer-on et pull-off : la note d'arrivée démarre après son attaque (pas de nouveau pincement),
+// en fondu enchaîné avec la note de départ ; le hammer-on ajoute le petit choc du doigt sur la touche
+// (note étouffée douce). Glissé : c'est la même corde qui continue de vibrer, seule sa longueur change ;
+// on garde donc l'enregistrement de la note de départ et sa hauteur avance par paliers d'une case (les
+// frettes découpent le glissé), avec une légère perte de volume et, sur un long glissé, un frottement
+// discret du doigt sur le filet.
 import { asset } from './paths';
 
 export const BASS_FIRST = 28;
@@ -21,8 +23,11 @@ const PREROLL = 0.02;
 const CROSSFADE = 0.008;
 /** Durée de la petite note d'ornement (s). */
 const GRACE = 0.07;
-/** Durée d'un glissé entre deux notes liées (s), au plus. */
-const SLIDE = 0.09;
+/** Durée d'un glissé : temps de départ, puis temps par case franchie (s). */
+const SLIDE_BASE = 0.03;
+const SLIDE_PER_FRET = 0.022;
+/** Arrondi de chaque palier de hauteur quand le doigt passe une frette (constante de temps, s). */
+const FRET_STEP = 0.004;
 /** Constante de temps de l'étouffement par la main (s). */
 const MUTE = 0.022;
 
@@ -111,37 +116,32 @@ function whiteNoise(ctx: AudioContext): AudioBuffer {
 }
 
 /**
- * Frottement du doigt qui glisse sur une corde filée : souffle dans les aigus, haché au rythme des
- * spires franchies (environ 35 par case), d'autant plus vite que le glissé est rapide.
+ * Frottement discret du doigt qui glisse sur une corde filée (seulement pour un glissé de plusieurs
+ * cases) : un souffle sourd, sans hachage, qui naît et meurt avec le geste.
  */
 function slideNoise(ctx: AudioContext, output: AudioNode, start: number, end: number, frets: number, level: number): void {
-  const duration = Math.max(0.02, end - start);
+  if (Math.abs(frets) < 3) return;
+  const duration = Math.max(0.03, end - start);
   const noise = ctx.createBufferSource();
   noise.buffer = whiteNoise(ctx);
   noise.loop = true;
   const band = ctx.createBiquadFilter();
   band.type = 'bandpass';
-  band.frequency.value = 2200;
-  band.Q.value = 0.9;
-  const chop = ctx.createGain();
-  chop.gain.value = 0.5;
-  const windings = ctx.createOscillator();
-  windings.type = 'sawtooth';
-  windings.frequency.value = Math.min(1800, (Math.abs(frets) * 35) / duration);
-  const depth = ctx.createGain();
-  depth.gain.value = 0.5;
-  windings.connect(depth).connect(chop.gain);
+  band.frequency.value = 1400;
+  band.Q.value = 0.6;
   const envelope = ctx.createGain();
   envelope.gain.setValueAtTime(0, start);
-  envelope.gain.linearRampToValueAtTime(level, start + Math.min(0.015, duration / 3));
-  envelope.gain.setValueAtTime(level, Math.max(start, end - 0.02));
-  envelope.gain.linearRampToValueAtTime(0, end + 0.01);
-  noise.connect(band).connect(chop).connect(envelope).connect(output);
+  envelope.gain.linearRampToValueAtTime(level, start + duration * 0.4);
+  envelope.gain.linearRampToValueAtTime(0, end);
+  noise.connect(band).connect(envelope).connect(output);
   noise.start(start);
-  windings.start(start);
-  noise.stop(end + 0.05);
-  windings.stop(end + 0.05);
+  noise.stop(end + 0.02);
   noise.onended = () => envelope.disconnect();
+}
+
+/** Durée d'un glissé sur `frets` cases (s). */
+function slideTime(frets: number): number {
+  return Math.min(0.22, SLIDE_BASE + SLIDE_PER_FRET * Math.abs(frets));
 }
 
 /** Réglages d'une note échantillonnée. */
@@ -164,7 +164,10 @@ export interface SampledBassOptions {
 
 /** Une note qui sonne : on peut la couper, la faire glisser, l'arrêter. */
 export class SampledVoice {
-  readonly midi: number;
+  /** Note jouée en ce moment (change après un glissé). */
+  midi: number;
+  /** Décalage de hauteur courant de l'enregistrement, en cents. */
+  private cents = 0;
   private readonly ctx: AudioContext;
   private readonly source: AudioBufferSourceNode;
   private readonly amp: GainNode;
@@ -197,15 +200,30 @@ export class SampledVoice {
     };
   }
 
-  /** Hauteur décalée de `cents` à partir de `time` (glissé linéaire jusqu'à `until`). */
-  glide(fromTime: number, until: number, cents: number): void {
-    this.source.detune.setValueAtTime(0, fromTime);
-    this.source.detune.linearRampToValueAtTime(cents, until);
+  /**
+   * Glissé de `frets` cases (vers l'aigu si positif) entre `fromTime` et `until` : la hauteur avance
+   * par paliers d'un demi-ton, un à chaque frette franchie, légèrement arrondis. La corde perd un peu
+   * d'énergie en frottant.
+   */
+  slide(fromTime: number, until: number, frets: number, keepLevel = false): void {
+    const count = Math.abs(Math.round(frets));
+    if (count === 0) return;
+    const direction = Math.sign(frets);
+    const span = Math.max(0, until - fromTime);
+    for (let step = 1; step <= count; step++) {
+      const time = count === 1 ? until - FRET_STEP * 2 : fromTime + (span * (step - 1)) / (count - 1);
+      this.source.detune.setTargetAtTime(this.cents + direction * 100 * step, time, FRET_STEP);
+    }
+    this.cents += direction * 100 * count;
+    this.midi += direction * count;
+    if (keepLevel) return;
+    this.amp.gain.setValueAtTime(this.level, fromTime);
+    this.amp.gain.linearRampToValueAtTime(this.level * Math.pow(0.93, Math.min(count, 6)), until);
   }
 
   /** Saut de hauteur instantané (le doigt frappe ou quitte une case). */
   jump(time: number, cents: number): void {
-    this.source.detune.setValueAtTime(cents, time);
+    this.source.detune.setValueAtTime(this.cents + cents, time);
   }
 
   /** Fondu de sortie court : une autre note prend le relais (note liée). */
@@ -269,7 +287,6 @@ function oneShot(ctx: AudioContext, buffer: AudioBuffer, level: number, start: n
 const LEGATO = {
   hammer: { skip: 0.035, level: 0.74, tap: 0.32 },
   pull: { skip: 0.012, level: 0.82, tap: 0.14 },
-  slide: { skip: 0.04, level: 0.86, tap: 0 },
 };
 
 /**
@@ -277,20 +294,21 @@ const LEGATO = {
  * glissé, puis fondu enchaîné vers l'enregistrement de la note d'arrivée pris après son attaque.
  */
 function arrive(ctx: AudioContext, midi: number, kind: Link, from: SampledVoice, at: number, level: number, velocity: number): SampledVoice | null {
+  const output = from.destination;
+  if (kind === 'slide') {
+    // Même corde : l'enregistrement de départ continue, sa hauteur avance case par case.
+    const frets = midi - from.midi;
+    const begin = Math.max(ctx.currentTime, at - slideTime(frets));
+    slideNoise(ctx, output, begin, at, frets, level * 0.012);
+    from.slide(begin, at, frets);
+    return from;
+  }
   const buffer = take(midi, pluckOrder(velocity));
   if (!buffer) return null;
-  const output = from.destination;
-  const cents = (midi - from.midi) * 100;
   const shape = LEGATO[kind];
-  if (kind === 'slide') {
-    const begin = Math.max(ctx.currentTime, at - SLIDE);
-    from.glide(begin, at, cents);
-    slideNoise(ctx, output, begin, at, midi - from.midi, level * 0.05);
-  } else {
-    from.jump(at, cents);
-    const tap = take(midi, ['y', 'x']);
-    if (tap && shape.tap > 0) oneShot(ctx, tap, level * shape.tap, at - PREROLL, output);
-  }
+  from.jump(at, (midi - from.midi) * 100);
+  const tap = take(midi, ['y', 'x']);
+  if (tap && shape.tap > 0) oneShot(ctx, tap, level * shape.tap, at - PREROLL, output);
   from.handOver(at);
   return new SampledVoice(ctx, midi, buffer, level * shape.level, at, PREROLL + shape.skip, output, CROSSFADE);
 }
@@ -336,9 +354,9 @@ export function sampledBass(ctx: AudioContext, freq: number, options: SampledBas
     const lift = at + Math.max(0.03, options.length);
     if (options.slideOut) {
       const from = Math.max(at + 0.05, lift - 0.18);
-      voice.glide(from, lift + 0.04, -700);
       voice.fade(from, lift, 0.3);
-      slideNoise(ctx, output, from, lift, -7, level * 0.05);
+      voice.slide(from, lift + 0.04, -7, true);
+      slideNoise(ctx, output, from, lift, -7, level * 0.01);
       voice.mute(lift, 0.035);
     } else if (options.damped) {
       // La main étouffe la corde : l'enregistrement du relâcher (fin de vibration et bruit de doigt)
