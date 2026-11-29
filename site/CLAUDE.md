@@ -97,4 +97,5 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Théorie 3 « Gammes », basse 3 « Arpèges et notes de l'accord » (îlot `ScaleView`).
 - [x] Théorie 4 « Accords » (îlot `ChordView`), basse 4 « Notes de passage et approches ».
 - [x] Théorie 5 « Tonalité et degrés » (ChordView à tonalités), basse 5 « Grooves rock et Motown » (liaison `~` dans BassTab).
-- [ ] Suite : synthèse 5 « La modulation » (labo LFO), théorie 6 « Modes dans le rock », basse 6 « Funk et doubles croches ».
+- [x] Plan basse étendu à 13 leçons (micros, attaque, ampli, effets, chaîne et boucle d'effets), voir `docs/cadrage.md`.
+- [ ] Suite : synthèse 5 « La modulation » (labo LFO), théorie 6 « Modes dans le rock », basse 6 « Les micros » (labo position du micro).

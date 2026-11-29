@@ -106,5 +106,19 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - **Chris Jisi, Guitar World 2024**, reprise du dossier *Bass Player* de février 2007 (Rainey, Chen, Armstrong, Babbitt, Jamerson Jr.). N4 : fondamentale-quinte-octave, demi-tons chromatiques sur temps faible, cordes à vide en tonalité à bémols, dialogue avec la grosse caisse. Aucune source N1-N3 trouvée sur le style de Jamerson : l'article du *Journal of the Society for American Music* (2019) traite de qui a joué quoi, pas du style ; le mémoire de Texas State n'était pas accessible (erreur de certificat) et reste un travail d'étudiant ; *Standing in the Shadows of Motown* (Slutsky) n'est pas en ligne.
 - Lignes de la leçon : exercices originaux. La tablature accepte maintenant `~` (liaison) pour écrire une syncope.
 
+### Plan du module (mis à jour le 2026-11-29)
+Demande de l'utilisateur : parler aussi du son de la basse (micros, position de la main, ampli, effets), donc plus de 8 leçons. Les leçons de son alternent avec les leçons de jeu :
+
+1. à 5. Manche, placement, arpèges, approches, grooves rock et Motown (en ligne).
+6. **Les micros** : simple et double bobinage, position sous la corde, micros P et J, réglages volume et tonalité. Pont avec la synthèse : un micro ne capte pas les harmoniques qui ont un nœud à sa position (filtre en peigne). Labo envisagé : position du micro et spectre de la corde.
+7. **Où et comment attaquer** : attaque près du chevalet ou du manche, doigts, médiator, pouce, étouffement de la paume ; même physique (une harmonique dont le nœud est au point d'attaque n'est pas excitée).
+8. Funk et doubles croches.
+9. **L'ampli** : préampli, gain et saturation, égaliseur, étage de puissance, haut-parleurs, sortie DI.
+10. **Les effets** : compresseur, saturation, filtre d'enveloppe (pont avec le filtre et l'enveloppe du module synthèse), octaver, chorus.
+11. **Chaîne et boucle d'effets** : ordre des pédales, boucle d'effets de l'ampli (send et return), où brancher quoi.
+12. Le slap. 13. La walking bass.
+
+Sources à chercher pour les leçons de son (pistes, non lues) : Fletcher et Rossing, *The Physics of Musical Instruments* (N2, corde pincée, point d'attaque) ; articles de l'*American Journal of Physics* et du *JASA* sur le micro magnétique (N1) ; Zölzer, *DAFX: Digital Audio Effects* (N2, compression, distorsion, filtres) ; manuels d'amplis et de pédales de basse (N3).
+
 ### Pistes (non lues à ce jour)
 À cadrer. Pistes notées au départ (à vérifier) : méthodes de Carol Kaye et de Chuck Rainey, *Standing in the Shadows of Motown* (Allan Slutsky, sur James Jamerson), *Music Theory for the Bass Player* (Ariane Cap), *The Foundations of Rock* (Everett).
