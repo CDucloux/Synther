@@ -16,6 +16,8 @@ sources:
     url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
   - text: "Nick Wells, feature on Peter Hook and Joy Division, Guitar World, 9 August 2025: D and G strings, Ian Curtis's role. Specialist press (N4)."
     url: "https://www.guitarworld.com/artists/bassists/peter-hook-joy-division"
+  - text: "Thomas Meinlschmidt, “Sweet Emotion (Aerosmith), Bass-Workshop”, bonedo.de, 6 March 2023: bass transcription in notation and tab (PDF); intro around A7, verse on A and G. Teaching magazine (N4), short excerpt quoted."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-aerosmith-sweet-emotion/"
 ---
 
 import Fretboard from '../../../islands/Fretboard.svelte';
@@ -71,7 +73,7 @@ The 12th-fret harmonic comes from the exact midpoint of the string. The 12th fre
 
 <SongRef lang="en" artist="Aerosmith" title="Sweet Emotion" player="Tom Hamilton" at="verse">
 
-According to *Guitar World*'s breakdown (2023), Tom Hamilton plays the A at the 12th fret of the A string, then that open string, one octave lower, then the 7th fret of the D string: the same A as the first one, somewhere else on the neck.
+According to *Guitar World*'s breakdown (2023), Tom Hamilton plays the A at the 12th fret of the A string, then that open string, one octave lower, then the 7th fret of the D string: the same A as the first one, somewhere else on the neck. The bonedo transcription (below) writes this passage at frets 5 and 7: same notes, different fingering.
 
 </SongRef>
 
@@ -90,7 +92,9 @@ A note's octave sits **two strings up and two frets further**. Same shape everyw
 
 <Fretboard client:visible lang="en" title="G, C, D and their octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
 
-<BassTab client:visible lang="en" title="Eighth-note octaves: G, C, D" tab="E3 D5 E3 D5 E3 D5 E3 D5 A3 G5 A3 G5 A5 G7 A5 G7" bpm={80} />
+A real line built on this shape: the verse of “Sweet Emotion”. Tom Hamilton alternates the A at the 5th fret (E string) with its octave, 7th fret of the D string, with a G (3rd fret) slurred into the A.
+
+<BassTab client:visible lang="en" title="Aerosmith, “Sweet Emotion”, verse (bonedo transcription)" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={90} perBeat={4} />
 
 Choosing the octave also chooses where the line sits in the band: down under the guitars, or up front.
 

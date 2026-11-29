@@ -16,6 +16,8 @@ sources:
     url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
   - text: "Nick Wells, article sur Peter Hook et Joy Division, Guitar World, 9 août 2025 : cordes de Ré et de Sol, rôle d'Ian Curtis. Presse spécialisée (N4)."
     url: "https://www.guitarworld.com/artists/bassists/peter-hook-joy-division"
+  - text: "Thomas Meinlschmidt, « Sweet Emotion (Aerosmith), Bass-Workshop », bonedo.de, 6 mars 2023 : transcription de la basse en notes et tablature (PDF) ; intro autour de La7, couplet sur La et Sol. Magazine pédagogique (N4), extrait court cité."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-aerosmith-sweet-emotion/"
 ---
 
 import Fretboard from '../../../islands/Fretboard.svelte';
@@ -71,7 +73,7 @@ L'harmonique de la 12e case naît au milieu exact de la corde. La frette 12, ell
 
 <SongRef lang="fr" artist="Aerosmith" title="Sweet Emotion" player="Tom Hamilton" at="couplet">
 
-D'après l'analyse de *Guitar World* (2023), Tom Hamilton joue le La de la case 12 sur la corde de La, puis cette corde à vide, une octave plus bas, puis la case 7 de la corde de Ré : le même La qu'au départ, ailleurs sur le manche.
+D'après l'analyse de *Guitar World* (2023), Tom Hamilton joue le La de la case 12 sur la corde de La, puis cette corde à vide, une octave plus bas, puis la case 7 de la corde de Ré : le même La qu'au départ, ailleurs sur le manche. La transcription de bonedo (plus bas) écrit ce passage aux cases 5 et 7 : mêmes notes, autre doigté.
 
 </SongRef>
 
@@ -90,7 +92,9 @@ L'octave d'une note se trouve **deux cordes plus haut et deux cases plus loin**.
 
 <Fretboard client:visible lang="fr" title="Sol, Do, Ré et leurs octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
 
-<BassTab client:visible lang="fr" title="Octaves en croches : Sol, Do, Ré" tab="E3 D5 E3 D5 E3 D5 E3 D5 A3 G5 A3 G5 A5 G7 A5 G7" bpm={80} />
+Une vraie ligne bâtie sur cette forme : le couplet de « Sweet Emotion ». Tom Hamilton alterne le La de la case 5 (corde de Mi) et son octave, case 7 de la corde de Ré, avec un Sol (case 3) lié vers le La.
+
+<BassTab client:visible lang="fr" title="Aerosmith, « Sweet Emotion », couplet (transcription bonedo)" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={90} perBeat={4} />
 
 Choisir l'octave, c'est aussi choisir la place de la ligne dans le groupe : en bas sous les guitares, ou en haut, devant.
 

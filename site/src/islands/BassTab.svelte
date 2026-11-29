@@ -28,6 +28,17 @@
   let loop = $state(true);
   let metronome = $state(click);
   let current = $state(-1);
+  let scroller: HTMLDivElement | undefined = $state();
+
+  // Pendant la lecture, la tablature défile pour garder la case jouée en vue (lignes longues sur mobile).
+  $effect(() => {
+    if (current < 0 || !scroller) return;
+    const cell = scroller.querySelector<HTMLElement>(`[data-step="${current}"]`);
+    if (!cell) return;
+    const left = cell.offsetLeft - scroller.clientWidth / 3;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+  });
   let stop: (() => void) | null = null;
   let stopClick: (() => void) | null = null;
   const id = `tab-${Math.random().toString(36).slice(2, 8)}`;
@@ -111,7 +122,7 @@
       <PlayIcon playing={current >= 0} size={15} />
     </button>
   </header>
-  <div class="tab__scroll">
+  <div class="tab__scroll" bind:this={scroller}>
     <div class="tab" style="grid-template-columns: 22px repeat({steps.length}, minmax(19px, 1fr))">
       {#each strings as line (line.id)}
         <span class="tab__string">{stringName(line.id, lang)}</span>
@@ -120,6 +131,7 @@
             class="tab__cell"
             class:tab__cell--beat={index % perBeat === 0}
             class:tab__cell--now={index === current}
+            data-step={line.id === strings[0].id ? index : undefined}
           >
             {#if item.string === line.id}
               <span class="tab__fret" class:tab__fret--ghost={item.ghost}>{item.ghost ? 'x' : item.fret}</span>
@@ -133,7 +145,7 @@
   </div>
   <div class="tab__controls">
     <label for={id} class="card__label">{ui.tempo[lang]}</label>
-    <input id={id} class="range" type="range" min="50" max="140" step="5" bind:value={tempo} />
+    <input id={id} class="range" type="range" min="50" max="140" step="1" bind:value={tempo} />
     <span class="mono tab__bpm">{tempo} BPM</span>
   </div>
   <div class="tab__options">
@@ -150,6 +162,7 @@
 
 <style>
   .tab__scroll {
+    position: relative;
     margin: 0 -14px;
     padding: 0 14px;
     overflow-x: auto;

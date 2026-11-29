@@ -114,6 +114,12 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - **Grooves rock et Motown** : Chic « Good Times » (fondamentales, syncope, cordes de Mi et de La dans les cinq premières cases ; Guitar World 2025) ; Led Zeppelin « Ramble On » et John Paul Jones (influences Duck Dunn, Motown, Jamerson ; notes et rythmes qui complètent la batterie, Bass Player 2013 ; Nick Wells, Guitar World, 9/3/2025).
 - Pas trouvé ou pas retenu : rien de sourcé sur les notes étouffées d'un bassiste de la liste ; durées de notes chez Edwards (citation de Jerry Barnes vue seulement dans un résumé de recherche, pas lue) ; aucune source sur Fraiture (Strokes) pour les croches. Années omises quand l'article lu ne les donne pas.
 
+### Tablatures tirées de vrais morceaux (transcriptions bonedo lues en PDF)
+- **Sweet Emotion** (Aerosmith), Thomas Meinlschmidt, bonedo, 6/3/2023, PDF « Sweet_Emotion_Bassline » : couplet (La case 5 corde de Mi, octave case 7 corde de Ré, Sol case 3 lié) dans « Le manche » ; intro (autour de La7) dans « Arpèges ». GW écrit le couplet case 12 et corde à vide : mêmes notes, autre doigté, dit dans la leçon.
+- **Good Times** (Chic), Thomas Meinlschmidt, « Play-Alike Bernard Edwards », bonedo, 6/2/2025, PDF du couplet : mesures 1-2 (Mim7, Mi7sus4), noires piquées, dans « Placement » (version piquée transcrite, puis la même tenue). Tempo du site (100) choisi pour l'exercice, pas celui du disque.
+- **Hysteria** (Muse), Oliver Poschmann, bonedo, 2/7/2019, PDF du couplet (93 BPM, accords Lam Mim Rém Lam) : mesures 3-4 (descente chromatique Do Si Si♭ vers La) dans « Approches ».
+- PDF refusés (accès refusé par le stockage, non contournés) : « Ramble On » (Led Zeppelin), autres exemples Edwards (« We Are Family »…). Restent des exercices originaux : notes étouffées, syncope, boogie, ligne Motown, formes d'arpèges.
+
 ### Plan du module (mis à jour le 2026-11-29)
 Demandes de l'utilisateur : être **exhaustif**, son de la basse compris ; plusieurs leçons d'effets (rock, post-punk, indie en utilisent beaucoup) ; accès libre à toutes les leçons ; illustrer chaque son par de vrais morceaux. 55 leçons en sept parties (titres, ordre et prérequis dans `course.ts`) :
 
