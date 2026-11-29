@@ -1,0 +1,102 @@
+---
+lesson: fretting-hand
+lang: en
+sections: [bass, stairs, keys, arrow, headphones]
+description: "Organizing the fretting hand: the position, one finger per fret or three fingers low on the neck, why the ring finger is the least free, and where to place a shift. Applied to the verse of “Ramble On”."
+sources:
+  - text: "Gabriele U. Varieschi and Christina M. Gower, “Intonation and Compensation of Fretted String Instruments”, arXiv:0906.0127, Loyola Marymount University, 2009, section II.A: fret placement, each fret shortens the string by a factor of 2^(−1/12) ≈ 0.9439."
+    url: "https://arxiv.org/abs/0906.0127"
+  - text: "Fender, Player Precision Bass specifications: 34-inch (864 mm) scale, 20 frets."
+    url: "https://www.fender.com/en-AT/electric-basses/precision-bass/player-precision-bass/0149803515.html"
+  - text: "Charlotte Häger-Ross and Marc H. Schieber, “Quantifying the Independence of Human Finger Movements”, Journal of Neuroscience 20(22), 2000, pp. 8542-8550: moving one finger moves the others too; thumb, index and little finger are the most independent, middle and ring fingers the least; mechanical links, multi-tendon muscles and shared neural control."
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164/"
+  - text: "Oliver Poschmann, “Die besten Bass Riffs in Noten und Tabs: Led Zeppelin, Ramble On”, bonedo.de, November 26, 2026: transcription in notation and tab (PDF), 97 to the quarter note; verse in the fret 7 to 13 area, bridge going down to the open E string; John Paul Jones's slides and small hammer-ons. Teaching magazine (N4), short excerpt quoted."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-led-zeppelin-ramble-on/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+You already know where the notes are. This lesson organizes the hand that frets them: which **position** to set it in, which finger for which fret, and when to **shift**. The goal: less effort, fewer gaps in the line.
+
+## One position, four fingers
+
+<Term lang="en" term="Position">
+  The area of the neck where the hand stays, named after the index finger's fret. In 5th position, the index plays fret 5.
+</Term>
+
+The simplest system: **one finger per fret**. In 5th position, the index takes fret 5, the middle 6, the ring 7, the little finger 8, on all four strings. Sixteen notes without moving the wrist.
+
+<Fretboard client:visible lang="en" title="5th position: one finger per fret" frets={9} marks={[{ string: 'E', fret: 5, label: '1' }, { string: 'E', fret: 6, label: '2' }, { string: 'E', fret: 7, label: '3' }, { string: 'E', fret: 8, label: '4' }, { string: 'A', fret: 5, label: '1' }, { string: 'A', fret: 6, label: '2' }, { string: 'A', fret: 7, label: '3' }, { string: 'A', fret: 8, label: '4' }, { string: 'D', fret: 5, label: '1' }, { string: 'D', fret: 6, label: '2' }, { string: 'D', fret: 7, label: '3' }, { string: 'D', fret: 8, label: '4' }, { string: 'G', fret: 5, label: '1' }, { string: 'G', fret: 6, label: '2' }, { string: 'G', fret: 7, label: '3' }, { string: 'G', fret: 8, label: '4' }]} />
+
+<BassTab client:visible lang="en" title="One finger per fret, frets 5 to 8" tab="E5 E6 E7 E8 A5 A6 A7 A8 D5 D6 D7 D8 G5 G6 G7 G8" bpm={70} />
+
+## The neck narrows
+
+Each fret shortens the vibrating string by the same ratio, about 0.944: that is what makes a half step. So frets are wide low on the neck and narrower and narrower going up.
+
+<Formula caption="vibrating length at fret n (Varieschi and Gower)">L<sub>n</sub> = L × <b>2<sup>−n/12</sup></b></Formula>
+
+<Stats items={[{ value: '48.5 mm', label: 'width of fret 1' }, { value: '25.7 mm', label: 'width of fret 12' }, { value: '178 / 94 mm', label: '4 frets low down, then frets 12 to 15' }]} />
+
+Worked out for an 864 mm scale, that of a Fender Precision Bass. Low on the neck, covering four frets takes a reach of nearly 18 cm: many hands struggle. Hence another way: **three fingers for three frets** (index, middle, little finger), with the ring finger backing up the little finger. Higher up, one finger per fret becomes comfortable again.
+
+<Callout lang="en" kind="tip">
+  Press just behind the fret, not in the middle of the space: the fret sets the vibrating length, hence the note. Your finger only has to hold the string against it, just enough for a clean note.
+</Callout>
+
+## Why the ring finger lags
+
+It is not a lack of practice. Häger-Ross and Schieber asked volunteers to move one finger at a time: the others moved too. Thumb, index and little finger are the most independent; **middle and ring** fingers the least.
+
+<QuickCheck client:visible lang="en" question="According to this study, which fingers move the least independently?" options={['Index and little finger', 'Middle and ring', 'Thumb and index']} answer={1} explain="Mechanical links between fingers, muscles pulling several tendons at once, shared neural control: the middle and ring fingers follow the others more than the index or little finger." />
+
+In practice: do not make the ring finger work alone through long fast passages. Pair it with its neighbor, or pick a fingering that avoids it. The study is not about bassists: listen to your own hand.
+
+## Shifting
+
+A real line often leaves a single position. The verse of "Ramble On" sits in the fret 7 to 13 area, then the bridge goes down to the open E string.
+
+<BassTab client:visible lang="en" title="Led Zeppelin, “Ramble On”" tab="A7 ~ ~ ~ - - D9 ~ ~ ~ ~ ~ ~ ~ ~ ~ D7 ~ ~ ~ - - G11 ~ ~ ~ G9 ~ ~ ~ D11 ~ A7 ~ ~ ~ - - G13 ~ - - G11 ~ - - G9 ~ - - D11 ~ - - D9 ~ - - D7 D9 D11 G9 D11 ~" bpm={97} locked perBeat={4} />
+
+A possible fingering: the hand stays around frets 7 to 11, index on 7 and little finger on 11. Only the G♯ at fret 13 lies outside: use the half-beat rest just before it to slide the hand, then come back.
+
+<SongRef lang="en" artist="Led Zeppelin" title="Ramble On" player="John Paul Jones" at="verse" spotify="4WTk7vle9ubGFvRUkaGUBd">
+
+The verse stays in the fret 7 to 13 area, with discreet slides and small hammer-ons (*bonedo*, 2026).
+
+</SongRef>
+
+<Callout lang="en" kind="tip">
+  Put a shift where the line gives you time: a rest, a long note, an open string. The thumb slides with the hand, behind the neck, without squeezing it.
+</Callout>
+
+## Practice
+
+<Exercise title="Three short routines" icon="metronome">
+
+1. Frets 5 to 8 one finger per fret, at 70 BPM, keeping each finger down until the next one plays.
+2. The same on frets 1 to 3 with index, middle, little finger: compare the effort.
+3. The verse of "Ramble On": find the rest where you change position, and play it first without the G♯.
+
+</Exercise>
+
+<Callout lang="en" kind="warning">
+  The lowest notes in this lesson go down to about 82 Hz: use headphones or an amp, a phone speaker renders them poorly.
+</Callout>
+
+<Takeaway lang="en">
+
+- The **position** is read from the index; one finger per fret covers four frets without moving the wrist.
+- The neck **narrows** going up: three fingers low down, one finger per fret higher up.
+- **Shift** during a rest or a long note, guiding the hand with the thumb.
+
+</Takeaway>

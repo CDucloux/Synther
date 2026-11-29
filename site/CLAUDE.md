@@ -117,4 +117,4 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [ ] Synthèse : réécrire en profondeur Le filtre (à découper : phase, pentes, coupure et résonance), Amplificateur et enveloppe (à découper : enveloppes, au-delà de l'ADSR, VCA), puis la suite du plan.
 - [ ] Théorie : îlot « deux voix » (deux lignes superposées, intervalles et mouvements nommés, piano et basse) pour la partie contrepoint.
 - [ ] **Fiches son dans le site** (demande de l'utilisateur, à terme) : afficher les PDF de `sheets/` (fiches Messenger et minilogue XD du dépôt) dans une visionneuse intégrée, pour reproduire les patchs depuis le site (copie des PDF dans le site à la compilation, liste générée depuis les YAML de `sounds/`, liens depuis les leçons « Imiter des instruments » et « Penser un patch »).
-- [ ] Basse 6 « Main gauche : doigtés et déplacements ».
+- [x] Basse 6 « Main gauche : doigtés et déplacements » (position, un doigt par case, largeur des cases calculée pour 864 mm, indépendance des doigts d'après Häger-Ross et Schieber 2000, couplet de « Ramble On » d'après bonedo).

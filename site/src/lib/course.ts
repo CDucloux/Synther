@@ -1201,10 +1201,69 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('fretting-hand', 'Main gauche : doigtés et déplacements', 'Fretting hand: fingering and shifts', {
+      {
+        slug: 'fretting-hand',
         part: part('Technique', 'Technique'),
+        title: { fr: 'Main gauche : doigtés et déplacements', en: 'Fretting hand: fingering and shifts' },
+        subtitle: { fr: 'Position, un doigt par case, déplacements', en: 'Position, one finger per fret, shifts' },
+        minutes: 10,
+        available: true,
         requires: ['fretboard'],
-      }),
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: hz(40),
+            sequence: [hz(40), hz(44)],
+            seconds: 2,
+            prompt: { fr: 'Même corde : de combien de cases la main a-t-elle monté ?', en: 'Same string: how many frets did the hand move up?' },
+            options: [
+              { fr: '2 cases (un ton)', en: '2 frets (a whole step)' },
+              { fr: '4 cases (une tierce majeure)', en: '4 frets (a major third)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Mi puis Sol♯ : 4 demi-tons, donc 4 cases. Un doigt par case couvre tout juste cet écart sans déplacer la main.',
+              en: 'E then G♯: 4 half steps, so 4 frets. One finger per fret just covers that span without moving the hand.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: hz(45),
+            sequence: [hz(45), hz(47)],
+            seconds: 2,
+            prompt: { fr: 'Et là ?', en: 'And here?' },
+            options: [
+              { fr: '2 cases (un ton)', en: '2 frets (a whole step)' },
+              { fr: '4 cases (une tierce majeure)', en: '4 frets (a major third)' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'La puis Si : 2 demi-tons, l’index puis l’annulaire en un doigt par case.',
+              en: 'A then B: 2 half steps, index then ring finger with one finger per fret.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: hz(40),
+            sequence: [hz(40), hz(47)],
+            seconds: 2,
+            prompt: {
+              fr: 'Début du couplet de « Ramble On » : case 7 de La, puis case 9 de Ré. Quel intervalle ?',
+              en: 'Start of the “Ramble On” verse: fret 7 on A, then fret 9 on D. Which interval?',
+            },
+            options: [
+              { fr: 'Une quarte (5 demi-tons)', en: 'A fourth (5 half steps)' },
+              { fr: 'Une quinte (7 demi-tons)', en: 'A fifth (7 half steps)' },
+              { fr: 'Une octave (12 demi-tons)', en: 'An octave (12 half steps)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Mi puis Si : une quinte. Corde suivante, deux cases plus haut : la forme de quinte vue dans « Intervalles ».',
+              en: 'E then B: a fifth. Next string, two frets up: the fifth shape seen in “Intervals”.',
+            },
+          },
+        ],
+      },
       soon('plucking-hand', 'Main droite : doigts et médiator', 'Plucking hand: fingers and pick', { requires: ['fretboard'] }),
       soon('muting', 'Étouffer les cordes', 'Muting the strings', { requires: ['plucking-hand'] }),
       soon('legato', 'Liés, glissés, vibrato', 'Hammer-ons, slides, vibrato', { requires: ['fretting-hand'] }),

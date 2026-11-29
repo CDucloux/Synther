@@ -1,0 +1,102 @@
+---
+lesson: fretting-hand
+lang: fr
+sections: [bass, stairs, keys, arrow, headphones]
+description: "Organiser la main gauche : la position, un doigt par case ou trois doigts en bas du manche, pourquoi l'annulaire est le moins libre, et où placer un déplacement. Appliqué au couplet de « Ramble On »."
+sources:
+  - text: "Gabriele U. Varieschi et Christina M. Gower, « Intonation and Compensation of Fretted String Instruments », arXiv:0906.0127, Loyola Marymount University, 2009, section II.A : place des frettes, chaque case raccourcit la corde d'un facteur 2^(−1/12) ≈ 0,9439."
+    url: "https://arxiv.org/abs/0906.0127"
+  - text: "Fender, fiche technique de la Player Precision Bass : diapason de 34 pouces (864 mm), 20 frettes."
+    url: "https://www.fender.com/en-AT/electric-basses/precision-bass/player-precision-bass/0149803515.html"
+  - text: "Charlotte Häger-Ross et Marc H. Schieber, « Quantifying the Independence of Human Finger Movements », Journal of Neuroscience 20(22), 2000, p. 8542-8550 : quand on bouge un seul doigt, les autres bougent aussi ; pouce, index et auriculaire sont les plus indépendants, majeur et annulaire les moins ; liens mécaniques, muscles à tendons multiples et commande nerveuse partagée."
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164/"
+  - text: "Oliver Poschmann, « Die besten Bass Riffs in Noten und Tabs : Led Zeppelin, Ramble On », bonedo.de, 26 novembre 2026 : transcription en notes et tablature (PDF), 97 à la noire ; couplet dans la zone des cases 7 à 13, pont qui descend jusqu'à la corde de Mi à vide ; glissés et petits liés de John Paul Jones. Magazine pédagogique (N4), extrait court cité."
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-led-zeppelin-ramble-on/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Tu sais déjà où sont les notes. Cette leçon range la main qui les appuie : dans quelle **position** la poser, quel doigt pour quelle case, et quand se **déplacer**. Le but : moins d'efforts, moins de trous dans la ligne.
+
+## Une position, quatre doigts
+
+<Term lang="fr" term="Position">
+  Zone du manche où la main reste posée, nommée d'après la case de l'index. En 5e position, l'index joue la case 5.
+</Term>
+
+Le système le plus simple : **un doigt par case**. En 5e position, l'index prend la case 5, le majeur la 6, l'annulaire la 7, l'auriculaire la 8, sur les quatre cordes. Seize notes sans bouger le poignet.
+
+<Fretboard client:visible lang="fr" title="5e position : un doigt par case" frets={9} marks={[{ string: 'E', fret: 5, label: '1' }, { string: 'E', fret: 6, label: '2' }, { string: 'E', fret: 7, label: '3' }, { string: 'E', fret: 8, label: '4' }, { string: 'A', fret: 5, label: '1' }, { string: 'A', fret: 6, label: '2' }, { string: 'A', fret: 7, label: '3' }, { string: 'A', fret: 8, label: '4' }, { string: 'D', fret: 5, label: '1' }, { string: 'D', fret: 6, label: '2' }, { string: 'D', fret: 7, label: '3' }, { string: 'D', fret: 8, label: '4' }, { string: 'G', fret: 5, label: '1' }, { string: 'G', fret: 6, label: '2' }, { string: 'G', fret: 7, label: '3' }, { string: 'G', fret: 8, label: '4' }]} />
+
+<BassTab client:visible lang="fr" title="Un doigt par case, cases 5 à 8" tab="E5 E6 E7 E8 A5 A6 A7 A8 D5 D6 D7 D8 G5 G6 G7 G8" bpm={70} />
+
+## Le manche rétrécit
+
+Chaque case raccourcit la corde vibrante du même rapport, environ 0,944 : c'est ce qui donne un demi-ton. Les cases sont donc larges en bas du manche et de plus en plus étroites en montant.
+
+<Formula caption="longueur vibrante à la case n (Varieschi et Gower)">L<sub>n</sub> = L × <b>2<sup>−n/12</sup></b></Formula>
+
+<Stats items={[{ value: '48,5 mm', label: 'largeur de la case 1' }, { value: '25,7 mm', label: 'largeur de la case 12' }, { value: '178 / 94 mm', label: '4 cases en bas, puis cases 12 à 15' }]} />
+
+Calcul fait pour un diapason de 864 mm, celui d'une Precision Bass de Fender. En bas du manche, couvrir quatre cases demande près de 18 cm d'écart : beaucoup de mains peinent. D'où une autre façon de faire : **trois doigts pour trois cases** (index, majeur, auriculaire), l'annulaire venant renforcer l'auriculaire. Plus haut, un doigt par case redevient confortable.
+
+<Callout lang="fr" kind="tip">
+  Appuie juste derrière la frette, pas au milieu de la case : c'est la frette qui fixe la longueur vibrante, donc la note. Ton doigt n'a qu'à plaquer la corde contre elle, juste assez pour qu'elle sonne net.
+</Callout>
+
+## Pourquoi l'annulaire traîne
+
+Ce n'est pas un manque de travail. Häger-Ross et Schieber ont demandé à des volontaires de bouger un seul doigt à la fois : les autres bougeaient aussi. Pouce, index et auriculaire sont les plus indépendants ; **majeur et annulaire** le sont le moins.
+
+<QuickCheck client:visible lang="fr" question="D'après cette étude, quels doigts bougent le moins indépendamment ?" options={['Index et auriculaire', 'Majeur et annulaire', 'Pouce et index']} answer={1} explain="Liens mécaniques entre les doigts, muscles qui tirent plusieurs tendons à la fois, commande nerveuse partagée : majeur et annulaire suivent les autres plus que l'index ou l'auriculaire." />
+
+Conséquence pratique : ne force pas l'annulaire à travailler seul sur de longs passages rapides. Associe-le au doigt voisin, ou choisis un doigté qui l'évite. L'étude ne porte pas sur les bassistes : à toi d'écouter ta main.
+
+## Se déplacer
+
+Une ligne réelle sort souvent d'une seule position. Le couplet de « Ramble On » tient dans la zone des cases 7 à 13, puis le pont redescend jusqu'à la corde de Mi à vide.
+
+<BassTab client:visible lang="fr" title="Led Zeppelin, « Ramble On »" tab="A7 ~ ~ ~ - - D9 ~ ~ ~ ~ ~ ~ ~ ~ ~ D7 ~ ~ ~ - - G11 ~ ~ ~ G9 ~ ~ ~ D11 ~ A7 ~ ~ ~ - - G13 ~ - - G11 ~ - - G9 ~ - - D11 ~ - - D9 ~ - - D7 D9 D11 G9 D11 ~" bpm={97} locked perBeat={4} />
+
+Un doigté possible : la main reste autour des cases 7 à 11, index sur la 7 et auriculaire sur la 11. Seul le Sol♯ de la case 13 en sort : profite du demi-temps de silence juste avant pour glisser la main, puis reviens.
+
+<SongRef lang="fr" artist="Led Zeppelin" title="Ramble On" player="John Paul Jones" at="couplet" spotify="4WTk7vle9ubGFvRUkaGUBd">
+
+Le couplet reste dans la zone des cases 7 à 13, avec des glissés et de petits liés discrets (*bonedo*, 2026).
+
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+  Place un déplacement là où la ligne te laisse du temps : un silence, une note longue, une corde à vide. Le pouce glisse avec la main, derrière le manche, sans le serrer.
+</Callout>
+
+## Travailler
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Les cases 5 à 8 en un doigt par case, à 70 BPM, en laissant chaque doigt posé jusqu'à ce que le suivant joue.
+2. La même chose cases 1 à 3 avec index, majeur, auriculaire : compare l'effort.
+3. Le couplet de « Ramble On » : repère le silence où tu changes de position, et joue-le d'abord sans le Sol♯.
+
+</Exercise>
+
+<Callout lang="fr" kind="warning">
+  Les notes les plus graves de cette leçon descendent vers 82 Hz : au casque ou sur un ampli, le haut-parleur d'un téléphone les rend mal.
+</Callout>
+
+<Takeaway lang="fr">
+
+- La **position** se lit à l'index ; un doigt par case couvre quatre cases sans bouger le poignet.
+- Le manche **rétrécit** en montant : trois doigts en bas, un doigt par case plus haut.
+- **Déplace-toi** pendant un silence ou une note longue, en guidant la main avec le pouce.
+
+</Takeaway>
