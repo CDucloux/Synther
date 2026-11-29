@@ -59,6 +59,9 @@
   {#each module.lessons as lesson, index (lesson.slug)}
     {@const isDone = done.includes(lesson.slug)}
     {@const isCurrent = index === currentIndex}
+    {#if lesson.part}
+      <li class="eyebrow part">{lesson.part[lang]}</li>
+    {/if}
     <li class="step">
       <div class="rail">
         <span class="node" class:node--done={isDone} class:node--current={isCurrent && !isDone}>
@@ -114,6 +117,12 @@
     list-style: none;
     margin: 8px 0 0;
     padding: 0;
+  }
+  .part {
+    margin: 12px 0 10px;
+  }
+  .part:first-child {
+    margin-top: 0;
   }
   .step {
     display: flex;

@@ -4,7 +4,7 @@
   // (1 − 2^(−case/12)), notes repérées en violet, chaque case jouable.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { BASS_PLUCK, playNote, type Voice } from '../lib/audio';
+  import { BASS_PLUCK, playNote, type Playing } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import {
     BASS_STRINGS,
@@ -46,7 +46,7 @@
   const rows = $derived(`28px 40px ${spans.map((span) => `${Math.round((span / spans[spans.length - 1]) * 34)}px`).join(' ')}`);
 
   let last = $state<{ string: BassString; fret: number } | null>(null);
-  let voice: Voice | null = null;
+  let voice: Playing | null = null;
 
   function markAt(string: BassString, fret: number): string | null {
     const mark = marks.find((item) => item.string === string && item.fret === fret);

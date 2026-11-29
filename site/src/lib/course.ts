@@ -47,6 +47,8 @@ export interface Lesson {
   lab?: string;
   /** Leçon d'extension facultative (jazz), signalée sur la carte du parcours. */
   extension?: boolean;
+  /** Cette leçon ouvre une partie du module : titre affiché sur la carte du parcours. */
+  part?: Localized;
   test?: EarQuestion[];
 }
 
@@ -58,12 +60,16 @@ export interface CourseModule {
   lessons: Lesson[];
 }
 
-const soon = (slug: string, fr: string, en: string, extension = false): Lesson => ({
+const soon = (slug: string, fr: string, en: string, extension = false, part?: Localized): Lesson => ({
   slug,
   title: { fr, en },
   available: false,
   ...(extension ? { extension } : {}),
+  ...(part ? { part } : {}),
 });
+
+/** Leçon à venir qui ouvre une partie du module. */
+const opens = (fr: string, en: string): Localized => ({ fr, en });
 
 /** Fréquence d'une note MIDI (pour les tests d'oreille). */
 const hz = (midi: number): number => Math.round(440 * Math.pow(2, (midi - 69) / 12) * 100) / 100;
@@ -613,6 +619,7 @@ export const course: CourseModule[] = [
     lessons: [
       {
         slug: 'manche',
+        part: { fr: 'Les bases', en: 'Foundations' },
         title: { fr: 'Le manche, carte en main', en: 'The neck, mapped' },
         subtitle: { fr: 'Accordage, cases, octaves', en: 'Tuning, frets, octaves' },
         minutes: 10,
@@ -913,14 +920,42 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('micros', 'Les micros', 'Pickups'),
-      soon('main-droite', 'Où et comment attaquer', 'Where and how to pluck'),
-      soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes'),
+      soon('main-gauche', 'Main gauche : doigtés et déplacements', 'Fretting hand: fingering and shifts', false, opens('Technique', 'Technique')),
+      soon('main-droite', 'Main droite : doigts et médiator', 'Plucking hand: fingers and pick'),
+      soon('etouffer', 'Étouffer les cordes', 'Muting the strings'),
+      soon('legato', 'Liés, glissés, vibrato', 'Hammer-ons, slides, vibrato'),
+      soon('harmoniques', 'Les harmoniques', 'Harmonics'),
+      soon('double-cordes', 'Double cordes et accords', 'Double stops and chords'),
+      soon('tapping', 'Le tapping', 'Tapping'),
+      soon('micros', 'Les micros', 'Pickups', false, opens('Le son de la basse', 'The bass sound')),
+      soon('attaque', 'Où et comment attaquer', 'Where and how to pluck'),
+      soon('cordes-reglages', 'Cordes et réglages', 'Strings and setup'),
       soon('ampli', 'L’ampli', 'The amp'),
+      soon('egaliseur', 'Égaliser la basse', 'EQ for bass'),
+      soon('compression', 'La compression', 'Compression'),
       soon('effets', 'Les effets', 'Effects'),
       soon('chaine', 'Chaîne et boucle d’effets', 'Signal chain and effects loop'),
+      soon('studio-scene', 'En studio et sur scène', 'In the studio and on stage'),
+      soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes', false, opens('Styles et grooves', 'Styles and grooves')),
+      soon('shuffle', 'Shuffle, swing et blues', 'Shuffle, swing and blues'),
+      soon('reggae', 'Reggae et dub', 'Reggae and dub'),
+      soon('disco', 'Disco et octaves', 'Disco and octaves'),
+      soon('punk-metal', 'Punk et metal au médiator', 'Punk and metal with a pick'),
+      soon('latin', 'Grooves latins', 'Latin grooves'),
       soon('slap', 'Le slap', 'Slap'),
-      soon('walking', 'La walking bass', 'Walking bass'),
+      soon('impaires', 'Mesures impaires', 'Odd meters'),
+      soon('ballade', 'Ballades et espace', 'Ballads and space'),
+      soon('grille', 'Lire une grille', 'Reading a chord chart', false, opens('Construire et improviser', 'Building and improvising')),
+      soon('construire', 'Écrire une ligne sur une grille', 'Writing a line over changes'),
+      soon('pedale', 'Pédale, renversements et basses slash', 'Pedal points, inversions and slash chords'),
+      soon('fills', 'Fills et transitions', 'Fills and transitions'),
+      soon('modes-basse', 'Les modes à la basse', 'Modes on bass'),
+      soon('relever', 'Relever une ligne à l’oreille', 'Transcribing a line by ear'),
+      soon('solo', 'Le solo de basse', 'The bass solo'),
+      soon('walking', 'La walking bass', 'Walking bass', true),
+      soon('batteur', 'Jouer avec le batteur', 'Locking with the drummer', false, opens('Pratique', 'Practice')),
+      soon('travail', 'Travailler son temps', 'Practicing time'),
+      soon('posture', 'Posture et santé', 'Posture and health'),
     ],
   },
 ];

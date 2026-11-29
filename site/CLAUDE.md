@@ -33,7 +33,8 @@ Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : s
 
 - **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur).
 - **Module 2, théorie musicale** (8 leçons, angle rock et musique populaire, **double vue clavier + manche de basse** : composants `Keyboard` et `Fretboard`) : Notes et octaves · Intervalles · Gammes · Accords · Tonalité et degrés · Modes dans le rock · Rythme et mesure · Forme. **Extension jazz facultative** (choix de l'utilisateur, `extension: true`) : Accords de septième · Le II-V-I · Le blues jazz. **Pas de lecture de portée** (choix de l'utilisateur) : tout se montre sur clavier et manche, avec les noms des notes.
-- **Module 3, basse électrique** (cadré le 2026-11-29 avec l'utilisateur) : **niveau intermédiaire** (il joue déjà : ranger, structurer, progresser, pas de cours de débutant), **basse 4 cordes** accordée Mi La Ré Sol, lignes écrites en **tablature** (`BassTab`, jamais de portée). 8 leçons : Le manche, carte en main · Placement rythmique · Arpèges et notes de l'accord · Notes de passage et approches · Grooves rock et Motown · Funk et doubles croches · Le slap · La walking bass (pont avec l'extension jazz).
+- **Module 3, basse électrique** (cadré le 2026-11-29 avec l'utilisateur) : **niveau intermédiaire** (il joue déjà : ranger, structurer, progresser, pas de cours de débutant), **basse 4 cordes** accordée Mi La Ré Sol, lignes écrites en **tablature** (`BassTab`, jamais de portée). **Exhaustif** (demande de l'utilisateur, 2026-11-29) : 41 leçons en six parties (Les bases · Technique · Le son de la basse · Styles et grooves · Construire et improviser · Pratique), liste dans `course.ts` (champ `part` = début d'une partie) et contenu prévu dans `docs/cadrage.md`.
+- **Son de basse « réaliste », pas « synthé »** (demande de l'utilisateur) : tout son de basse passe par `BASS_PLUCK` (`StringNote` de `audio.ts` : modes de la corde, point d'attaque, place du micro, inharmonicité, aigus qui s'éteignent plus vite, étouffement à la fin de la note). Jamais un oscillateur pour une ligne de basse.
 - Lignes de basse et grooves : exercices **originaux** (motifs pédagogiques) ; une ligne d'un morceau existant seulement d'après une transcription trouvée et citée, jamais de mémoire.
 - Grave et haut-parleur de téléphone : le rappeler (casque) dans les leçons de basse.
 
@@ -97,5 +98,5 @@ Après le push : `gh run list --workflow site.yml --limit 1` doit finir en `succ
 - [x] Théorie 3 « Gammes », basse 3 « Arpèges et notes de l'accord » (îlot `ScaleView`).
 - [x] Théorie 4 « Accords » (îlot `ChordView`), basse 4 « Notes de passage et approches ».
 - [x] Théorie 5 « Tonalité et degrés » (ChordView à tonalités), basse 5 « Grooves rock et Motown » (liaison `~` dans BassTab).
-- [x] Plan basse étendu à 13 leçons (micros, attaque, ampli, effets, chaîne et boucle d'effets), voir `docs/cadrage.md`.
+- [x] Plan basse exhaustif (41 leçons, 6 parties) et son de corde pincée (`StringNote`) pour toute la basse, tests compris.
 - [ ] Suite : synthèse 5 « La modulation » (labo LFO), théorie 6 « Modes dans le rock », basse 6 « Les micros » (labo position du micro).

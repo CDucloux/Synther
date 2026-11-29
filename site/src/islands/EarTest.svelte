@@ -5,7 +5,7 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { CLICK, CLICK_HZ, playNote, playSequence, startEnvelopedNote, type Voice } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, playNote, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
@@ -18,8 +18,10 @@
     slug: string;
     lessonLabel: string;
     questions: EarQuestion[];
+    /** Module basse : les notes sonnent comme une corde de basse, pas comme un oscillateur. */
+    bass?: boolean;
   }
-  let { lang, slug, lessonLabel, questions }: Props = $props();
+  let { lang, slug, lessonLabel, questions, bass = false }: Props = $props();
 
   const labels: Record<WaveType, Record<Lang, string>> = {
     sine: { fr: 'Sinus', en: 'Sine' },
@@ -61,7 +63,7 @@
   let score = $state(0);
   let finished = $state(false);
   let playing = $state(false);
-  let voice: Voice | null = null;
+  let voice: Playing | null = null;
 
   const question = $derived(questions[step]);
   // Réponses de la question : celles qu'elle donne, sinon les quatre ondes.
@@ -85,7 +87,7 @@
       stopSequence = playSequence(
         sequence.map((note) => ({ freq: note, gate })),
         seconds / sequence.length,
-        { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined },
+        bass ? BASS_PLUCK : { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined },
         undefined,
         () => (playing = false),
       );
@@ -107,7 +109,9 @@
       window.setTimeout(() => (playing = false), seconds * 1000);
       return;
     }
-    voice = playNote({ wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined }, seconds, () => (playing = false));
+    voice = bass
+      ? playNote({ ...BASS_PLUCK, freq }, seconds, () => (playing = false))
+      : playNote({ wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined }, seconds, () => (playing = false));
     playing = voice !== null;
   }
 

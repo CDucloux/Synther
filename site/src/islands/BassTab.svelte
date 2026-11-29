@@ -46,7 +46,7 @@
         : {
             freq: midiToFreq(bassNote(item.string, item.fret)),
             gate: item.ghost ? 0.15 : gate + tiesAfter(index),
-            level: item.ghost ? 0.06 : undefined,
+            level: item.ghost ? (BASS_PLUCK.level ?? 0.5) * 0.4 : undefined,
           },
     );
     stop = playSequence(

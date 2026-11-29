@@ -107,18 +107,16 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 - Lignes de la leçon : exercices originaux. La tablature accepte maintenant `~` (liaison) pour écrire une syncope.
 
 ### Plan du module (mis à jour le 2026-11-29)
-Demande de l'utilisateur : parler aussi du son de la basse (micros, position de la main, ampli, effets), donc plus de 8 leçons. Les leçons de son alternent avec les leçons de jeu :
+Demande de l'utilisateur : être **exhaustif**, son de la basse compris (micros, position de la main, ampli, effets, boucle d'effets). 41 leçons en six parties (ordre et titres dans `course.ts`) :
 
-1. à 5. Manche, placement, arpèges, approches, grooves rock et Motown (en ligne).
-6. **Les micros** : simple et double bobinage, position sous la corde, micros P et J, réglages volume et tonalité. Pont avec la synthèse : un micro ne capte pas les harmoniques qui ont un nœud à sa position (filtre en peigne). Labo envisagé : position du micro et spectre de la corde.
-7. **Où et comment attaquer** : attaque près du chevalet ou du manche, doigts, médiator, pouce, étouffement de la paume ; même physique (une harmonique dont le nœud est au point d'attaque n'est pas excitée).
-8. Funk et doubles croches.
-9. **L'ampli** : préampli, gain et saturation, égaliseur, étage de puissance, haut-parleurs, sortie DI.
-10. **Les effets** : compresseur, saturation, filtre d'enveloppe (pont avec le filtre et l'enveloppe du module synthèse), octaver, chorus.
-11. **Chaîne et boucle d'effets** : ordre des pédales, boucle d'effets de l'ampli (send et return), où brancher quoi.
-12. Le slap. 13. La walking bass.
+- **Les bases** (en ligne) : manche, placement, arpèges, approches, grooves rock et Motown.
+- **Technique** : main gauche (un doigt par case, démanchés, extensions) · main droite (doigts alternés, ratissage, médiator, pouce) · étouffer les cordes (deux mains) · liés, glissés, vibrato · harmoniques naturelles et artificielles (pont avec « Le son ») · double cordes et accords (dixièmes, quintes) · tapping.
+- **Le son de la basse** : micros (simple et double bobinage, P et J, position : filtre en peigne, labo envisagé) · où et comment attaquer (chevalet ou manche, même physique) · cordes et réglages (filées rondes ou plates, tirant, action, courbure, intonation) · l'ampli (préampli, saturation, puissance, haut-parleurs, DI) · égaliser la basse (zones de fréquences, place dans le mix) · compression · effets (saturation, filtre d'enveloppe en pont avec la synthèse, octaver, chorus) · chaîne et boucle d'effets (ordre, send et return) · en studio et sur scène (DI, micro devant le baffle, retours).
+- **Styles et grooves** : funk · shuffle, swing et blues 12 mesures · reggae et dub · disco et octaves · punk et metal au médiator · grooves latins · slap · mesures impaires · ballades et espace.
+- **Construire et improviser** : lire une grille (accords, chiffrage en degrés) · écrire une ligne sur une grille · pédale, renversements et basses slash · fills et transitions · modes à la basse · relever une ligne à l'oreille · solo · walking bass (extension jazz).
+- **Pratique** : jouer avec le batteur (grosse caisse) · travailler son temps · posture et santé (troubles musculo-squelettiques des musiciens : sources médicales N1 à chercher).
 
-Sources à chercher pour les leçons de son (pistes, non lues) : Fletcher et Rossing, *The Physics of Musical Instruments* (N2, corde pincée, point d'attaque) ; articles de l'*American Journal of Physics* et du *JASA* sur le micro magnétique (N1) ; Zölzer, *DAFX: Digital Audio Effects* (N2, compression, distorsion, filtres) ; manuels d'amplis et de pédales de basse (N3).
+Sources à chercher (pistes, non lues) : Fletcher et Rossing, *The Physics of Musical Instruments* (N2, corde pincée, point d'attaque) ; articles de l'*American Journal of Physics* et du *JASA* sur le micro magnétique (N1) ; Zölzer, *DAFX: Digital Audio Effects* (N2, compression, distorsion, filtres) ; manuels d'amplis et de pédales de basse (N3).
 
 ### Pistes (non lues à ce jour)
 À cadrer. Pistes notées au départ (à vérifier) : méthodes de Carol Kaye et de Chuck Rainey, *Standing in the Shadows of Motown* (Allan Slutsky, sur James Jamerson), *Music Theory for the Bass Player* (Ariane Cap), *The Foundations of Rock* (Everett).

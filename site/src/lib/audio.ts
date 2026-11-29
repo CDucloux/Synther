@@ -190,8 +190,152 @@ export function startVoice(options: VoiceOptions): Voice | null {
 export const CLICK = { wave: 'sine', decay: 0.06, level: 0.1 } as const;
 export const CLICK_HZ = { beat: 1500, bar: 2200 } as const;
 
-/** Son de basse pincée : dent de scie filtrée qui s'éteint seule. */
-export const BASS_PLUCK = { wave: 'sawtooth', cutoff: 900, decay: 1.6, level: 0.16 } as const;
+/**
+ * Corde de basse pincée, calculée note par note (synthèse additive des modes de la corde) au lieu
+ * d'un oscillateur : chaque harmonique n a une amplitude fixée par le point d'attaque et la place
+ * du micro, une légère inharmonicité (raideur de la corde) et s'éteint d'autant plus vite qu'elle est aiguë.
+ */
+export interface StringSound {
+  string: true;
+  level?: number;
+  /** Point d'attaque, en fraction de la longueur de corde depuis le chevalet. */
+  pluck?: number;
+  /** Place du micro, en fraction de la longueur de corde depuis le chevalet. */
+  pickup?: number;
+  /** Coupure de la tonalité (micro, câble, potentiomètre), en hertz. */
+  tone?: number;
+  at?: number;
+  length?: number;
+}
+
+/** Son de basse pincée aux doigts, micro type P. */
+export const BASS_PLUCK: StringSound = { string: true, level: 0.5, pluck: 0.14, pickup: 0.17, tone: 2600 };
+
+export type Sound = Omit<VoiceOptions, 'freq'> | StringSound;
+
+/** Ce qui sonne et peut être arrêté (voix de synthé ou corde). */
+export interface Playing {
+  stop(): void;
+}
+
+const STRING_SECONDS = 3.2;
+const DAMP = 0.012;
+const stringCache = new Map<string, AudioBuffer>();
+
+/** Échantillons de la corde : somme des modes, amplitude et extinction propres à chacun. */
+function stringBuffer(ctx: AudioContext, freq: number, pluck: number, pickup: number): AudioBuffer {
+  const key = `${ctx.sampleRate}:${freq.toFixed(2)}:${pluck}:${pickup}`;
+  const cached = stringCache.get(key);
+  if (cached) return cached;
+  const rate = ctx.sampleRate;
+  const length = Math.round(STRING_SECONDS * rate);
+  const data = new Float32Array(length);
+  const inharmonicity = 0.00012;
+  for (let n = 1; ; n++) {
+    const partial = n * freq * Math.sqrt(1 + inharmonicity * n * n);
+    if (partial > 7000 || partial > rate / 2.2) break;
+    // Corde pincée en un point : harmonique n en sin(n·π·attaque) / n² ; le micro capte sin(n·π·micro),
+    // et sa tension suit la vitesse de la corde (× n).
+    const amplitude = (Math.sin(n * Math.PI * pluck) * Math.sin(n * Math.PI * pickup)) / n;
+    if (Math.abs(amplitude) < 1e-4) continue;
+    // Extinction : quelques secondes pour la fondamentale, bien plus vite dans l'aigu.
+    const tau = 1 / (0.35 + 0.9e-5 * partial * partial + 0.002 * partial);
+    const decay = Math.exp(-1 / (tau * rate));
+    const step = (2 * Math.PI * partial) / rate;
+    const cos = Math.cos(step);
+    const sin = Math.sin(step);
+    let re = 0;
+    let im = amplitude;
+    let gain = 1;
+    for (let index = 0; index < length && gain > 1e-4; index++) {
+      data[index] += im * gain;
+      const next = re * cos - im * sin;
+      im = re * sin + im * cos;
+      re = next;
+      gain *= decay;
+    }
+  }
+  // Petit bruit d'attaque (doigt contre la corde), filtré par une moyenne glissante.
+  let noise = 0;
+  for (let index = 0; index < rate * 0.012; index++) {
+    noise = 0.8 * noise + 0.2 * (Math.random() * 2 - 1);
+    data[index] += noise * 0.25 * (1 - index / (rate * 0.012));
+  }
+  let peak = 0;
+  for (const value of data) peak = Math.max(peak, Math.abs(value));
+  for (let index = 0; index < length; index++) data[index] /= peak || 1;
+  const fade = Math.round(0.05 * rate);
+  for (let index = 0; index < fade; index++) data[length - 1 - index] *= index / fade;
+  const buffer = ctx.createBuffer(1, length, rate);
+  buffer.copyToChannel(data, 0);
+  stringCache.set(key, buffer);
+  return buffer;
+}
+
+/** Une note de corde pincée ; `length` = durée tenue avant que la main l'étouffe. */
+export class StringNote implements Playing {
+  private readonly ctx: AudioContext;
+  private readonly source: AudioBufferSourceNode;
+  private readonly tone: BiquadFilterNode;
+  private readonly amp: GainNode;
+  private stopped = false;
+
+  constructor(ctx: AudioContext, freq: number, sound: StringSound) {
+    this.ctx = ctx;
+    this.source = ctx.createBufferSource();
+    this.source.buffer = stringBuffer(ctx, freq, sound.pluck ?? 0.14, sound.pickup ?? 0.17);
+    this.tone = ctx.createBiquadFilter();
+    this.tone.type = 'lowpass';
+    this.tone.frequency.value = sound.tone ?? 2600;
+    this.tone.Q.value = 2;
+    this.amp = ctx.createGain();
+    const level = sound.level ?? 0.5;
+    const start = Math.max(ctx.currentTime, sound.at ?? ctx.currentTime);
+    this.amp.gain.setValueAtTime(level, start);
+    this.source.connect(this.tone).connect(this.amp).connect(ctx.destination);
+    this.source.start(start);
+    let end = start + STRING_SECONDS;
+    if (sound.length !== undefined) {
+      const lift = start + Math.max(0.03, sound.length);
+      this.amp.gain.setTargetAtTime(0, lift, DAMP);
+      end = Math.min(end, lift + DAMP * 8);
+    }
+    this.source.stop(end);
+    this.source.onended = () => this.disconnect();
+  }
+
+  private disconnect(): void {
+    this.source.disconnect();
+    this.tone.disconnect();
+    this.amp.disconnect();
+  }
+
+  /** Étouffe la corde. */
+  stop(): void {
+    if (this.stopped) return;
+    this.stopped = true;
+    const now = this.ctx.currentTime;
+    this.amp.gain.cancelScheduledValues(now);
+    this.amp.gain.setValueAtTime(this.amp.gain.value, now);
+    this.amp.gain.setTargetAtTime(0, now, DAMP);
+    try {
+      this.source.stop(now + DAMP * 8);
+    } catch {
+      // Déjà arrêtée.
+    }
+  }
+}
+
+function isString(sound: Sound): sound is StringSound {
+  return 'string' in sound;
+}
+
+/** Démarre une voix de synthé ou une corde selon `sound`. */
+function startSound(ctx: AudioContext, freq: number, sound: Sound, at?: number, length?: number): Playing {
+  return isString(sound)
+    ? new StringNote(ctx, freq, { ...sound, at, length })
+    : new Voice(ctx, { ...sound, freq, at, length });
+}
 
 /** Une note d'une suite : fréquence, et réglages propres (note étouffée plus courte et plus douce). */
 export interface SequenceNote {
@@ -209,7 +353,7 @@ export interface SequenceNote {
 export function playSequence(
   notes: (SequenceNote | null)[],
   step: number,
-  sound: Omit<VoiceOptions, 'freq'>,
+  sound: Sound,
   onStep?: (index: number) => void,
   onEnd?: () => void,
 ): (() => void) | null {
@@ -217,18 +361,18 @@ export function playSequence(
   if (!ctx) return null;
   const lead = 0.05;
   const start = ctx.currentTime + lead;
-  const voices: Voice[] = [];
+  const voices: Playing[] = [];
   const timers: number[] = [];
   notes.forEach((note, index) => {
     if (note) {
       voices.push(
-        new Voice(ctx, {
-          ...sound,
-          freq: note.freq,
-          level: note.level ?? sound.level,
-          at: start + index * step,
-          length: step * (note.gate ?? 0.92),
-        }),
+        startSound(
+          ctx,
+          note.freq,
+          { ...sound, level: note.level ?? sound.level },
+          start + index * step,
+          step * (note.gate ?? 0.92),
+        ),
       );
     }
     timers.push(window.setTimeout(() => onStep?.(index), (lead + index * step) * 1000));
@@ -241,9 +385,12 @@ export function playSequence(
 }
 
 /** Joue une note de `duration` secondes ; appelle `onEnd` à la fin. */
-export function playNote(options: VoiceOptions, duration: number, onEnd?: () => void): Voice | null {
-  const voice = startVoice(options);
-  if (!voice) return null;
+export function playNote(options: VoiceOptions, duration: number, onEnd?: () => void): Voice | null;
+export function playNote(options: StringSound & { freq: number }, duration: number, onEnd?: () => void): Playing | null;
+export function playNote(options: VoiceOptions | (StringSound & { freq: number }), duration: number, onEnd?: () => void): Playing | null {
+  const ctx = audioContext();
+  if (!ctx) return null;
+  const voice = isString(options) ? new StringNote(ctx, options.freq, options) : new Voice(ctx, options);
   window.setTimeout(() => {
     voice.stop();
     onEnd?.();
