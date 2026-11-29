@@ -23,6 +23,8 @@ export interface EarQuestion {
   cutoff?: number;
   /** Résonance du filtre, de 0 à 1. */
   resonance?: number;
+  /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
+  envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
   seconds?: number;
   /** Question posée ; par défaut « Quelle onde entends-tu ? ». */
@@ -227,7 +229,66 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('enveloppe', 'Amplificateur et enveloppe', 'Amplifier and envelope'),
+      {
+        slug: 'enveloppe',
+        title: { fr: 'Amplificateur et enveloppe', en: 'Amplifier and envelope' },
+        subtitle: { fr: 'ADSR, gate, enveloppe de filtre', en: 'ADSR, gate, filter envelope' },
+        minutes: 10,
+        available: true,
+        lab: 'enveloppe',
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            envelope: { attack: 0.005, decay: 0.5, sustain: 0, release: 0.3, target: 'amp' },
+            seconds: 3,
+            prompt: { fr: 'Quelle forme a cette note ?', en: 'What shape does this note have?' },
+            options: [
+              { fr: 'Attaque lente, son tenu', en: 'Slow attack, held sound' },
+              { fr: 'Attaque nette, son qui s’éteint seul', en: 'Sharp attack, sound dies on its own' },
+              { fr: 'Attaque nette, son tenu', en: 'Sharp attack, held sound' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Maintien à 0 : après le déclin, la note s’éteint alors que la touche est encore tenue.',
+              en: 'Sustain at 0: after the decay, the note dies while the key is still held.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            envelope: { attack: 1.2, decay: 0.5, sustain: 0.8, release: 0.6, target: 'amp' },
+            seconds: 3,
+            prompt: { fr: 'Quelle forme a cette note ?', en: 'What shape does this note have?' },
+            options: [
+              { fr: 'Attaque lente, son tenu', en: 'Slow attack, held sound' },
+              { fr: 'Attaque nette, son qui s’éteint seul', en: 'Sharp attack, sound dies on its own' },
+              { fr: 'Attaque nette, son tenu', en: 'Sharp attack, held sound' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'Attaque de 1,2 s : le son met plus d’une seconde à atteindre son sommet, comme une nappe.',
+              en: 'A 1.2 s attack: the sound takes over a second to peak, like a pad.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            envelope: { attack: 0.005, decay: 0.4, sustain: 0.1, release: 0.3, target: 'cutoff' },
+            seconds: 3,
+            prompt: { fr: 'Qu’est-ce que l’enveloppe fait bouger ?', en: 'What is the envelope moving?' },
+            options: [
+              { fr: 'Le volume', en: 'The loudness' },
+              { fr: 'La brillance (le filtre)', en: 'The brightness (the filter)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Le volume reste plein, mais le son s’ouvre puis s’assombrit : l’enveloppe pilote la coupure.',
+              en: 'Loudness stays full, but the sound opens then darkens: the envelope drives the cutoff.',
+            },
+          },
+        ],
+      },
       soon('modulation', 'La modulation', 'Modulation'),
       soon('patch', 'Assemblage d’un patch', 'Building a patch'),
     ],

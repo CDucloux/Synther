@@ -20,6 +20,11 @@ Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voi
 - **W3C Web Audio API**, BiquadFilterNode : passe-bas résonant du second ordre, 12 dB/octave, Q en dB pour passe-bas et passe-haut ; `getFrequencyResponse` sert à tracer la courbe du labo. Pas d'auto-oscillation (limite dite dans la leçon).
 - **Manuels** : Messenger p. 11-12 et 16-17, minilogue XD p. 20-21 (le XD n'a qu'un passe-bas, pente non précisée).
 
+### Sources lues pour la leçon 4 « Amplificateur et enveloppe »
+- **Puckette**, sections 1.5, 4.1 (ADSR : cinq paramètres, relâchement précoce, nouvel appui) et 4.2 (montée linéaire mal perçue, courbes), plus 1.3 (décibels).
+- **Synth Secrets n° 7** : enveloppe = évolution d'un paramètre ; même courbe vers VCA ou VCF ; trigger et gate ; AD ; redéclenchement (Odyssey) contre jeu lié (Minimoog).
+- **Manuels** : Messenger p. 11 (basse serrée : enveloppes, CUTOFF 9 h, EG AMOUNT 15 h) et p. 18-19 (MULTI-TRIG, legato comme le Model D) ; minilogue XD p. 22 (AMP EG ADSR, EG en AD vers PITCH ou CUTOFF).
+
 ### Histoire et source primaire
 - **Robert Moog, « Voltage-Controlled Electronic Music Modules », *Journal of the AES* 13(3), juillet 1965, p. 200-206.** N1. Préprint 1964 gratuit (scan, à lire en images) : https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf . Lu le 2026-11-29 : l'oscillateur y suit la tension de façon **linéaire** (pas de « 1 V/octave » dans ce texte) ; sorties dent de scie, triangle, impulsion ; PULSE WIDTH de 10 à 50 % (p. 4).
 - **Pinch & Trocco, *Analog Days*, Harvard University Press, 2002.** N2, histoire du Moog, d'ARP, d'EMS.

@@ -2,6 +2,7 @@
 // Une voix = un ou deux oscillateurs (onde classique ou impulsion), puis filtre passe-bas, puis amplificateur.
 // Les montées et descentes de volume sont courtes mais jamais instantanées, pour éviter les clics.
 
+import { CURVE, heldLevel, type Adsr } from './envelope';
 import { pulseCoefficients, type WaveType } from './waves';
 
 let context: AudioContext | null = null;
@@ -248,4 +249,95 @@ export function playNote(options: VoiceOptions, duration: number, onEnd?: () => 
     onEnd?.();
   }, duration * 1000);
   return voice;
+}
+
+/** Ce que pilote l'enveloppe : le volume (amplificateur) ou la coupure du filtre. */
+export type EnvelopeTarget = 'amp' | 'cutoff';
+
+/** Coupure au repos et étendue (en octaves) parcourue par l'enveloppe de filtre. */
+const CUTOFF_BASE = 150;
+const CUTOFF_OCTAVES = 6;
+
+/**
+ * Note tenue façonnée par une enveloppe ADSR : elle démarre à la création (appui) et
+ * `release()` lance le relâchement (touche lâchée). Mêmes calculs que le dessin (envelope.ts).
+ */
+export class EnvelopedNote {
+  private readonly ctx: AudioContext;
+  private readonly osc: OscillatorNode;
+  private readonly filter: BiquadFilterNode;
+  private readonly amp: GainNode;
+  private readonly start: number;
+  private released = false;
+
+  constructor(
+    ctx: AudioContext,
+    private readonly env: Adsr,
+    private readonly target: EnvelopeTarget,
+    freq: number,
+    private readonly level = 0.12,
+  ) {
+    this.ctx = ctx;
+    this.osc = ctx.createOscillator();
+    this.osc.type = 'sawtooth';
+    this.osc.frequency.value = freq;
+    this.filter = ctx.createBiquadFilter();
+    this.filter.type = 'lowpass';
+    this.amp = ctx.createGain();
+    this.osc.connect(this.filter).connect(this.amp).connect(ctx.destination);
+    this.start = ctx.currentTime + 0.01;
+    const shaped = target === 'amp' ? this.amp.gain : this.filter.frequency;
+    if (target === 'amp') {
+      this.filter.frequency.value = 4000;
+    } else {
+      this.amp.gain.setValueAtTime(0, this.start);
+      this.amp.gain.linearRampToValueAtTime(level, this.start + 0.005);
+    }
+    shaped.setValueAtTime(this.value(0), this.start);
+    shaped.linearRampToValueAtTime(this.value(1), this.start + Math.max(env.attack, 0.002));
+    shaped.setTargetAtTime(this.value(env.sustain), this.start + Math.max(env.attack, 0.002), Math.max(env.decay, 0.001) / CURVE);
+    this.osc.start(this.start);
+  }
+
+  /** Valeur du paramètre piloté pour un niveau d'enveloppe de 0 à 1. */
+  private value(level: number): number {
+    return this.target === 'amp' ? level * this.level : CUTOFF_BASE * Math.pow(2, level * CUTOFF_OCTAVES);
+  }
+
+  /** Secondes écoulées depuis l'appui. */
+  elapsed(): number {
+    return Math.max(0, this.ctx.currentTime - this.start);
+  }
+
+  /** Touche lâchée : relâchement depuis le niveau atteint. Renvoie la durée tenue. */
+  release(): number {
+    const held = this.elapsed();
+    if (this.released) return held;
+    this.released = true;
+    const now = this.ctx.currentTime;
+    const from = heldLevel(this.env, held);
+    const tail = Math.max(this.env.release, 0.002);
+    const shaped = this.target === 'amp' ? this.amp.gain : this.filter.frequency;
+    shaped.cancelScheduledValues(now);
+    shaped.setValueAtTime(this.value(from), now);
+    shaped.setTargetAtTime(this.value(0), now, tail / CURVE);
+    if (this.target === 'cutoff') {
+      this.amp.gain.cancelScheduledValues(now);
+      this.amp.gain.setValueAtTime(this.level, now);
+      this.amp.gain.setTargetAtTime(0, now, tail / CURVE);
+    }
+    this.osc.stop(now + tail + 0.1);
+    this.osc.onended = () => {
+      this.osc.disconnect();
+      this.filter.disconnect();
+      this.amp.disconnect();
+    };
+    return held;
+  }
+}
+
+/** Démarre une note à enveloppe, ou null sans audio. */
+export function startEnvelopedNote(env: Adsr, target: EnvelopeTarget, freq: number): EnvelopedNote | null {
+  const ctx = audioContext();
+  return ctx ? new EnvelopedNote(ctx, env, target, freq) : null;
 }

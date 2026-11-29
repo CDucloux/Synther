@@ -5,7 +5,7 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { CLICK, CLICK_HZ, playNote, playSequence, type Voice } from '../lib/audio';
+  import { CLICK, CLICK_HZ, playNote, playSequence, startEnvelopedNote, type Voice } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
@@ -97,6 +97,14 @@
           )
         : null;
       playing = stopSequence !== null;
+      return;
+    }
+    if (question.envelope) {
+      const { target, ...env } = question.envelope;
+      const note = startEnvelopedNote(env, target, freq);
+      playing = note !== null;
+      window.setTimeout(() => note?.release(), seconds * 0.66 * 1000);
+      window.setTimeout(() => (playing = false), seconds * 1000);
       return;
     }
     voice = playNote({ wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined }, seconds, () => (playing = false));
