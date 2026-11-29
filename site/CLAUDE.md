@@ -2,6 +2,7 @@
 
 Site web d'apprentissage, **pour l'utilisateur seul** (pas de public) : synthèse sonore analogique, puis théorie musicale, puis basse électrique.
 En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`).
+**Réponses à l'utilisateur (demande de l'utilisateur)** : terminer **chaque message** par le lien du site, https://cducloux.github.io/Synther/ (et, si une page précise vient de changer, son lien direct juste avant).
 Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadratin ni demi-cadratin** (code, textes, commits, réponses), travail **directement sur `main`**.
 
 ## Ce que veut l'utilisateur (choix validés, ne pas changer sans demander)
