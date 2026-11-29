@@ -98,7 +98,13 @@
   </div>
 </section>
 
-<div class="seg seg--large" role="group" aria-label={ui.shape[lang]}>
+<div
+  class="seg seg--large"
+  role="group"
+  aria-label={ui.shape[lang]}
+  style="--seg-count: {waveTypes.length}; --seg-index: {waveTypes.indexOf(wave)}"
+>
+  <span class="seg__thumb" aria-hidden="true"></span>
   {#each waveTypes as type (type)}
     <button class="seg__item" aria-pressed={type === wave} onclick={() => setWave(type)}>{labels[type][lang]}</button>
   {/each}

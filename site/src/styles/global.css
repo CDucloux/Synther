@@ -92,17 +92,34 @@ a {
   text-decoration: none;
 }
 
-/* Contrôle segmenté (bascule de langue, choix d'onde, choix de module) */
+/* Contrôle segmenté (bascule de langue, choix d'onde, choix de module).
+   Le fond du segment choisi est une pastille (.seg__thumb, premier enfant)
+   qui glisse d'un segment à l'autre : --seg-count segments, --seg-index choisi. */
 .seg {
+  --seg-pad: 3px;
+  position: relative;
+  isolation: isolate;
   display: flex;
-  gap: 2px;
-  padding: 3px;
+  padding: var(--seg-pad);
   border-radius: var(--radius-md);
   background: var(--surface-2);
 }
 
+.seg__thumb {
+  position: absolute;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: var(--seg-pad);
+  width: calc((100% - 2 * var(--seg-pad)) / var(--seg-count, 1));
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  transform: translateX(calc(var(--seg-index, 0) * 100%));
+  transition: transform var(--dur-slide) var(--ease-out);
+  pointer-events: none;
+}
+
 .seg__item {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 40px;
   min-height: 38px;
   border: 0;
@@ -125,7 +142,6 @@ a {
 
 .seg__item[aria-pressed='true'],
 .seg__item[aria-current='true'] {
-  background: var(--surface-1);
   color: var(--ink);
 }
 
@@ -502,7 +518,7 @@ a {
   white-space: nowrap;
 }
 
-/* Mouvement : réponse au toucher et transitions fluides.
+/* Mouvement : ripple au toucher et transitions fluides (pas d'effet de pression).
    Règles complètes : docs/design.md, section Mouvement. */
 .cta,
 .play,
@@ -518,21 +534,15 @@ a {
   overflow: hidden;
   isolation: isolate;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
   transition:
-    transform var(--dur-base) var(--ease-spring),
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
     color var(--dur-base) var(--ease-out);
 }
 
-:is(.cta, .play, a.row, .seg__item, .icon-btn, .resume, .choice, .tabbar a, [data-ripple]):active:not(
-    :disabled,
-    .cta--disabled
-  ) {
-  transform: scale(var(--press-scale));
-  transition-duration: var(--dur-press);
-}
-
+/* Onde : disque plein, qui part du doigt et s'étend (motion.ts). */
 .ripple {
   position: absolute;
   z-index: -1;
@@ -540,6 +550,7 @@ a {
   background: var(--ripple-light);
   pointer-events: none;
   transform: scale(0);
+  will-change: transform, opacity;
 }
 
 :is(.cta--inverse, .cta--accent, .play, .resume) > .ripple {
@@ -550,10 +561,9 @@ a {
   transition: width var(--dur-slow) var(--ease-out);
 }
 
-/* Changement de page : fondu enchaîné, la barre du bas reste en place. */
-@view-transition {
-  navigation: auto;
-}
+/* Changement de page : fondu enchaîné, la barre du bas reste en place.
+   L'activation (@view-transition) est en ligne dans Base.astro : ici, elle
+   arriverait trop tard et le navigateur sauterait souvent la transition. */
 
 .tabbar {
   view-transition-name: tabbar;
@@ -561,6 +571,12 @@ a {
 
 ::view-transition-group(tabbar) {
   animation: none;
+}
+
+/* La pastille de la bascule FR / EN glisse d'une page à l'autre. */
+::view-transition-group(lang-thumb) {
+  animation-duration: var(--dur-slide);
+  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(root) {
@@ -580,12 +596,5 @@ a {
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
   }
 }

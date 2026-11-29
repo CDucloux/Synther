@@ -55,13 +55,16 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 
 ## Mouvement (choix de l'utilisateur)
 
-Toute interaction répond au doigt, et tout changement d'état est animé avec fluidité. Jetons dans `tokens.css` (`--ease-*`, `--dur-*`, `--press-scale`, `--ripple-*`), code dans `src/lib/motion.ts` et la section « Mouvement » de `global.css`.
+Toute interaction répond au doigt, et tout changement d'état est animé avec fluidité. Jetons dans `tokens.css` (`--ease-*`, `--dur-*`, `--ripple-*`), code dans `src/lib/motion.ts` et la section « Mouvement » de `global.css`.
 
-- **Ripple sur mobile** (toucher et stylet, pas la souris) : un cercle part du point touché et s'étend sur tout l'élément (`--dur-ripple`), puis s'efface au lever du doigt (`--dur-base`). Clair (`--ripple-light`) sur surface sombre, sombre (`--ripple-dark`) sur surface claire ou violette. Branché par délégation dans `Base.astro` : marche aussi sur les îlots, sans code dans chaque composant.
+- **Ripple sur mobile, une vraie onde** (toucher et stylet, pas la souris) : un disque part du point touché et s'étend progressivement sur tout l'élément (`--dur-ripple`, courbe décélérée `--ease-ripple`) ; on doit voir son bord avancer. Il s'efface au lever du doigt, jamais avant la moitié de l'expansion (un toucher bref reste visible), en `--dur-ripple-fade`. Clair (`--ripple-light`) sur surface sombre, sombre (`--ripple-dark`) sur surface claire ou violette. Branché par délégation dans `Base.astro` : marche aussi sur les îlots, sans code dans chaque composant.
+- **Pas d'effet « pressable »** (refusé par l'utilisateur) : l'élément ne se resserre pas, ne grossit pas au toucher. Seule l'onde répond au doigt.
 - Reçoivent le ripple : `.cta`, `.play`, `a.row`, `.seg__item`, `.icon-btn`, `.resume`, `.choice`, liens de la barre du bas, `.sources summary`. **Tout nouvel élément touchable** utilise l'une de ces classes ou porte l'attribut `data-ripple` (et se voit ajouté à la liste de `global.css` s'il a besoin d'une couleur de ripple sombre).
-- **Pression** : l'élément se resserre légèrement (`--press-scale`, `--dur-press`) et revient avec un léger ressort (`--ease-spring`).
+- **Contrôles segmentés qui glissent** : le fond du segment choisi est une pastille (`<span class="seg__thumb">`, premier enfant du `.seg`) qui glisse d'une valeur à l'autre (`--dur-slide`). Le `.seg` porte `--seg-count` (nombre de segments) et `--seg-index` (segment choisi). Tout nouveau contrôle segmenté suit ce modèle. Bascule FR / EN : la pastille part dès le toucher (`motion.ts`), puis la transition de page la fait glisser jusqu'à sa place (noms `lang-thumb`, `lang-fr`, `lang-en`).
 - **Transitions** : jamais de changement d'état sec. Couleurs et bordures en `--dur-base` `--ease-out` ; progressions et barres d'harmoniques en `--dur-slow` ; ce qui apparaît (explication, résultat) monte de 8 px en fondu (`rise()` de `motion.ts` avec `in:fly`).
-- **Pages** : fondu enchaîné entre pages (`@view-transition`, sans routeur JS), barre du bas fixe.
+- **Pages** : fondu enchaîné entre pages (transitions de vue entre documents, sans routeur JS), barre du bas fixe. La règle `@view-transition` est **en ligne dans le `<head>` de `Base.astro`** : placée dans `global.css`, elle arrive trop tard et le navigateur saute souvent la transition.
+- **Navigation rapide** : pages préchargées dès que leur lien est visible (`prefetch` dans `astro.config.mjs`), polices servies par le site (`@fontsource`, pas de Google Fonts), service worker avec préchargement des navigations et fichiers `/_astro/` servis depuis sa copie.
+- Durées en JS : toujours `duration()` de `motion.ts`, qui gère `ms` et `s` (la minification réécrit `600ms` en `.6s` ; un `parseFloat` seul donnait 0,6 ms et annulait toutes les animations JS).
 - N'animer que `transform`, `opacity` et les couleurs (fluide à 60 im/s) ; jamais `top`, `left`, `margin`. Hauteur seulement pour les barres et le dépliage des sources.
 - Durées en jetons seulement, jamais en dur. `prefers-reduced-motion` : durées à 0, pas de ripple ni de fondu de page (déjà géré par les jetons).
 

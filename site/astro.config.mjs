@@ -7,5 +7,7 @@ export default defineConfig({
   site: 'https://cducloux.github.io',
   base: '/Synther',
   trailingSlash: 'always',
+  // Pages chargées d'avance dès que leur lien est visible : navigation sans attente.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [svelte(), mdx()],
 });

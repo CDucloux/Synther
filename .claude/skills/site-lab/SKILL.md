@@ -27,7 +27,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 - Tracés et spectres en `var(--signal)`, ligne zéro en `var(--border)` ; contrôles en `var(--accent)`. Aucune couleur en dur.
 - Calculs partagés (forme d'onde, harmoniques, réponse d'un filtre, courbe d'enveloppe) dans `site/src/lib/` (par exemple `waves.ts`, ou un nouveau `filter.ts`), pas dans l'îlot.
 - Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »).
-- Mouvement (`site/docs/design.md`, section Mouvement) : tout élément touchable reçoit le ripple (classe existante ou `data-ripple`), changements d'état animés avec les jetons `--dur-*` / `--ease-*`, apparitions avec `in:fly={rise()}` de `src/lib/motion.ts`. Pas de durée en dur.
+- Mouvement (`site/docs/design.md`, section Mouvement) : tout élément touchable reçoit le ripple, une onde visible et pas d'effet de pression (classe existante ou `data-ripple`) ; contrôle segmenté avec sa pastille `<span class="seg__thumb">` et `--seg-count` / `--seg-index` sur le `.seg`, changements d'état animés avec les jetons `--dur-*` / `--ease-*`, apparitions avec `in:fly={rise()}` de `src/lib/motion.ts`. Pas de durée en dur.
 - Mesures affichées avec leur unité, en mono. Noms de notes par `noteName(freq, lang)`.
 - Cibles tactiles ≥ 44 px ; `aria-pressed` sur les segments, `<label for>` sur les curseurs, `aria-live="polite"` sur la mesure qui change.
 - Textes de l'îlot en FR et EN dans l'îlot (objet `{ fr, en }`), interface commune dans `src/lib/i18n.ts`.

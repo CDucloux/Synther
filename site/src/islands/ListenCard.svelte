@@ -61,7 +61,13 @@
     </svg>
   </div>
   {#if freqs.length > 1}
-    <div class="seg" role="group" aria-label={label}>
+    <div
+      class="seg"
+      role="group"
+      aria-label={label}
+      style="--seg-count: {freqs.length}; --seg-index: {freqs.indexOf(freq)}"
+    >
+      <span class="seg__thumb" aria-hidden="true"></span>
       {#each freqs as value (value)}
         <button class="seg__item" aria-pressed={value === freq} onclick={() => choose(value)}>
           {noteName(value, lang)} · {value} Hz

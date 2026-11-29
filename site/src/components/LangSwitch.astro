@@ -1,5 +1,6 @@
 ---
-// Bascule FR / EN : mène à la même page dans l'autre langue.
+// Bascule FR / EN : mène à la même page dans l'autre langue. Pastille et libellés
+// ont leur nom de transition : la pastille glisse sous les libellés d'une page à l'autre.
 import { languages, t, type Lang } from '../lib/i18n';
 import { switchLangHref } from '../lib/paths';
 
@@ -10,7 +11,12 @@ const { lang } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
-<nav class="seg" aria-label={t(lang, 'language')}>
+<nav
+  class="seg"
+  aria-label={t(lang, 'language')}
+  style={`--seg-count: ${languages.length}; --seg-index: ${languages.indexOf(lang)}`}
+>
+  <span class="seg__thumb" style="view-transition-name: lang-thumb" aria-hidden="true"></span>
   {
     languages.map((code) => (
       <a
@@ -19,6 +25,7 @@ const path = Astro.url.pathname;
         hreflang={code}
         lang={code}
         aria-current={code === lang ? 'true' : undefined}
+        style={`view-transition-name: lang-${code}`}
       >
         {code.toUpperCase()}
       </a>

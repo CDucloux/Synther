@@ -26,7 +26,13 @@
   }
 </script>
 
-<div class="seg seg--large" role="group" aria-label={t(lang, 'module')}>
+<div
+  class="seg seg--large"
+  role="group"
+  aria-label={t(lang, 'module')}
+  style="--seg-count: {course.length}; --seg-index: {course.findIndex((item) => item.id === selected)}"
+>
+  <span class="seg__thumb" aria-hidden="true"></span>
   {#each course as item (item.id)}
     <button class="seg__item" aria-pressed={item.id === selected} onclick={() => choose(item.id)}>
       {item.short[lang]}
