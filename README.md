@@ -149,6 +149,7 @@ knowledge/          la base de connaissances : synthèse, synthés historiques, 
 theory/             les fiches de théorie
 manuals/            les manuels officiels, source de vérité sur les contrôles
 docs/               les aperçus de ce README
+site/               le site d'apprentissage (Astro), en ligne sur https://cducloux.github.io/Synther/
 ```
 
 <sub>Police : Montserrat (SIL Open Font License, `fonts/OFL.txt`). Les marques citées appartiennent à leurs propriétaires ; les fiches sont des notes personnelles de travail.</sub>

@@ -1,0 +1,27 @@
+---
+// Bascule FR / EN : mène à la même page dans l'autre langue.
+import { languages, t, type Lang } from '../lib/i18n';
+import { switchLangHref } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<nav class="seg" aria-label={t(lang, 'language')}>
+  {
+    languages.map((code) => (
+      <a
+        class="seg__item"
+        href={switchLangHref(path, code)}
+        hreflang={code}
+        lang={code}
+        aria-current={code === lang ? 'true' : undefined}
+      >
+        {code.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>

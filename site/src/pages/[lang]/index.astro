@@ -1,0 +1,25 @@
+---
+// Accueil : reprendre la leçon en cours, accès aux modules.
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import HomeProgress from '../../islands/HomeProgress.svelte';
+import { languages, type Lang } from '../../lib/i18n';
+import { langHref } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const description =
+  lang === 'fr'
+    ? 'Apprendre la synthèse analogique, la basse et la théorie musicale, en écoutant.'
+    : 'Learn analog synthesis, bass and music theory, by ear.';
+---
+
+<Base lang={lang} title="Synther" description={description} tab="home" tabbed>
+  <header class="topbar">
+    <a class="brand" href={langHref(lang)}>Synther</a>
+    <LangSwitch lang={lang} />
+  </header>
+  <HomeProgress client:load lang={lang} />
+</Base>

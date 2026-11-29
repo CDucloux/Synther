@@ -1,0 +1,23 @@
+---
+// Racine du site : envoie vers la version française, ou anglaise si le navigateur est en anglais.
+import { langHref } from '../lib/paths';
+const fr = langHref('fr');
+const en = langHref('en');
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${fr}`} />
+    <title>Synther</title>
+    <script is:inline define:vars={{ fr, en }}>
+      const lang = (navigator.language || 'fr').toLowerCase();
+      window.location.replace(lang.startsWith('fr') ? fr : en);
+    </script>
+  </head>
+  <body style="background:#0E0F12">
+    <a href={fr} style="color:#F2F3F5">Synther</a>
+  </body>
+</html>

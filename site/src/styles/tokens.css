@@ -1,0 +1,36 @@
+/* Console nuit : valeurs du design system (tokens.json), seule source des couleurs, tailles et arrondis du site. */
+:root {
+  --bg-0: #0e0f12;
+  --surface-1: #17191e;
+  --surface-2: #23262d;
+  --border: #262a31;
+  --ink: #f2f3f5;
+  --ink-2: #dcdfe4;
+  --muted: #9097a3;
+  --ink-inverse: #17191e;
+  --accent: #8b7cff;
+  --accent-ink: #0e0f12;
+  --accent-deep: #5b4bd6;
+  --signal: #c6f432;
+  --hint-bg: #1e1b33;
+  --hint-ink: #d9d4ff;
+
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --tap-min: 44px;
+
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --tabbar-height: 72px;
+  --screen-max: 560px;
+}

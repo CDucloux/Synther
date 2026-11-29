@@ -1,0 +1,23 @@
+---
+// Carte du parcours : /<lang>/parcours/ (synthèse) ou /<lang>/parcours/<module>/.
+import Base from '../../../layouts/Base.astro';
+import LangSwitch from '../../../components/LangSwitch.astro';
+import CourseMap from '../../../islands/CourseMap.svelte';
+import { course, type CourseModule } from '../../../lib/course';
+import { languages, t, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  const modules: (string | undefined)[] = [undefined, ...course.map((module) => module.id)];
+  return languages.flatMap((lang) => modules.map((module) => ({ params: { lang, module } })));
+}
+const lang = Astro.params.lang as Lang;
+const initial = (Astro.params.module ?? 'synth') as CourseModule['id'];
+---
+
+<Base lang={lang} title={t(lang, 'tabCourse')} tab="course" tabbed>
+  <header class="topbar">
+    <h1 class="title">{t(lang, 'tabCourse')}</h1>
+    <LangSwitch lang={lang} />
+  </header>
+  <CourseMap client:load lang={lang} initial={initial} />
+</Base>

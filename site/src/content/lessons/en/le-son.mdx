@@ -1,0 +1,49 @@
+---
+lesson: le-son
+lang: en
+description: "What a sound is, frequency, the octave, timbre and harmonics, and the four waveforms of a synth."
+sources:
+  - text: "Thomas D. Rossing, F. Richard Moore and Paul A. Wheeler, The Science of Sound, 3rd ed., Addison Wesley, 2002: parts I and II (vibrations, waves, pitch and timbre)."
+  - text: "Gordon Reid, \"What's In A Sound?\", Synth Secrets, part 1, Sound On Sound."
+    url: "https://www.soundonsound.com/series/synth-secrets-sound-sound"
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 1 (sinusoids, amplitude, frequency)."
+    url: "https://msp.ucsd.edu/techniques.htm"
+---
+
+import ListenCard from '../../../islands/ListenCard.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+
+A sound is air that vibrates: its pressure rises and falls around the ambient pressure, over and over. Your eardrum follows these changes, and your brain hears them as sound.
+
+## Frequency
+
+The number of pressure cycles per second is called the **frequency**, measured in hertz (Hz). At 440 Hz, the air vibrates 440 times per second. Human hearing covers roughly 20 Hz to 20,000 Hz.
+
+<ListenCard client:visible lang="en" label="Listen to an A4" />
+
+## High, low, octave
+
+The higher the frequency, the higher the sound seems. When you **double** the frequency, you go up one **octave**: the note keeps its name but sounds higher. 110, 220 and 440 Hz are three As, each one octave above the last.
+
+<ListenCard client:visible lang="en" label="Compare three As" freqs={[110, 220, 440]} />
+
+## Timbre and harmonics
+
+An A played on a piano and the same A played on a guitar have the same frequency, yet you can tell them apart. What differs is the **timbre**.
+
+An instrument's sound is almost never a simple vibration. It is a sum of simple vibrations, sine waves: the **fundamental**, which gives the note, and **harmonics** at 2, 3, 4 times its frequency, and so on. The mix of these harmonics makes the timbre.
+
+## The four synth waveforms
+
+The oscillators of an analog synth produce simple waveforms, each with its own mix of harmonics:
+
+- **sine**: the fundamental alone, a soft sound;
+- **triangle**: the odd harmonics, which fade fast, soft and slightly hollow;
+- **square**: the odd harmonics, hollow and nasal;
+- **sawtooth**: every harmonic, rich and bright.
+
+**Subtractive** synthesis starts from a rich wave, such as the sawtooth, and removes harmonics with a filter. That is what the next lessons cover.
+
+<Takeaway lang="en">
+  <p>Higher frequency, higher sound; doubling the frequency takes you up an octave. Timbre comes from the harmonics, and each waveform has its own mix.</p>
+</Takeaway>

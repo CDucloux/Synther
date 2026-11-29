@@ -1,0 +1,49 @@
+---
+lesson: le-son
+lang: fr
+description: "Ce qu'est un son, la fréquence, l'octave, le timbre et les harmoniques, et les quatre formes d'onde des synthés."
+sources:
+  - text: "Thomas D. Rossing, F. Richard Moore et Paul A. Wheeler, The Science of Sound, 3e éd., Addison Wesley, 2002 : parties I et II (vibrations, ondes, hauteur et timbre)."
+  - text: "Gordon Reid, « What's In A Sound? », Synth Secrets, partie 1, Sound On Sound."
+    url: "https://www.soundonsound.com/series/synth-secrets-sound-sound"
+  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapitre 1 (sinusoïdes, amplitude, fréquence)."
+    url: "https://msp.ucsd.edu/techniques.htm"
+---
+
+import ListenCard from '../../../islands/ListenCard.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+
+Un son, c'est de l'air qui vibre : sa pression monte et descend autour de la pression ambiante, encore et encore. Ton tympan suit ces variations, et ton cerveau les entend comme un son.
+
+## La fréquence
+
+Le nombre d'allers-retours de pression par seconde s'appelle la **fréquence**, mesurée en hertz (Hz). À 440 Hz, l'air vibre 440 fois par seconde. L'oreille humaine perçoit à peu près de 20 Hz à 20 000 Hz.
+
+<ListenCard client:visible lang="fr" label="Écoute un La3" />
+
+## Aigu, grave, octave
+
+Plus la fréquence est haute, plus le son paraît aigu. Quand on **double** la fréquence, on monte d'une **octave** : la note garde son nom mais sonne plus haut. 110, 220 et 440 Hz sont trois La, chacun une octave au-dessus du précédent.
+
+<ListenCard client:visible lang="fr" label="Compare trois La" freqs={[110, 220, 440]} />
+
+## Le timbre et les harmoniques
+
+Un La joué au piano et le même La joué à la guitare ont la même fréquence, et pourtant on les distingue. Ce qui change, c'est le **timbre**.
+
+Un son d'instrument n'est presque jamais une vibration simple. C'est une somme de vibrations simples, des sinus : la **fondamentale**, qui donne la note, et des **harmoniques** à 2, 3, 4 fois sa fréquence, et ainsi de suite. Le dosage de ces harmoniques fait le timbre.
+
+## Les quatre ondes du synthé
+
+Les oscillateurs d'un synthé analogique produisent des formes d'onde simples, chacune avec son propre dosage d'harmoniques :
+
+- **sinus** : la fondamentale seule, son doux ;
+- **triangle** : les harmoniques impaires, qui s'éteignent vite, son doux et un peu creux ;
+- **carré** : les harmoniques impaires, son creux et nasillard ;
+- **dent de scie** : toutes les harmoniques, son riche et brillant.
+
+La synthèse **soustractive** part d'une onde riche, comme la dent de scie, et lui retire des harmoniques avec un filtre. C'est le sujet des prochaines leçons.
+
+<Takeaway lang="fr">
+  <p>Fréquence plus haute, son plus aigu ; doubler la fréquence, c'est monter d'une octave. Le timbre vient des harmoniques, et chaque forme d'onde a son propre dosage.</p>
+</Takeaway>

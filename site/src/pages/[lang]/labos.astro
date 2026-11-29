@@ -1,0 +1,61 @@
+---
+// Liste des labos, accessibles en dehors des leçons.
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Icon from '../../components/Icon.svelte';
+import { languages, t, type Lang } from '../../lib/i18n';
+import { langHref } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+const labs = [
+  {
+    title: { fr: 'Oscillateur', en: 'Oscillator' },
+    sub: { fr: 'Formes d’onde, hauteur, harmoniques', en: 'Waveforms, pitch, harmonics' },
+    href: langHref(lang, 'labo/oscillateur'),
+  },
+  { title: { fr: 'Filtre', en: 'Filter' }, sub: { fr: t(lang, 'soon'), en: t(lang, 'soon') } },
+  { title: { fr: 'Enveloppe', en: 'Envelope' }, sub: { fr: t(lang, 'soon'), en: t(lang, 'soon') } },
+];
+---
+
+<Base lang={lang} title={t(lang, 'labsTitle')} tab="labs" tabbed>
+  <header class="topbar">
+    <h1 class="title">{t(lang, 'labsTitle')}</h1>
+    <LangSwitch lang={lang} />
+  </header>
+  <p class="subtitle">{t(lang, 'labsIntro')}</p>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    {
+      labs.map((lab) =>
+        lab.href ? (
+          <a class="row" href={lab.href}>
+            <span class="row__icon">
+              <Icon name="labs" />
+            </span>
+            <span class="row__body">
+              <span class="row__title">{lab.title[lang]}</span>
+              <span class="row__sub" style="font-size:13px">{lab.sub[lang]}</span>
+            </span>
+            <span style="color:var(--muted)">
+              <Icon name="chevron" size={18} stroke={2} />
+            </span>
+          </a>
+        ) : (
+          <div class="row row--soon">
+            <span class="row__icon">
+              <Icon name="labs" />
+            </span>
+            <span class="row__body">
+              <span class="row__title">{lab.title[lang]}</span>
+              <span class="row__sub">{lab.sub[lang]}</span>
+            </span>
+          </div>
+        ),
+      )
+    }
+  </div>
+</Base>

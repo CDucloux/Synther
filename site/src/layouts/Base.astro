@@ -1,0 +1,53 @@
+---
+// Gabarit commun : en-tête HTML, polices, écran mobile, barre de navigation optionnelle.
+import '../styles/global.css';
+import TabBar, { type Tab } from '../components/TabBar.astro';
+import type { Lang } from '../lib/i18n';
+import { asset, switchLangHref } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  tab?: Tab;
+  /** Affiche la barre de navigation du bas. */
+  tabbed?: boolean;
+}
+const { lang, title, description, tab, tabbed = false } = Astro.props;
+const fullTitle = title === 'Synther' ? title : `${title} · Synther`;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0F12" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="alternate" hreflang="fr" href={switchLangHref(path, 'fr')} />
+    <link rel="alternate" hreflang="en" href={switchLangHref(path, 'en')} />
+    <link rel="icon" type="image/svg+xml" href={asset('icon.svg')} />
+    <link rel="apple-touch-icon" href={asset('icon-192.png')} />
+    <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    />
+  </head>
+  <body>
+    <main class:list={['screen', { 'screen--tabbed': tabbed }]}>
+      <slot />
+    </main>
+    {tabbed && <TabBar lang={lang} active={tab} />}
+    <script>
+      import { asset } from '../lib/paths';
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        navigator.serviceWorker.register(asset('sw.js')).catch(() => undefined);
+      }
+    </script>
+  </body>
+</html>

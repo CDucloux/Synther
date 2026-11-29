@@ -1,0 +1,33 @@
+---
+// Barre de navigation du bas, toujours visible sur les écrans principaux.
+import Icon from './Icon.svelte';
+import { t, type Lang } from '../lib/i18n';
+import { langHref } from '../lib/paths';
+
+export type Tab = 'home' | 'course' | 'labs';
+
+interface Props {
+  lang: Lang;
+  active?: Tab;
+}
+const { lang, active } = Astro.props;
+
+const tabs = [
+  { id: 'home', label: t(lang, 'tabHome'), href: langHref(lang), icon: 'home' },
+  { id: 'course', label: t(lang, 'tabCourse'), href: langHref(lang, 'parcours'), icon: 'map' },
+  { id: 'labs', label: t(lang, 'tabLabs'), href: langHref(lang, 'labos'), icon: 'labs' },
+] as const;
+---
+
+<nav class="tabbar" aria-label={t(lang, 'mainNav')}>
+  <div class="tabbar__inner">
+    {
+      tabs.map((tab) => (
+        <a href={tab.href} aria-current={tab.id === active ? 'page' : undefined}>
+          <Icon name={tab.icon} />
+          {tab.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>

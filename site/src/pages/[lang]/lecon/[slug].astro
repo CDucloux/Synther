@@ -1,0 +1,90 @@
+---
+// Page d'une leçon : en-tête, texte MDX avec ses écoutes, sources, accès au labo et au test.
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import LangSwitch from '../../../components/LangSwitch.astro';
+import Icon from '../../../components/Icon.svelte';
+import { findLesson } from '../../../lib/course';
+import { t, type Lang } from '../../../lib/i18n';
+import { langHref } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lessons');
+  return entries.map((entry) => ({ params: { lang: entry.data.lang, slug: entry.data.lesson }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const lang = entry.data.lang as Lang;
+const found = findLesson(entry.data.lesson);
+if (!found) throw new Error(`Leçon absente du plan : ${entry.data.lesson}`);
+const { module, lesson, index } = found;
+const { Content } = await render(entry);
+const total = module.lessons.length;
+const prereq = index === 0 ? t(lang, 'noPrereq') : `${t(lang, 'prereq')} : ${module.lessons[index - 1].title[lang]}`;
+---
+
+<Base lang={lang} title={lesson.title[lang]} description={entry.data.description}>
+  <header class="topbar">
+    <a class="icon-btn" href={langHref(lang, `parcours/${module.id}`)} aria-label={t(lang, 'courseMap')}>
+      <Icon name="map" size={20} />
+    </a>
+    <span class="topbar__count" style="text-align:center;font-size:14px;font-family:var(--font-sans);font-weight:600">
+      {index + 1} / {total}
+    </span>
+    <LangSwitch lang={lang} />
+  </header>
+  <div class="progress"><div class="progress__fill" style={`width:${((index + 1) / total) * 100}%`}></div></div>
+
+  <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+    <p class="eyebrow">{t(lang, 'module')} · {module.short[lang]}</p>
+    <h1 class="display">{lesson.title[lang]}</h1>
+    {lesson.subtitle && <p class="subtitle">{lesson.subtitle[lang]}</p>}
+  </div>
+  <div class="meta">
+    <span><Icon name="clock" size={16} />{lesson.minutes} {t(lang, 'minutes')}</span>
+    <span><Icon name="check" size={16} />{prereq}</span>
+  </div>
+
+  <article class="lesson-body">
+    <Content />
+  </article>
+
+  <details class="sources">
+    <summary>
+      {t(lang, 'sources')} ({entry.data.sources.length})
+      <Icon name="chevronDown" size={18} stroke={2} />
+    </summary>
+    <ol>
+      {
+        entry.data.sources.map((source) => (
+          <li>
+            {source.url ? (
+              <a href={source.url} rel="noopener" target="_blank">
+                {source.text}
+              </a>
+            ) : (
+              source.text
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </details>
+
+  {
+    lesson.lab && (
+      <a class="cta cta--quiet" href={langHref(lang, `labo/${lesson.lab}`)}>
+        {t(lang, 'openLab')}
+        <Icon name="labs" size={20} />
+      </a>
+    )
+  }
+  {
+    lesson.test && (
+      <a class="cta cta--inverse" href={langHref(lang, `test/${lesson.slug}`)}>
+        {t(lang, 'takeTest')}
+        <Icon name="arrow" size={20} stroke={2.2} />
+      </a>
+    )
+  }
+</Base>

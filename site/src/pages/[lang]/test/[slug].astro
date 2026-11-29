@@ -1,0 +1,22 @@
+---
+// Test d'oreille d'une leçon.
+import Base from '../../../layouts/Base.astro';
+import EarTest from '../../../islands/EarTest.svelte';
+import { availableLessons, findLesson } from '../../../lib/course';
+import { languages, t, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  const withTest = availableLessons().filter((lesson) => lesson.test && lesson.test.length > 0);
+  return languages.flatMap((lang) => withTest.map((lesson) => ({ params: { lang, slug: lesson.slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const found = findLesson(Astro.params.slug ?? '');
+if (!found || !found.lesson.test) throw new Error(`Test introuvable : ${Astro.params.slug}`);
+const { lesson, index } = found;
+const questions = found.lesson.test;
+const lessonLabel = `${t(lang, 'lesson')} ${index + 1}`;
+---
+
+<Base lang={lang} title={`${lesson.title[lang]} · test`}>
+  <EarTest client:load lang={lang} slug={lesson.slug} lessonLabel={lessonLabel} questions={questions} />
+</Base>

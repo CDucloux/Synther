@@ -1,0 +1,14 @@
+---
+// Carte « À retenir » (surface inversée) à placer dans le texte d'une leçon.
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<aside class="takeaway">
+  <span class="takeaway__label">{t(lang, 'takeaway')}</span>
+  <slot />
+</aside>
