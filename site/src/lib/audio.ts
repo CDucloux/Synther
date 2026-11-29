@@ -21,6 +21,10 @@ export interface VoiceOptions {
   freq: number;
   /** Fréquence de coupure du filtre passe-bas, en hertz. */
   cutoff?: number;
+  /** Résonance du filtre, de 0 à 1 (voir `resonanceQ`) ; sans elle, le réglage par défaut du navigateur. */
+  resonance?: number;
+  /** Pente du filtre : 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave, deux étages en série). */
+  poles?: 2 | 4;
   /** Volume de sortie, de 0 à 1. */
   level?: number;
   /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
@@ -36,6 +40,17 @@ export interface VoiceOptions {
 }
 
 const ATTACK = 0.01;
+
+/**
+ * Q d'un étage passe-bas pour une résonance de 0 à 1. Pour un passe-bas, la Web Audio API lit Q
+ * en décibels (W3C, BiquadFilterNode) : −3 dB = pas de pic (Butterworth), +24 dB = pic très marqué.
+ */
+export function resonanceQ(resonance: number): number {
+  return -3 + 27 * Math.min(1, Math.max(0, resonance));
+}
+
+/** Q du second étage d'un filtre 4 pôles : sans pic, pour que la résonance vienne d'un seul étage. */
+export const FLAT_Q = -3;
 const RELEASE = 0.06;
 
 /** Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés. */
@@ -44,6 +59,8 @@ export class Voice {
   private readonly oscillators: OscillatorNode[];
   private readonly mix: GainNode;
   private readonly filter: BiquadFilterNode;
+  /** Second étage : passe-bas en 4 pôles, passe-tout (sans effet sur le volume) en 2 pôles. */
+  private readonly stage: BiquadFilterNode;
   private readonly amp: GainNode;
   private readonly level: number;
   private freq: number;
@@ -69,9 +86,14 @@ export class Voice {
     this.filter = ctx.createBiquadFilter();
     this.filter.type = 'lowpass';
     this.filter.frequency.value = options.cutoff ?? 20000;
+    if (options.resonance !== undefined) this.filter.Q.value = resonanceQ(options.resonance);
+    this.stage = ctx.createBiquadFilter();
+    this.stage.frequency.value = this.filter.frequency.value;
+    this.stage.Q.value = FLAT_Q;
+    this.setPoles(options.poles ?? 2);
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
-    this.mix.connect(this.filter).connect(this.amp).connect(ctx.destination);
+    this.mix.connect(this.filter).connect(this.stage).connect(this.amp).connect(ctx.destination);
     const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
     this.amp.gain.setValueAtTime(0, start);
     this.amp.gain.linearRampToValueAtTime(this.level, start + ATTACK);
@@ -96,6 +118,7 @@ export class Voice {
     for (const osc of this.oscillators) osc.disconnect();
     this.mix.disconnect();
     this.filter.disconnect();
+    this.stage.disconnect();
     this.amp.disconnect();
   }
 
@@ -130,6 +153,17 @@ export class Voice {
 
   setCutoff(cutoff: number): void {
     this.filter.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.01);
+    this.stage.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.01);
+  }
+
+  /** Résonance de 0 à 1. */
+  setResonance(resonance: number): void {
+    this.filter.Q.setTargetAtTime(resonanceQ(resonance), this.ctx.currentTime, 0.01);
+  }
+
+  /** 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave). */
+  setPoles(poles: 2 | 4): void {
+    this.stage.type = poles === 4 ? 'lowpass' : 'allpass';
   }
 
   /** Arrête la voix avec une courte descente de volume. */

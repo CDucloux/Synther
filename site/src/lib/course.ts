@@ -19,6 +19,10 @@ export interface EarQuestion {
   gate?: number;
   /** Clics de métronome répartis sur l'extrait (un par temps). */
   beats?: number;
+  /** Coupure du filtre passe-bas, en hertz. */
+  cutoff?: number;
+  /** Résonance du filtre, de 0 à 1. */
+  resonance?: number;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
   seconds?: number;
   /** Question posée ; par défaut « Quelle onde entends-tu ? ». */
@@ -164,7 +168,65 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('filtre', 'Le filtre', 'The filter'),
+      {
+        slug: 'filtre',
+        title: { fr: 'Le filtre', en: 'The filter' },
+        subtitle: { fr: 'Coupure, pente, résonance', en: 'Cutoff, slope, resonance' },
+        minutes: 10,
+        available: true,
+        lab: 'filtre',
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            cutoff: 300,
+            seconds: 2,
+            prompt: { fr: 'Le filtre est…', en: 'The filter is…' },
+            options: [
+              { fr: 'Ouvert (coupure haute)', en: 'Open (high cutoff)' },
+              { fr: 'Fermé (coupure basse)', en: 'Closed (low cutoff)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Coupure à 300 Hz : seules deux harmoniques sont sous la coupure, le son est sourd.',
+              en: 'Cutoff at 300 Hz: only two harmonics lie below the cutoff, the sound is dull.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            cutoff: 6000,
+            seconds: 2,
+            prompt: { fr: 'Le filtre est…', en: 'The filter is…' },
+            options: [
+              { fr: 'Ouvert (coupure haute)', en: 'Open (high cutoff)' },
+              { fr: 'Fermé (coupure basse)', en: 'Closed (low cutoff)' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'Coupure à 6 kHz : plus de 50 harmoniques passent, le son reste brillant.',
+              en: 'Cutoff at 6 kHz: over 50 harmonics get through, the sound stays bright.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            cutoff: 900,
+            resonance: 0.9,
+            seconds: 2,
+            prompt: { fr: 'Et la résonance ?', en: 'And the resonance?' },
+            options: [
+              { fr: 'Sans résonance', en: 'No resonance' },
+              { fr: 'Résonance forte', en: 'Strong resonance' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Un pic à 900 Hz fait ressortir l’harmonique 8 : on entend une note aiguë dans le son.',
+              en: 'A peak at 900 Hz brings out harmonic 8: you hear a high pitch inside the sound.',
+            },
+          },
+        ],
+      },
       soon('enveloppe', 'Amplificateur et enveloppe', 'Amplifier and envelope'),
       soon('modulation', 'La modulation', 'Modulation'),
       soon('patch', 'Assemblage d’un patch', 'Building a patch'),

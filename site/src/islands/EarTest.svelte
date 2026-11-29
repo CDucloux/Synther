@@ -99,7 +99,7 @@
       playing = stopSequence !== null;
       return;
     }
-    voice = playNote({ wave, freq, pulse, detuneHz }, seconds, () => (playing = false));
+    voice = playNote({ wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined }, seconds, () => (playing = false));
     playing = voice !== null;
   }
 

@@ -14,6 +14,12 @@ Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voi
 - **Curtis Roads, *The Computer Music Tutorial*, 2e éd., MIT Press, 2023.** N2, encyclopédie, chapitre virtual analog. Payant.
 - **Miller Puckette, *The Theory and Technique of Electronic Music*, World Scientific, 2007.** N2, gratuit : https://msp.ucsd.edu/techniques.htm (en https, le certificat est refusé ici : lire en http). Chapitre 10 lu (ondes classiques, impulsion = deux dents de scie décalées).
 
+### Sources lues pour la leçon 3 « Le filtre »
+- **Synth Secrets n° 5 et 6** lus le 2026-11-29 (soundonsound.com accessible) : coupure à −3 dB, 6 dB/octave par étage, 4 pôles avec zones à 6, 12, 18 dB, chaque filtre sonne différemment ; passe-haut, passe-bande, résonance et Q, léger creux du grave, auto-oscillation.
+- **Julius O. Smith, *Introduction to Digital Filters*** (CCRMA) : Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = −3 dB.
+- **W3C Web Audio API**, BiquadFilterNode : passe-bas résonant du second ordre, 12 dB/octave, Q en dB pour passe-bas et passe-haut ; `getFrequencyResponse` sert à tracer la courbe du labo. Pas d'auto-oscillation (limite dite dans la leçon).
+- **Manuels** : Messenger p. 11-12 et 16-17, minilogue XD p. 20-21 (le XD n'a qu'un passe-bas, pente non précisée).
+
 ### Histoire et source primaire
 - **Robert Moog, « Voltage-Controlled Electronic Music Modules », *Journal of the AES* 13(3), juillet 1965, p. 200-206.** N1. Préprint 1964 gratuit (scan, à lire en images) : https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf . Lu le 2026-11-29 : l'oscillateur y suit la tension de façon **linéaire** (pas de « 1 V/octave » dans ce texte) ; sorties dent de scie, triangle, impulsion ; PULSE WIDTH de 10 à 50 % (p. 4).
 - **Pinch & Trocco, *Analog Days*, Harvard University Press, 2002.** N2, histoire du Moog, d'ARP, d'EMS.

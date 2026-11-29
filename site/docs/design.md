@@ -83,6 +83,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `IntervalView.svelte` | Explorateur d'intervalles : 13 pastilles (Uni à 8ve), écoute l'une après l'autre ou ensemble, double vue clavier + forme sur le manche | `choices`, `start` (demi-tons) |
 | `Subdivision.svelte` | Labo de subdivision : 4 temps en noires, croches, doubles ou triolets, métronome, grille qui s'allume, tempo | `divisions`, `bpm` |
 | `ScaleView.svelte` | Explorateur de gammes (majeure, mineure naturelle, pentatonique mineure) ou d'arpèges (majeur, mineur, diminué) depuis Do : degrés qui s'allument à l'écoute, écarts T / ½, clavier + une position de main sur le manche | `kind` (`scales` ou `triads`), `start`, `bass` (son de basse) |
+| `FilterLab.svelte` | Labo filtre (leçon et page `/labo/filtre/`) : dent de scie à 110 Hz dans un passe-bas 2 ou 4 pôles, coupure et résonance ; réponse calculée par le navigateur (`src/lib/filter.ts`), harmoniques atténuées, son en direct | `cutoff`, `resonance` (0 à 1), `poles` |
 | `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 
 Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).
