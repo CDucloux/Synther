@@ -32,6 +32,7 @@
     keys: ['M3 5h18v14H3z', 'M8 5v9M13 5v9M18 5v9M6 14h4M11 14h4M16 14h4'],
     sharp: ['M10 4 8 20M16 4l-2 16M5 9h15M4 15h15'],
     tuning: ['M9 3v8a3 3 0 0 0 6 0V3', 'M12 14v7'],
+    mute: ['M11 5 6 9H3v6h3l5 4V5z', 'M22 9l-6 6M16 9l6 6'],
     mixer: ['M6 4v16M12 4v16M18 4v16', 'M4 9h4M10 15h4M16 7h4'],
   } as const;
 

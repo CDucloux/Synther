@@ -18,8 +18,10 @@
     /** Noms sur les touches : blanches, repérées seulement, toutes, aucune. */
     labels?: 'white' | 'marks' | 'all' | 'none';
     flats?: boolean;
+    /** Sans carte ni titre, pour être inclus dans un autre îlot. */
+    bare?: boolean;
   }
-  let { lang, title, from = 48, span = 12, marks = [], labels = 'white', flats = false }: Props = $props();
+  let { lang, title, from = 48, span = 12, marks = [], labels = 'white', flats = false, bare = false }: Props = $props();
 
   const notes = $derived(Array.from({ length: span + 1 }, (_, index) => from + index));
   const whites = $derived(notes.filter((midi) => !isBlack(midi)));
@@ -48,7 +50,8 @@
   onDestroy(() => voice?.stop());
 </script>
 
-<section class="data-card">
+<section class:data-card={!bare} class:bare={bare}>
+  {#if !bare}
   <header class="data-card__head">
     <span class="chip-icon"><Icon name="keys" size={17} stroke={1.9} /></span>
     <span class="data-card__title">{title}</span>
@@ -56,6 +59,7 @@
       {last === null ? '' : `${fullName(last, lang, flats)} · ${Math.round(midiToFreq(last) * 10) / 10} Hz`}
     </span>
   </header>
+  {/if}
   <div class="keys" style="--white-count: {whites.length}">
     {#each whites as midi (midi)}
       <button

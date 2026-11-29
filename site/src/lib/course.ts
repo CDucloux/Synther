@@ -15,6 +15,10 @@ export interface EarQuestion {
   detuneHz?: number;
   /** Notes jouées l'une après l'autre (fréquences en hertz), au lieu de `freq` seule. */
   sequence?: number[];
+  /** Part de chaque note de `sequence` tenue (0,9 = lié, 0,3 = piqué). */
+  gate?: number;
+  /** Clics de métronome répartis sur l'extrait (un par temps). */
+  beats?: number;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
   seconds?: number;
   /** Question posée ; par défaut « Quelle onde entends-tu ? ». */
@@ -232,7 +236,66 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('intervalles', 'Intervalles', 'Intervals'),
+      {
+        slug: 'intervalles',
+        title: { fr: 'Intervalles', en: 'Intervals' },
+        subtitle: { fr: 'Nommer, entendre, placer', en: 'Name, hear, place' },
+        minutes: 10,
+        available: true,
+        test: [
+          {
+            wave: 'triangle',
+            freq: hz(60),
+            sequence: [hz(60), hz(67)],
+            seconds: 2,
+            prompt: { fr: 'Quel intervalle ?', en: 'Which interval?' },
+            options: [
+              { fr: 'Tierce majeure', en: 'Major third' },
+              { fr: 'Quarte juste', en: 'Perfect fourth' },
+              { fr: 'Quinte juste', en: 'Perfect fifth' },
+            ],
+            answer: 2,
+            explain: {
+              fr: 'Do puis Sol : sept demi-tons, une quinte juste. Le son le plus « ouvert » après l’octave.',
+              en: 'C then G: seven half steps, a perfect fifth. The most “open” sound after the octave.',
+            },
+          },
+          {
+            wave: 'triangle',
+            freq: hz(60),
+            sequence: [hz(60), hz(64)],
+            seconds: 2,
+            prompt: { fr: 'Quel intervalle ?', en: 'Which interval?' },
+            options: [
+              { fr: 'Tierce majeure', en: 'Major third' },
+              { fr: 'Quarte juste', en: 'Perfect fourth' },
+              { fr: 'Quinte juste', en: 'Perfect fifth' },
+            ],
+            answer: 0,
+            explain: {
+              fr: 'Do puis Mi : quatre demi-tons, une tierce majeure. Elle colore l’accord majeur.',
+              en: 'C then E: four half steps, a major third. It colours the major chord.',
+            },
+          },
+          {
+            wave: 'triangle',
+            freq: hz(60),
+            sequence: [hz(60), hz(65)],
+            seconds: 2,
+            prompt: { fr: 'Quel intervalle ?', en: 'Which interval?' },
+            options: [
+              { fr: 'Tierce majeure', en: 'Major third' },
+              { fr: 'Quarte juste', en: 'Perfect fourth' },
+              { fr: 'Quinte juste', en: 'Perfect fifth' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Do puis Fa : cinq demi-tons, une quarte juste. Sur la basse : même case, corde suivante.',
+              en: 'C then F: five half steps, a perfect fourth. On the bass: same fret, next string.',
+            },
+          },
+        ],
+      },
       soon('gammes', 'Gammes', 'Scales'),
       soon('accords', 'Accords', 'Chords'),
       soon('tonalite', 'Tonalité et degrés', 'Keys and scale degrees'),
@@ -310,7 +373,69 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('placement', 'Placement rythmique', 'Rhythmic placement'),
+      {
+        slug: 'placement',
+        title: { fr: 'Placement rythmique', en: 'Rhythmic placement' },
+        subtitle: { fr: 'Subdivisions, durées, notes étouffées', en: 'Subdivisions, lengths, muted notes' },
+        minutes: 10,
+        available: true,
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: hz(40),
+            sequence: Array.from({ length: 8 }, () => hz(40)),
+            beats: 4,
+            seconds: 2.4,
+            prompt: { fr: 'Combien de notes par temps ?', en: 'How many notes per beat?' },
+            options: [
+              { fr: 'Une (noires)', en: 'One (quarters)' },
+              { fr: 'Deux (croches)', en: 'Two (eighths)' },
+              { fr: 'Quatre (doubles)', en: 'Four (sixteenths)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Huit notes sur quatre clics : deux par temps, ce sont des croches.',
+              en: 'Eight notes over four clicks: two per beat, these are eighth notes.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: hz(40),
+            sequence: Array.from({ length: 12 }, () => hz(40)),
+            beats: 4,
+            seconds: 2.4,
+            prompt: { fr: 'Combien de notes par temps ?', en: 'How many notes per beat?' },
+            options: [
+              { fr: 'Deux (croches)', en: 'Two (eighths)' },
+              { fr: 'Trois (triolets)', en: 'Three (triplets)' },
+              { fr: 'Quatre (doubles)', en: 'Four (sixteenths)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Douze notes sur quatre clics : trois par temps, des triolets. Le temps est coupé en trois.',
+              en: 'Twelve notes over four clicks: three per beat, triplets. The beat is split in three.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: hz(40),
+            sequence: Array.from({ length: 8 }, () => hz(40)),
+            gate: 0.25,
+            beats: 4,
+            seconds: 2.4,
+            prompt: { fr: 'Ces croches sont…', en: 'These eighth notes are…' },
+            options: [
+              { fr: 'Tenues (liées)', en: 'Held (legato)' },
+              { fr: 'Courtes (piquées)', en: 'Short (staccato)' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Chaque note s’arrête bien avant la suivante : un silence entre les notes, le groove respire.',
+              en: 'Each note stops well before the next: a gap between notes, the groove breathes.',
+            },
+          },
+        ],
+      },
       soon('arpeges', 'Arpèges et notes de l’accord', 'Arpeggios and chord tones'),
       soon('approches', 'Notes de passage et approches', 'Passing and approach notes'),
       soon('rock-motown', 'Grooves rock et Motown', 'Rock and Motown grooves'),

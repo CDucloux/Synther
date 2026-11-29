@@ -151,6 +151,10 @@ export function startVoice(options: VoiceOptions): Voice | null {
   return ctx ? new Voice(ctx, options) : null;
 }
 
+/** Clic de métronome : bref, aigu ; plus aigu sur le premier temps. */
+export const CLICK = { wave: 'sine', decay: 0.06, level: 0.1 } as const;
+export const CLICK_HZ = { beat: 1500, bar: 2200 } as const;
+
 /** Son de basse pincée : dent de scie filtrée qui s'éteint seule. */
 export const BASS_PLUCK = { wave: 'sawtooth', cutoff: 900, decay: 1.6, level: 0.16 } as const;
 

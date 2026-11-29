@@ -79,7 +79,9 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `QuickCheck.svelte` | Question éclair dans le texte, explication après le choix | `question options answer explain mono` |
 | `Keyboard.svelte` | Clavier jouable (une octave ou plus), notes repérées en violet, nom et fréquence de la note jouée | `from` (MIDI, 60 = Do3 / C4), `span`, `marks`, `labels`, `flats` |
 | `Fretboard.svelte` | Manche de basse 4 cordes **vertical** (tient sur un téléphone), cases aux proportions réelles, repères violets, cases jouables | `marks={[{ string, fret, label? }]}`, `pitchClasses`, `names`, `frets` |
-| `BassTab.svelte` | Ligne de basse en tablature, jouable, tempo, boucle, curseur de lecture | `tab="E3 D5 - A3."` (corde + case, `-` silence, `.` note étouffée), `bpm`, `perBeat` |
+| `BassTab.svelte` | Ligne de basse en tablature, jouable, tempo, boucle, métronome, curseur de lecture | `tab="E3 D5 - A3."` (corde + case, `-` silence, `.` note étouffée, affichée « x »), `bpm` (multiple de 5), `perBeat`, `gate` (0,9 lié, 0,35 piqué), `click` |
+| `IntervalView.svelte` | Explorateur d'intervalles : 13 pastilles (Uni à 8ve), écoute l'une après l'autre ou ensemble, double vue clavier + forme sur le manche | `choices`, `start` (demi-tons) |
+| `Subdivision.svelte` | Labo de subdivision : 4 temps en noires, croches, doubles ou triolets, métronome, grille qui s'allume, tempo | `divisions`, `bpm` |
 | `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 
 Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).

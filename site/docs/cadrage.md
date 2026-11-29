@@ -35,9 +35,10 @@ Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voi
 
 Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), lecture de portée (non).
 
-### Sources lues pour la leçon 1
-- **Robert Hutchinson, *Music Theory for the 21st-Century Classroom*, University of Puget Sound.** N2, gratuit : https://musictheory.pugetsound.edu/mt21c/ . Sections 1.1, 1.3 (do central = C4, le numéro change après Si), 1.4, 1.5, 2.1. À privilégier : Open Music Theory (pressbooks) refuse la lecture automatique (403).
-- **Joe Wolfe, Music Acoustics, University of New South Wales.** N2, gratuit : https://newt.phys.unsw.edu.au/jw/ (notes.html : tempérament égal, 2^(1/12) ; strings.html : 12e case et octave, frette un peu avant le milieu de la corde).
+### Sources lues (leçons 1 et 2)
+- **Dictionnaire de l'Académie française, 9e éd.** (« quinte », « triton ») et **Larousse** (« tierce ») : noms français des intervalles.
+- **Robert Hutchinson, *Music Theory for the 21st-Century Classroom*, University of Puget Sound.** N2, gratuit : https://musictheory.pugetsound.edu/mt21c/ . Sections 1.1, 1.3 (do central = C4, le numéro change après Si), 1.4, 1.5, 2.1 ; chapitre 4 (temps, tempo BPM, division en 2 ou 3) ; chapitre 5 (intervalles, table en demi-tons, triton). À privilégier : Open Music Theory (pressbooks) refuse la lecture automatique (403).
+- **Joe Wolfe, Music Acoustics, University of New South Wales.** N2, gratuit : https://newt.phys.unsw.edu.au/jw/ (notes.html : tempérament égal, 2^(1/12) ; strings.html : 12e case et octave, frette un peu avant le milieu de la corde ; musFAQ.html et tartini-temperament.html : rapports 2:1, 3:2, 4:3, 5:4, quinte tempérée 1,498, tierce 1,260).
 - **Larousse, *Dictionnaire de la musique*, article « diapason ».** N2 : le son de référence est le la3, 440 Hz (norme de 1953, à 20 °C) : fonde la convention française La3 = 440 Hz.
 
 Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
@@ -69,6 +70,9 @@ Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes 
 ### Sources lues pour la leçon 1
 - **Fender, *Owner's Manual for Fender Bass Guitars*.** N3. Accordage 4 cordes E A D G, harmonique de 12e case au milieu exact de la corde, réglage de l'intonation (harmonique contre note frettée). La page de support Fender renvoie 404 ; copie lue sur archive.org (lien dans la leçon).
 - **Joe Wolfe, UNSW** (voir module 2).
+
+- **Senn, Kilchenmann, von Georgi & Bullerjahn, *Frontiers in Psychology* 7:1487, 2016** et **Kilchenmann & Senn, *Frontiers in Psychology* 6:1232, 2015.** N1, libre accès (PMC). Microtiming en funk et swing : version recalée et version jouée jugées aussi groovy, écarts exagérés pénalisés ; basse pas systématiquement en avance ou en retard (médianes −10 ms basse, −8 ms batterie).
+- **Bass Musician Magazine** (Kevin Guin, 2020) et **No Treble** (Marek Bero, 2026). N4 : notes étouffées (technique, rôle rythmique), sans chiffres. Pas de source N1-N3 trouvée sur cette technique ; blogs de cours exclus.
 
 ### Pistes (non lues à ce jour)
 À cadrer. Pistes notées au départ (à vérifier) : méthodes de Carol Kaye et de Chuck Rainey, *Standing in the Shadows of Motown* (Allan Slutsky, sur James Jamerson), *Music Theory for the Bass Player* (Ariane Cap), *The Foundations of Rock* (Everett).

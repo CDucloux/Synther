@@ -5,7 +5,7 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { playNote, playSequence, type Voice } from '../lib/audio';
+  import { CLICK, CLICK_HZ, playNote, playSequence, type Voice } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
@@ -73,20 +73,29 @@
   const passed = $derived(score >= Math.ceil((questions.length * 2) / 3));
 
   let stopSequence: (() => void) | null = null;
+  let stopClicks: (() => void) | null = null;
 
   function play(): void {
     voice?.stop();
     stopSequence?.();
-    const { wave, freq, pulse, detuneHz, sequence } = question;
+    stopClicks?.();
+    const { wave, freq, pulse, detuneHz, sequence, gate, beats } = question;
     if (sequence) {
-      // Notes l'une après l'autre, chacune la moitié de la durée de l'extrait.
+      // Notes l'une après l'autre, sur toute la durée de l'extrait ; clics sur les temps si demandé.
       stopSequence = playSequence(
-        sequence.map((note) => ({ freq: note })),
+        sequence.map((note) => ({ freq: note, gate })),
         seconds / sequence.length,
-        { wave, decay: 1.2, level: 0.14 },
+        { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined },
         undefined,
         () => (playing = false),
       );
+      stopClicks = beats
+        ? playSequence(
+            Array.from({ length: beats }, (_, index) => ({ freq: index === 0 ? CLICK_HZ.bar : CLICK_HZ.beat })),
+            seconds / beats,
+            CLICK,
+          )
+        : null;
       playing = stopSequence !== null;
       return;
     }
@@ -104,6 +113,7 @@
     if (!answered) return;
     voice?.stop();
     stopSequence?.();
+    stopClicks?.();
     playing = false;
     if (last) {
       finished = true;
@@ -124,6 +134,7 @@
   onDestroy(() => {
     voice?.stop();
     stopSequence?.();
+    stopClicks?.();
   });
 
   /** Apparition des marques juste / faux : léger zoom. */

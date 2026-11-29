@@ -86,3 +86,33 @@ export function parseTab(source: string): TabStep[] {
       return { string: match[1] as BassString, fret: Number(match[2]), ghost: Boolean(match[3]) };
     });
 }
+
+/** Les intervalles de 0 à 12 demi-tons (Hutchinson, section 5.2) : nom court et nom complet. */
+export const INTERVALS: { semitones: number; short: Record<Lang, string>; name: Record<Lang, string> }[] = [
+  { semitones: 0, short: { fr: 'Uni', en: 'P1' }, name: { fr: 'Unisson', en: 'Unison' } },
+  { semitones: 1, short: { fr: '2m', en: 'm2' }, name: { fr: 'Seconde mineure', en: 'Minor second' } },
+  { semitones: 2, short: { fr: '2M', en: 'M2' }, name: { fr: 'Seconde majeure', en: 'Major second' } },
+  { semitones: 3, short: { fr: '3m', en: 'm3' }, name: { fr: 'Tierce mineure', en: 'Minor third' } },
+  { semitones: 4, short: { fr: '3M', en: 'M3' }, name: { fr: 'Tierce majeure', en: 'Major third' } },
+  { semitones: 5, short: { fr: '4J', en: 'P4' }, name: { fr: 'Quarte juste', en: 'Perfect fourth' } },
+  { semitones: 6, short: { fr: 'Tri', en: 'TT' }, name: { fr: 'Triton', en: 'Tritone' } },
+  { semitones: 7, short: { fr: '5J', en: 'P5' }, name: { fr: 'Quinte juste', en: 'Perfect fifth' } },
+  { semitones: 8, short: { fr: '6m', en: 'm6' }, name: { fr: 'Sixte mineure', en: 'Minor sixth' } },
+  { semitones: 9, short: { fr: '6M', en: 'M6' }, name: { fr: 'Sixte majeure', en: 'Major sixth' } },
+  { semitones: 10, short: { fr: '7m', en: 'm7' }, name: { fr: 'Septième mineure', en: 'Minor seventh' } },
+  { semitones: 11, short: { fr: '7M', en: 'M7' }, name: { fr: 'Septième majeure', en: 'Major seventh' } },
+  { semitones: 12, short: { fr: '8ve', en: 'P8' }, name: { fr: 'Octave', en: 'Octave' } },
+];
+
+/**
+ * Position de la note à `semitones` demi-tons au-dessus de (corde, case) sur une basse en quartes :
+ * même corde jusqu'à 2 demi-tons, corde suivante jusqu'à 9, deux cordes plus haut au-delà.
+ */
+export function intervalShape(string: BassString, fret: number, semitones: number): { string: BassString; fret: number } {
+  const order: BassString[] = ['E', 'A', 'D', 'G'];
+  const index = order.indexOf(string);
+  const jump = semitones <= 2 ? 0 : semitones <= 9 ? 1 : 2;
+  const target = Math.min(index + jump, order.length - 1);
+  const moved = target - index;
+  return { string: order[target], fret: fret + semitones - moved * 5 };
+}

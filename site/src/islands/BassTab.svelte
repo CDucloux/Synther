@@ -4,7 +4,7 @@
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, playSequence } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
 
@@ -15,20 +15,27 @@
     bpm?: number;
     /** Pas par temps : 2 = croches, 4 = doubles croches. */
     perBeat?: number;
+    /** Part du pas tenue par chaque note (0,9 = lié, 0,35 = piqué). */
+    gate?: number;
+    /** Métronome actif au départ. */
+    click?: boolean;
   }
-  let { lang, title, tab, bpm = 80, perBeat = 2 }: Props = $props();
+  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 0.9, click = true }: Props = $props();
 
   const steps = $derived(parseTab(tab));
   const strings = [...BASS_STRINGS].reverse();
   let tempo = $state(bpm);
   let loop = $state(true);
+  let metronome = $state(click);
   let current = $state(-1);
   let stop: (() => void) | null = null;
+  let stopClick: (() => void) | null = null;
   const id = `tab-${Math.random().toString(36).slice(2, 8)}`;
 
   const ui = {
     tempo: { fr: 'Tempo', en: 'Tempo' },
     loop: { fr: 'En boucle', en: 'Loop' },
+    click: { fr: 'Métronome', en: 'Metronome' },
   };
 
   function start(): void {
@@ -38,7 +45,7 @@
         ? null
         : {
             freq: midiToFreq(bassNote(item.string, item.fret)),
-            gate: item.ghost ? 0.15 : 0.9,
+            gate: item.ghost ? 0.15 : gate,
             level: item.ghost ? 0.06 : undefined,
           },
     );
@@ -53,11 +60,23 @@
       },
     );
     if (!stop) current = -1;
+    stopClick?.();
+    stopClick = metronome
+      ? playSequence(
+          Array.from({ length: Math.ceil(steps.length / perBeat) }, (_, index) => ({
+            freq: index % 4 === 0 ? CLICK_HZ.bar : CLICK_HZ.beat,
+          })),
+          60 / tempo,
+          CLICK,
+        )
+      : null;
   }
 
   function halt(): void {
     stop?.();
     stop = null;
+    stopClick?.();
+    stopClick = null;
     current = -1;
   }
 
@@ -78,7 +97,7 @@
     </button>
   </header>
   <div class="tab__scroll">
-    <div class="tab" style="grid-template-columns: 22px repeat({steps.length}, minmax(26px, 1fr))">
+    <div class="tab" style="grid-template-columns: 22px repeat({steps.length}, minmax(19px, 1fr))">
       {#each strings as line (line.id)}
         <span class="tab__string">{stringName(line.id, lang)}</span>
         {#each steps as item, index (index)}
@@ -100,10 +119,16 @@
     <input id={id} class="range" type="range" min="50" max="140" step="5" bind:value={tempo} />
     <span class="mono tab__bpm">{tempo} BPM</span>
   </div>
-  <label class="tab__loop">
-    <input type="checkbox" bind:checked={loop} />
-    {ui.loop[lang]}
-  </label>
+  <div class="tab__options">
+    <label class="tab__loop">
+      <input type="checkbox" bind:checked={loop} />
+      {ui.loop[lang]}
+    </label>
+    <label class="tab__loop">
+      <input type="checkbox" bind:checked={metronome} />
+      {ui.click[lang]}
+    </label>
+  </div>
 </section>
 
 <style>
@@ -141,11 +166,11 @@
   }
   .tab__fret {
     position: relative;
-    min-width: 20px;
-    padding: 0 3px;
+    min-width: 17px;
+    padding: 0 2px;
     border-radius: 6px;
     background: var(--surface-1);
-    font: 500 14px/20px var(--font-mono);
+    font: 500 13px/20px var(--font-mono);
     color: var(--ink);
     text-align: center;
   }
@@ -165,6 +190,10 @@
   .tab__bpm {
     min-width: 64px;
     text-align: right;
+  }
+  .tab__options {
+    display: flex;
+    gap: var(--space-5);
   }
   .tab__loop {
     display: inline-flex;

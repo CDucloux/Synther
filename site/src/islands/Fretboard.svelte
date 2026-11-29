@@ -34,8 +34,10 @@
     pitchClasses?: number[];
     /** Écrit le nom de la note sur chaque case. */
     names?: boolean;
+    /** Sans carte ni titre, pour être inclus dans un autre îlot. */
+    bare?: boolean;
   }
-  let { lang, title, frets = 12, marks = [], pitchClasses = [], names = false }: Props = $props();
+  let { lang, title, frets = 12, marks = [], pitchClasses = [], names = false, bare = false }: Props = $props();
 
   const strings = [...BASS_STRINGS];
   const fretList = $derived(Array.from({ length: frets + 1 }, (_, fret) => fret));
@@ -75,11 +77,13 @@
   onDestroy(() => voice?.stop());
 </script>
 
-<section class="data-card">
+<section class:data-card={!bare} class:bare={bare}>
+  {#if !bare}
   <header class="data-card__head">
     <span class="chip-icon"><Icon name="bass" size={17} stroke={1.9} /></span>
     <span class="data-card__title">{title}</span>
   </header>
+  {/if}
   <p class="data-card__note mono neck__readout" aria-live="polite">{readout || ' '}</p>
   <div class="neck" style="grid-template-rows: {rows}">
     <span class="neck__corner"></span>
