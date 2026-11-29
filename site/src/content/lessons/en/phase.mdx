@@ -1,0 +1,133 @@
+---
+lesson: phase
+lang: en
+sections: [wave, clock, saw, harmonics, filter, knob]
+description: "Before talking about cutoff: a filter does not only lower levels, it also shifts each harmonic in time. Phase, the comb filter and the phase shift of a simple RC filter."
+sources:
+  - text: "Gordon Reid, “Of Filters & Phase Relationships”, Synth Secrets, part 4, Sound On Sound, August 1999: the thread of the lesson (in-phase and opposed sines, phase in degrees, offset seen as a delay, sawtooth offset by half a period, comb filter, RC filter and its phase response, square filtered at 400 Hz)."
+    url: "https://www.soundonsound.com/techniques/filters-phase-relationships"
+  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, W3K Publishing, 2007: “Phase Response” (a signal plus its delayed copy: gain 2 |cos(π f T)|, phase shift −π f T); “Transfer Function” of the RC filter (H(s) = 1 / (RCs + 1))."
+    url: "https://ccrma.stanford.edu/~jos/filters/Phase_Response.html"
+  - text: "Julius O. Smith III, Physical Audio Signal Processing, W3K Publishing, 2010: “Feedforward Comb Filters” (sum of a direct and a delayed signal) and “Flanging” (a flanger is modeled as a comb filter whose delay varies)."
+    url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
+  - text: "Moog Music, Messenger User's Manual: pp. 14-16 (OSCILLATORS: WAVESHAPE, OSC 2 FREQ; MIXER)."
+  - text: "Korg, minilogue xd Owner's Manual: p. 24 (EFFECTS: DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (effects list: PHASER, FLANGER)."
+---
+
+import PhaseMix from '../../../islands/PhaseMix.svelte';
+import CombLab from '../../../islands/CombLab.svelte';
+import FilterPhase from '../../../islands/FilterPhase.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+People often think a filter just lowers the level of some frequencies. Reid opens his series on filters by correcting this: a filter **also shifts each harmonic in time**. To see it, you first need to understand phase.
+
+## Two waves, one phase
+
+Mix two identical sines: you get the same sound, louder. Delay one by half a period: every peak meets a trough, and the two cancel out. Apart, they sound the same; together, silence.
+
+<Term lang="en" term="Phase" unit="°">
+  The offset of one wave relative to another, counted in degrees like an angle: a whole period is 360°, half a period 180°. Reid explains it with a point turning on a wheel.
+</Term>
+
+<PhaseMix client:visible lang="en" title="A wave and its offset copy" />
+
+A single sine is described by its frequency and amplitude. As soon as you mix two, you also need their offset: the sum ranges from double to silence depending on the phase.
+
+## Phase is time
+
+A phase offset is only a delay seen at a given frequency. The same delay does not give the same offset at every frequency.
+
+<Formula caption="offset of a delayed copy">phase (°) = <b>360 × f × delay</b></Formula>
+
+<Table title="A 5 ms delay (Reid's example)">
+
+| Frequency | Offset | Result |
+|---|---|---|
+| 100 Hz | 180° | cancellation |
+| 200 Hz | 360° (= 0°) | addition |
+| 300 Hz | 540° (= 180°) | cancellation |
+| 400 Hz | 720° (= 0°) | addition |
+
+</Table>
+
+<QuickCheck client:visible lang="en" question="A copy delayed by 5 ms: what happens to a 200 Hz sine?" options={['It cancels', 'It doubles']} answer={1} explain="At 200 Hz, one period lasts 5 ms: the copy is offset by a whole turn (360°), so it is back in phase. The two add up." />
+
+## A saw that jumps an octave
+
+Apply the same idea to a 100 Hz sawtooth delayed by half a period (5 ms). The fundamental cancels, harmonic 2 adds, 3 cancels, 4 adds… What is left is a sawtooth **an octave higher**, with the same amplitude.
+
+<Callout lang="en" kind="tip">
+  Reid's first secret: mixing two complex signals "out of phase" does not necessarily cancel them. In the real world, it almost never does. Try the card's "Sawtooth" mode at 180°.
+</Callout>
+
+With a real sound, richer than a saw, some harmonics drop a little, others rise, a few vanish. This mix is already acting as a filter.
+
+## The comb filter
+
+Mix any sound with its delayed copy: each frequency gets its own offset. On a spectrum analyser, the response looks like a comb, with evenly spaced notches.
+
+<CombLab client:visible lang="en" title="A signal and its delayed copy" />
+
+<Formula caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × delay)|</b></Formula>
+
+The notches fall where the cosine is zero: at 1 / (2 × delay), then every 1 / delay. Reid mentions synths that offer this **comb filter**, such as the Analogue Systems RS Integrator modular or the Waldorf Q.
+
+<Callout lang="en" kind="tip">
+  Move the delay while the noise plays: the teeth of the comb slide. That is the idea behind the **flanger**, which J. O. Smith describes as a comb filter whose delay moves.
+</Callout>
+
+## Filtering is phase shifting
+
+If phase offsets make a filter, the reverse holds too: every filter shifts phases. Reid shows it on the simplest filter of all, a resistor and a capacitor.
+
+<Term lang="en" term="RC filter">
+  A low-pass made of a resistor (R) and a capacitor (C): lows pass, highs are attenuated above a cutoff frequency set by R and C.
+</Term>
+
+Its **phase response** tells how much it delays each frequency. It follows from its transfer function, H(s) = 1 / (RCs + 1), given by J. O. Smith.
+
+<Stats items={[{ value: '≈ 0°', label: 'well below cutoff' }, { value: '−45°', label: 'at cutoff' }, { value: '→ −90°', label: 'well above' }]} />
+
+<FilterPhase client:visible lang="en" title="A 100 Hz square through an RC filter" />
+
+This is Reid's example: a 100 Hz square, a filter cut at 400 Hz. If the filter only touched the levels, you would get the first shape. With the phase shifts, the wave is clearly distorted.
+
+<Callout lang="en" kind="warning">
+  Second secret, the most important according to Reid: a filter changes a wave by attenuating its harmonics, but also by shifting each one differently. On a square, the difference is barely audible; on a more complex sound, it can be dramatic.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Hearing phase">
+  <div slot="messenger">
+
+1. Hold `PANEL` for one second. In the `MIXER`, `OSC 1` and `OSC 2` at 5 o'clock, `SUB OSC` and `NOISE` at 7 o'clock.
+2. Both oscillators' `WAVESHAPE` at noon: two sawtooths.
+3. Turn `OSC 2 FREQ` just right of noon and hold a low note. The sound swells (the two saws in phase) then hollows (opposed): the beats of the last lesson are phase turning.
+4. The smaller the gap, the slower the phase turns: you hear the tone change, not only the volume, since each harmonic passes through addition in turn.
+
+  </div>
+  <div slot="xd">
+
+1. Play a plain saw: `VCO 1` on `SAW`, `MIXER` `VCO 1` at 1023, `VCO 2` and `MULTI` at 0.
+2. Effects: `DEL/REV/MOD` on `MOD`, then push `OFF/ON/SELECT` to `SELECT` until `FLANGER`, and set it to `ON`.
+3. Raise `DEPTH`: the sound goes through a comb filter whose delay moves. `TIME` sets the speed.
+4. Compare with `PHASER` (same selector): the manual says it "alters the phase" of the sound.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Phase** is an offset in degrees; the same delay shifts each frequency differently.
+- A sound plus its delayed copy gives a **comb filter**: regular notches in the spectrum.
+- Every filter **shifts phase**: it changes the wave through the levels and the offsets of its harmonics.
+
+</Takeaway>

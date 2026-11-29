@@ -1,0 +1,133 @@
+---
+lesson: phase
+lang: fr
+sections: [wave, clock, saw, harmonics, filter, knob]
+description: "Avant de parler de coupure : un filtre ne fait pas que baisser des volumes, il décale aussi chaque harmonique dans le temps. La phase, le filtre en peigne et le déphasage d'un simple filtre RC."
+sources:
+  - text: "Gordon Reid, « Of Filters & Phase Relationships », Synth Secrets, partie 4, Sound On Sound, août 1999 : fil de la leçon (sinus en phase et opposés, phase en degrés, décalage vu comme un retard, dent de scie décalée d'une demi-période, filtre en peigne, filtre RC et sa réponse en phase, carré filtré à 400 Hz)."
+    url: "https://www.soundonsound.com/techniques/filters-phase-relationships"
+  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, W3K Publishing, 2007 : « Phase Response » (un signal plus sa copie retardée : gain 2 |cos(π f T)|, déphasage −π f T) ; « Transfer Function » du filtre RC (H(s) = 1 / (RCs + 1))."
+    url: "https://ccrma.stanford.edu/~jos/filters/Phase_Response.html"
+  - text: "Julius O. Smith III, Physical Audio Signal Processing, W3K Publishing, 2010 : « Feedforward Comb Filters » (somme d'un signal direct et d'un signal retardé) et « Flanging » (un flanger se modélise comme un filtre en peigne dont le retard varie)."
+    url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
+  - text: "Moog Music, Messenger User's Manual : p. 14-16 (OSCILLATORS : WAVESHAPE, OSC 2 FREQ ; MIXER)."
+  - text: "Korg, minilogue xd Owner's Manual : p. 24 (EFFECTS : DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (liste des effets : PHASER, FLANGER)."
+---
+
+import PhaseMix from '../../../islands/PhaseMix.svelte';
+import CombLab from '../../../islands/CombLab.svelte';
+import FilterPhase from '../../../islands/FilterPhase.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+On croit souvent qu'un filtre se contente de baisser le volume de certaines fréquences. Reid commence sa série sur les filtres par corriger cette idée : un filtre **décale aussi chaque harmonique dans le temps**. Pour le voir, il faut d'abord comprendre la phase.
+
+## Deux ondes, une phase
+
+Mélange deux sinus identiques : tu obtiens le même son, plus fort. Retarde l'un d'une demi-période : chaque bosse tombe sur un creux, et les deux s'annulent. Séparément, ils sonnent pareil ; ensemble, c'est le silence.
+
+<Term lang="fr" term="Phase" unit="°">
+  Décalage d'une onde par rapport à une autre, compté en degrés comme un angle : une période entière fait 360°, une demi-période 180°. Reid l'explique par un point qui tourne sur une roue.
+</Term>
+
+<PhaseMix client:visible lang="fr" title="Une onde et sa copie décalée" />
+
+Un sinus seul se décrit par sa fréquence et son amplitude. Dès qu'on en mélange deux, il faut aussi leur décalage : la somme va du double au silence selon la phase.
+
+## La phase, c'est du temps
+
+Un décalage de phase n'est qu'un retard vu à une fréquence donnée. Le même retard ne donne pas le même décalage à toutes les fréquences.
+
+<Formula caption="décalage d'une copie retardée">phase (°) = <b>360 × f × retard</b></Formula>
+
+<Table title="Un retard de 5 ms (exemple de Reid)">
+
+| Fréquence | Décalage | Résultat |
+|---|---|---|
+| 100 Hz | 180° | annulation |
+| 200 Hz | 360° (= 0°) | addition |
+| 300 Hz | 540° (= 180°) | annulation |
+| 400 Hz | 720° (= 0°) | addition |
+
+</Table>
+
+<QuickCheck client:visible lang="fr" question="Une copie retardée de 5 ms : que devient un sinus à 200 Hz ?" options={['Il s’annule', 'Il double']} answer={1} explain="À 200 Hz, une période dure 5 ms : la copie est décalée d'un tour complet (360°), donc de nouveau en phase. Les deux s'additionnent." />
+
+## Une scie qui saute à l'octave
+
+Applique la même idée à une dent de scie à 100 Hz, retardée d'une demi-période (5 ms). La fondamentale s'annule, l'harmonique 2 s'ajoute, la 3 s'annule, la 4 s'ajoute… Il reste une dent de scie **une octave plus haut**, de même amplitude.
+
+<Callout lang="fr" kind="tip">
+  Premier secret de Reid : mélanger deux signaux complexes « en opposition de phase » ne les annule pas forcément. Dans le monde réel, cela n'arrive presque jamais. Essaie le mode « Dent de scie » de la carte, à 180°.
+</Callout>
+
+Avec un son réel, plus riche qu'une scie, certaines harmoniques baissent un peu, d'autres montent, quelques-unes disparaissent. Ce mélange agit déjà comme un filtre.
+
+## Le filtre en peigne
+
+Mélange n'importe quel son à sa copie retardée : chaque fréquence reçoit son propre décalage. Sur un analyseur de spectre, la réponse ressemble à un peigne, avec des trous régulièrement espacés.
+
+<CombLab client:visible lang="fr" title="Un signal et sa copie retardée" />
+
+<Formula caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × retard)|</b></Formula>
+
+Les trous tombent là où le cosinus vaut zéro : à 1 / (2 × retard), puis tous les 1 / retard. Reid cite des synthés qui offrent ce **filtre en peigne**, comme le modulaire Analogue Systems RS Integrator ou le Waldorf Q.
+
+<Callout lang="fr" kind="tip">
+  Fais varier le retard pendant que le bruit joue : les dents du peigne glissent. C'est le principe du **flanger**, que J. O. Smith décrit comme un filtre en peigne dont le retard bouge.
+</Callout>
+
+## Filtrer, c'est déphaser
+
+Si des décalages de phase créent un filtre, l'inverse est vrai aussi : tout filtre décale les phases. Reid le montre sur le plus simple des filtres, une résistance et un condensateur.
+
+<Term lang="fr" term="Filtre RC">
+  Passe-bas fait d'une résistance (R) et d'un condensateur (C) : les graves passent, les aigus sont atténués au-delà d'une fréquence de coupure fixée par R et C.
+</Term>
+
+Sa **réponse en phase** dit de combien il retarde chaque fréquence. Elle se calcule à partir de sa fonction de transfert, H(s) = 1 / (RCs + 1), donnée par J. O. Smith.
+
+<Stats items={[{ value: '≈ 0°', label: 'bien sous la coupure' }, { value: '−45°', label: 'à la coupure' }, { value: '→ −90°', label: 'bien au-dessus' }]} />
+
+<FilterPhase client:visible lang="fr" title="Un carré à 100 Hz dans un filtre RC" />
+
+C'est l'exemple de Reid : un carré à 100 Hz, un filtre coupé à 400 Hz. Si le filtre ne touchait qu'aux volumes, on obtiendrait la première forme. Avec les déphasages, l'onde est nettement déformée.
+
+<Callout lang="fr" kind="warning">
+  Deuxième secret, le plus important selon Reid : un filtre change une onde en atténuant ses harmoniques, mais aussi en décalant chacune différemment. Sur un carré, la différence s'entend à peine ; sur un son plus complexe, elle peut être spectaculaire.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Entendre la phase">
+  <div slot="messenger">
+
+1. Maintiens `PANEL` une seconde. Dans le `MIXER`, `OSC 1` et `OSC 2` à 17 h, `SUB OSC` et `NOISE` à 7 h.
+2. `WAVESHAPE` des deux oscillateurs à midi : deux dents de scie.
+3. Tourne `OSC 2 FREQ` à peine à droite de midi, tiens une note grave. Le son enfle (les deux scies en phase) puis se creuse (en opposition) : les battements de la leçon précédente, c'est la phase qui tourne.
+4. Plus l'écart est petit, plus la phase tourne lentement : tu entends le timbre changer, pas seulement le volume, car chaque harmonique passe par l'addition à son tour.
+
+  </div>
+  <div slot="xd">
+
+1. Joue une scie simple : `VCO 1` sur `SAW`, `MIXER` `VCO 1` à 1023, `VCO 2` et `MULTI` à 0.
+2. Effets : `DEL/REV/MOD` sur `MOD`, puis pousse `OFF/ON/SELECT` sur `SELECT` jusqu'à `FLANGER`, et mets-le sur `ON`.
+3. Monte `DEPTH` : le son passe dans un filtre en peigne dont le retard bouge. `TIME` règle la vitesse.
+4. Compare avec `PHASER` (même sélecteur) : le manuel dit qu'il « altère la phase » du son.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- La **phase** est un décalage en degrés ; un même retard décale chaque fréquence différemment.
+- Un son plus sa copie retardée donne un **filtre en peigne** : des trous réguliers dans le spectre.
+- Tout filtre **déphase** : il change l'onde par les volumes et par les décalages de ses harmoniques.
+
+</Takeaway>

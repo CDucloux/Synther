@@ -30,6 +30,8 @@ export interface EarQuestion {
   tremolo?: number;
   /** Impulsion dont un LFO triangle module la largeur (PWM, `pwm.ts`) : vitesse (Hz), profondeur (0 à 0,45). */
   pwm?: { rate: number; depth: number };
+  /** Le signal seul pendant la première moitié, puis mêlé à sa copie retardée de `delayMs` (`phase.ts`). */
+  mix?: { source: 'sine' | 'sawtooth' | 'noise'; delayMs: number };
   /** Coup de percussion (modes et bruit filtré, `percussion.ts`) au lieu d'une note. */
   hit?: Hit;
   /** Durée de l'extrait, en secondes (1,5 par défaut). */
@@ -327,7 +329,67 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('phase', 'Phase et filtres', 'Phase and filters', { requires: ['oscillator'] }),
+      {
+        slug: 'phase',
+        title: { fr: 'Phase et filtres', en: 'Phase and filters' },
+        subtitle: { fr: 'Déphasage, filtre en peigne, filtre RC', en: 'Phase shift, comb filter, RC filter' },
+        minutes: 13,
+        available: true,
+        requires: ['oscillator'],
+        test: [
+          {
+            wave: 'sine',
+            freq: 220,
+            mix: { source: 'sine', delayMs: 1000 / 440 },
+            seconds: 3,
+            prompt: { fr: 'À mi-parcours, une copie décalée d’une demi-période s’ajoute. La fin sonne…', en: 'Halfway, a copy offset by half a period is added. The end sounds…' },
+            options: [
+              { fr: 'Deux fois plus fort', en: 'Twice as loud' },
+              { fr: 'Silencieuse', en: 'Silent' },
+              { fr: 'Une octave plus haut', en: 'An octave higher' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Deux sinus à 180° l’un de l’autre : chaque bosse tombe sur un creux, ils s’annulent.',
+              en: 'Two sines 180° apart: every peak meets a trough, they cancel out.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            mix: { source: 'sawtooth', delayMs: 1000 / 220 },
+            seconds: 3,
+            prompt: { fr: 'Même chose avec une dent de scie. La fin sonne…', en: 'Same thing with a sawtooth. The end sounds…' },
+            options: [
+              { fr: 'Deux fois plus fort', en: 'Twice as loud' },
+              { fr: 'Silencieuse', en: 'Silent' },
+              { fr: 'Une octave plus haut', en: 'An octave higher' },
+            ],
+            answer: 2,
+            explain: {
+              fr: 'Les harmoniques impaires s’annulent, les paires s’ajoutent : il reste une dent de scie à 220 Hz.',
+              en: 'The odd harmonics cancel, the even ones add up: a sawtooth at 220 Hz is left.',
+            },
+          },
+          {
+            wave: 'sine',
+            freq: 110,
+            mix: { source: 'noise', delayMs: 1 },
+            seconds: 3,
+            prompt: { fr: 'Du bruit, puis le même bruit mêlé à sa copie retardée de 1 ms. Que fait la copie ?', en: 'Noise, then the same noise mixed with a copy delayed by 1 ms. What does the copy do?' },
+            options: [
+              { fr: 'Rien, le bruit est le même', en: 'Nothing, the noise is the same' },
+              { fr: 'Elle creuse le timbre : un filtre en peigne', en: 'It hollows the tone: a comb filter' },
+              { fr: 'Elle coupe le son', en: 'It cuts the sound' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Avec 1 ms de retard, des trous apparaissent à 500 Hz, 1 500 Hz, 2 500 Hz… : le bruit prend une couleur creuse.',
+              en: 'With a 1 ms delay, notches appear at 500 Hz, 1,500 Hz, 2,500 Hz…: the noise takes on a hollow color.',
+            },
+          },
+        ],
+      },
       soon('slopes', 'Pentes et pôles', 'Slopes and poles', { requires: ['phase'] }),
       {
         slug: 'filter',

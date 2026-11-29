@@ -7,6 +7,7 @@
   import PlayIcon from '../components/PlayIcon.svelte';
   import { strike } from '../lib/percussion';
   import { startPwm } from '../lib/pwm';
+  import { playBeforeAfter } from '../lib/phase';
   import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
@@ -111,6 +112,12 @@
       window.setTimeout(() => (playing = false), seconds * 1000);
       return;
     }
+    if (question.mix) {
+      voice = playBeforeAfter({ source: question.mix.source, freq, delay: question.mix.delayMs / 1000 }, seconds);
+      playing = voice !== null;
+      window.setTimeout(() => (playing = false), seconds * 1000);
+      return;
+    }
     if (question.pwm) {
       voice = startPwm({ mode: 'pulse', freq, ...question.pwm }, seconds);
       playing = voice !== null;
@@ -196,7 +203,7 @@
     <button class="play play--big" onclick={play} aria-label={ui.listenClip[lang]}><PlayIcon {playing} size={24} /></button>
     <div class="clip__text">
       <span class="clip__title">{ui.listenClip[lang]}</span>
-      <span class="mono" style="color: var(--muted)">{question.hit ? '' : `${noteName(question.freq, lang)} · ${question.freq} Hz · `}{seconds.toLocaleString(lang)} {ui.clip[lang]}</span>
+      <span class="mono" style="color: var(--muted)">{question.hit || question.mix?.source === 'noise' ? '' : `${noteName(question.freq, lang)} · ${question.freq} Hz · `}{seconds.toLocaleString(lang)} {ui.clip[lang]}</span>
       <span class="clip__sub">{ui.replay[lang]}</span>
     </div>
   </div>

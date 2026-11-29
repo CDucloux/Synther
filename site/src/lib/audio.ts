@@ -196,6 +196,14 @@ export class Voice {
     this.shaper.curve = amplitudes.filter((value) => value > 0).length > 1 ? softClip() : null;
   }
 
+  /** Onde donnée par ses coefficients de Fourier (cosinus `real`, sinus `imag`), phases comprises. */
+  setCoefficients(real: Float32Array, imag: Float32Array): void {
+    // Sans normalisation ni saturation : deux ondes de même spectre gardent le même volume.
+    const shape = this.ctx.createPeriodicWave(real, imag, { disableNormalization: true });
+    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
+    this.shaper.curve = null;
+  }
+
   setFreq(freq: number): void {
     this.freq = freq;
     this.retune();
