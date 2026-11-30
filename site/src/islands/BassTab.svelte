@@ -88,13 +88,14 @@
    */
   /**
    * Force d'attaque selon la place dans la mesure, comme une main qui groove : premier temps appuyé,
-   * temps suivants un peu moins, contretemps et doubles croches plus légers.
+   * temps suivants un peu moins, contretemps et doubles croches plus légers. Au doigt, on ne joue presque
+   * jamais à pleine force : même le premier temps reste sous la couche la plus forte des échantillons.
    */
   function accent(index: number): number {
     const inBeat = index % perBeat;
-    if (inBeat === 0) return index % bar === 0 ? 1 : 0.9;
-    if (perBeat === 4 && inBeat === 2) return 0.8;
-    return perBeat === 4 ? 0.68 : 0.78;
+    if (inBeat === 0) return index % bar === 0 ? 0.76 : 0.64;
+    if (perBeat === 4 && inBeat === 2) return 0.58;
+    return perBeat === 4 ? 0.5 : 0.56;
   }
 
   function start(from = 0, at?: number): void {

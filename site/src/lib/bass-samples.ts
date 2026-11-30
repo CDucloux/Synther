@@ -98,9 +98,13 @@ function take(midi: number, layers: Layer[]): AudioBuffer | null {
   return null;
 }
 
-/** Couches pincées de la plus proche à la plus lointaine pour une force d'attaque (0 à 1). */
+/**
+ * Couches pincées de la plus proche à la plus lointaine pour une force d'attaque (0 à 1).
+ * Au doigt, on joue rarement à fond : le jeu courant tombe dans la couche « b » (mezzo), les appuis
+ * dans « c », et la couche la plus forte « d » est réservée aux attaques franches (0,9 et plus).
+ */
 function pluckOrder(velocity: number): Layer[] {
-  const index = velocity < 0.45 ? 0 : velocity < 0.65 ? 1 : velocity < 0.85 ? 2 : 3;
+  const index = velocity < 0.42 ? 0 : velocity < 0.7 ? 1 : velocity < 0.9 ? 2 : 3;
   return [...PLUCK_LAYERS].sort((left, right) => Math.abs(PLUCK_LAYERS.indexOf(left) - index) - Math.abs(PLUCK_LAYERS.indexOf(right) - index));
 }
 
@@ -336,7 +340,7 @@ export function sampledBass(ctx: AudioContext, freq: number, options: SampledBas
   // Dans une même nuance, la force restante module encore un peu le volume ; jamais deux fois pareil.
   const level = options.level * (0.86 + 0.14 * velocity) * (0.95 + Math.random() * 0.08);
 
-  if (options.ghost) return pluck(ctx, midi, velocity >= 0.6 ? ['x', 'y'] : ['y', 'x'], level, at, output);
+  if (options.ghost) return pluck(ctx, midi, velocity >= 0.7 ? ['x', 'y'] : ['y', 'x'], level, at, output);
 
   let voice: SampledVoice | null = null;
   if (options.link && options.from) {

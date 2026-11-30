@@ -613,7 +613,7 @@ function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Pl
     {
       // Les notes étouffées enregistrées sont déjà plus douces : on ne les baisse pas deux fois.
       level: (sound.level ?? 0.5) * (ghost ? 1.6 : 1) * SAMPLE_GAIN,
-      velocity: sound.velocity ?? 1,
+      velocity: sound.velocity ?? 0.62,
       ghost,
       grace: sound.grace,
       link: sound.link,
@@ -629,7 +629,7 @@ function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Pl
 }
 
 /** Gain des échantillons pour sonner aussi fort que la corde calculée. */
-const SAMPLE_GAIN = 1.1;
+const SAMPLE_GAIN = 1.3;
 
 /** Charge les échantillons de ces notes de basse ; résolu quand ils sont prêts (ou en échec). */
 function loadBassNotes(ctx: AudioContext, notes: { freq: number; ghost?: boolean }[]): Promise<unknown> {
