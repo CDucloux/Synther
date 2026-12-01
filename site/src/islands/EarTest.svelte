@@ -52,8 +52,8 @@
       en: 'Your ear passed the lesson. It is ticked on your course map.',
     },
     failedText: {
-      fr: 'Réécoute les exemples de la leçon ou passe par le labo, puis retente le test.',
-      en: 'Listen to the lesson’s examples again or try the lab, then retake the test.',
+      fr: 'Réécoute les exemples de la leçon, puis retente le test.',
+      en: 'Listen to the lesson’s examples again, then retake the test.',
     },
     retry: { fr: 'Refaire le test', en: 'Retake the test' },
     review: { fr: 'Revoir la leçon', en: 'Review the lesson' },

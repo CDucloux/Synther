@@ -27,7 +27,7 @@ public/                    icônes, manifeste, service worker (hors ligne)
 
 ## Ajouter une leçon
 
-1. Passer la leçon à `available: true` dans `src/lib/course.ts` (titre, durée, labo, questions du test).
+1. Passer la leçon à `available: true` dans `src/lib/course.ts` (titre, durée, questions du test).
 2. Écrire `src/content/lessons/fr/<slug>.mdx` et `src/content/lessons/en/<slug>.mdx` (sources obligatoires).
 
 ## Commandes

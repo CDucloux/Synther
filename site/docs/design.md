@@ -47,7 +47,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 ## Composants (classes de `global.css`, îlots Svelte)
 
 - **Barre du haut** (`.topbar`) : bouton d'icône 44 × 44 à gauche (carte du parcours, retour ou fermer), titre ou position « 1 / 6 » au centre, bascule FR / EN (`LangSwitch.astro`) à droite.
-- **Barre de navigation du bas** (`TabBar.astro`) : Accueil, Parcours, Labos ; sur les écrans principaux seulement, pas dans une leçon, un labo ou un test.
+- **Barre de navigation du bas** (`TabBar.astro`) : Accueil, Parcours ; sur les écrans principaux seulement, pas dans une leçon ou un test (plus d'onglet Labos, supprimé à la demande de l'utilisateur).
 - **Progression** (`.progress`) : piste 4 px, remplissage `--accent`.
 - **Contrôle segmenté** (`.seg`, `.seg--large`) : segments de 44 px, choisi en `--surface-1`.
 - **Bouton d'écoute** (`.play`) : disque `--accent` de 52 px (64 px dans un test).
@@ -56,9 +56,9 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 ### Page de leçon (maquettes validées par l'utilisateur le 2026-11-29 : https://claude.ai/artifact/JDgCHgQWstCsLpKDMqjr9v)
 
 - **En-tête collant** (`.lesson-bar`, script `src/lib/lesson-nav.ts`) : en haut de page, module et « Leçon 2 / 6 » ; une fois le titre passé, fond vitré, titre de la leçon et **section en cours** (icône, nom, « 2 / 5 »), barre de **progression de lecture** (3 px, `--accent`), bouton **sommaire** qui ouvre un volet glissant du bas (`<dialog class="sheet">`).
-- **Héros** : pastille d'icône du module, titre, sous-titre, **pastilles** (`.pill` : durée, nombre d'écoutes, labo, prérequis), carte **« Dans cette leçon »** (`.toc`, une ligne par section avec son icône).
+- **Héros** : pastille d'icône du module, titre, sous-titre, **pastilles** (`.pill` : durée, nombre d'écoutes, prérequis), carte **« Dans cette leçon »** (`.toc`, une ligne par section avec son icône).
 - **Titres de section** (`.section-title`) : pastille d'icône (`.chip-icon`, violet sur `--hint-bg`) devant chaque `##`. Icônes dans le front matter `sections` du MDX, une par `##`, dans l'ordre (la compilation échoue sinon).
-- **Fin de leçon** : « À retenir », sources, « Et maintenant » (labo, leçon suivante), puis le bouton « Faire le test d'oreille » (surface inversée, icône casque, nombre de questions).
+- **Fin de leçon** : « À retenir », sources, « Et maintenant » (leçon suivante), puis le bouton « Faire le test d'oreille » (surface inversée, icône casque, nombre de questions).
 - **Plus d'icônes partout** (choix de l'utilisateur) : chaque encadré, chaque carte, chaque ligne a sa pastille d'icône au trait (`Icon.svelte`).
 
 ### Composants du texte des leçons (MDX)
@@ -84,9 +84,9 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `IntervalView.svelte` | Explorateur d'intervalles : 13 pastilles (Uni à 8ve), écoute l'une après l'autre ou ensemble, double vue clavier + forme sur le manche | `choices`, `start` (demi-tons) |
 | `Subdivision.svelte` | Labo de subdivision : 4 temps en noires, croches, doubles ou triolets, métronome, grille qui s'allume, tempo | `divisions`, `bpm` |
 | `ScaleView.svelte` | Explorateur de gammes (majeure, mineure naturelle, pentatonique mineure) ou d'arpèges (majeur, mineur, diminué) depuis Do : degrés qui s'allument à l'écoute, écarts T / ½, clavier + une position de main sur le manche | `kind` (`scales` ou `triads`), `start`, `bass` (son de basse) |
-| `FilterLab.svelte` | Labo filtre (leçon et page `/lab/filter/`) : dent de scie à 110 Hz dans un passe-bas 2 ou 4 pôles, coupure et résonance ; réponse calculée par le navigateur (`src/lib/filter.ts`), harmoniques atténuées, son en direct | `cutoff`, `resonance` (0 à 1), `poles` |
+| `FilterLab.svelte` | Carte filtre de la leçon : dent de scie à 110 Hz dans un passe-bas 2 ou 4 pôles, coupure et résonance ; réponse calculée par le navigateur (`src/lib/filter.ts`), harmoniques atténuées, son en direct | `cutoff`, `resonance` (0 à 1), `poles` |
 | `ChordView.svelte` | Accords de Do majeur : un bouton par degré (I à vii°, ♭VII en option), accord plaqué puis arpégé, clavier + forme sur le manche | `rock` (ajoute ♭VII), `tonics` (tonalités proposées, classes de hauteur) |
-| `EnvLab.svelte` | Labo enveloppe (leçon et page `/lab/envelope/`) : ADSR réglable vers le volume ou le filtre, préréglages, bouton à maintenir (gate), courbe jouée et point qui la suit (`src/lib/envelope.ts`, `EnvelopedNote` dans `audio.ts`) | `target` (`amp` ou `cutoff`), `preset` |
+| `EnvLab.svelte` | Carte enveloppe de la leçon : ADSR réglable vers le volume ou le filtre, préréglages, bouton à maintenir (gate), courbe jouée et point qui la suit (`src/lib/envelope.ts`, `EnvelopedNote` dans `audio.ts`) | `target` (`amp` ou `cutoff`), `preset` |
 | `lesson/Exercise.astro` | Exercice pratique (à la basse, au clavier) : icône, titre, étapes numérotées | liste numérotée Markdown dedans |
 
 Dans le texte : listes numérotées = étapes (cercles violets), `code` = nom de contrôle d'un synthé (pastille à chasse fixe).
@@ -111,4 +111,4 @@ Toute interaction répond au doigt, et tout changement d'état est animé avec f
 - Cibles tactiles ≥ 44 px ; texte ≥ 4,5:1.
 - `--signal` ne porte jamais seul une information : un tracé a toujours son libellé et sa mesure en texte.
 - Boutons d'icône avec `aria-label` ; segments avec `aria-pressed` ; page courante de la navigation avec `aria-current`.
-- Pas de son sur iPhone en mode silencieux : le rappeler près des labos (`soundNote`).
+- Pas de son sur iPhone en mode silencieux : le rappeler près des cartes interactives (`soundNote`).

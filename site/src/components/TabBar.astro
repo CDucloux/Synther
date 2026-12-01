@@ -4,7 +4,7 @@ import Icon from './Icon.svelte';
 import { t, type Lang } from '../lib/i18n';
 import { langHref } from '../lib/paths';
 
-export type Tab = 'home' | 'course' | 'labs';
+export type Tab = 'home' | 'course';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,6 @@ const { lang, active } = Astro.props;
 const tabs = [
   { id: 'home', label: t(lang, 'tabHome'), href: langHref(lang), icon: 'home' },
   { id: 'course', label: t(lang, 'tabCourse'), href: langHref(lang, 'course'), icon: 'map' },
-  { id: 'labs', label: t(lang, 'tabLabs'), href: langHref(lang, 'labs'), icon: 'labs' },
 ] as const;
 ---
 

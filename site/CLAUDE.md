@@ -1,14 +1,14 @@
 # Site Synther (site/)
 
 Site web d'apprentissage, **pour l'utilisateur seul** (pas de public) : synthèse sonore analogique, puis théorie musicale, puis basse électrique.
-En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`). **Adresses** (demande de l'utilisateur) : **tout en anglais** (`/fr/lesson/<slug>/`, `/fr/course/<module>/`, `/fr/lab/<lab>/`, `/fr/labs/`, `/fr/test/<slug>/`, slugs anglais ; seul le code langue `fr`/`en` reste), et **`synther` en minuscules** : le chemin suit le nom du dépôt GitHub, il passera à `/synther/` quand le dépôt sera renommé `synther` (à faire par l'utilisateur dans les réglages GitHub). Anciennes leçons cochées sous un slug français : reprises automatiquement (`RENAMED` dans `src/lib/progress.ts`).
+En ligne : https://cducloux.github.io/Synther/ (GitHub Pages, mis à jour à chaque push sur `main` qui touche `site/`). **Adresses** (demande de l'utilisateur) : **tout en anglais** (`/fr/lesson/<slug>/`, `/fr/course/<module>/`, `/fr/test/<slug>/`, slugs anglais ; seul le code langue `fr`/`en` reste), et **`synther` en minuscules** : le chemin suit le nom du dépôt GitHub, il passera à `/synther/` quand le dépôt sera renommé `synther` (à faire par l'utilisateur dans les réglages GitHub). Anciennes leçons cochées sous un slug français : reprises automatiquement (`RENAMED` dans `src/lib/progress.ts`).
 **Réponses à l'utilisateur (demande de l'utilisateur)** : terminer **chaque message** par le lien du site, https://cducloux.github.io/Synther/ (et, si une page précise vient de changer, son lien direct juste avant).
 Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadratin ni demi-cadratin** (code, textes, commits, réponses), travail **directement sur `main`**.
 
 ## Ce que veut l'utilisateur (choix validés, ne pas changer sans demander)
 
 - **Mobile d'abord**, qualité soignée, **zéro remplissage** (« pas d'AI slop ») : clair, concis, pédagogue. Une idée par écran, phrases courtes, pas de paragraphe creux.
-- **Très interactif** : chaque notion s'**entend** (bouton d'écoute, labo). Les labos jouent vraiment le son (Web Audio).
+- **Très interactif** : chaque notion s'**entend** (bouton d'écoute, carte interactive dans la leçon). Les cartes jouent vraiment le son (Web Audio). Plus de page ni d'onglet « Labos » (supprimés à la demande de l'utilisateur le 2026-12-01 : peu utiles en l'état) : tout l'interactif vit dans les leçons.
 - **UX : l'utilisateur ne doit jamais être perdu** : carte du parcours accessible partout, prérequis affichés en tête de leçon, progression visible, une seule action principale en bas d'écran.
 - **Bilingue FR/EN** avec bascule sur chaque page. Notes : convention française en FR (**La3 = 440 Hz**), anglaise en EN (**A4 = 440 Hz**). Jamais mélanger.
 - **Sources de haute qualité uniquement** (grille ci-dessous). Textes **rédigés avec nos mots**, jamais recopiés.
@@ -30,7 +30,7 @@ Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources diverge
 
 ## Plan du parcours
 
-Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : synthèse leçons 1 à 4 (labos oscillateur, filtre, enveloppe), théorie leçons 1 à 5 (jusqu'à « Tonalité et degrés »), basse leçons 1 à 5 (jusqu'à « Grooves rock et Motown ») rédigées ; le reste marqué `available: false`.
+Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : synthèse leçons 1 à 4 (cartes interactives oscillateur, filtre, enveloppe dans les leçons), théorie leçons 1 à 5 (jusqu'à « Tonalité et degrés »), basse leçons 1 à 5 (jusqu'à « Grooves rock et Motown ») rédigées ; le reste marqué `available: false`.
 
 - **Module 1, synthèse soustractive** (6 leçons) : 1 Le son · 2 L'oscillateur · 3 Le filtre · 4 Amplificateur et enveloppe · 5 La modulation · 6 Assemblage d'un patch (à refaire sur le Moog Messenger et le Korg minilogue XD de l'utilisateur). **Refonte en cours** (demande de l'utilisateur) : module fondé sur **Synth Secrets** de Sound On Sound (63 articles, texte intégral dans `original-sources/sos/`), **approfondi**, plan proposé en 30 leçons dans `docs/cadrage.md` (à valider avant de toucher `course.ts`).
 - **Son de synthé « pas cheap »** (demande de l'utilisateur) : `Voice` et `EnvelopedNote` ont une dérive lente de hauteur (quelques cents), une saturation douce après le filtre (pas sur la sinusoïde, qui reste pure) et passent par une sortie commune (`src/lib/room.ts` : garde-fou contre la saturation seulement (**pas de compression continue** : elle faisait grésiller les accords, retour de l'utilisateur), petite réverbération stéréo **légère** à quatre lignes à retard, son direct dominant ; **pas de ConvolverNode** : la convolution tournait en continu et faisait grésiller le piano et le synthé, retour de l'utilisateur).
@@ -46,7 +46,7 @@ Défini dans `src/lib/course.ts` (seule source du plan). État au 2026-11-29 : s
 - Grave et haut-parleur de téléphone : le rappeler (casque) dans les leçons de basse.
 - **Hors ligne** (demande de l'utilisateur) : tout le site marche sans réseau après une première visite. `integrations/offline.mjs` écrit `sw.js` à la compilation (cache de **tous** les fichiers de `dist/`, sauf polices non latines ; version = empreinte du contenu, l'ancien cache est effacé à chaque mise en ligne ; recherche en cache avec `ignoreSearch` et `ignoreVary`). Enregistré dans `Base.astro` en production seulement ; classe `offline` sur `<html>` hors ligne (les lecteurs Spotify sont alors masqués). Ne rien charger d'un autre domaine (polices, scripts, sons : tout dans le site), sinon ça casse hors ligne. Vérifier hors ligne avec Playwright (`context.setOffline(true)`) après tout ajout de ressource.
 
-Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, accès au labo, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « Sur ton synthé » quand c'est pertinent.
+Chaque leçon : texte court, cartes d'écoute, carte « À retenir », sources repliables, **test d'oreille** (3 questions, leçon cochée à 2/3), encadré « Sur ton synthé » quand c'est pertinent.
 **Pas de texte « plat »** (choix de l'utilisateur) : chaque section porte au moins un composant (définition, tableau, chiffres clés, écoute, question éclair, astuce, formule…), voir la liste dans `site/docs/design.md`.
 
 ## Design : Console nuit

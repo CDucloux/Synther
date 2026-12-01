@@ -52,8 +52,6 @@ export interface Lesson {
   subtitle?: Localized;
   minutes?: number;
   available: boolean;
-  /** Labo associé (page /<lang>/lab/<lab>/). */
-  lab?: string;
   /** Leçon d'extension facultative (jazz), signalée sur la carte du parcours. */
   extension?: boolean;
   /** Cette leçon ouvre une partie du module : titre affiché sur la carte du parcours. */
@@ -114,7 +112,6 @@ export const course: CourseModule[] = [
         subtitle: { fr: 'Corde vibrante, harmoniques, Fourier', en: 'Vibrating string, harmonics, Fourier' },
         minutes: 15,
         available: true,
-        lab: 'oscillator',
         test: [
           {
             wave: 'sawtooth',
@@ -275,7 +272,6 @@ export const course: CourseModule[] = [
         subtitle: { fr: 'Hauteur, impulsion, PWM, battements', en: 'Pitch, pulse, PWM, beats' },
         minutes: 13,
         available: true,
-        lab: 'oscillator',
         test: [
           {
             wave: 'square',
@@ -397,7 +393,6 @@ export const course: CourseModule[] = [
         subtitle: { fr: 'Coupure, pente, résonance', en: 'Cutoff, slope, resonance' },
         minutes: 10,
         available: true,
-        lab: 'filter',
         test: [
           {
             wave: 'sawtooth',
@@ -456,7 +451,6 @@ export const course: CourseModule[] = [
         subtitle: { fr: 'ADSR, gate, enveloppe de filtre', en: 'ADSR, gate, filter envelope' },
         minutes: 10,
         available: true,
-        lab: 'envelope',
         test: [
           {
             wave: 'sawtooth',

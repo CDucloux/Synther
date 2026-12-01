@@ -1,6 +1,6 @@
 ---
 // Page d'une leçon : en-tête collant (section en cours, progression de lecture, sommaire),
-// héros (pastilles, « Dans cette leçon »), texte MDX, puis fin de leçon (sources, labo, suite, test).
+// héros (pastilles, « Dans cette leçon »), texte MDX, puis fin de leçon (sources, suite, test).
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import LangSwitch from '../../../components/LangSwitch.astro';
@@ -107,14 +107,6 @@ const testCount = lesson.test?.length ?? 0;
         </li>
       )
     }
-    {
-      lesson.lab && (
-        <li class="pill">
-          <Icon name="labs" size={15} />
-          {t(lang, 'oneLab')}
-        </li>
-      )
-    }
     <li class="pill">
       <Icon name="check" size={15} stroke={2} />
       {prereq}
@@ -171,19 +163,6 @@ const testCount = lesson.test?.length ?? 0;
   </details>
 
   <p class="label-caps lesson-next__label">{t(lang, 'andNow')}</p>
-  {
-    lesson.lab && (
-      <a class="row" href={langHref(lang, `lab/${lesson.lab}`)}>
-        <span class="row__icon">
-          <Icon name="labs" />
-        </span>
-        <span class="row__body">
-          <span class="row__title">{t(lang, 'openLab')}</span>
-        </span>
-        <Icon name="chevron" size={18} stroke={2} />
-      </a>
-    )
-  }
   {
     next &&
       (next.available ? (

@@ -35,7 +35,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 ## 4. La page
 
-- Labo autonome : `site/src/pages/[lang]/lab/<nom>.astro` sur le modèle de `oscillateur.astro` (barre du haut avec retour vers les labos, `client:load`), puis l'ajouter à la liste de `site/src/pages/[lang]/labos.astro` (retirer « À venir »).
+- Pas de page de labo autonome : la page et l'onglet « Labos » ont été supprimés à la demande de l'utilisateur (2026-12-01). Un îlot interactif vit **dans une leçon**.
 - Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course.ts`.
 - Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible`.
 
@@ -45,7 +45,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 cd site && npm run build
 npx astro preview --port 4321 &
 google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
-  --screenshot=/tmp/lab.png "http://localhost:4321/Synther/fr/lab/<nom>/"
+  --screenshot=/tmp/lab.png "http://localhost:4321/synther/fr/lesson/<slug>/"
 grep -rnP "\x{2014}|\x{2013}" src || echo ok
 ```
 
