@@ -69,10 +69,33 @@ const speculation = JSON.stringify({
     <!-- Page suivante préparée d'avance (Chrome) dès que le doigt se pose sur un lien (souris : survol) :
          au relâcher, elle est déjà prête et s'affiche aussitôt. -->
     <script type="speculationrules" is:inline set:html={speculation}></script>
-    <!-- Hors ligne : service worker qui garde tout le site en cache (integrations/offline.mjs). -->
+    <!-- Hors ligne : service worker qui garde tout le site en cache (integrations/offline.mjs).
+         Mise à jour sans rien vider (retour de l'utilisateur) : on cherche une nouvelle version à
+         chaque arrivée et à chaque retour sur l'onglet (un téléphone reprend l'onglet sans recharger) ;
+         si elle prend la main dans les 15 s qui suivent, la page se recharge, déjà à jour. Plus tard
+         (en pleine lecture), on ne recharge pas : la page suivante sera la nouvelle version. -->
     <script is:inline define:vars={{ sw: asset('sw.js'), scope: import.meta.env.BASE_URL, prod: import.meta.env.PROD }}>
       if (prod && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.register(sw, { scope: scope.endsWith('/') ? scope : scope + '/' }).catch(() => {});
+        const workers = navigator.serviceWorker;
+        const updating = Boolean(workers.controller);
+        let arrived = Date.now();
+        let reloaded = false;
+        workers
+          .register(sw, { scope: scope.endsWith('/') ? scope : scope + '/' })
+          .then((registration) => {
+            const check = () => {
+              arrived = Date.now();
+              registration.update().catch(() => {});
+            };
+            document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
+            addEventListener('pageshow', (event) => event.persisted && check());
+          })
+          .catch(() => {});
+        workers.addEventListener('controllerchange', () => {
+          if (!updating || reloaded || Date.now() - arrived > 15000) return;
+          reloaded = true;
+          location.reload();
+        });
       }
       const mark = () => document.documentElement.classList.toggle('offline', !navigator.onLine);
       mark();
@@ -86,7 +109,6 @@ const speculation = JSON.stringify({
     </main>
     {tabbed && <TabBar lang={lang} active={tab} />}
     <script>
-      import { asset } from '../lib/paths';
       import { initMotion } from '../lib/motion';
       initMotion();
       // Barre du haut collante des pages à onglets : fond flouté dès qu'on a défilé.
@@ -95,9 +117,6 @@ const speculation = JSON.stringify({
         const update = () => topbar.classList.toggle('is-scrolled', window.scrollY > 4);
         update();
         window.addEventListener('scroll', update, { passive: true });
-      }
-      if ('serviceWorker' in navigator && import.meta.env.PROD) {
-        navigator.serviceWorker.register(asset('sw.js')).catch(() => undefined);
       }
     </script>
   </body>
