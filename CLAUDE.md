@@ -83,6 +83,8 @@ site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR
 - Ces notes sont la matière première des fiches de théorie, distinctes des connaissances condensées (`knowledge/synthesis/`) utilisées pour les fiches son.
 - **Périmètre actuel : n°1 à 3 seulement.** Ne pas aller plus loin sans demande de l'utilisateur.
 
+- **Site : un seul son à la fois** (règle de l'utilisateur) : tout bouton de lecture coupe le son qui jouait avant. Imposé par `site/tools/check-solo.mjs`, qui fait échouer la compilation du site (et donc la mise en ligne) en cas d'oubli ; détails dans `site/CLAUDE.md`.
+
 ## Choix de design validés par l'utilisateur (ne pas changer sans demander)
 
 - Esthétique du manuel Moog Messenger : noir & blanc, Montserrat, bandeau titre noir, encadrés à filet noir.
