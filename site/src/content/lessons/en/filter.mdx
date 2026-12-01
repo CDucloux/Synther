@@ -22,12 +22,12 @@ sources:
     kind: book
     note: "Order-N Butterworth filter, |H|² = 1/(1 + ω^2N), cutoff = −3 dB frequency"
     url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
-  - title: "Web Audio API"
-    author: "W3C"
-    venue: "2021 Recommendation, BiquadFilterNode"
-    kind: web
-    note: "Second-order resonant lowpass, 12 dB per octave; Q in decibels. This is the lab's filter"
-    url: "https://www.w3.org/TR/webaudio/"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Moog ladder: four stages, each −3 dB at cutoff (−12 dB in total), resonance by inverted output feedback. Model of the lab's filter"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
@@ -92,8 +92,8 @@ Beyond it, attenuation speeds up. Each **pole** (one filter stage) adds 6 dB per
 
 As resonance rises, the lows drop a little. On the Moog ladder this dip is strong: the Messenger corrects it with `RES BASS`. At the very end of its travel the filter starts oscillating on its own, at its cutoff frequency: it becomes a sine source.
 
-<Callout lang="en" kind="warning">
-  The lab's filter is the browser's: it resonates, but never oscillates on its own. To hear self-oscillation you need your Messenger.
+<Callout lang="en" kind="tip">
+  The lab's filter is a Moog ladder computed stage by stage: push resonance to the end and it starts whistling on its own. On a ladder, the knob's cutoff is each stage's: at that frequency a 4-pole is already at −12 dB (−3 dB per stage).
 </Callout>
 
 <QuickCheck client:visible lang="en" question="Cutoff at 440 Hz, 24 dB/octave slope: at 880 Hz, amplitude is…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="One octave up, 24 dB less: four times 6 dB, amplitude halved four times, so divided by 16." />

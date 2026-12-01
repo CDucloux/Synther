@@ -37,7 +37,7 @@ Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Soun
 ### Sources lues pour la leçon 3 « Le filtre »
 - **Synth Secrets n° 5 et 6** lus le 2026-11-29 (soundonsound.com accessible) : coupure à −3 dB, 6 dB/octave par étage, 4 pôles avec zones à 6, 12, 18 dB, chaque filtre sonne différemment ; passe-haut, passe-bande, résonance et Q, léger creux du grave, auto-oscillation.
 - **Julius O. Smith, *Introduction to Digital Filters*** (CCRMA) : Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = −3 dB.
-- **W3C Web Audio API**, BiquadFilterNode : passe-bas résonant du second ordre, 12 dB/octave, Q en dB pour passe-bas et passe-haut ; `getFrequencyResponse` sert à tracer la courbe du labo. Pas d'auto-oscillation (limite dite dans la leçon).
+- **Huovilainen, DAFx 2004** (lu le 2026-12-01) : échelle de Moog, quatre étages à −3 dB chacun à la coupure (−12 dB en tout), résonance par retour inversé, tanh à chaque étage. Modèle du filtre du moteur (`src/lib/va/dsp.ts`), courbe du labo calculée par la formule du circuit linéaire (`src/lib/filter.ts`) ; le labo s'auto-oscille.
 - **Manuels** : Messenger p. 11-12 et 16-17, minilogue XD p. 20-21 (le XD n'a qu'un passe-bas, pente non précisée).
 
 ### Sources lues pour la leçon 4 « Amplificateur et enveloppe »

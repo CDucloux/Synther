@@ -9,7 +9,7 @@ declare class AudioWorkletProcessor {
   readonly port: MessagePort;
 }
 
-type Message = { type: 'set'; settings: Partial<VaSettings> } | { type: 'end' };
+type Message = { type: 'set'; settings: Partial<VaSettings> } | { type: 'table'; table: Float32Array } | { type: 'end' };
 
 class VaProcessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {
@@ -30,6 +30,7 @@ class VaProcessor extends AudioWorkletProcessor {
     this.port.onmessage = (event: MessageEvent<Message>) => {
       const message = event.data;
       if (message.type === 'end') this.ended = true;
+      else if (message.type === 'table') this.voice.setTable(message.table);
       else Object.assign(this.voice.settings, message.settings);
     };
   }

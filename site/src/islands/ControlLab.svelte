@@ -10,6 +10,7 @@
   import { audioContext } from '../lib/audio';
   import { CURVE, envelopePath, heldLevel, type Adsr } from '../lib/envelope';
   import { roomOutput } from '../lib/room';
+  import { VaNode } from '../lib/va';
   import { t, type Lang } from '../lib/i18n';
 
   interface Props {
@@ -84,7 +85,7 @@
 
   interface Graph {
     ctx: AudioContext;
-    source: AudioScheduledSourceNode;
+    source: { stop(at: number): void };
     vca: GainNode;
     out: GainNode;
     analyser: AnalyserNode;
@@ -97,16 +98,13 @@
   let frame = 0;
   let pressedAt = 0;
 
-  function makeSource(ctx: AudioContext, kind: SourceKind): { node: AudioScheduledSourceNode; head: AudioNode } {
+  function makeSource(ctx: AudioContext, kind: SourceKind): { node: { stop(at: number): void }; head: AudioNode } {
     if (kind === 'osc') {
-      const osc = ctx.createOscillator();
-      osc.type = 'sawtooth';
-      osc.frequency.value = 110;
-      const tone = ctx.createBiquadFilter();
-      tone.type = 'lowpass';
-      tone.frequency.value = 2400;
-      osc.connect(tone);
-      return { node: osc, head: tone };
+      // Oscillateur du moteur analogique virtuel, toujours ouvert : le VCA de la carte fait tout le travail.
+      const head = ctx.createGain();
+      const osc = new VaNode(ctx, { wave1: 'saw', cutoff: 2400, poles: 2, amp: [0.002, 0.1, 1, 0.01], level: 1 }, head);
+      osc.note(110, ctx.currentTime);
+      return { node: { stop: (at: number) => osc.release(Math.max(0, at - ctx.currentTime) + 0.05) }, head };
     }
     if (!noiseBuffer || noiseBuffer.sampleRate !== ctx.sampleRate) {
       noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -120,6 +118,7 @@
     tone.type = 'lowpass';
     tone.frequency.value = 3000;
     noise.connect(tone);
+    noise.start();
     return { node: noise, head: tone };
   }
 
@@ -156,7 +155,6 @@
     made.head.connect(vca).connect(out);
     out.connect(roomOutput(ctx));
     out.connect(analyser);
-    made.node.start();
     lfo.start();
     offset.start();
     graph = { ctx, source: made.node, vca, out, analyser, lfo, depth, offset };
@@ -171,7 +169,7 @@
     out.gain.cancelScheduledValues(now);
     out.gain.setTargetAtTime(0, now, 0.015);
     for (const item of [node, lfo, offset]) item.stop(now + 0.1);
-    node.onended = () => out.disconnect();
+    window.setTimeout(() => out.disconnect(), 300);
     graph = null;
     playing = false;
     holding = false;

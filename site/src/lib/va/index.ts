@@ -1,63 +1,135 @@
 // Moteur analogique virtuel, côté page : charge le processeur (AudioWorklet) et pilote une voix.
-// Le calcul est dans `dsp.ts` (oscillateurs anti-repliement, filtre en échelle, enveloppes analogiques).
+// Le calcul est dans `dsp.ts` (oscillateurs à bande limitée, filtre en échelle, enveloppes analogiques).
+// Le processeur se charge en tâche de fond dès que le contexte audio existe ; une voix créée avant
+// la fin du chargement garde ses ordres et les applique dès qu'elle est prête.
 import processorUrl from './processor.ts?worker&url';
-import type { VaSettings } from './dsp';
+import { TABLE_SIZE, type VaSettings } from './dsp';
 
 export type { VaSettings, OscWave } from './dsp';
+export { OPEN } from './dsp';
 
 const loading = new WeakMap<BaseAudioContext, Promise<void>>();
+const ready = new WeakSet<BaseAudioContext>();
 
 /** Charge le processeur dans ce contexte audio (une fois). */
 export function loadVa(ctx: BaseAudioContext): Promise<void> {
   let promise = loading.get(ctx);
   if (!promise) {
-    promise = ctx.audioWorklet.addModule(processorUrl);
+    promise = ctx.audioWorklet.addModule(processorUrl).then(() => {
+      ready.add(ctx);
+    });
     loading.set(ctx, promise);
   }
   return promise;
 }
 
+export type VaParam = 'frequency' | 'gate' | 'cutoff' | 'resonance' | 'interval';
+
+/**
+ * Une période d'onde faite d'harmoniques (coefficients de Fourier : cosinus `real`, sinus `imag`,
+ * index = rang), sans celles qui dépasseraient 45 % de la fréquence d'échantillonnage à `freq` hertz.
+ * `normalize` : crête ramenée à 1 (comme une PeriodicWave du navigateur).
+ */
+export function waveTable(real: ArrayLike<number>, imag: ArrayLike<number>, freq: number, rate: number, normalize: boolean): Float32Array {
+  const table = new Float32Array(TABLE_SIZE);
+  const top = Math.min(Math.max(real.length, imag.length) - 1, Math.floor((0.45 * rate) / Math.max(freq, 1)));
+  for (let rank = 1; rank <= top; rank += 1) {
+    const cos = real[rank] ?? 0;
+    const sin = imag[rank] ?? 0;
+    if (!cos && !sin) continue;
+    for (let index = 0; index < TABLE_SIZE; index += 1) {
+      const angle = (2 * Math.PI * rank * index) / TABLE_SIZE;
+      table[index] += cos * Math.cos(angle) + sin * Math.sin(angle);
+    }
+  }
+  if (normalize) {
+    let peak = 0;
+    for (const value of table) peak = Math.max(peak, Math.abs(value));
+    if (peak > 0) for (let index = 0; index < TABLE_SIZE; index += 1) table[index] /= peak;
+  }
+  return table;
+}
+
 /** Une voix : notes et porte programmées à l'échantillon près sur l'horloge audio. */
 export class VaNode {
-  readonly node: AudioWorkletNode;
+  /** Sortie de la voix (existe tout de suite, même si le processeur se charge encore). */
+  readonly output: GainNode;
   private readonly ctx: BaseAudioContext;
+  private node: AudioWorkletNode | null = null;
+  private waiting: ((node: AudioWorkletNode) => void)[] = [];
+  private ended = false;
 
-  /** Le processeur doit être chargé (`loadVa`). */
   constructor(ctx: BaseAudioContext, settings: Partial<VaSettings>, output: AudioNode) {
     this.ctx = ctx;
-    this.node = new AudioWorkletNode(ctx, 'va-voice', { numberOfInputs: 0, outputChannelCount: [1] });
+    this.output = ctx.createGain();
+    this.output.connect(output);
     this.set(settings);
-    if (settings.cutoff !== undefined) this.param('cutoff').value = settings.cutoff;
-    if (settings.resonance !== undefined) this.param('resonance').value = settings.resonance;
-    if (settings.interval !== undefined) this.param('interval').value = settings.interval;
-    this.node.connect(output);
+    this.param('cutoff', (param) => (param.value = settings.cutoff ?? 2000));
+    this.param('resonance', (param) => (param.value = settings.resonance ?? 0));
+    this.param('interval', (param) => (param.value = settings.interval ?? 0));
+    if (ready.has(ctx)) this.build();
+    else void loadVa(ctx).then(() => this.build());
   }
 
-  param(name: 'frequency' | 'gate' | 'cutoff' | 'resonance' | 'interval'): AudioParam {
-    const param = this.node.parameters.get(name);
-    if (!param) throw new Error(name);
-    return param;
+  private build(): void {
+    if (this.ended) return;
+    const node = new AudioWorkletNode(this.ctx, 'va-voice', { numberOfInputs: 0, outputChannelCount: [1] });
+    node.connect(this.output);
+    this.node = node;
+    for (const run of this.waiting) run(node);
+    this.waiting = [];
+  }
+
+  private with(run: (node: AudioWorkletNode) => void): void {
+    if (this.node) run(this.node);
+    else this.waiting.push(run);
+  }
+
+  /** Agit sur un paramètre audio de la voix (tout de suite, ou dès qu'elle est prête). */
+  param(name: VaParam, run: (param: AudioParam) => void): void {
+    this.with((node) => {
+      const param = node.parameters.get(name);
+      if (param) run(param);
+    });
   }
 
   set(settings: Partial<VaSettings>): void {
-    this.node.port.postMessage({ type: 'set', settings });
+    this.with((node) => node.port.postMessage({ type: 'set', settings }));
+  }
+
+  /** Forme sur mesure (voir `waveTable`). */
+  table(table: Float32Array): void {
+    this.with((node) => node.port.postMessage({ type: 'table', table }));
   }
 
   /** Note `freq` jouée de `at` à `at + length` secondes (porte ouverte puis fermée). */
-  note(freq: number, at: number, length: number): void {
-    this.param('frequency').setValueAtTime(freq, at);
-    this.param('gate').setValueAtTime(1, at);
-    this.param('gate').setValueAtTime(0, at + length);
+  note(freq: number, at: number, length?: number): void {
+    this.param('frequency', (param) => param.setValueAtTime(freq, at));
+    this.param('gate', (param) => {
+      param.setValueAtTime(1, at);
+      if (length !== undefined) param.setValueAtTime(0, at + length);
+    });
   }
 
-  /** Coupe la voix à `at` (porte fermée), puis libère le processeur après le relâchement. */
+  /** Ferme la porte maintenant (relâchement), puis libère le processeur `after` secondes plus tard. */
   end(after: number): void {
-    const at = this.ctx.currentTime;
-    this.param('gate').cancelScheduledValues(at);
-    this.param('gate').setValueAtTime(0, at);
-    window.setTimeout(() => {
-      this.node.port.postMessage({ type: 'end' });
-      this.node.disconnect();
-    }, after * 1000);
+    const now = this.ctx.currentTime;
+    this.param('gate', (param) => {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(0, now);
+    });
+    this.release(after);
+  }
+
+  /** Libère le processeur `after` secondes plus tard (la porte est déjà programmée). */
+  release(after: number): void {
+    const finish = () => {
+      this.ended = true;
+      this.node?.port.postMessage({ type: 'end' });
+      this.node?.disconnect();
+      this.output.disconnect();
+    };
+    if (typeof window === 'undefined') finish();
+    else window.setTimeout(finish, after * 1000);
   }
 }

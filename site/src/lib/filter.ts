@@ -1,6 +1,7 @@
-// Réponse du filtre du moteur audio (src/lib/audio.ts), calculée par le navigateur lui-même
-// (BiquadFilterNode.getFrequencyResponse, W3C Web Audio API) : la courbe affichée est celle qu'on entend.
-import { FLAT_Q, resonanceQ } from './audio';
+// Réponse du filtre du moteur audio (filtre en échelle de Moog, `lib/va/dsp.ts`), calculée par la
+// formule du circuit linéaire : quatre étages à un pôle identiques et un retour k = 4 × résonance,
+// H = 1 / ((1 + jf/fc)^4 + k) ; sortie 2 pôles prise après le deuxième étage : (1 + jf/fc)^2 / ((1 + jf/fc)^4 + k).
+// La courbe affichée est donc celle qu'on entend (à la saturation près, qui n'agit qu'aux forts niveaux).
 
 export interface FilterSettings {
   cutoff: number;
@@ -9,24 +10,20 @@ export interface FilterSettings {
   poles: 2 | 4;
 }
 
-let offline: OfflineAudioContext | null = null;
-
-/** Gain du filtre (linéaire, 1 = inchangé) à chacune des fréquences `freqs` ; null hors navigateur. */
-export function filterResponse(freqs: number[], settings: FilterSettings): number[] | null {
-  if (typeof window === 'undefined' || typeof OfflineAudioContext === 'undefined') return null;
-  offline ??= new OfflineAudioContext(1, 128, 48000);
-  const hz = new Float32Array(freqs);
-  const magnitude = new Float32Array(freqs.length);
-  const phase = new Float32Array(freqs.length);
-  const first = new BiquadFilterNode(offline, { type: 'lowpass', frequency: settings.cutoff, Q: resonanceQ(settings.resonance) });
-  first.getFrequencyResponse(hz, magnitude, phase);
-  const gains = Array.from(magnitude);
-  if (settings.poles === 4) {
-    const second = new BiquadFilterNode(offline, { type: 'lowpass', frequency: settings.cutoff, Q: FLAT_Q });
-    second.getFrequencyResponse(hz, magnitude, phase);
-    magnitude.forEach((value, index) => (gains[index] *= value));
-  }
-  return gains;
+/** Gain du filtre (linéaire, 1 = inchangé) à chacune des fréquences `freqs`. */
+export function filterResponse(freqs: number[], settings: FilterSettings): number[] {
+  const feedback = 4 * settings.resonance;
+  return freqs.map((freq) => {
+    // s = 1 + j·x, x = f / fc ; s² et s⁴ en nombres complexes.
+    const x = freq / settings.cutoff;
+    const re2 = 1 - x * x;
+    const im2 = 2 * x;
+    const re4 = re2 * re2 - im2 * im2 + feedback;
+    const im4 = 2 * re2 * im2;
+    const denominator = Math.hypot(re4, im4);
+    const numerator = settings.poles === 4 ? 1 : Math.hypot(re2, im2);
+    return numerator / denominator;
+  });
 }
 
 /** Gain en décibels (20 log10), borné à −120 dB. */

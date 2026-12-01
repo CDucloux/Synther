@@ -2,10 +2,11 @@
 // Une voix = un ou deux oscillateurs (onde classique ou impulsion), puis filtre passe-bas, puis amplificateur.
 // Les montées et descentes de volume sont courtes mais jamais instantanées, pour éviter les clics.
 
-import { CURVE, heldLevel, type Adsr } from './envelope';
-import { pulseCoefficients, type WaveType } from './waves';
+import type { Adsr } from './envelope';
+import type { WaveType } from './waves';
 import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
 import { roomOutput } from './room';
+import { OPEN, VaNode, loadVa, waveTable, type OscWave, type VaSettings } from './va';
 import { bassLoaded, bassMidi, loadBass, sampledBass, SampledVoice, type Link } from './bass-samples';
 
 export { PIANO, type PianoSound } from './piano';
@@ -23,7 +24,11 @@ export function audioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
-  if (!context) context = new Ctor();
+  if (!context) {
+    context = new Ctor();
+    // Le moteur de synthé (AudioWorklet) se charge tout de suite, en tâche de fond.
+    void loadVa(context);
+  }
   if (context.state === 'suspended') void context.resume();
   return context;
 }
@@ -35,7 +40,7 @@ export interface VoiceOptions {
   output?: AudioNode;
   /** Fréquence de coupure du filtre passe-bas, en hertz. */
   cutoff?: number;
-  /** Résonance du filtre, de 0 à 1 (voir `resonanceQ`) ; sans elle, le réglage par défaut du navigateur. */
+  /** Résonance du filtre en échelle, de 0 à 1 (1 : le filtre se met à siffler seul). */
   resonance?: number;
   /** Pente du filtre : 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave, deux étages en série). */
   poles?: 2 | 4;
@@ -57,202 +62,121 @@ export interface VoiceOptions {
 
 const ATTACK = 0.01;
 
-/**
- * Q d'un étage passe-bas pour une résonance de 0 à 1. Pour un passe-bas, la Web Audio API lit Q
- * en décibels (W3C, BiquadFilterNode) : −3 dB = pas de pic (Butterworth), +24 dB = pic très marqué.
- */
-export function resonanceQ(resonance: number): number {
-  return -3 + 27 * Math.min(1, Math.max(0, resonance));
-}
-
-/** Q du second étage d'un filtre 4 pôles : sans pic, pour que la résonance vienne d'un seul étage. */
-export const FLAT_Q = -3;
 const RELEASE = 0.06;
 
-/** Courbe de saturation douce (tangente hyperbolique) : l'étage de sortie d'un synthé analogique. */
-let driveCurve: Float32Array<ArrayBuffer> | null = null;
-export function softClip(): Float32Array<ArrayBuffer> {
-  if (driveCurve) return driveCurve;
-  const size = 2048;
-  const drive = 1.3;
-  driveCurve = new Float32Array(size);
-  for (let index = 0; index < size; index += 1) {
-    const input = (index / (size - 1)) * 2 - 1;
-    driveCurve[index] = Math.tanh(drive * input) / Math.tanh(drive);
-  }
-  return driveCurve;
-}
+/** Ondes du site → formes du moteur analogique virtuel. */
+const VA_WAVES: Record<WaveType, OscWave> = { sine: 'sine', triangle: 'triangle', square: 'pulse', sawtooth: 'saw' };
 
 /**
- * Dérive lente d'un oscillateur analogique : quelques cents, à une fréquence au hasard sous 0,4 Hz,
- * plus un petit écart fixe. Deux oscillateurs ne sont donc jamais exactement d'accord.
- */
-export function drift(ctx: BaseAudioContext, target: AudioParam): OscillatorNode {
-  const wobble = ctx.createOscillator();
-  wobble.frequency.value = 0.07 + Math.random() * 0.3;
-  const depth = ctx.createGain();
-  depth.gain.value = 1.5 + Math.random() * 1.5;
-  target.value = (Math.random() * 2 - 1) * 1.5;
-  wobble.connect(depth).connect(target);
-  return wobble;
-}
-
-/**
- * Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés.
- * Pour un son moins « numérique » : dérive lente de la hauteur, saturation douce après le filtre
- * (sauf pour la sinusoïde, qui reste pure), sortie commune avec un peu de pièce (`room.ts`).
+ * Une voix de synthé qui joue tant qu'on ne l'arrête pas : un ou deux oscillateurs mélangés, filtre en
+ * échelle, amplificateur. Calcul dans le moteur analogique virtuel (`lib/va` : oscillateurs à bande
+ * limitée qui dérivent lentement, filtre de Moog saturé, enveloppes analogiques), sortie commune avec un
+ * peu de pièce (`room.ts`). Filtre grand ouvert (sans résonance) : retiré du circuit, la sinusoïde reste pure.
  */
 export class Voice {
   private readonly ctx: AudioContext;
-  private readonly oscillators: OscillatorNode[];
-  private readonly mix: GainNode;
-  private readonly filter: BiquadFilterNode;
-  /** Second étage : passe-bas en 4 pôles, passe-tout (sans effet sur le volume) en 2 pôles. */
-  private readonly stage: BiquadFilterNode;
-  private readonly amp: GainNode;
-  private readonly shaper: WaveShaperNode;
-  private readonly wobbles: OscillatorNode[];
-  private readonly level: number;
+  private readonly va: VaNode;
   private freq: number;
-  private detuneHz: number;
   private stopped = false;
+  /** Forme sur mesure en cours (harmoniques), recalculée si la note change de registre. */
+  private custom: { real: ArrayLike<number>; imag: ArrayLike<number>; normalize: boolean; top: number } | null = null;
 
   constructor(ctx: AudioContext, options: VoiceOptions) {
     this.ctx = ctx;
-    this.level = options.level ?? 0.12;
     this.freq = options.freq;
-    this.detuneHz = options.detuneHz ?? 0;
-    const count = options.detuneHz === undefined ? 1 : 2;
-    this.mix = ctx.createGain();
-    this.mix.gain.value = 1 / count;
-    this.oscillators = Array.from({ length: count }, (_, index) => {
-      const osc = ctx.createOscillator();
-      osc.frequency.value = options.freq + (index === 1 ? this.detuneHz : 0);
-      osc.connect(this.mix);
-      return osc;
-    });
-    this.wobbles = this.oscillators.map((osc) => drift(ctx, osc.detune));
-    this.shaper = ctx.createWaveShaper();
-    this.shaper.oversample = '2x';
+    const two = options.detuneHz !== undefined;
+    this.va = new VaNode(
+      ctx,
+      {
+        osc1: two ? 0.5 : 1,
+        osc2: two ? 0.5 : 0,
+        detuneHz: options.detuneHz ?? 0,
+        cutoff: options.cutoff ?? OPEN,
+        resonance: options.resonance ?? 0,
+        poles: options.poles ?? 2,
+        level: options.level ?? 0.12,
+        amp: [ATTACK, options.decay ?? 0.2, options.decay ? 0 : 1, RELEASE],
+        linearAttack: true,
+      },
+      options.output ?? roomOutput(ctx),
+    );
     if (options.harmonics) this.setHarmonics(options.harmonics);
     else if (options.pulse !== undefined) this.setPulse(options.pulse);
     else this.setWave(options.wave);
-    this.filter = ctx.createBiquadFilter();
-    this.filter.type = 'lowpass';
-    this.filter.frequency.value = options.cutoff ?? 20000;
-    if (options.resonance !== undefined) this.filter.Q.value = resonanceQ(options.resonance);
-    this.stage = ctx.createBiquadFilter();
-    this.stage.frequency.value = this.filter.frequency.value;
-    this.stage.Q.value = FLAT_Q;
-    this.setPoles(options.poles ?? 2);
-    this.amp = ctx.createGain();
-    this.amp.gain.value = 0;
-    this.mix.connect(this.filter).connect(this.stage).connect(this.shaper).connect(this.amp).connect(options.output ?? roomOutput(ctx));
     const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
-    this.amp.gain.setValueAtTime(0, start);
-    this.amp.gain.linearRampToValueAtTime(this.level, start + ATTACK);
-    if (options.decay) {
-      this.amp.gain.setTargetAtTime(0, start + ATTACK, options.decay / 4);
-    }
-    for (const osc of [...this.oscillators, ...this.wobbles]) osc.start(start);
-    if (options.length !== undefined) {
-      const end = start + Math.max(ATTACK, options.length);
-      this.amp.gain.setValueAtTime(0, end + RELEASE);
-      if (!options.decay) {
-        this.amp.gain.setValueAtTime(this.level, end);
-        this.amp.gain.linearRampToValueAtTime(0, end + RELEASE);
-      }
-      for (const osc of [...this.oscillators, ...this.wobbles]) osc.stop(end + RELEASE + 0.02);
+    const length = options.length === undefined ? undefined : Math.max(ATTACK, options.length);
+    this.va.note(this.freq, start, length);
+    if (length !== undefined) {
       this.stopped = true;
-      this.oscillators[0].onended = () => this.disconnect();
+      this.va.release(start - ctx.currentTime + length + RELEASE * 4 + 0.1);
     }
-  }
-
-  private disconnect(): void {
-    for (const osc of [...this.oscillators, ...this.wobbles]) osc.disconnect();
-    this.shaper.disconnect();
-    this.mix.disconnect();
-    this.filter.disconnect();
-    this.stage.disconnect();
-    this.amp.disconnect();
   }
 
   setWave(wave: WaveType): void {
-    for (const osc of this.oscillators) osc.type = wave;
-    this.shaper.curve = wave === 'sine' ? null : softClip();
+    this.custom = null;
+    this.va.set({ wave1: VA_WAVES[wave], wave2: VA_WAVES[wave], width: 0.5 });
   }
 
   /** Passe en impulsion de rapport cyclique `duty` (0,01 à 0,5). */
   setPulse(duty: number): void {
-    const { real, imag } = pulseCoefficients(Math.min(0.5, Math.max(0.01, duty)));
-    const shape = this.ctx.createPeriodicWave(real, imag);
-    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
-    this.shaper.curve = softClip();
+    this.custom = null;
+    const width = Math.min(0.5, Math.max(0.01, duty));
+    this.va.set({ wave1: 'pulse', wave2: 'pulse', width });
   }
 
-  /** Onde sur mesure : `amplitudes[k]` = amplitude de l'harmonique k + 1 (synthèse additive). */
+  /** Onde sur mesure : `amplitudes[k]` = amplitude de l'harmonique k + 1 (synthèse additive), crête à 1. */
   setHarmonics(amplitudes: number[]): void {
-    const real = new Float32Array(amplitudes.length + 1);
-    const imag = new Float32Array([0, ...amplitudes]);
-    const shape = this.ctx.createPeriodicWave(real, imag);
-    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
-    this.shaper.curve = amplitudes.filter((value) => value > 0).length > 1 ? softClip() : null;
+    this.setCustom(new Float32Array(amplitudes.length + 1), new Float32Array([0, ...amplitudes]), true);
   }
 
   /** Onde donnée par ses coefficients de Fourier (cosinus `real`, sinus `imag`), phases comprises. */
   setCoefficients(real: Float32Array, imag: Float32Array): void {
-    // Sans normalisation ni saturation : deux ondes de même spectre gardent le même volume.
-    const shape = this.ctx.createPeriodicWave(real, imag, { disableNormalization: true });
-    for (const osc of this.oscillators) osc.setPeriodicWave(shape);
-    this.shaper.curve = null;
+    // Sans normalisation : deux ondes de même spectre gardent le même volume.
+    this.setCustom(real, imag, false);
+  }
+
+  private setCustom(real: ArrayLike<number>, imag: ArrayLike<number>, normalize: boolean): void {
+    this.custom = { real, imag, normalize, top: this.top() };
+    this.va.table(waveTable(real, imag, this.freq, this.ctx.sampleRate, normalize));
+    this.va.set({ wave1: 'table', wave2: 'table' });
+  }
+
+  /** Rang de la plus haute harmonique gardée à la note jouée (au-delà, elle se replierait). */
+  private top(): number {
+    return Math.floor((0.45 * this.ctx.sampleRate) / Math.max(this.freq, 1));
   }
 
   setFreq(freq: number): void {
     this.freq = freq;
-    this.retune();
+    this.va.param('frequency', (param) => param.setTargetAtTime(freq, this.ctx.currentTime, 0.01));
+    const custom = this.custom;
+    if (custom && custom.top !== this.top()) this.setCustom(custom.real, custom.imag, custom.normalize);
   }
 
   /** Écart du second oscillateur, en hertz (voix créée avec `detuneHz`). */
   setDetune(detuneHz: number): void {
-    this.detuneHz = detuneHz;
-    this.retune();
-  }
-
-  private retune(): void {
-    this.oscillators.forEach((osc, index) => {
-      const target = this.freq + (index === 1 ? this.detuneHz : 0);
-      osc.frequency.setTargetAtTime(target, this.ctx.currentTime, 0.01);
-    });
+    this.va.set({ detuneHz });
   }
 
   setCutoff(cutoff: number): void {
-    this.filter.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.01);
-    this.stage.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.01);
+    this.va.param('cutoff', (param) => param.setTargetAtTime(cutoff, this.ctx.currentTime, 0.01));
   }
 
-  /** Résonance de 0 à 1. */
+  /** Résonance de 0 à 1 (1 : le filtre se met à siffler seul). */
   setResonance(resonance: number): void {
-    this.filter.Q.setTargetAtTime(resonanceQ(resonance), this.ctx.currentTime, 0.01);
+    this.va.param('resonance', (param) => param.setTargetAtTime(resonance, this.ctx.currentTime, 0.01));
   }
 
   /** 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave). */
   setPoles(poles: 2 | 4): void {
-    this.stage.type = poles === 4 ? 'lowpass' : 'allpass';
+    this.va.set({ poles });
   }
 
-  /** Arrête la voix avec une courte descente de volume. */
+  /** Arrête la voix avec une courte descente de volume (y compris une voix programmée plus tard). */
   stop(): void {
     if (this.stopped) return;
     this.stopped = true;
-    const now = this.ctx.currentTime;
-    this.amp.gain.cancelScheduledValues(now);
-    this.amp.gain.setValueAtTime(this.amp.gain.value, now);
-    this.amp.gain.linearRampToValueAtTime(0, now + RELEASE);
-    for (const osc of [...this.oscillators, ...this.wobbles]) osc.stop(now + RELEASE + 0.02);
-    this.oscillators[0].onended = () => this.disconnect();
-    // Voix programmée plus tard (suite de notes) : elle n'a pas encore démarré et ne finira donc
-    // jamais ; on la débranche aussi au bout de la descente, pour qu'aucun son ne parte après l'arrêt.
-    window.setTimeout(() => this.disconnect(), (RELEASE + 0.05) * 1000);
+    this.va.end(RELEASE * 4 + 0.1);
   }
 }
 
@@ -865,55 +789,31 @@ const CUTOFF_OCTAVES = 6;
 
 /**
  * Note tenue façonnée par une enveloppe ADSR : elle démarre à la création (appui) et
- * `release()` lance le relâchement (touche lâchée). Mêmes calculs que le dessin (envelope.ts).
+ * `release()` lance le relâchement (touche lâchée). Attaque en ligne droite, déclin et relâchement en
+ * courbe : les mêmes calculs que le dessin (envelope.ts). Dent de scie du moteur analogique virtuel.
  */
 export class EnvelopedNote {
   private readonly ctx: AudioContext;
-  private readonly osc: OscillatorNode;
-  private readonly filter: BiquadFilterNode;
-  private readonly amp: GainNode;
-  private readonly wobble: OscillatorNode;
-  private readonly shaper: WaveShaperNode;
+  private readonly va: VaNode;
   private readonly start: number;
   private released = false;
 
   constructor(
     ctx: AudioContext,
     private readonly env: Adsr,
-    private readonly target: EnvelopeTarget,
+    target: EnvelopeTarget,
     freq: number,
-    private readonly level = 0.12,
+    level = 0.12,
   ) {
     this.ctx = ctx;
-    this.osc = ctx.createOscillator();
-    this.osc.type = 'sawtooth';
-    this.osc.frequency.value = freq;
-    this.filter = ctx.createBiquadFilter();
-    this.filter.type = 'lowpass';
-    this.amp = ctx.createGain();
-    this.wobble = drift(ctx, this.osc.detune);
-    this.shaper = ctx.createWaveShaper();
-    this.shaper.curve = softClip();
-    this.shaper.oversample = '2x';
-    this.osc.connect(this.filter).connect(this.shaper).connect(this.amp).connect(roomOutput(ctx));
+    const shape: [number, number, number, number] = [Math.max(env.attack, 0.002), Math.max(env.decay, 0.001), env.sustain, Math.max(env.release, 0.002)];
+    const settings: Partial<VaSettings> =
+      target === 'amp'
+        ? { wave1: 'saw', cutoff: 4000, poles: 2, amp: shape, level, linearAttack: true }
+        : { wave1: 'saw', cutoff: CUTOFF_BASE, envAmount: CUTOFF_OCTAVES, poles: 2, filter: shape, amp: [0.005, 0.1, 1, shape[3]], level, linearAttack: true };
+    this.va = new VaNode(ctx, settings, roomOutput(ctx));
     this.start = ctx.currentTime + 0.01;
-    const shaped = target === 'amp' ? this.amp.gain : this.filter.frequency;
-    if (target === 'amp') {
-      this.filter.frequency.value = 4000;
-    } else {
-      this.amp.gain.setValueAtTime(0, this.start);
-      this.amp.gain.linearRampToValueAtTime(level, this.start + 0.005);
-    }
-    shaped.setValueAtTime(this.value(0), this.start);
-    shaped.linearRampToValueAtTime(this.value(1), this.start + Math.max(env.attack, 0.002));
-    shaped.setTargetAtTime(this.value(env.sustain), this.start + Math.max(env.attack, 0.002), Math.max(env.decay, 0.001) / CURVE);
-    this.osc.start(this.start);
-    this.wobble.start(this.start);
-  }
-
-  /** Valeur du paramètre piloté pour un niveau d'enveloppe de 0 à 1. */
-  private value(level: number): number {
-    return this.target === 'amp' ? level * this.level : CUTOFF_BASE * Math.pow(2, level * CUTOFF_OCTAVES);
+    this.va.note(freq, this.start);
   }
 
   /** Secondes écoulées depuis l'appui. */
@@ -926,27 +826,7 @@ export class EnvelopedNote {
     const held = this.elapsed();
     if (this.released) return held;
     this.released = true;
-    const now = this.ctx.currentTime;
-    const from = heldLevel(this.env, held);
-    const tail = Math.max(this.env.release, 0.002);
-    const shaped = this.target === 'amp' ? this.amp.gain : this.filter.frequency;
-    shaped.cancelScheduledValues(now);
-    shaped.setValueAtTime(this.value(from), now);
-    shaped.setTargetAtTime(this.value(0), now, tail / CURVE);
-    if (this.target === 'cutoff') {
-      this.amp.gain.cancelScheduledValues(now);
-      this.amp.gain.setValueAtTime(this.level, now);
-      this.amp.gain.setTargetAtTime(0, now, tail / CURVE);
-    }
-    this.osc.stop(now + tail + 0.1);
-    this.wobble.stop(now + tail + 0.1);
-    this.osc.onended = () => {
-      this.osc.disconnect();
-      this.wobble.disconnect();
-      this.shaper.disconnect();
-      this.filter.disconnect();
-      this.amp.disconnect();
-    };
+    this.va.end(Math.max(this.env.release, 0.002) * 2 + 0.2);
     return held;
   }
 }
@@ -955,41 +835,16 @@ export class EnvelopedNote {
 export function playTremolo(freq: number, rate: number, seconds: number, level = 0.14): Playing | null {
   const ctx = audioContext();
   if (!ctx) return null;
-  const now = ctx.currentTime + 0.01;
-  const osc = ctx.createOscillator();
-  osc.type = 'sawtooth';
-  osc.frequency.value = freq;
-  const tone = ctx.createBiquadFilter();
-  tone.type = 'lowpass';
-  tone.frequency.value = 2400;
-  const vca = ctx.createGain();
-  vca.gain.value = 0;
-  const lfo = ctx.createOscillator();
-  lfo.frequency.value = rate;
-  const depth = ctx.createGain();
-  depth.gain.value = 0.5;
-  const offset = ctx.createConstantSource();
-  offset.offset.value = 0.5;
-  const out = ctx.createGain();
-  out.gain.setValueAtTime(0, now);
-  out.gain.linearRampToValueAtTime(level, now + 0.01);
-  out.gain.setValueAtTime(level, now + seconds - 0.05);
-  out.gain.linearRampToValueAtTime(0, now + seconds);
-  lfo.connect(depth).connect(vca.gain);
-  offset.connect(vca.gain);
-  osc.connect(tone).connect(vca).connect(out).connect(roomOutput(ctx));
-  const nodes = [osc, lfo, offset];
-  for (const node of nodes) {
-    node.start(now);
-    node.stop(now + seconds + 0.05);
-  }
-  osc.onended = () => out.disconnect();
+  const voice = new VaNode(
+    ctx,
+    { wave1: 'saw', cutoff: 2400, poles: 2, lfoRate: rate, lfoAmp: 1, amp: [0.01, 0.1, 1, 0.05], level, linearAttack: true },
+    roomOutput(ctx),
+  );
+  voice.note(freq, ctx.currentTime + 0.01, seconds - 0.05);
+  voice.release(seconds + 0.4);
   return {
     stop(): void {
-      const at = ctx.currentTime;
-      out.gain.cancelScheduledValues(at);
-      out.gain.setTargetAtTime(0, at, 0.015);
-      for (const node of nodes) node.stop(at + 0.1);
+      voice.end(0.4);
     },
   };
 }

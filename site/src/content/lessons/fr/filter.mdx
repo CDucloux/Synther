@@ -22,12 +22,12 @@ sources:
     kind: book
     note: "Filtre de Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = fréquence à −3 dB"
     url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
-  - title: "Web Audio API"
-    author: "W3C"
-    venue: "Recommandation 2021, BiquadFilterNode"
-    kind: web
-    note: "Passe-bas résonant du second ordre, 12 dB par octave ; Q en décibels. C'est le filtre du labo"
-    url: "https://www.w3.org/TR/webaudio/"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Échelle de Moog : quatre étages, chacun −3 dB à la coupure (−12 dB en tout), résonance par retour inversé de la sortie. Modèle du filtre du labo"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
@@ -92,8 +92,8 @@ La **résonance** renvoie une partie de la sortie vers l'entrée : elle crée un
 
 En montant la résonance, le grave baisse un peu. Sur l'échelle de Moog (*ladder*), ce creux est marqué : le Messenger le corrige avec `RES BASS`. Tout au bout de sa course, le filtre se met à osciller seul, à sa fréquence de coupure : il devient une source de sinus.
 
-<Callout lang="fr" kind="warning">
-  Le filtre du labo est celui du navigateur : il résonne, mais il n'oscille jamais seul. Pour entendre l'auto-oscillation, il faut ton Messenger.
+<Callout lang="fr" kind="tip">
+  Le filtre du labo est une échelle de Moog calculée étage par étage : pousse la résonance au bout, il se met à siffler seul. Sur une échelle, la coupure du bouton est celle de chaque étage : à cette fréquence, un 4 pôles est déjà à −12 dB (−3 dB par étage).
 </Callout>
 
 <QuickCheck client:visible lang="fr" question="Coupure à 440 Hz, pente 24 dB/octave : à 880 Hz, l'amplitude est…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="Une octave au-dessus, 24 dB de moins : quatre fois 6 dB, l'amplitude divisée par 2 quatre fois, soit par 16." />
