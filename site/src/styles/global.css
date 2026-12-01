@@ -70,14 +70,14 @@ a {
   color: var(--muted);
 }
 
-/* Titre du site : Monoton (lettres à filets parallèles, esprit enseigne néon), en dégradé violet
+/* Titre du site : Faster One (capitales striées de traits de vitesse, esprit années 80), en dégradé violet
    avec un léger halo (demande de l'utilisateur : « une police stylée rétro qui claque »). */
 .brand {
   font-family: var(--font-brand);
-  font-size: 27px;
+  font-size: 30px;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   text-decoration: none;
   background: linear-gradient(180deg, var(--hint-ink) 0%, var(--accent) 55%, var(--accent-deep) 100%);
   -webkit-background-clip: text;

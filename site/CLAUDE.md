@@ -12,7 +12,7 @@ Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadrat
 - **UX : l'utilisateur ne doit jamais être perdu** : carte du parcours accessible partout, prérequis affichés en tête de leçon, progression visible, une seule action principale en bas d'écran.
 - **Bilingue FR/EN** avec choix de la langue sur chaque page : **liste déroulante à drapeaux** (demande de l'utilisateur, `LangSwitch.astro`), drapeaux dessinés en SVG (`Flag.astro`), **jamais d'emoji drapeau** (Windows ne les affiche pas). Notes : convention française en FR (**La3 = 440 Hz**), anglaise en EN (**A4 = 440 Hz**). Jamais mélanger.
 - **Sources de haute qualité uniquement** (grille ci-dessous). Textes **rédigés avec nos mots**, jamais recopiés.
-- **Style « Console nuit »** (sombre, moderne). L'utilisateur a écarté les directions rétro années 80 et ne veut **pas** de touche rétro ajoutée, **sauf le titre « Synther »** (demande de l'utilisateur, 2026-12-01 : « une police stylée rétro qui claque ») : police **Monoton** (OFL, `@fontsource/monoton`, servie par le site, jeton `--font-brand`) en dégradé violet avec léger halo, classe `.brand`.
+- **Style « Console nuit »** (sombre, moderne). L'utilisateur a écarté les directions rétro années 80 et ne veut **pas** de touche rétro ajoutée, **sauf le titre « Synther »** (demande de l'utilisateur, 2026-12-01 : « une police stylée rétro qui claque ») : police **Faster One** (choisie par l'utilisateur parmi 16 polices rétro ; OFL, `@fontsource/faster-one`, servie par le site, jeton `--font-brand`) en dégradé violet avec léger halo, classe `.brand`.
 - Vocabulaire : définir chaque sigle à sa première apparition dans une leçon et vulgariser le jargon.
 - Nom du site : **Synther** (provisoire, changeable).
 
