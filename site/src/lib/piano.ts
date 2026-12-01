@@ -44,9 +44,30 @@ function load(ctx: AudioContext, sample: number): Promise<AudioBuffer | null> {
       buffers.set(sample, buffer);
       return buffer;
     })
-    .catch(() => null);
+    .catch(() => {
+      loading.delete(sample);
+      return null;
+    });
   loading.set(sample, promise);
   return promise;
+}
+
+/**
+ * Précharge les échantillons de ces notes avant de rendre une carte jouable (clavier) ; `progress`
+ * reçoit le nombre d'échantillons prêts sur le total. Résolu quand tous sont prêts ou en échec.
+ */
+export function preloadPianoSamples(ctx: AudioContext, midis: number[], progress: (done: number, total: number) => void): Promise<void> {
+  const wanted = [...new Set(midis.map(sampleFor))];
+  let done = 0;
+  progress(0, wanted.length);
+  return Promise.all(
+    wanted.map((sample) =>
+      load(ctx, sample).then(() => {
+        done += 1;
+        progress(done, wanted.length);
+      }),
+    ),
+  ).then(() => undefined);
 }
 
 /** Précharge les échantillons des notes `midis` (par défaut Do2 à Do6). */

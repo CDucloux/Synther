@@ -4,7 +4,8 @@
   // la touche étouffe la note, comme sur un vrai piano.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { holdPiano, warmPiano, type Playing, exclusive } from '../lib/audio';
+  import LoadingBar from '../components/LoadingBar.svelte';
+  import { holdPiano, preloadPiano, type Playing, exclusive } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { fullName, isBlack, midiToFreq, pitchName } from '../lib/music';
 
@@ -34,9 +35,24 @@
   const held = new Map<string, { midi: number; note: Playing | null; since: number }>();
   /** Durée minimale d'une note, pour qu'un toucher bref s'entende quand même. */
   const MIN_HOLD = 280;
-  onMount(() => warmPiano(notes));
+  // Tout le clavier est préchargé avant de pouvoir jouer, avec une barre d'attente (demande de
+  // l'utilisateur) : ensuite chaque touche répond tout de suite.
+  let loaded = $state(0);
+  let total = $state(0);
+  let ready = $state(false);
+  onMount(() => {
+    const giveUp = window.setTimeout(() => (ready = true), 20000);
+    void preloadPiano(notes, (done, count) => {
+      loaded = done;
+      total = count;
+    }).then(() => {
+      window.clearTimeout(giveUp);
+      ready = true;
+    });
+  });
 
   function press(id: string, midi: number): void {
+    if (!ready) return;
     release(id);
     if (held.size === 0) solo.claim();
     held.set(id, { midi, note: holdPiano(midiToFreq(midi)), since: performance.now() });
@@ -118,7 +134,8 @@
   </header>
   {/if}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="keys" style="--white-count: {whites.length}" onpointerup={pointerUp} onpointercancel={pointerUp} oncontextmenu={(event) => event.preventDefault()}>
+  {#if !ready}<LoadingBar {lang} {loaded} {total} />{/if}
+  <div class="keys" class:keys--loading={!ready} aria-busy={!ready} style="--white-count: {whites.length}" onpointerup={pointerUp} onpointercancel={pointerUp} oncontextmenu={(event) => event.preventDefault()}>
     {#each whites as midi (midi)}
       <button
         class="key key--white"
@@ -156,7 +173,12 @@
 </section>
 
 <style>
+  .keys--loading {
+    opacity: 0.45;
+    pointer-events: none;
+  }
   .keys {
+    transition: opacity var(--dur-base) var(--ease-out);
     position: relative;
     display: grid;
     grid-template-columns: repeat(var(--white-count), minmax(0, 1fr));

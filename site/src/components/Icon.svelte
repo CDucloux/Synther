@@ -70,6 +70,8 @@
     metronome: ['M7 21h10L14 4h-4z', 'M12 15l6-9', 'M9 17h6'],
     minus: ['M5 12h14'],
     plus: ['M12 5v14', 'M5 12h14'],
+    sheet: ['M6 3h8l4 4v14H6z', 'M14 3v4h4', 'M9 12h6M9 16h4'],
+    download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'],
     lock: ['M6 11h12v10H6z', 'M8 11V8a4 4 0 0 1 8 0v3'],
     external: ['M14 4h6v6M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
   } as const;

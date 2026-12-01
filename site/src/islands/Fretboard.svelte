@@ -4,6 +4,7 @@
   // (1 − 2^(−case/12)), notes repérées en violet, chaque case jouable.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import LoadingBar from '../components/LoadingBar.svelte';
   import { BASS_PLUCK, playNote, preloadBass, type Playing, exclusive } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import {
@@ -80,7 +81,6 @@
   }
 
   const ui = {
-    loading: { fr: 'Préparation du son', en: 'Loading the sound' },
     open: { fr: 'à vide', en: 'open' },
     fret: { fr: 'case', en: 'fret' },
     string: { fr: 'corde', en: 'string' },
@@ -110,10 +110,7 @@
   {#if ready}
     <p class="data-card__note mono neck__readout" aria-live="polite">{readout || ' '}</p>
   {:else}
-    <div class="neck__loading" role="status">
-      <span class="neck__bar"><span class="neck__fill" style="transform: scaleX({total ? loaded / total : 0})"></span></span>
-      <span class="mono">{ui.loading[lang]} · {loaded} / {total || '…'}</span>
-    </div>
+    <LoadingBar {lang} {loaded} {total} />
   {/if}
   <div class="neck" class:neck--loading={!ready} aria-busy={!ready} style="grid-template-rows: {rows}">
     <span class="neck__corner"></span>
@@ -146,56 +143,11 @@
 </section>
 
 <style>
-  .neck__loading {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 24px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .neck__bar {
-    position: relative;
-    flex: 1;
-    height: 4px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    overflow: hidden;
-  }
-  .neck__fill {
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-  /* Reflet qui glisse sur la barre : on voit que ça travaille même entre deux notes. */
-  .neck__bar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, var(--ripple-light), transparent);
-    animation: neck-shimmer 1.1s var(--ease-out) infinite;
-  }
-  @keyframes neck-shimmer {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(250%);
-    }
-  }
   .neck {
     transition: opacity var(--dur-base) var(--ease-out);
   }
   .neck--loading {
     opacity: 0.45;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .neck__bar::after {
-      animation: none;
-    }
   }
 
   .neck__readout {

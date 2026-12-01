@@ -1,0 +1,55 @@
+---
+// Une fiche son dans la visionneuse PDF.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.svelte';
+import PdfViewer from '../../../islands/PdfViewer.svelte';
+import { listSheets } from '../../../../integrations/sheets-list.mjs';
+import { languages, t, type Lang } from '../../../lib/i18n';
+import { asset, langHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  const sheets = listSheets();
+  return languages.flatMap((lang) => sheets.map((sheet) => ({ params: { lang, slug: sheet.slug }, props: { sheet } })));
+}
+const lang = Astro.params.lang as Lang;
+const { sheet } = Astro.props;
+const title = `${sheet.song} (${sheet.role})`;
+---
+
+<Base lang={lang} title={title}>
+  <header class="topbar">
+    <a class="icon-btn icon-btn--flat" href={langHref(lang, 'sheets')} aria-label={t(lang, 'tabSheets')}>
+      <Icon name="back" />
+    </a>
+    <div class="head">
+      <span class="head__title">{sheet.song}</span>
+      <span class="head__sub">{sheet.artist} · {sheet.role} · {sheet.machineName}</span>
+    </div>
+  </header>
+  <PdfViewer client:load lang={lang} url={asset(`sheets/${sheet.published}`)} download={`${sheet.slug}.pdf`} />
+</Base>
+
+<style>
+  /* Sur grand écran, la fiche (A4 paysage) prend toute la largeur utile. */
+  :global(.screen:has(.viewer)) {
+    max-width: min(1200px, 100%);
+  }
+  .topbar {
+    justify-content: flex-start;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .head__title {
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 700;
+  }
+  .head__sub {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--muted);
+  }
+</style>

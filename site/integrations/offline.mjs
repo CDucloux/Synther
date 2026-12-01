@@ -14,8 +14,11 @@ import { fileURLToPath } from 'node:url';
 
 /** Sous-ensembles de polices jamais affichés par le site (alphabets non latins). */
 const SKIP = /(cyrillic|greek|vietnamese)/;
-/** Fichiers de son : hors du socle, gardés au premier usage. */
-const AUDIO = /^audio\//;
+/**
+ * Fichiers lourds gardés au premier usage, hors du socle : sons, fiches PDF (nom avec empreinte du
+ * contenu) et PDF.js (la visionneuse, chargée seulement quand on ouvre une fiche).
+ */
+const LAZY = /^(audio\/|sheets\/|_astro\/pdf\.)/;
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -32,6 +35,7 @@ const BASE = ${JSON.stringify(base)};
 const SHELL_CACHE = 'synther-shell-${version}';
 const AUDIO_CACHE = 'synther-audio';
 const SHELL = ${JSON.stringify(shell)};
+const LAZY = ${LAZY.toString()};
 const REV = 'x-synther-rev';
 
 /** Copie d'un fichier avec son empreinte (pour le reconnaître à la prochaine mise en ligne). */
@@ -75,7 +79,7 @@ async function keepOldAudio() {
     if (!key.startsWith('synther-') || key.startsWith('synther-shell-') || key === AUDIO_CACHE) continue;
     const old = await caches.open(key);
     for (const request of await old.keys()) {
-      if (!new URL(request.url).pathname.startsWith(BASE + 'audio/')) continue;
+      if (!LAZY.test(new URL(request.url).pathname.slice(BASE.length))) continue;
       if (!(await audio.match(request))) await audio.put(request, await old.match(request));
     }
   }
@@ -94,10 +98,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/** Son : cache des sons d'abord, sinon réseau (et on le garde). */
+/** Son, fiche PDF ou visionneuse : cache d'abord, sinon réseau (et on le garde). */
 async function audioFile(request) {
   const cache = await caches.open(AUDIO_CACHE);
-  const hit = await cache.match(request);
+  const hit = await cache.match(request, { ignoreVary: true });
   if (hit) return hit;
   const response = await fetch(request);
   if (response.ok) cache.put(request, response.clone());
@@ -107,7 +111,9 @@ async function audioFile(request) {
 /** Socle : recherche exacte ; adresse avec « ?… » : même fichier sans cette partie. */
 async function shellFile(request, url) {
   const cache = await caches.open(SHELL_CACHE);
-  const hit = (await cache.match(request)) || (url.search ? await cache.match(url.origin + url.pathname) : undefined);
+  // Sans tenir compte de « Vary » : une police demandée par la page (en-tête Origin) doit retrouver
+  // celle mise en cache à l'installation (sans cet en-tête).
+  const hit = (await cache.match(request, { ignoreVary: true })) || (url.search ? await cache.match(url.origin + url.pathname, { ignoreVary: true }) : undefined);
   if (hit) return hit;
   try {
     return await fetch(request);
@@ -122,7 +128,7 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
-  event.respondWith(url.pathname.startsWith(BASE + 'audio/') ? audioFile(request) : shellFile(request, url));
+  event.respondWith(LAZY.test(url.pathname.slice(BASE.length)) ? audioFile(request) : shellFile(request, url));
 });
 `;
 }
@@ -145,7 +151,7 @@ export default function offline() {
         for (const file of files) {
           const path = relative(root, file).split(sep).join('/');
           const data = await readFile(file);
-          if (AUDIO.test(path)) {
+          if (LAZY.test(path)) {
             audioSize += data.length;
             continue;
           }
@@ -157,7 +163,7 @@ export default function offline() {
         const version = whole.digest('hex').slice(0, 12);
         await writeFile(join(root, 'sw.js'), worker(base, version, shell));
         console.log(
-          `[offline] sw.js : socle ${shell.length} fichiers (${(shellSize / 1e6).toFixed(1)} Mo), version ${version} ; sons (${(audioSize / 1e6).toFixed(1)} Mo) gardés au premier usage`,
+          `[offline] sw.js : socle ${shell.length} fichiers (${(shellSize / 1e6).toFixed(1)} Mo), version ${version} ; sons, fiches et visionneuse (${(audioSize / 1e6).toFixed(1)} Mo) gardés au premier usage`,
         );
       },
     },

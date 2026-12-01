@@ -1,0 +1,91 @@
+---
+// Fiches son (PDF Typst du dépôt) : liste par synthé, chaque fiche s'ouvre dans la visionneuse.
+import Base from '../../../layouts/Base.astro';
+import LangSwitch from '../../../components/LangSwitch.astro';
+import Icon from '../../../components/Icon.svelte';
+import { listSheets, MACHINES } from '../../../../integrations/sheets-list.mjs';
+import { languages, t, type Lang } from '../../../lib/i18n';
+import { langHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const sheets = listSheets();
+const groups = MACHINES.map((machine) => ({ ...machine, sheets: sheets.filter((sheet) => sheet.machine === machine.id) })).filter((group) => group.sheets.length);
+const intro =
+  lang === 'fr'
+    ? 'Les réglages pour refaire un son sur ton synthé : façade, étapes, puis l’anatomie du son.'
+    : 'Settings to rebuild a sound on your synth: front panel, steps, then the anatomy of the sound.';
+---
+
+<Base lang={lang} title={t(lang, 'tabSheets')} tab="sheets" tabbed>
+  <header class="topbar">
+    <h1 class="title">{t(lang, 'tabSheets')}</h1>
+    <LangSwitch lang={lang} />
+  </header>
+  <p class="intro">{intro}</p>
+  {
+    groups.map((group) => (
+      <section class="group">
+        <h2 class="eyebrow">
+          {group.name} · {group.sheets.length}
+        </h2>
+        <ul class="list">
+          {group.sheets.map((sheet) => (
+            <li>
+              <a class="row" href={langHref(lang, `sheets/${sheet.slug}/`)}>
+                <span class="row__icon">
+                  <Icon name="sheet" />
+                </span>
+                <span class="row__body">
+                  <span class="row__title">{sheet.song}</span>
+                  <span class="row__sub">
+                    {sheet.artist} · {sheet.role}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="credit">
+    {lang === 'fr' ? 'Visionneuse :' : 'Viewer:'}
+    <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>, Mozilla (Apache 2.0).
+  </p>
+</Base>
+
+<style>
+  .credit {
+    margin: var(--space-6) 0 var(--space-4);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .credit a {
+    color: inherit;
+  }
+  .intro {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+</style>

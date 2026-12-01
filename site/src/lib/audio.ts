@@ -4,12 +4,22 @@
 
 import type { Adsr } from './envelope';
 import type { WaveType } from './waves';
-import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
+import { loadPiano, PIANO, PianoNote, preloadPianoSamples, type PianoSound } from './piano';
 import { roomOutput } from './room';
 import { OPEN, VaNode, loadVa, waveTable, type OscWave, type VaSettings } from './va';
 import { bassLoaded, bassMidi, loadBass, loadBassMain, sampledBass, SampledVoice, type Link } from './bass-samples';
 
 export { PIANO, type PianoSound } from './piano';
+
+/** Précharge le piano de ces notes avant de rendre une carte jouable (voir `preloadPianoSamples`). */
+export function preloadPiano(midis: number[], progress: (done: number, total: number) => void): Promise<void> {
+  const ctx = audioContext();
+  if (!ctx) {
+    progress(1, 1);
+    return Promise.resolve();
+  }
+  return preloadPianoSamples(ctx, midis, progress);
+}
 
 /** Précharge les échantillons de piano des notes `midis` (Do2 à Do6 par défaut), en tâche de fond. */
 export function warmPiano(midis?: number[]): void {

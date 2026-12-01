@@ -22,7 +22,7 @@ scripts/synther/    le code : yamlfile.py (lecture YAML) · schema.py (schéma d
 tests/              pytest : toutes les fiches valides, compilées par Typst en 2 pages, garde-fous du template, messages d'erreur, README
 .github/workflows/  CI : ruff, mypy, pytest à chaque push
 .claude/skills/     sound-sheet · adjust-sheet · add-synth · site-lesson · site-lab
-site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR/EN), voir site/README.md ; mis en ligne sur GitHub Pages par .github/workflows/site.yml
+site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR/EN), voir site/README.md ; mis en ligne sur GitHub Pages par .github/workflows/site.yml ; les PDF de sheets/messenger et sheets/minilogue-xd y sont publiés automatiquement (onglet « Fiches », visionneuse PDF)
 ```
 
 ## Noms

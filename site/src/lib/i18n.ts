@@ -24,6 +24,7 @@ const strings = {
   allDone: { fr: 'Tout est terminé pour l’instant', en: 'All caught up for now' },
   tabHome: { fr: 'Accueil', en: 'Home' },
   tabCourse: { fr: 'Parcours', en: 'Course' },
+  tabSheets: { fr: 'Fiches', en: 'Sheets' },
   mainNav: { fr: 'Navigation principale', en: 'Main navigation' },
   courseMap: { fr: 'Carte du parcours', en: 'Course map' },
   back: { fr: 'Retour', en: 'Back' },
