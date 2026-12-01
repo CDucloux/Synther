@@ -31,6 +31,8 @@ export function audioContext(): AudioContext | null {
 export interface VoiceOptions {
   wave: WaveType;
   freq: number;
+  /** Entrée où brancher la voix (une suite de notes a la sienne) ; la sortie commune par défaut. */
+  output?: AudioNode;
   /** Fréquence de coupure du filtre passe-bas, en hertz. */
   cutoff?: number;
   /** Résonance du filtre, de 0 à 1 (voir `resonanceQ`) ; sans elle, le réglage par défaut du navigateur. */
@@ -145,7 +147,7 @@ export class Voice {
     this.setPoles(options.poles ?? 2);
     this.amp = ctx.createGain();
     this.amp.gain.value = 0;
-    this.mix.connect(this.filter).connect(this.stage).connect(this.shaper).connect(this.amp).connect(roomOutput(ctx));
+    this.mix.connect(this.filter).connect(this.stage).connect(this.shaper).connect(this.amp).connect(options.output ?? roomOutput(ctx));
     const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime);
     this.amp.gain.setValueAtTime(0, start);
     this.amp.gain.linearRampToValueAtTime(this.level, start + ATTACK);
@@ -248,6 +250,9 @@ export class Voice {
     this.amp.gain.linearRampToValueAtTime(0, now + RELEASE);
     for (const osc of [...this.oscillators, ...this.wobbles]) osc.stop(now + RELEASE + 0.02);
     this.oscillators[0].onended = () => this.disconnect();
+    // Voix programmée plus tard (suite de notes) : elle n'a pas encore démarré et ne finira donc
+    // jamais ; on la débranche aussi au bout de la descente, pour qu'aucun son ne parte après l'arrêt.
+    window.setTimeout(() => this.disconnect(), (RELEASE + 0.05) * 1000);
   }
 }
 
@@ -508,7 +513,7 @@ export class StringNote implements Playing {
   private readonly amp: GainNode;
   private stopped = false;
 
-  constructor(ctx: AudioContext, freq: number, sound: StringSound) {
+  constructor(ctx: AudioContext, freq: number, sound: StringSound, output?: AudioNode) {
     this.ctx = ctx;
     const ghost = sound.ghost ?? false;
     const variant = Math.floor(Math.random() * VARIANTS.length);
@@ -549,7 +554,7 @@ export class StringNote implements Playing {
       this.source.detune.setValueAtTime(6 + Math.random() * 6, start);
       this.source.detune.setTargetAtTime(0, start, 0.045);
     }
-    this.source.connect(this.tone).connect(this.amp).connect(bassOutput(ctx));
+    this.source.connect(this.tone).connect(this.amp).connect(output ?? bassOutput(ctx));
     this.source.start(start);
     let end = start + (ghost ? GHOST_SECONDS : STRING_SECONDS);
     if (sound.length !== undefined && !ghost) {
@@ -605,7 +610,7 @@ export class StringNote implements Playing {
  * Note de basse : l'enregistrement d'une vraie basse jouée aux doigts (`bass-samples.ts`) quand il
  * est chargé, sinon la corde calculée (pour ne jamais être en retard).
  */
-function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Playing | null): Playing {
+function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Playing | null, output?: AudioNode): Playing {
   const ghost = sound.ghost ?? false;
   const sampled = sampledBass(
     ctx,
@@ -623,9 +628,9 @@ function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Pl
       at: sound.at,
       length: sound.length,
     },
-    bassOutput(ctx),
+    output ?? bassOutput(ctx),
   );
-  return sampled ?? new StringNote(ctx, freq, sound);
+  return sampled ?? new StringNote(ctx, freq, sound, output);
 }
 
 /** Gain des échantillons pour sonner aussi fort que la corde calculée. */
@@ -681,11 +686,12 @@ function startSound(
   length?: number,
   extra: Pick<StringSound, 'fret' | 'ghost' | 'velocity' | 'grace' | 'link' | 'slideOut' | 'damped'> = {},
   from?: Playing | null,
+  output?: AudioNode,
 ): Playing {
-  if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length });
+  if (isPiano(sound)) return new PianoNote(ctx, freq, { ...sound, at, length, output });
   return isString(sound)
-    ? bassNote(ctx, freq, { ...sound, ...extra, at, length }, from)
-    : new Voice(ctx, { ...sound, freq, at, length });
+    ? bassNote(ctx, freq, { ...sound, ...extra, at, length }, from, output)
+    : new Voice(ctx, { ...sound, freq, at, length, output });
 }
 
 /** Une note d'une suite : fréquence, et réglages propres (note étouffée plus courte et plus douce). */
@@ -753,6 +759,11 @@ export function playSequence(
   const voices: Playing[] = [];
   const timers: number[] = [];
   let previous: Playing | null = null;
+  // Toute la suite passe par sa propre entrée, coupée net à l'arrêt : rien de ce qui est programmé
+  // d'avance ne sonne après (notes à venir, et pour la basse bruits de relâcher, chocs des liés,
+  // frottements, ornements).
+  const bus = ctx.createGain();
+  bus.connect(isString(sound) ? bassOutput(ctx) : roomOutput(ctx));
   notes.forEach((note, index) => {
     if (note) {
       const gate = note.gate ?? 0.92;
@@ -777,6 +788,7 @@ export function playSequence(
           damped: !next,
         },
         note.link ? previous : null,
+        bus,
       );
       voices.push(voice);
       previous = voice;
@@ -787,8 +799,16 @@ export function playSequence(
   return () => {
     for (const timer of timers) window.clearTimeout(timer);
     for (const voice of voices) voice.stop();
+    const now = ctx.currentTime;
+    bus.gain.cancelScheduledValues(now);
+    bus.gain.setValueAtTime(bus.gain.value, now);
+    bus.gain.setTargetAtTime(0, now, BUS_CUT);
+    window.setTimeout(() => bus.disconnect(), BUS_CUT * 8000);
   };
 }
+
+/** Constante de temps de la coupure d'une suite de basse à l'arrêt (s) : rapide, sans clic. */
+const BUS_CUT = 0.012;
 
 /** Joue une note de `duration` secondes ; appelle `onEnd` à la fin. */
 export function playNote(options: VoiceOptions, duration: number, onEnd?: () => void): Voice | null;

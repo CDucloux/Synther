@@ -10,6 +10,8 @@ export interface PianoSound {
   level?: number;
   at?: number;
   length?: number;
+  /** Entrée où brancher la note (une suite de notes a la sienne) ; la sortie commune par défaut. */
+  output?: AudioNode;
 }
 
 export const PIANO: PianoSound = { piano: true, level: 0.75 };
@@ -68,7 +70,7 @@ export class PianoNote {
     const sample = sampleFor(Math.round(midi));
     this.gain = ctx.createGain();
     this.gain.gain.value = sound.level ?? 0.75;
-    this.gain.connect(roomOutput(ctx));
+    this.gain.connect(sound.output ?? roomOutput(ctx));
     const play = (buffer: AudioBuffer): void => {
       if (this.stopped) return;
       const source = ctx.createBufferSource();
