@@ -17,10 +17,12 @@ interface Props {
   title: string;
   description?: string;
   tab?: Tab;
-  /** Affiche la barre de navigation du bas. */
+  /** Affiche la barre de navigation du bas (barre latérale sur grand écran). */
   tabbed?: boolean;
+  /** Page de leçon : sur grand écran, colonne de lecture et sommaire fixe à droite. */
+  lesson?: boolean;
 }
-const { lang, title, description, tab, tabbed = false } = Astro.props;
+const { lang, title, description, tab, tabbed = false, lesson = false } = Astro.props;
 const fullTitle = title === 'Synther' ? title : `${title} · Synther`;
 const path = Astro.url.pathname;
 const latin =
@@ -70,7 +72,7 @@ const fontFaces = [face('Manrope Variable', manrope, '200 800'), face('IBM Plex 
     </script>
   </head>
   <body>
-    <main class:list={['screen', { 'screen--tabbed': tabbed }]}>
+    <main class:list={['screen', { 'screen--tabbed': tabbed, 'screen--lesson': lesson }]}>
       <slot />
     </main>
     {tabbed && <TabBar lang={lang} active={tab} />}

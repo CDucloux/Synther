@@ -1317,3 +1317,108 @@ html {
     opacity: 0;
   }
 }
+
+/* Grand écran (ordinateur, 1024 px et plus) : la barre du bas devient une barre latérale avec le
+   titre du site, les pages s'élargissent, la leçon garde une colonne de lecture et montre son
+   sommaire fixé à droite (plus besoin du volet). Le téléphone reste la référence. */
+.tabbar .tabbar__brand {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --sidebar-width: 232px;
+  }
+
+  .tabbar {
+    top: 0;
+    right: auto;
+    width: var(--sidebar-width);
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tabbar__inner {
+    height: 100%;
+    max-width: none;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-3);
+  }
+  .tabbar a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    line-height: 20px;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .tabbar a:hover {
+    background: var(--surface-1);
+    color: var(--ink);
+  }
+  .tabbar a[aria-current='page'] {
+    background: var(--surface-1);
+  }
+  .tabbar .tabbar__brand {
+    display: block;
+    min-height: 0;
+    margin: 0 0 var(--space-5);
+    padding: var(--space-1) var(--space-3);
+    color: transparent;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .tabbar .tabbar__brand:hover {
+    background: none;
+  }
+
+  .screen {
+    padding-top: var(--space-5);
+  }
+  .screen--tabbed {
+    max-width: calc(920px + var(--sidebar-width) + 96px);
+    padding-left: calc(var(--sidebar-width) + 48px);
+    padding-right: 48px;
+    padding-bottom: 48px;
+  }
+  /* Le titre du site est dans la barre latérale. */
+  .screen--tabbed .home-brand {
+    visibility: hidden;
+  }
+
+  /* Test : le bouton suit les réponses au lieu de rester tout en bas d'un grand écran. */
+  .screen:not(.screen--tabbed):not(.screen--lesson) {
+    min-height: auto;
+    padding-top: 48px;
+  }
+
+  /* Leçon : colonne de lecture de 680 px, sommaire fixé à droite. */
+  .screen--lesson {
+    --lesson-aside: 272px;
+    max-width: calc(680px + var(--lesson-aside) + 48px + 2 * var(--space-5));
+    padding-right: calc(var(--lesson-aside) + 48px + var(--space-5));
+  }
+  .screen--lesson .lesson-bar {
+    margin-right: calc(-1 * (var(--lesson-aside) + 48px + var(--space-5)));
+  }
+  .screen--lesson .lesson-bar__toc {
+    display: none;
+  }
+  .screen--lesson .toc {
+    position: fixed;
+    top: calc(var(--lesson-bar-height) + var(--space-5));
+    right: max(var(--space-5), calc((100vw - (680px + var(--lesson-aside) + 48px + 2 * var(--space-5))) / 2 + var(--space-5)));
+    width: var(--lesson-aside);
+    max-height: calc(100dvh - var(--lesson-bar-height) - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+  .screen--lesson .toc__link {
+    font-size: 14px;
+  }
+}

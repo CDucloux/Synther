@@ -20,6 +20,7 @@ const tabs = [
 
 <nav class="tabbar" aria-label={t(lang, 'mainNav')}>
   <div class="tabbar__inner">
+    <a class="brand tabbar__brand" href={langHref(lang)}>Synther</a>
     {
       tabs.map((tab) => (
         <a href={tab.href} aria-current={tab.id === active ? 'page' : undefined}>

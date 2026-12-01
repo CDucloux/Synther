@@ -133,6 +133,9 @@
     display: flex;
     color: var(--accent);
   }
+  .warmup__title {
+    white-space: nowrap;
+  }
   .warmup__from {
     margin-left: auto;
     min-width: 0;

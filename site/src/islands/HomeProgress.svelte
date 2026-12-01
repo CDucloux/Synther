@@ -103,6 +103,7 @@
     <section class="card"><p class="eyebrow">{t(lang, 'allDone')}</p></section>
   {/if}
 
+  <div class="home__path">
   <div class="path-head">
     <h2>{ui.path[lang]}</h2>
     <span>{course.map((module) => module.short[lang]).join(' → ')}</span>
@@ -136,6 +137,7 @@
       </a>
     {/each}
   </div>
+  </div>
 
   {#if started}
     <HomeWarmup {lang} {done} />
@@ -155,6 +157,34 @@
      s'afficher (classe posée avant le rendu dans index.astro), sinon il changerait sous les yeux. */
   :global(.returning) .home:not(.home--ready) {
     opacity: 0;
+  }
+  /* Grand écran : la prochaine leçon et l'échauffement à gauche, le parcours à droite. */
+  @media (min-width: 1024px) {
+    .home {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 40px;
+      row-gap: var(--space-4);
+      align-items: start;
+    }
+    .home > :global(*) {
+      grid-column: 1;
+    }
+    .home > .home__path {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .home__path .path-head {
+      margin-top: 0;
+    }
+    .hero__art {
+      height: 132px;
+    }
+    .hero__title {
+      font-size: 36px;
+      line-height: 40px;
+    }
   }
   .hero {
     overflow: hidden;

@@ -49,7 +49,7 @@ const listenCount = countListens(entry.body);
 const testCount = lesson.test?.length ?? 0;
 ---
 
-<Base lang={lang} title={lesson.title[lang]} description={entry.data.description}>
+<Base lang={lang} title={lesson.title[lang]} description={entry.data.description} lesson>
   <header class="lesson-bar" data-lesson-bar>
     <div class="lesson-bar__row">
       <a class="icon-btn icon-btn--flat" href={langHref(lang, `course/${module.id}`)} aria-label={t(lang, 'courseMap')}>
@@ -71,7 +71,7 @@ const testCount = lesson.test?.length ?? 0;
       </div>
       {
         toc.length > 0 && (
-          <button class="icon-btn icon-btn--flat" type="button" data-toc-open aria-label={t(lang, 'contents')}>
+          <button class="icon-btn icon-btn--flat lesson-bar__toc" type="button" data-toc-open aria-label={t(lang, 'contents')}>
             <Icon name="list" size={20} />
           </button>
         )
@@ -121,7 +121,7 @@ const testCount = lesson.test?.length ?? 0;
         <ol class="toc__list">
           {toc.map((item, position) => (
             <li>
-              <a class="toc__link" href={`#${item.id}`} data-ripple>
+              <a class="toc__link" href={`#${item.id}`} data-ripple data-toc-link={item.id}>
                 <span class="chip-icon chip-icon--plain">
                   <Icon name={item.icon} size={17} stroke={1.9} />
                 </span>
