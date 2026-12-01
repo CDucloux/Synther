@@ -4,16 +4,38 @@ lang: fr
 sections: [keys, saw, pulse, stairs, loop, detune, knob]
 description: "L'oscillateur de près : hauteur commandée en tension, choix de l'onde, ce que la largeur d'impulsion fait vraiment aux harmoniques, la PWM qui fait d'un oscillateur deux, et les battements de deux oscillateurs."
 sources:
-  - text: "Gordon Reid, « Synthesizing Strings: PWM & String Sounds », Synth Secrets, partie 47, Sound On Sound, mars 2003 : encadré sur la nature de l'impulsion (rapport cyclique, harmoniques manquantes, amplitudes en sinc, scie « trouée » qui donne un escalier) ; encadré sur la PWM (deux composantes, l'une modulée en hauteur autour de l'autre) ; PWM imitée par deux dents de scie dont l'une est modulée en hauteur."
+  - title: "Synthesizing Strings: PWM & String Sounds"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 47, Sound On Sound, mars 2003"
+    kind: article
+    note: "Encadré sur la nature de l'impulsion (rapport cyclique, harmoniques manquantes, amplitudes en sinc, scie « trouée » qui donne un escalier) ; encadré sur la PWM (deux composantes, l'une modulée en hauteur autour de l'autre) ; PWM imitée par deux dents de scie dont l'une est modulée en hauteur"
     url: "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds"
-  - text: "Robert A. Moog, « Voltage-Controlled Electronic Music Modules », préprint AES n° 346, 16e congrès, octobre 1964 (publié dans le Journal of the AES 13(3), 1965) : p. 3-4, oscillateur commandé en tension, ondes dent de scie, triangle et impulsion, largeur d'impulsion de 10 à 50 %."
+  - title: "Voltage-Controlled Electronic Music Modules"
+    author: "Robert A. Moog"
+    venue: "préprint AES n° 346, 16e congrès, octobre 1964 (publié dans le Journal of the AES 13(3), 1965)"
+    kind: paper
+    note: "P. 3-4, oscillateur commandé en tension, ondes dent de scie, triangle et impulsion, largeur d'impulsion de 10 à 50 %"
     url: "https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf"
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapitre 10 (ondes classiques : une onde rectangulaire est la somme de deux dents de scie décalées)."
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, chapitre 10"
+    kind: book
+    note: "Ondes classiques : une onde rectangulaire est la somme de deux dents de scie décalées"
     url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node187.html"
-  - text: "William A. Sethares, Tuning, Timbre, Spectrum, Scale, 2e éd., Springer, 2005, chapitre 3 « Sound on Sound » (battements : rythme égal à l'écart des fréquences, puis rugosité, puis deux sons distincts)."
+  - title: "Tuning, Timbre, Spectrum, Scale"
+    author: "William A. Sethares"
+    venue: "Springer, 2e éd., 2005, chapitre 3 « Sound on Sound »"
+    kind: book
+    note: "Battements : rythme égal à l'écart des fréquences, puis rugosité, puis deux sons distincts"
     url: "https://sethares.engr.wisc.edu/ttss.html"
-  - text: "Moog Music, Messenger User's Manual : p. 14-16 (OSCILLATORS : WAVESHAPE du triangle au carré puis à une impulsion d'environ 2 %, OSC 2 FREQ ; MIXER), p. 21 (LFO 1 : RATE d'environ 0,05 à 12 Hz, DEPTH, DESTINATION vers la forme d'onde de l'OSC 1), entrée CV IN à 1 volt par octave."
-  - text: "Korg, minilogue xd Owner's Manual : p. 16 (VCO 1 / VCO 2 : WAVE, OCTAVE, PITCH au cent près, SHAPE = rapport cyclique du carré), p. 23 (LFO : WAVE, RATE de 0,05 à 28 Hz, INT, TARGET SHAPE ou PITCH), p. 34 (LFO Target OSC : All, VCO1+2, VCO2, Multi)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14-16 (OSCILLATORS : WAVESHAPE du triangle au carré puis à une impulsion d'environ 2 %, OSC 2 FREQ ; MIXER), p. 21 (LFO 1 : RATE d'environ 0,05 à 12 Hz, DEPTH, DESTINATION vers la forme d'onde de l'OSC 1), entrée CV IN à 1 volt par octave"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (VCO 1 / VCO 2 : WAVE, OCTAVE, PITCH au cent près, SHAPE = rapport cyclique du carré), p. 23 (LFO : WAVE, RATE de 0,05 à 28 Hz, INT, TARGET SHAPE ou PITCH), p. 34 (LFO Target OSC : All, VCO1+2, VCO2, Multi)"
 ---
 
 import Spectrum from '../../../islands/Spectrum.svelte';

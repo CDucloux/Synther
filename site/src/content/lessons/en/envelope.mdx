@@ -4,12 +4,26 @@ lang: en
 sections: [mixer, envelope, keys, filter, knob]
 description: "The voltage-controlled amplifier and the ADSR envelope: attack, decay, sustain, release; gate and retriggering; the same curve applied to the filter, on the Messenger and the minilogue XD."
 sources:
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007: section 1.5 and chapter 4.1-4.2 (amplitude set by multiplication, ADSR generator, response to an early release and to a new key press, linear versus perceived curves)."
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007"
+    kind: book
+    note: "Section 1.5 and chapter 4.1-4.2 (amplitude set by multiplication, ADSR generator, response to an early release and to a new key press, linear versus perceived curves)"
     url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
-  - text: "Gordon Reid, \"Synth Secrets part 7: Envelopes, Gates & Triggers\", Sound On Sound, November 1999 (envelope = how a parameter changes over time; same curve to the VCA or VCF; trigger and gate; AD envelopes; retriggering)."
+  - title: "Envelopes, Gates & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 7, Sound On Sound, November 1999"
+    kind: article
+    note: "Envelope = how a parameter changes over time; same curve to the VCA or VCF; trigger and gate; AD envelopes; retriggering"
     url: "https://www.soundonsound.com/techniques/envelopes-gates-triggers"
-  - text: "Moog Music, Messenger User's Manual: p. 11 (walkthrough of both envelopes, starting settings), pp. 18-19 (ENVELOPES: ADSR, MULTI-TRIG, legato behaviour like the Minimoog Model D, LOOP)."
-  - text: "Korg, minilogue xd Owner's Manual: p. 22 (AMP EG: ADSR driving the VCA; EG: attack and decay, EG INT, TARGET PITCH or CUTOFF)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 11 (walkthrough of both envelopes, starting settings), pp. 18-19 (ENVELOPES: ADSR, MULTI-TRIG, legato behaviour like the Minimoog Model D, LOOP)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 22 (AMP EG: ADSR driving the VCA; EG: attack and decay, EG INT, TARGET PITCH or CUTOFF)"
 ---
 
 import EnvLab from '../../../islands/EnvLab.svelte';

@@ -4,16 +4,38 @@ lang: fr
 sections: [filter, table, knob, wave, mixer]
 description: "Le filtre passe-bas d'un synthé : coupure à −3 dB, pente en pôles (12 ou 24 dB par octave), résonance et auto-oscillation, balayage et suivi du clavier, sur le Messenger et le minilogue XD."
 sources:
-  - text: "Gordon Reid, « Synth Secrets n° 5 : Further With Filters », Sound On Sound, septembre 1999 (coupure déjà à −3 dB, 6 dB par octave par étage, un 4 pôles passe par des zones à 6, 12 et 18 dB, chaque filtre sonne différemment)."
+  - title: "Further With Filters"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 5, Sound On Sound, septembre 1999"
+    kind: article
+    note: "Coupure déjà à −3 dB, 6 dB par octave par étage, un 4 pôles passe par des zones à 6, 12 et 18 dB, chaque filtre sonne différemment"
     url: "https://www.soundonsound.com/techniques/further-filters"
-  - text: "Gordon Reid, « Synth Secrets n° 6 : Of Responses & Resonance », Sound On Sound, octobre 1999 (passe-haut, passe-bande, commande en tension, résonance et Q, léger creux du grave, auto-oscillation)."
+  - title: "Of Responses & Resonance"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 6, Sound On Sound, octobre 1999"
+    kind: article
+    note: "Passe-haut, passe-bande, commande en tension, résonance et Q, léger creux du grave, auto-oscillation"
     url: "https://www.soundonsound.com/techniques/responses-resonance"
-  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, CCRMA, Stanford : filtre de Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = fréquence à −3 dB."
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford"
+    kind: book
+    note: "Filtre de Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = fréquence à −3 dB"
     url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
-  - text: "W3C, Web Audio API, Recommandation 2021, BiquadFilterNode : passe-bas résonant du second ordre, 12 dB par octave ; Q en décibels. C'est le filtre du labo."
+  - title: "Web Audio API"
+    author: "W3C"
+    venue: "Recommandation 2021, BiquadFilterNode"
+    kind: web
+    note: "Passe-bas résonant du second ordre, 12 dB par octave ; Q en décibels. C'est le filtre du labo"
     url: "https://www.w3.org/TR/webaudio/"
-  - text: "Moog Music, Messenger User's Manual : p. 11-12 (prise en main du filtre), p. 16-17 (FILTER : CUTOFF, RESONANCE jusqu'à l'auto-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)."
-  - text: "Korg, minilogue xd Owner's Manual : p. 20-21 (FILTER : CUTOFF et RESONANCE de 0 à 1023, DRIVE, KEYTRACK 0, 50 ou 100 %)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 11-12 (prise en main du filtre), p. 16-17 (FILTER : CUTOFF, RESONANCE jusqu'à l'auto-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 20-21 (FILTER : CUTOFF et RESONANCE de 0 à 1023, DRIVE, KEYTRACK 0, 50 ou 100 %)"
 ---
 
 import FilterLab from '../../../islands/FilterLab.svelte';

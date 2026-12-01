@@ -26,7 +26,7 @@ Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadrat
 | N4 | Pédagogues reconnus, presse technique de référence (Synth Secrets de Gordon Reid, Sound On Sound) | une explication ; chiffres recoupés en N1 à N3 |
 | Exclu | Blogs, forums, vidéos, contenu généré ; Wikipédia = point d'entrée, jamais cité | rien |
 
-Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources divergent, la page le dit ; chaque leçon liste ses sources dans son front matter (`sources`). Liste complète des sources retenues : `site/docs/cadrage.md`. Les notes `knowledge/` du dépôt (Synth Secrets notamment) sont une matière première utilisable, à recouper.
+Règles : toute affirmation chiffrée renvoie à N1-N3 ; si deux sources divergent, la page le dit ; chaque leçon liste ses sources dans son front matter (`sources` : `title`, `author`, `venue`, `kind`, `note`, `url`), affichées en **liste nette** (maquette A validée le 2026-12-01 : icône livre ouvert, une ligne par source avec icône du type, titre, auteur · revue, ce qu'on y a pris, flèche si lien). Liste complète des sources retenues : `site/docs/cadrage.md`. Les notes `knowledge/` du dépôt (Synth Secrets notamment) sont une matière première utilisable, à recouper.
 
 ## Plan du parcours
 

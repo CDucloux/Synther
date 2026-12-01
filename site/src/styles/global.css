@@ -581,15 +581,27 @@ a {
 }
 
 .sources summary {
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 var(--space-4);
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
   list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sources__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-line);
+  color: var(--accent);
 }
 
 .sources__title {
@@ -598,18 +610,22 @@ a {
 
 .sources__count {
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sources__chevron {
+  display: flex;
+  color: var(--muted);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .sources summary::-webkit-details-marker {
   display: none;
 }
 
-.sources[open] summary svg:last-child {
+.sources[open] .sources__chevron {
   transform: rotate(180deg);
-}
-
-.sources summary svg:last-child {
-  transition: transform var(--dur-base) var(--ease-out);
 }
 
 /* Ouverture des sources : hauteur animée (navigateurs récents, sinon instantané). */
@@ -625,19 +641,92 @@ a {
   height: auto;
 }
 
-.sources ol {
+/* Une ligne par source (maquette A validée le 2026-12-01) : type, titre, auteur et revue,
+   ce qu'on y a pris ; flèche quand la source a un lien, toute la ligne s'ouvre. */
+.sources__list {
   margin: 0;
-  padding: 0 var(--space-4) var(--space-4) 36px;
-  font-size: 13px;
-  line-height: 19px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.sources__list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.source {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+a.source {
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+a.source:hover,
+a.source:focus-visible {
+  background: var(--surface-2);
+}
+
+.source__kind {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+a.source:hover .source__kind {
+  background: var(--border);
+}
+
+.source__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.source__title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.source__meta {
   color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
 }
 
-.sources li + li {
-  margin-top: var(--space-2);
+.source__note {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
 }
 
-.sources a {
+.source__go {
+  display: flex;
+  flex: none;
+  margin-top: 1px;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+a.source:hover .source__go {
   color: var(--accent);
 }
 

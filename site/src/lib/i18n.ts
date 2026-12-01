@@ -48,7 +48,7 @@ const strings = {
   andNow: { fr: 'ET MAINTENANT', en: 'WHAT’S NEXT' },
   questions: { fr: 'questions', en: 'questions' },
   extension: { fr: 'Extension jazz', en: 'Jazz extension' },
-  sources: { fr: 'Sources de la leçon', en: 'Lesson sources' },
+  sources: { fr: 'Sources', en: 'Sources' },
   takeTest: { fr: 'Faire le test d’oreille', en: 'Take the ear test' },
   listen: { fr: 'Écouter', en: 'Listen' },
   stop: { fr: 'Arrêter', en: 'Stop' },

@@ -4,14 +4,32 @@ lang: en
 sections: [wave, clock, saw, harmonics, filter, knob]
 description: "Before talking about cutoff: a filter does not only lower levels, it also shifts each harmonic in time. Phase, the comb filter and the phase shift of a simple RC filter."
 sources:
-  - text: "Gordon Reid, “Of Filters & Phase Relationships”, Synth Secrets, part 4, Sound On Sound, August 1999: the thread of the lesson (in-phase and opposed sines, phase in degrees, offset seen as a delay, sawtooth offset by half a period, comb filter, RC filter and its phase response, square filtered at 400 Hz)."
+  - title: "Of Filters & Phase Relationships"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 4, Sound On Sound, August 1999"
+    kind: article
+    note: "The thread of the lesson (in-phase and opposed sines, phase in degrees, offset seen as a delay, sawtooth offset by half a period, comb filter, RC filter and its phase response, square filtered at 400 Hz)"
     url: "https://www.soundonsound.com/techniques/filters-phase-relationships"
-  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, W3K Publishing, 2007: “Phase Response” (a signal plus its delayed copy: gain 2 |cos(π f T)|, phase shift −π f T); “Transfer Function” of the RC filter (H(s) = 1 / (RCs + 1))."
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2007"
+    kind: book
+    note: "“Phase Response” (a signal plus its delayed copy: gain 2 |cos(π f T)|, phase shift −π f T); “Transfer Function” of the RC filter (H(s) = 1 / (RCs + 1))"
     url: "https://ccrma.stanford.edu/~jos/filters/Phase_Response.html"
-  - text: "Julius O. Smith III, Physical Audio Signal Processing, W3K Publishing, 2010: “Feedforward Comb Filters” (sum of a direct and a delayed signal) and “Flanging” (a flanger is modeled as a comb filter whose delay varies)."
+  - title: "Physical Audio Signal Processing"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2010"
+    kind: book
+    note: "“Feedforward Comb Filters” (sum of a direct and a delayed signal) and “Flanging” (a flanger is modeled as a comb filter whose delay varies)"
     url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
-  - text: "Moog Music, Messenger User's Manual: pp. 14-16 (OSCILLATORS: WAVESHAPE, OSC 2 FREQ; MIXER)."
-  - text: "Korg, minilogue xd Owner's Manual: p. 24 (EFFECTS: DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (effects list: PHASER, FLANGER)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Pp. 14-16 (OSCILLATORS: WAVESHAPE, OSC 2 FREQ; MIXER)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 24 (EFFECTS: DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (effects list: PHASER, FLANGER)"
 ---
 
 import PhaseMix from '../../../islands/PhaseMix.svelte';

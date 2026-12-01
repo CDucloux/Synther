@@ -4,16 +4,38 @@ lang: en
 sections: [filter, table, knob, wave, mixer]
 description: "A synth's lowpass filter: cutoff at −3 dB, slope in poles (12 or 24 dB per octave), resonance and self-oscillation, sweeping and keyboard tracking, on the Messenger and the minilogue XD."
 sources:
-  - text: "Gordon Reid, \"Synth Secrets part 5: Further With Filters\", Sound On Sound, September 1999 (cutoff already at −3 dB, 6 dB per octave per stage, a 4-pole passes through 6, 12 and 18 dB regions, every filter sounds different)."
+  - title: "Further With Filters"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 5, Sound On Sound, September 1999"
+    kind: article
+    note: "Cutoff already at −3 dB, 6 dB per octave per stage, a 4-pole passes through 6, 12 and 18 dB regions, every filter sounds different"
     url: "https://www.soundonsound.com/techniques/further-filters"
-  - text: "Gordon Reid, \"Synth Secrets part 6: Of Responses & Resonance\", Sound On Sound, October 1999 (highpass, bandpass, voltage control, resonance and Q, slight bass loss, self-oscillation)."
+  - title: "Of Responses & Resonance"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 6, Sound On Sound, October 1999"
+    kind: article
+    note: "Highpass, bandpass, voltage control, resonance and Q, slight bass loss, self-oscillation"
     url: "https://www.soundonsound.com/techniques/responses-resonance"
-  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, CCRMA, Stanford: order-N Butterworth filter, |H|² = 1/(1 + ω^2N), cutoff = −3 dB frequency."
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford"
+    kind: book
+    note: "Order-N Butterworth filter, |H|² = 1/(1 + ω^2N), cutoff = −3 dB frequency"
     url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
-  - text: "W3C, Web Audio API, 2021 Recommendation, BiquadFilterNode: second-order resonant lowpass, 12 dB per octave; Q in decibels. This is the lab's filter."
+  - title: "Web Audio API"
+    author: "W3C"
+    venue: "2021 Recommendation, BiquadFilterNode"
+    kind: web
+    note: "Second-order resonant lowpass, 12 dB per octave; Q in decibels. This is the lab's filter"
     url: "https://www.w3.org/TR/webaudio/"
-  - text: "Moog Music, Messenger User's Manual: pp. 11-12 (filter walkthrough), pp. 16-17 (FILTER: CUTOFF, RESONANCE up to self-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)."
-  - text: "Korg, minilogue xd Owner's Manual: pp. 20-21 (FILTER: CUTOFF and RESONANCE 0 to 1023, DRIVE, KEYTRACK 0, 50 or 100 %)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Pp. 11-12 (filter walkthrough), pp. 16-17 (FILTER: CUTOFF, RESONANCE up to self-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Pp. 20-21 (FILTER: CUTOFF and RESONANCE 0 to 1023, DRIVE, KEYTRACK 0, 50 or 100 %)"
 ---
 
 import FilterLab from '../../../islands/FilterLab.svelte';

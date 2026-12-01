@@ -4,16 +4,38 @@ lang: en
 sections: [keys, saw, pulse, stairs, loop, detune, knob]
 description: "The oscillator up close: voltage-controlled pitch, choosing the wave, what pulse width really does to the harmonics, PWM that turns one oscillator into two, and the beats of two oscillators."
 sources:
-  - text: "Gordon Reid, “Synthesizing Strings: PWM & String Sounds”, Synth Secrets, part 47, Sound On Sound, March 2003: box on the nature of the pulse wave (duty cycle, missing harmonics, sinc amplitudes, a saw “with holes” giving a staircase); box on PWM (two components, one pitch-modulated around the other); PWM imitated with two sawtooths, one of them pitch-modulated."
+  - title: "Synthesizing Strings: PWM & String Sounds"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 47, Sound On Sound, March 2003"
+    kind: article
+    note: "Box on the nature of the pulse wave (duty cycle, missing harmonics, sinc amplitudes, a saw “with holes” giving a staircase); box on PWM (two components, one pitch-modulated around the other); PWM imitated with two sawtooths, one of them pitch-modulated"
     url: "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds"
-  - text: "Robert A. Moog, “Voltage-Controlled Electronic Music Modules”, AES preprint no. 346, 16th convention, October 1964 (published in the Journal of the AES 13(3), 1965): pp. 3-4, voltage-controlled oscillator, sawtooth, triangle and pulse waves, pulse width from 10 to 50%."
+  - title: "Voltage-Controlled Electronic Music Modules"
+    author: "Robert A. Moog"
+    venue: "AES preprint no. 346, 16th convention, October 1964 (published in the Journal of the AES 13(3), 1965)"
+    kind: paper
+    note: "Pp. 3-4, voltage-controlled oscillator, sawtooth, triangle and pulse waves, pulse width from 10 to 50%"
     url: "https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf"
-  - text: "Miller Puckette, The Theory and Technique of Electronic Music, World Scientific, 2007, chapter 10 (classic waveforms: a rectangle wave is the sum of two offset sawtooths)."
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, chapter 10"
+    kind: book
+    note: "Classic waveforms: a rectangle wave is the sum of two offset sawtooths"
     url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node187.html"
-  - text: "William A. Sethares, Tuning, Timbre, Spectrum, Scale, 2nd ed., Springer, 2005, chapter 3 “Sound on Sound” (beats: rate equal to the frequency gap, then roughness, then two separate sounds)."
+  - title: "Tuning, Timbre, Spectrum, Scale"
+    author: "William A. Sethares"
+    venue: "Springer, 2nd ed., 2005, chapter 3 “Sound on Sound”"
+    kind: book
+    note: "Beats: rate equal to the frequency gap, then roughness, then two separate sounds"
     url: "https://sethares.engr.wisc.edu/ttss.html"
-  - text: "Moog Music, Messenger User's Manual: pp. 14-16 (OSCILLATORS: WAVESHAPE from triangle to square then to a pulse of about 2%, OSC 2 FREQ; MIXER), p. 21 (LFO 1: RATE about 0.05 to 12 Hz, DEPTH, DESTINATION to OSC 1's waveshape), CV IN jack at 1 volt per octave."
-  - text: "Korg, minilogue xd Owner's Manual: p. 16 (VCO 1 / VCO 2: WAVE, OCTAVE, PITCH in cents, SHAPE = duty cycle of the square), p. 23 (LFO: WAVE, RATE from 0.05 to 28 Hz, INT, TARGET SHAPE or PITCH), p. 34 (LFO Target OSC: All, VCO1+2, VCO2, Multi)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Pp. 14-16 (OSCILLATORS: WAVESHAPE from triangle to square then to a pulse of about 2%, OSC 2 FREQ; MIXER), p. 21 (LFO 1: RATE about 0.05 to 12 Hz, DEPTH, DESTINATION to OSC 1's waveshape), CV IN jack at 1 volt per octave"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (VCO 1 / VCO 2: WAVE, OCTAVE, PITCH in cents, SHAPE = duty cycle of the square), p. 23 (LFO: WAVE, RATE from 0.05 to 28 Hz, INT, TARGET SHAPE or PITCH), p. 34 (LFO Target OSC: All, VCO1+2, VCO2, Multi)"
 ---
 
 import Spectrum from '../../../islands/Spectrum.svelte';

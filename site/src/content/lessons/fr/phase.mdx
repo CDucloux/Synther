@@ -4,14 +4,32 @@ lang: fr
 sections: [wave, clock, saw, harmonics, filter, knob]
 description: "Avant de parler de coupure : un filtre ne fait pas que baisser des volumes, il décale aussi chaque harmonique dans le temps. La phase, le filtre en peigne et le déphasage d'un simple filtre RC."
 sources:
-  - text: "Gordon Reid, « Of Filters & Phase Relationships », Synth Secrets, partie 4, Sound On Sound, août 1999 : fil de la leçon (sinus en phase et opposés, phase en degrés, décalage vu comme un retard, dent de scie décalée d'une demi-période, filtre en peigne, filtre RC et sa réponse en phase, carré filtré à 400 Hz)."
+  - title: "Of Filters & Phase Relationships"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 4, Sound On Sound, août 1999"
+    kind: article
+    note: "Fil de la leçon (sinus en phase et opposés, phase en degrés, décalage vu comme un retard, dent de scie décalée d'une demi-période, filtre en peigne, filtre RC et sa réponse en phase, carré filtré à 400 Hz)"
     url: "https://www.soundonsound.com/techniques/filters-phase-relationships"
-  - text: "Julius O. Smith III, Introduction to Digital Filters with Audio Applications, W3K Publishing, 2007 : « Phase Response » (un signal plus sa copie retardée : gain 2 |cos(π f T)|, déphasage −π f T) ; « Transfer Function » du filtre RC (H(s) = 1 / (RCs + 1))."
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2007"
+    kind: book
+    note: "« Phase Response » (un signal plus sa copie retardée : gain 2 |cos(π f T)|, déphasage −π f T) ; « Transfer Function » du filtre RC (H(s) = 1 / (RCs + 1))"
     url: "https://ccrma.stanford.edu/~jos/filters/Phase_Response.html"
-  - text: "Julius O. Smith III, Physical Audio Signal Processing, W3K Publishing, 2010 : « Feedforward Comb Filters » (somme d'un signal direct et d'un signal retardé) et « Flanging » (un flanger se modélise comme un filtre en peigne dont le retard varie)."
+  - title: "Physical Audio Signal Processing"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2010"
+    kind: book
+    note: "« Feedforward Comb Filters » (somme d'un signal direct et d'un signal retardé) et « Flanging » (un flanger se modélise comme un filtre en peigne dont le retard varie)"
     url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
-  - text: "Moog Music, Messenger User's Manual : p. 14-16 (OSCILLATORS : WAVESHAPE, OSC 2 FREQ ; MIXER)."
-  - text: "Korg, minilogue xd Owner's Manual : p. 24 (EFFECTS : DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (liste des effets : PHASER, FLANGER)."
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14-16 (OSCILLATORS : WAVESHAPE, OSC 2 FREQ ; MIXER)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 24 (EFFECTS : DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH), p. 53 (liste des effets : PHASER, FLANGER)"
 ---
 
 import PhaseMix from '../../../islands/PhaseMix.svelte';

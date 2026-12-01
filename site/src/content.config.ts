@@ -11,7 +11,19 @@ const lessons = defineCollection({
     description: z.string(),
     /** Icône de chaque section `##`, dans l'ordre (noms de Icon.svelte). */
     sections: z.array(z.string()).default([]),
-    sources: z.array(z.object({ text: z.string(), url: z.string().url().optional() })).min(1),
+    /** Sources : titre, auteur, revue ou éditeur, type (icône), ce qu'on y a pris, lien. */
+    sources: z
+      .array(
+        z.object({
+          title: z.string(),
+          author: z.string().optional(),
+          venue: z.string().optional(),
+          kind: z.enum(['article', 'paper', 'book', 'manual', 'score', 'web']),
+          note: z.string().optional(),
+          url: z.string().url().optional(),
+        }),
+      )
+      .min(1),
   }),
 });
 

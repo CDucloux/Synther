@@ -31,8 +31,12 @@ lesson: <slug>            # identique à course.ts
 lang: fr                  # ou en
 sections: [wave, octave]  # une icône (noms de Icon.svelte) par section « ## », dans l'ordre
 description: "Une phrase : ce que la leçon apprend."
-sources:
-  - text: "Auteur, titre, éditeur, année : partie utilisée."
+sources:                  # une entrée par source, affichée en ligne (titre, auteur · revue, note)
+  - title: "Titre de l'article ou de l'ouvrage"
+    author: "Auteur"      # optionnel (constructeur pour un manuel : Moog, Korg)
+    venue: "Revue ou éditeur, date, partie"   # optionnel
+    kind: article         # article | paper (évalué par des pairs) | book | manual | score (transcription) | web
+    note: "Ce qu'on y a pris, en une ou deux lignes."   # optionnel
     url: "https://..."    # optionnel
 ```
 
