@@ -4,7 +4,7 @@
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { bassNote, midiToFreq } from '../lib/music';
 
@@ -55,6 +55,7 @@
   }
 
   function start(): void {
+    solo.claim();
     const beat = 60 / tempo;
     const bass = cells.map(() => ({ freq: midiToFreq(bassNote('E', 0)) }));
     const clicks = Array.from({ length: BEATS }, (_, index) => ({ freq: index === 0 ? CLICK_HZ.bar : CLICK_HZ.beat }));
@@ -80,6 +81,10 @@
     if (wasPlaying) start();
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    halt();
+  });
   onDestroy(halt);
 </script>
 

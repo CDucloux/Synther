@@ -4,7 +4,7 @@
   // la touche étouffe la note, comme sur un vrai piano.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { holdPiano, warmPiano, type Playing } from '../lib/audio';
+  import { holdPiano, warmPiano, type Playing, exclusive } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { fullName, isBlack, midiToFreq, pitchName } from '../lib/music';
 
@@ -38,6 +38,7 @@
 
   function press(id: string, midi: number): void {
     release(id);
+    if (held.size === 0) solo.claim();
     held.set(id, { midi, note: holdPiano(midiToFreq(midi)), since: performance.now() });
     down = [...held.values()].map((entry) => entry.midi).sort((a, b) => a - b);
     shown = down;
@@ -90,6 +91,10 @@
     return (before / whites.length) * 100;
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    stopAll();
+  });
   onDestroy(() => {
     for (const entry of held.values()) entry.note?.stop();
     held.clear();

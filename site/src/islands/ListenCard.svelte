@@ -2,7 +2,7 @@
   // Carte d'écoute insérée dans une leçon : une ou plusieurs notes à jouer.
   import { onDestroy } from 'svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { startVoice, type Voice } from '../lib/audio';
+  import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { noteName, wavePath, type WaveType } from '../lib/waves';
 
@@ -34,6 +34,7 @@
       voice = null;
       playing = false;
     } else {
+      solo.claim();
       voice = startVoice({ wave, freq });
       playing = voice !== null;
     }
@@ -44,6 +45,10 @@
     voice?.setFreq(value);
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false;
+  });
   onDestroy(() => voice?.stop());
 </script>
 

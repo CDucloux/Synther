@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive } from '../lib/audio';
   // Filtre en peigne : un signal (bruit ou dent de scie) plus sa copie retardée de 0,2 à 10 ms.
   // Courbe de réponse |cos(π f τ)| de 0 à 5 kHz : trous à (2k + 1) / (2τ), sommets à k / τ
   // (J. O. Smith, Introduction to Digital Filters). Bascule pour couper la copie et comparer.
@@ -65,6 +66,7 @@
   const note = $derived(copy ? ui.note[lang](format(firstNotch), format(spacing)) : ui.off[lang]);
 
   function begin(): void {
+    solo.claim();
     voice = startMix({ source, freq: FREQ, delay, copy });
     playing = voice !== null;
   }
@@ -95,6 +97,10 @@
     voice?.setDelay(delay);
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false;
+  });
   onDestroy(() => voice?.stop());
 </script>
 

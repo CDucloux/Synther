@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive } from '../lib/audio';
   // PWM : un LFO triangle fait varier la largeur d'une impulsion. Tracé animé de l'onde, et graphe
   // des deux « composantes » de Gordon Reid (Synth Secrets 47) : les fronts montants gardent la
   // hauteur, les fronts descendants montent puis descendent autour d'elle. Second mode : l'astuce
@@ -113,6 +114,7 @@
   function toggle(): void {
     if (playing) stop();
     else {
+      solo.claim();
       voice = startPwm({ mode, freq, rate, depth });
       playing = voice !== null;
       if (playing) {
@@ -144,6 +146,10 @@
     voice?.set(rate, depth);
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    stop();
+  });
   onDestroy(stop);
 </script>
 

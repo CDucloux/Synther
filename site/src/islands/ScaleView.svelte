@@ -4,7 +4,7 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, PIANO, playSequence, warmPiano } from '../lib/audio';
+  import { BASS_PLUCK, PIANO, playSequence, warmPiano, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { SCALES, TRIADS, degreeLabel, handPosition, midiToFreq, pitchName, stepLabel } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -46,6 +46,7 @@
   }
 
   function play(): void {
+    solo.claim();
     halt();
     const sound = bass ? BASS_PLUCK : PIANO;
     const octave = bass ? -12 : 0;
@@ -68,6 +69,10 @@
 
   onMount(() => {
     if (!bass) warmPiano();
+  });
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    halt();
   });
   onDestroy(halt);
 </script>

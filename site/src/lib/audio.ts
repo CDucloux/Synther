@@ -189,6 +189,25 @@ export class Voice {
   }
 }
 
+/** Carte qui joue en ce moment (un seul son à la fois sur le site). */
+let soloOwner: { stop: () => void } | null = null;
+
+/**
+ * Un seul son à la fois (demande de l'utilisateur) : chaque carte qui joue s'enregistre avec la
+ * fonction qui l'arrête (son et affichage). `claim()` avant de jouer coupe la carte qui jouait avant ;
+ * une carte qui rejoue garde la main (elle coupe elle-même son ancien son).
+ */
+export function exclusive(stop: () => void): { claim(): void } {
+  const self = { stop };
+  return {
+    claim(): void {
+      const previous = soloOwner;
+      soloOwner = self;
+      if (previous && previous !== self) previous.stop();
+    },
+  };
+}
+
 /** Démarre une voix, ou renvoie null si le navigateur n'a pas d'audio. */
 export function startVoice(options: VoiceOptions): Voice | null {
   const ctx = audioContext();
@@ -583,12 +602,28 @@ function loadBassNotes(ctx: AudioContext, notes: { freq: number; ghost?: boolean
 }
 
 /**
- * Prépare d'avance les notes de basse d'une carte (manche, tablature) : l'enregistrement principal
- * de chaque note, un fichier par note, en tâche de fond. Le premier toucher joue alors sans attendre.
+ * Précharge l'enregistrement principal de chaque note (un fichier par note) avant de rendre une carte
+ * jouable (manche) ; `progress` reçoit le nombre de notes prêtes sur le total. Résolu quand toutes sont
+ * prêtes ou en échec (une note sans enregistrement joue la corde calculée).
  */
-export function warmBass(notes: { freq: number; ghost?: boolean }[]): void {
+export function preloadBass(notes: { freq: number; ghost?: boolean }[], progress: (done: number, total: number) => void): Promise<void> {
   const ctx = audioContext();
-  if (ctx) void loadBassMain(ctx, bassWanted(notes));
+  const wanted = bassWanted(notes);
+  const unique = [...new Map(wanted.map((note) => [`${note.midi}${note.ghost ? 'g' : ''}`, note])).values()];
+  if (!ctx || unique.length === 0) {
+    progress(1, 1);
+    return Promise.resolve();
+  }
+  let done = 0;
+  progress(0, unique.length);
+  return Promise.all(
+    unique.map((note) =>
+      loadBassMain(ctx, [note]).then(() => {
+        done += 1;
+        progress(done, unique.length);
+      }),
+    ),
+  ).then(() => undefined);
 }
 
 /** Vrai si toutes ces notes de basse (dans l'étendue enregistrée) ont de quoi jouer. */

@@ -6,7 +6,7 @@
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { startVoice, type Voice } from '../lib/audio';
+  import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { filteredSquareCoefficients, periodSamples, rcPhase } from '../lib/phase';
 
@@ -86,6 +86,7 @@
       voice = null;
       playing = false;
     } else {
+      solo.claim();
       voice = startVoice({ wave: 'square', freq: FREQ, level: 0.1 });
       voice?.setCoefficients(coefficients.real, coefficients.imag);
       playing = voice !== null;
@@ -96,6 +97,10 @@
     voice?.setCoefficients(coefficients.real, coefficients.imag);
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false;
+  });
   onDestroy(() => voice?.stop());
 </script>
 

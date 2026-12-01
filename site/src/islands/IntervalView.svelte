@@ -3,7 +3,7 @@
   // harmonique (ensemble), et double vue : clavier et forme sur le manche de basse.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { PIANO, playNote, playSequence, warmPiano, type Playing } from '../lib/audio';
+  import { PIANO, playNote, playSequence, warmPiano, type Playing, exclusive } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { INTERVALS, fullName, intervalShape, midiToFreq, pitchName } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -49,6 +49,7 @@
   }
 
   function melodic(): void {
+    solo.claim();
     silence();
     stopMelody = playSequence(
       [{ freq: midiToFreq(ROOT) }, { freq: midiToFreq(target) }],
@@ -58,6 +59,7 @@
   }
 
   function harmonic(): void {
+    solo.claim();
     silence();
     voices = [ROOT, target]
       .map((midi) => playNote({ ...PIANO, freq: midiToFreq(midi) }, 1.8))
@@ -70,6 +72,10 @@
   }
 
   onMount(() => warmPiano());
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    silence();
+  });
   onDestroy(silence);
 </script>
 

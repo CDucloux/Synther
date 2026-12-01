@@ -5,7 +5,7 @@
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { playNote, type Voice } from '../lib/audio';
+  import { playNote, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
 
   interface Props {
@@ -75,6 +75,7 @@
   }
 
   function play(): void {
+    solo.claim();
     stop();
     // Cordes pincées : onde riche, filtre un peu fermé, extinction naturelle.
     voices = [base, base * ratio]
@@ -89,6 +90,10 @@
     play();
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    stop();
+  });
   onDestroy(stop);
 </script>
 

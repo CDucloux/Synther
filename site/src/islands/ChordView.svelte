@@ -3,7 +3,7 @@
   // l'accord sonne plaqué puis arpégé, ses notes sur le clavier et sa forme sur le manche de basse.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { PIANO, playNote, playSequence, warmPiano, type Playing } from '../lib/audio';
+  import { PIANO, playNote, playSequence, warmPiano, type Playing, exclusive } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import { DIATONIC, QUALITY_STEPS, bassRoot, chordName, degreeLabel, handPosition, midiToFreq, pitchName } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -59,6 +59,7 @@
   }
 
   function play(): void {
+    solo.claim();
     silence();
     voices = notes
       .map((midi) => playNote({ ...PIANO, level: 0.55, freq: midiToFreq(midi) }, 1.2))
@@ -78,6 +79,10 @@
   }
 
   onMount(() => warmPiano());
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    silence();
+  });
   onDestroy(silence);
 </script>
 

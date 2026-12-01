@@ -7,7 +7,7 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { audioContext } from '../lib/audio';
+  import { audioContext, exclusive } from '../lib/audio';
   import { CURVE, envelopePath, heldLevel, type Adsr } from '../lib/envelope';
   import { roomOutput } from '../lib/room';
   import { VaNode } from '../lib/va';
@@ -134,6 +134,7 @@
   }
 
   function begin(): void {
+    solo.claim();
     const ctx = audioContext();
     if (!ctx || graph) return;
     const made = makeSource(ctx, source);
@@ -241,6 +242,10 @@
     frame = requestAnimationFrame(tick);
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    end();
+  });
   onDestroy(() => {
     if (frame) cancelAnimationFrame(frame);
     end();

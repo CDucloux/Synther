@@ -37,6 +37,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 - Pas de page de labo autonome : la page et l'onglet « Labos » ont été supprimés à la demande de l'utilisateur (2026-12-01). Un îlot interactif vit **dans une leçon**.
 - Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course.ts`.
+- Un seul son à la fois : `const solo = exclusive(() => { /* arrêter le son et remettre l'affichage */ })` (de `lib/audio`) et `solo.claim()` juste avant de jouer.
 - Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible={{ rootMargin: '600px' }}` (prêt avant d'arriver à l'écran).
 
 ## 5. Vérifier et mettre en ligne

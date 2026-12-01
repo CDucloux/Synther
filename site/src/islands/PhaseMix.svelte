@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive } from '../lib/audio';
   // Deux copies d'une même onde, la seconde décalée de 0 à 360° : tracés des deux ondes et de leur somme,
   // écoute de la somme. Sinus : addition à 0°, silence à 180°. Dent de scie : à 180°, les harmoniques
   // impaires s'annulent, les paires s'ajoutent : une scie une octave plus haut (Synth Secrets 4).
@@ -93,6 +94,7 @@
       voice = null;
       playing = false;
     } else {
+      solo.claim();
       voice = startMix({ source: shape, freq, delay, copy: true });
       playing = voice !== null;
     }
@@ -103,6 +105,7 @@
     shape = next;
     if (playing) {
       voice?.stop();
+      solo.claim();
       voice = startMix({ source: shape, freq, delay, copy: true });
     }
   }
@@ -111,6 +114,10 @@
     voice?.setDelay(delay);
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false;
+  });
   onDestroy(() => voice?.stop());
 </script>
 

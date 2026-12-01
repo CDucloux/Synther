@@ -5,7 +5,7 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { playSequence, startVoice, type Voice } from '../lib/audio';
+  import { playSequence, startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { noteName } from '../lib/waves';
 
@@ -89,6 +89,7 @@
   function toggle(): void {
     if (playing) silence();
     else {
+      solo.claim();
       voice = startVoice({ wave: 'sine', freq, level: 0.16 });
       playing = voice !== null;
     }
@@ -103,6 +104,7 @@
 
   function series(): void {
     silence();
+    solo.claim();
     stopSeries = playSequence(
       MODES.map((rank) => ({ freq: base * rank, gate: 0.9 })),
       0.55,
@@ -112,6 +114,10 @@
     );
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    silence();
+  });
   onDestroy(() => {
     if (frame) cancelAnimationFrame(frame);
     silence();

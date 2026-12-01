@@ -3,7 +3,7 @@
   // On joue en maintenant le bouton (la touche) : le relâcher lance le relâchement, comme un clavier.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { startEnvelopedNote, type EnvelopedNote, type EnvelopeTarget } from '../lib/audio';
+  import { startEnvelopedNote, type EnvelopedNote, type EnvelopeTarget, exclusive } from '../lib/audio';
   import { envelopePath, levelAt, type Adsr } from '../lib/envelope';
   import type { Lang } from '../lib/i18n';
 
@@ -99,6 +99,7 @@
     note?.release();
     cancelAnimationFrame(frame);
     playedHold = null;
+    solo.claim();
     note = startEnvelopedNote(env, target, 110);
     held = note !== null;
     frame = requestAnimationFrame(animate);
@@ -120,6 +121,10 @@
     release = toPosition(chosen.release);
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    lift();
+  });
   onDestroy(() => {
     if (typeof window === 'undefined') return;
     cancelAnimationFrame(frame);

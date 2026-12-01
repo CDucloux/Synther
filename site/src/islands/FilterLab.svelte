@@ -5,7 +5,7 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { startVoice, type Voice } from '../lib/audio';
+  import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { filterResponse, toDb } from '../lib/filter';
   import { t, type Lang } from '../lib/i18n';
 
@@ -91,11 +91,16 @@
       playing = false;
       return;
     }
+    solo.claim();
     voice = startVoice({ wave: 'sawtooth', freq: ROOT, level: 0.1, ...settings });
     playing = voice !== null;
   }
 
   onMount(() => (ready = true));
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false;
+  });
   onDestroy(() => voice?.stop());
 </script>
 

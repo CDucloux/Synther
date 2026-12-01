@@ -8,7 +8,7 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { startVoice, type Voice } from '../lib/audio';
+  import { startVoice, type Voice, exclusive, type Playing } from '../lib/audio';
   import { strike, type Mode } from '../lib/percussion';
   import { t, type Lang } from '../lib/i18n';
 
@@ -171,6 +171,7 @@
       voice = null;
       playing = false;
     } else {
+      solo.claim();
       voice = startVoice({ wave: 'sine', freq, level: 0.16 });
       playing = voice !== null;
     }
@@ -182,13 +183,20 @@
   }
 
   function hit(modes: Mode[]): void {
-    strike({ freq: base, modes, level: 0.6, noise: { filter: 'lowpass', cutoff: 1800, level: 0.08, decay: 0.01 } });
+    solo.claim();
+    hitSound?.stop();
+    hitSound = strike({ freq: base, modes, level: 0.6, noise: { filter: 'lowpass', cutoff: 1800, level: 0.08, decay: 0.01 } });
   }
 
   function x(ratio: number): number {
     return 10 + (300 * ratio) / MAX_RATIO;
   }
 
+  let hitSound: Playing | null = null;
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false; hitSound?.stop();
+  });
   onDestroy(() => {
     if (frame) cancelAnimationFrame(frame);
     voice?.stop();

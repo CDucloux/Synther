@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive, type Playing } from '../lib/audio';
   // Bruit blanc, puis filtré, puis frappé : la matière des percussions analogiques sans hauteur
   // (Synth Secrets, partie 2). Bruit continu avec filtre réglable en direct, et coup bref dont on
   // règle la durée. La courbe montre le filtre (réponse calculée par le navigateur).
@@ -76,19 +77,27 @@
       voice = null;
       playing = false;
     } else {
+      solo.claim();
       voice = startNoise(settings, 0.1);
       playing = voice !== null;
     }
   }
 
   function hit(): void {
-    strike({ noise: { ...settings, level: 1, decay }, level: filter === 'none' || filter === 'highpass' ? 0.22 : 0.4 });
+    solo.claim();
+    hitSound?.stop();
+    hitSound = strike({ noise: { ...settings, level: 1, decay }, level: filter === 'none' || filter === 'highpass' ? 0.22 : 0.4 });
   }
 
   function format(hz: number): string {
     return hz >= 1000 ? `${(hz / 1000).toLocaleString(lang, { maximumFractionDigits: 1 })} kHz` : `${hz} Hz`;
   }
 
+  let hitSound: Playing | null = null;
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    voice?.stop(); voice = null; playing = false; hitSound?.stop();
+  });
   onDestroy(() => voice?.stop());
 </script>
 

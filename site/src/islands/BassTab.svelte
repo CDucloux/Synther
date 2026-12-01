@@ -5,7 +5,7 @@
   import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings } from '../lib/audio';
+  import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
   import { dotted, rhythmCells } from '../lib/rhythm';
@@ -99,6 +99,7 @@
   }
 
   function start(from = 0, at?: number): void {
+    solo.claim();
     const now = audioNow();
     if (now === null) return;
     const step = 60 / tempo / perBeat;
@@ -234,6 +235,10 @@
     return () => observer.disconnect();
   });
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    halt();
+  });
   onDestroy(() => {
     release();
     halt();

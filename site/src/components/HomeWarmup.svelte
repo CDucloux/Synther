@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive } from '../lib/audio';
   // Échauffement d'oreille de l'accueil : une question tirée au hasard des tests des leçons déjà
   // terminées. On écoute, on répond sur place, on voit l'explication, on peut en tirer une autre.
   import { onDestroy } from 'svelte';
@@ -62,10 +63,15 @@
       playing = false;
       return;
     }
+    solo.claim();
     stop = playQuestion(draw.question, draw.instrument, () => (playing = false));
     playing = stop !== null;
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    stop?.(); stop = null; playing = false;
+  });
   onDestroy(() => stop?.());
 
   const options = $derived(draw ? answerOptions(draw.question, lang) : []);

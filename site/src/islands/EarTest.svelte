@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { exclusive } from '../lib/audio';
   // Test d'oreille de fin de leçon : écouter, reconnaître l'onde, voir l'explication.
   // La leçon est marquée terminée à partir de 2 bonnes réponses sur 3.
   import { onDestroy } from 'svelte';
@@ -72,6 +73,7 @@
 
   function play(): void {
     stop?.();
+    solo.claim();
     stop = playQuestion(question, bass ? 'bass' : piano ? 'piano' : 'synth', () => (playing = false));
     playing = stop !== null;
   }
@@ -103,6 +105,10 @@
     finished = false;
   }
 
+  // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
+  const solo = exclusive(() => {
+    stop?.(); stop = null; playing = false;
+  });
   onDestroy(() => stop?.());
 
   /** Apparition des marques juste / faux : léger zoom. */
