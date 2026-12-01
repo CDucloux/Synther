@@ -80,6 +80,13 @@ const fontFaces = [face('Manrope Variable', manrope, '200 800'), face('IBM Plex 
       import { asset } from '../lib/paths';
       import { initMotion } from '../lib/motion';
       initMotion();
+      // Barre du haut collante des pages à onglets : fond flouté dès qu'on a défilé.
+      const topbar = document.querySelector('.screen--tabbed > .topbar');
+      if (topbar) {
+        const update = () => topbar.classList.toggle('is-scrolled', window.scrollY > 4);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+      }
       if ('serviceWorker' in navigator && import.meta.env.PROD) {
         navigator.serviceWorker.register(asset('sw.js')).catch(() => undefined);
       }
