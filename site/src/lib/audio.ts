@@ -71,7 +71,7 @@ const RELEASE = 0.06;
 
 /** Courbe de saturation douce (tangente hyperbolique) : l'étage de sortie d'un synthé analogique. */
 let driveCurve: Float32Array<ArrayBuffer> | null = null;
-function softClip(): Float32Array<ArrayBuffer> {
+export function softClip(): Float32Array<ArrayBuffer> {
   if (driveCurve) return driveCurve;
   const size = 2048;
   const drive = 1.3;
@@ -87,7 +87,7 @@ function softClip(): Float32Array<ArrayBuffer> {
  * Dérive lente d'un oscillateur analogique : quelques cents, à une fréquence au hasard sous 0,4 Hz,
  * plus un petit écart fixe. Deux oscillateurs ne sont donc jamais exactement d'accord.
  */
-function drift(ctx: AudioContext, target: AudioParam): OscillatorNode {
+export function drift(ctx: BaseAudioContext, target: AudioParam): OscillatorNode {
   const wobble = ctx.createOscillator();
   wobble.frequency.value = 0.07 + Math.random() * 0.3;
   const depth = ctx.createGain();
