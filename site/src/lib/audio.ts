@@ -61,8 +61,10 @@ export interface VoiceOptions {
   cutoff?: number;
   /** Résonance du filtre en échelle, de 0 à 1 (1 : le filtre se met à siffler seul). */
   resonance?: number;
-  /** Pente du filtre : 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave, deux étages en série). */
-  poles?: 2 | 4;
+  /** Pente du filtre : 1 à 4 pôles, 6 dB/octave chacun (2 pôles = 12 dB/octave, 4 pôles = 24). */
+  poles?: 1 | 2 | 3 | 4;
+  /** Écart entre les coupures des quatre étages du filtre (0 = étages identiques). */
+  spread?: number;
   /** Volume de sortie, de 0 à 1. */
   level?: number;
   /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
@@ -113,6 +115,7 @@ export class Voice {
         cutoff: options.cutoff ?? OPEN,
         resonance: options.resonance ?? 0,
         poles: options.poles ?? 2,
+        spread: options.spread ?? 0,
         level: options.level ?? 0.12,
         amp: [ATTACK, options.decay ?? 0.2, options.decay ? 0 : 1, RELEASE],
         linearAttack: true,
@@ -186,9 +189,14 @@ export class Voice {
     this.va.param('resonance', (param) => param.setTargetAtTime(resonance, this.ctx.currentTime, 0.01));
   }
 
-  /** 2 pôles (12 dB/octave) ou 4 pôles (24 dB/octave). */
-  setPoles(poles: 2 | 4): void {
+  /** 1 à 4 pôles : 6 dB/octave chacun. */
+  setPoles(poles: 1 | 2 | 3 | 4): void {
     this.va.set({ poles });
+  }
+
+  /** Écart entre les coupures des étages du filtre (0 = étages identiques). */
+  setSpread(spread: number): void {
+    this.va.set({ spread });
   }
 
   /** Arrête la voix avec une courte descente de volume (y compris une voix programmée plus tard). */

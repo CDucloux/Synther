@@ -24,6 +24,13 @@ export interface EarQuestion {
   cutoff?: number;
   /** Résonance du filtre, de 0 à 1. */
   resonance?: number;
+  /** Pente du filtre (nombre de pôles, 6 dB/octave chacun) ; 4 par défaut quand `cutoff` est donné. */
+  poles?: 1 | 2 | 3 | 4;
+  /**
+   * Avant / après : la même note deux fois de suite, filtrée par `[premier, second]` nombre de pôles
+   * (0 = sans filtre), à la coupure `cutoff`.
+   */
+  slopes?: [0 | 1 | 2 | 3 | 4, 0 | 1 | 2 | 3 | 4];
   /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
   /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
@@ -738,7 +745,67 @@ export const course: CourseModule[] = [
           },
         ],
       },
-      soon('slopes', 'Pentes et pôles', 'Slopes and poles', { requires: ['phase'] }),
+      {
+        slug: 'slopes',
+        title: { fr: 'Pentes et pôles', en: 'Slopes and poles' },
+        subtitle: { fr: '−3 dB, 6 dB par octave, filtres actifs', en: '−3 dB, 6 dB per octave, active filters' },
+        minutes: 9,
+        available: true,
+        requires: ['phase'],
+        test: [
+          {
+            wave: 'sawtooth',
+            freq: 100,
+            cutoff: 500,
+            slopes: [1, 4],
+            seconds: 3,
+            prompt: { fr: 'Même coupure, deux pentes. La seconde est…', en: 'Same cutoff, two slopes. The second is…' },
+            options: [
+              { fr: 'Plus douce', en: 'Gentler' },
+              { fr: 'Plus raide', en: 'Steeper' },
+            ],
+            answer: 1,
+            explain: {
+              fr: '1 pôle puis 4 pôles : au-delà de 500 Hz, les harmoniques tombent quatre fois plus vite, le son devient sourd.',
+              en: '1 pole then 4 poles: above 500 Hz the harmonics fall four times faster, the sound turns dull.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 100,
+            cutoff: 500,
+            slopes: [4, 2],
+            seconds: 3,
+            prompt: { fr: 'Le second son a…', en: 'The second sound has…' },
+            options: [
+              { fr: 'Plus de pôles', en: 'More poles' },
+              { fr: 'Moins de pôles', en: 'Fewer poles' },
+            ],
+            answer: 1,
+            explain: {
+              fr: '4 pôles puis 2 : 12 dB par octave au lieu de 24, plus d’harmoniques aiguës passent, c’est plus brillant.',
+              en: '4 poles then 2: 12 dB per octave instead of 24, more high harmonics get through, it is brighter.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 100,
+            cutoff: 3000,
+            slopes: [0, 1],
+            seconds: 3,
+            prompt: { fr: 'Sans filtre, puis un pôle coupé à 3 kHz. Le second son…', en: 'No filter, then one pole cut at 3 kHz. The second sound…' },
+            options: [
+              { fr: 'Change complètement de timbre', en: 'Changes timbre completely' },
+              { fr: 'Est juste un peu plus sourd', en: 'Is just a little duller' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Les 30 premières harmoniques passent presque intactes : un seul pôle ne fait qu’enlever un peu d’aigu, comme un réglage de tonalité.',
+              en: 'The first 30 harmonics get through almost untouched: a single pole just takes off a little treble, like a tone control.',
+            },
+          },
+        ],
+      },
       {
         slug: 'filter',
         title: { fr: 'Le filtre', en: 'The filter' },

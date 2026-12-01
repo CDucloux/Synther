@@ -1,0 +1,155 @@
+---
+lesson: slopes
+lang: fr
+sections: [filter, stairs, saw, stack, knob, keys]
+description: "Ce que veut vraiment dire « 24 dB par octave » : la coupure à −3 dB, la pente de 6 dB par pôle, et pourquoi deux filtres de même pente ne sonnent jamais pareil."
+sources:
+  - title: "Further With Filters"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 5, Sound On Sound, septembre 1999"
+    kind: article
+    note: "Fil de la leçon (coupure à −3 dB, 6 dB par octave, scie à 100 Hz filtrée à 3 kHz, échelles logarithmiques, pôles, étages passifs qui interagissent, filtres actifs, zones à 6, 12 et 18 dB, chaque filtre sonne différemment)"
+    url: "https://www.soundonsound.com/techniques/further-filters"
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2007"
+    kind: book
+    note: "Filtre RC, H(s) = 1 / (RCs + 1) : gain 1/√2 (−3 dB) à la coupure, moitié par octave loin au-dessus ; Butterworth d'ordre N, |H|² = 1 / (1 + ω^2N)"
+    url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Échelle de Moog : quatre étages, chacun −3 dB à la coupure, soit −12 dB en tout"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 16-17 (FILTER : modes obtenus en mélangeant les sorties des pôles de l'échelle ; MODE 4P LOW PASS 24 dB/octave, 2P LOW PASS 12 dB/octave « un peu plus brillant »)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 21 (FILTER : passe-bas, CUTOFF et RESONANCE de 0 à 1023 ; la pente n'est pas précisée)"
+---
+
+import SlopeLab from '../../../islands/SlopeLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+La leçon précédente montrait qu'un filtre décale les phases. Place maintenant à ce qu'il fait au volume de chaque harmonique. Deux chiffres résument un filtre : sa **coupure** et sa **pente**. Ni l'un ni l'autre ne veut dire ce que l'on croit.
+
+## Où commence la coupure
+
+On imagine un filtre qui laisse tout passer jusqu'à la coupure, puis qui retire. C'est faux : à la coupure, le son est **déjà** baissé.
+
+<Term lang="fr" term="Fréquence de coupure" unit="Hz">
+  Pour un filtre simple (une résistance et un condensateur), fréquence où l'amplitude est déjà divisée par √2, soit 3 dB de moins. C'est sa définition même en électronique, et 3 dB s'entendent.
+</Term>
+
+<Stats items={[{ value: '−3 dB', label: 'à la coupure, par définition' }, { value: '× 0,71', label: 'l\'amplitude qu\'il reste' }]} />
+
+Premier secret de Reid : la coupure n'est pas l'endroit où le filtre se met au travail. Il agit déjà en dessous, de plus en plus fort en approchant.
+
+## Six décibels par octave
+
+Loin au-dessus de la coupure, un filtre simple suit une règle nette : chaque fois que la fréquence double, l'amplitude est divisée par deux. Une octave plus haut, deux fois moins ; deux octaves, quatre fois moins.
+
+<Formula caption="un pôle, loin au-dessus de la coupure">fréquence × 2 → amplitude ÷ 2 → <b>−6 dB</b></Formula>
+
+<Table title="Un pôle, coupure à 1 kHz (exemple de Reid, en idéalisant)">
+
+| Fréquence | Amplitude | Atténuation |
+|---|---|---|
+| 2 kHz | ½ | −6 dB |
+| 4 kHz | ¼ | −12 dB |
+| 8 kHz | ⅛ | −18 dB |
+
+</Table>
+
+D'où le nom de **filtre à 6 dB par octave**. Le tableau idéalise : le vrai filtre arrondit le coude autour de la coupure, et n'atteint ces valeurs que plus haut.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un pôle coupé à 500 Hz : loin au-dessus, à 4 kHz, l'amplitude est…" options={['÷ 4', '÷ 8', '÷ 16']} answer={1} explain="De 500 Hz à 4 kHz, il y a trois octaves (1, 2, 4 kHz). Trois fois ÷ 2, soit ÷ 8 : environ −18 dB." />
+
+## La scie en échelles logarithmiques
+
+Pour voir une pente, Reid change d'échelles : fréquences et niveaux en **logarithmes**. Chaque octave prend la même largeur, chaque division par deux la même hauteur. Les harmoniques d'une scie, en 1/n, s'alignent alors sur une droite.
+
+<SlopeLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Scie à 100 Hz dans un passe-bas" />
+
+C'est l'exemple de Reid : une scie à 100 Hz dans un pôle coupé à 3 kHz. Les 30 premières harmoniques passent presque intactes ; seules les petites harmoniques aiguës baissent. Écoute : le son devient juste un peu **sourd**, sans changer de nature.
+
+<Callout lang="fr" kind="tip">
+  Voilà pourquoi un pôle seul sert de réglage de tonalité (sur une chaîne hi-fi, ou comme bouton de brillance), pas de filtre de synthé. Passe la carte sur 4 pôles à la même coupure : là, le timbre change vraiment.
+</Callout>
+
+## Empiler les pôles
+
+Pour une pente plus raide, on met des filtres simples à la suite. Chacun ajoute 6 dB par octave : c'est ce qu'on appelle un **pôle**.
+
+<Term lang="fr" term="Pôle">
+  Point qui caractérise un étage de filtre dans l'analyse mathématique des filtres (la transformée de Laplace). Reid le décrit comme un piquet de tente qui soulève une nappe à un endroit précis. Un pôle, 6 dB par octave ; deux pôles, 12 ; quatre, 24.
+</Term>
+
+<Table title="Pôles identiques (même coupure pour chaque étage)">
+
+| Pôles | Pente loin au-dessus | À la coupure |
+|---|---|---|
+| 1 | 6 dB/octave | −3 dB |
+| 2 | 12 dB/octave | −6 dB |
+| 3 | 18 dB/octave | −9 dB |
+| 4 | 24 dB/octave | −12 dB |
+
+</Table>
+
+Avec des composants passifs, ça ne marche pas si simplement : les étages en cascade se gênent, et chacun finit avec sa propre coupure. La courbe montre alors quatre coudes. Les synthés analogiques séparent donc les étages par des amplificateurs (souvent des amplificateurs opérationnels) : on parle de **filtre actif**.
+
+<Callout lang="fr" kind="warning">
+  Même actif, un filtre n'a jamais quatre pôles parfaitement superposés : selon Reid, les composants ne sont garantis qu'à quelques pourcents près. Second secret : un 4 pôles tend vers 24 dB par octave dans l'aigu, mais passe par des zones à 6, 12 et 18 dB. Essaie « Étages décalés » dans la carte.
+</Callout>
+
+## Chaque filtre sonne différemment
+
+Si « 24 dB par octave » suffisait à décrire un filtre, le Minimoog et les ARP plus tardifs sonneraient pareil. Ce n'est pas le cas, rappelle Reid, pas plus que le MS20 et l'Oberheim SEM, tous deux à 12 dB. Même pente, coudes et phases différents.
+
+Les sources ne mettent d'ailleurs pas la coupure au même endroit. Pour l'ingénieur, c'est le point à −3 dB de tout le filtre ; sur une échelle de Moog, c'est la coupure de **chaque** étage, et le filtre entier y est déjà à −12 dB (Huovilainen). Un Butterworth de même ordre, lui, reste à −3 dB à sa coupure, avec un coude bien plus net (J. O. Smith).
+
+<Stats items={[{ value: '−12 dB', label: 'échelle de Moog à la coupure (4 étages)' }, { value: '−3 dB', label: 'Butterworth 4 pôles à la coupure' }]} />
+
+<Callout lang="fr" kind="tip">
+  Deux anecdotes de Reid. Le Fénix de Synton utilise 5 pôles pour obtenir de vrais 24 dB par octave dans la bande audible. À l'inverse, une erreur de calcul dans le filtre ARP 4075 bridait sa coupure trop bas, d'où un son terne : quatre résistances à changer suffisaient à le corriger.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Entendre la pente">
+  <div slot="messenger">
+
+1. Maintiens `PANEL` une seconde. `WAVESHAPE` de l'oscillateur 1 à midi (scie), `MIXER` `OSC 1` à 17 h, le reste à 7 h.
+2. `RESONANCE` à 7 h, `CUTOFF` vers 11 h. Tiens une note grave.
+3. Passe `MODE` de `4P LOW PASS` (24 dB/octave) à `2P LOW PASS` (12 dB/octave) sans toucher à `CUTOFF` : le manuel le dit « un peu plus brillant ». Les harmoniques au-dessus de la coupure tombent deux fois moins vite.
+4. Ces modes sont pris sur des étages différents de la même échelle de Moog : le manuel parle de mélanger les sorties des pôles.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW`, `MIXER` `VCO 1` à 1023, `VCO 2` et `MULTI` à 0.
+2. `RESONANCE` à 0, `CUTOFF` vers 500, `KEYTRACK` à 0 %. Tiens une note grave.
+3. Le manuel ne donne pas la pente du passe-bas, et on ne peut pas la changer. Balaie `CUTOFF` lentement et écoute à quelle vitesse les harmoniques s'éteignent.
+4. Joue la même note avec le même réglage sur le Messenger en `4P LOW PASS` : deux filtres, deux couleurs. Le troisième secret de Reid, à l'oreille.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- À la **coupure**, le son est déjà baissé de 3 dB : le filtre agit avant.
+- Chaque **pôle** ajoute 6 dB par octave ; un vrai 4 pôles passe par 6, 12 et 18 avant d'atteindre 24.
+- Même pente ne veut pas dire même son : **chaque filtre** a ses coudes et ses phases.
+
+</Takeaway>

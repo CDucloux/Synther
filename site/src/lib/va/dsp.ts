@@ -19,6 +19,9 @@ export function softTanh(value: number): number {
   return (value * (27 + square)) / (27 + 9 * square);
 }
 
+/** Nombre d'étages du filtre en sortie : 6 dB/octave chacun. */
+export type Poles = 1 | 2 | 3 | 4;
+
 export type OscWave = 'saw' | 'pulse' | 'triangle' | 'sine' | 'table';
 
 /** Demi-largeur de la marche à bande limitée, en échantillons, et finesse de sa table. */
@@ -170,6 +173,8 @@ export class Oscillator {
 export class Ladder {
   private readonly rate: number;
   private readonly state = [0, 0, 0, 0];
+  private readonly gains = [0, 0, 0, 0];
+  private readonly keeps = [0, 0, 0, 0];
   private input = 0;
 
   constructor(rate: number) {
@@ -178,33 +183,45 @@ export class Ladder {
 
   /**
    * Un échantillon. `cutoff` en hertz, `resonance` de 0 à 1,1 (1 = début de l'auto-oscillation),
-   * `poles` : sortie après 2 étages (12 dB/octave) ou 4 (24 dB/octave).
+   * `poles` : sortie prise après 1 à 4 étages (6 dB/octave par étage). `spread` (0 à 1) écarte les
+   * coupures des quatre étages autour de `cutoff` (étages qui ne sont pas tous au même endroit, comme
+   * dans un filtre passif en cascade ou des composants imparfaits, Synth Secrets n° 5) ; 0 = identiques.
    */
-  process(sample: number, cutoff: number, resonance: number, poles: 2 | 4): number {
+  process(sample: number, cutoff: number, resonance: number, poles: Poles, spread = 0): number {
     const fast = 2 * this.rate;
-    const warped = Math.tan((Math.PI * Math.min(cutoff, 0.45 * this.rate)) / fast);
-    const gain = warped / (1 + warped);
-    const keep = 1 / (1 + warped);
+    const top = 0.45 * this.rate;
+    const gains = this.gains;
+    const keeps = this.keeps;
+    for (let index = 0; index < 4; index += 1) {
+      const stageCutoff = spread ? cutoff * Math.pow(2, spread * 2 * (index - 1.5)) : cutoff;
+      const warped = Math.tan((Math.PI * Math.min(stageCutoff, top)) / fast);
+      gains[index] = warped / (1 + warped);
+      keeps[index] = 1 / (1 + warped);
+    }
     const feedback = 4 * resonance;
     const state = this.state;
     let out = 0;
     for (let pass = 0; pass < 2; pass += 1) {
       const x = pass === 0 ? 0.5 * (this.input + sample) : sample;
       // Sortie prévue d'après l'état (solution linéaire de la boucle), puis entrée saturée.
-      const g2 = gain * gain;
-      const free = g2 * gain * keep * state[0] + g2 * keep * state[1] + gain * keep * state[2] + keep * state[3];
-      const g4 = g2 * g2;
-      const predicted = (g4 * x + free) / (1 + feedback * g4);
-      let stage = softTanh(x - feedback * predicted);
-      let second = 0;
+      // Étage i : y = G·entrée + s·keep ; en cascade, y4 = (G1G2G3G4)·u + terme libre.
+      let through = 1;
+      let free = 0;
       for (let index = 0; index < 4; index += 1) {
-        const v = (stage - state[index]) * gain;
+        free = free * gains[index] + state[index] * keeps[index];
+        through *= gains[index];
+      }
+      const predicted = (through * x + free) / (1 + feedback * through);
+      let stage = softTanh(x - feedback * predicted);
+      let tap = 0;
+      for (let index = 0; index < 4; index += 1) {
+        const v = (stage - state[index]) * gains[index];
         const y = v + state[index];
         state[index] = y + v;
         stage = y;
-        if (index === 1) second = y;
+        if (index === poles - 1) tap = y;
       }
-      out += poles === 4 ? stage : second;
+      out += tap;
     }
     this.input = sample;
     return out / 2;
@@ -304,7 +321,9 @@ export interface VaSettings {
   /** Coupure ; à 20 kHz ou plus sans résonance, le filtre est retiré du circuit (son pur). */
   cutoff: number;
   resonance: number;
-  poles: 2 | 4;
+  poles: Poles;
+  /** Écart entre les coupures des étages (0 = étages identiques). */
+  spread: number;
   /** Profondeur de l'enveloppe de filtre, en octaves. */
   envAmount: number;
   /** Suivi du clavier par la coupure, 0 à 1. */
@@ -338,6 +357,7 @@ export const DEFAULTS: VaSettings = {
   cutoff: 2000,
   resonance: 0,
   poles: 4,
+  spread: 0,
   envAmount: 0,
   keyTrack: 0,
   drive: 1,
@@ -437,7 +457,7 @@ export class VaVoice {
       const track = set.keyTrack * Math.log2(this.freq / 261.63);
       const octaves = set.envAmount * sweep + track + set.lfoCutoff * lfo;
       const cutoff = Math.min(0.45 * this.rate, Math.max(20, set.cutoff * Math.pow(2, octaves)));
-      out = this.ladder.process(mix * 0.5 * set.drive, cutoff, set.resonance, set.poles) / Math.max(0.25, 0.5 * set.drive);
+      out = this.ladder.process(mix * 0.5 * set.drive, cutoff, set.resonance, set.poles, set.spread) / Math.max(0.25, 0.5 * set.drive);
     }
     const [aa, ad, as, ar] = set.amp;
     let gain = this.ampEnv.next(aa, ad, as, ar) * set.level;

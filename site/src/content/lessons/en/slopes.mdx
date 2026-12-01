@@ -1,0 +1,155 @@
+---
+lesson: slopes
+lang: en
+sections: [filter, stairs, saw, stack, knob, keys]
+description: "What “24 dB per octave” really means: the cutoff at −3 dB, the 6 dB slope per pole, and why two filters with the same slope never sound the same."
+sources:
+  - title: "Further With Filters"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 5, Sound On Sound, September 1999"
+    kind: article
+    note: "Thread of the lesson (cutoff at −3 dB, 6 dB per octave, 100 Hz saw filtered at 3 kHz, logarithmic scales, poles, interacting passive stages, active filters, 6, 12 and 18 dB regions, every filter sounds different)"
+    url: "https://www.soundonsound.com/techniques/further-filters"
+  - title: "Introduction to Digital Filters with Audio Applications"
+    author: "Julius O. Smith III"
+    venue: "W3K Publishing, 2007"
+    kind: book
+    note: "RC filter, H(s) = 1 / (RCs + 1): gain 1/√2 (−3 dB) at cutoff, halving per octave far above; order-N Butterworth, |H|² = 1 / (1 + ω^2N)"
+    url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Moog ladder: four stages, each −3 dB at cutoff, −12 dB in total"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Pp. 16-17 (FILTER: modes made by mixing the ladder's pole outputs; MODE 4P LOW PASS 24 dB/octave, 2P LOW PASS 12 dB/octave “slightly brighter”)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 21 (FILTER: lowpass, CUTOFF and RESONANCE from 0 to 1023; the slope is not stated)"
+---
+
+import SlopeLab from '../../../islands/SlopeLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The previous lesson showed that a filter shifts phases. Now for what it does to the level of each harmonic. Two figures sum up a filter: its **cutoff** and its **slope**. Neither means what you might think.
+
+## Where the cutoff starts
+
+You picture a filter that lets everything through up to the cutoff, then removes. That is wrong: at the cutoff, the sound is **already** lower.
+
+<Term lang="en" term="Cutoff frequency" unit="Hz">
+  For a simple filter (a resistor and a capacitor), the frequency where the amplitude is already divided by √2, that is 3 dB down. That is its very definition in electronics, and 3 dB is audible.
+</Term>
+
+<Stats items={[{ value: '−3 dB', label: 'at the cutoff, by definition' }, { value: '× 0.71', label: 'the amplitude left' }]} />
+
+Reid's first secret: the cutoff is not where the filter starts working. It already acts below it, harder and harder as you get closer.
+
+## Six decibels per octave
+
+Far above the cutoff, a simple filter follows a neat rule: each time the frequency doubles, the amplitude halves. One octave up, half as much; two octaves, a quarter.
+
+<Formula caption="one pole, far above the cutoff">frequency × 2 → amplitude ÷ 2 → <b>−6 dB</b></Formula>
+
+<Table title="One pole, cutoff at 1 kHz (Reid's example, idealised)">
+
+| Frequency | Amplitude | Attenuation |
+|---|---|---|
+| 2 kHz | ½ | −6 dB |
+| 4 kHz | ¼ | −12 dB |
+| 8 kHz | ⅛ | −18 dB |
+
+</Table>
+
+Hence the name **6 dB per octave filter**. The table idealises: the real filter rounds off the knee around the cutoff, and only reaches these values higher up.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="One pole cut at 500 Hz: far above, at 4 kHz, the amplitude is…" options={['÷ 4', '÷ 8', '÷ 16']} answer={1} explain="From 500 Hz to 4 kHz there are three octaves (1, 2, 4 kHz). Three times ÷ 2, so ÷ 8: about −18 dB." />
+
+## The saw on logarithmic scales
+
+To see a slope, Reid changes scales: frequencies and levels as **logarithms**. Each octave takes the same width, each halving the same height. A saw's harmonics, at 1/n, then line up on a straight line.
+
+<SlopeLab client:visible={{ rootMargin: '600px' }} lang="en" title="100 Hz saw through a lowpass" />
+
+This is Reid's example: a 100 Hz saw through one pole cut at 3 kHz. The first 30 harmonics get through almost untouched; only the small high harmonics drop. Listen: the sound just gets a little **duller**, without changing its nature.
+
+<Callout lang="en" kind="tip">
+  That is why a single pole serves as a tone control (on a hi-fi, or as a brightness knob), not as a synth filter. Switch the card to 4 poles at the same cutoff: now the timbre really changes.
+</Callout>
+
+## Stacking poles
+
+For a steeper slope, you chain simple filters. Each adds 6 dB per octave: that is what a **pole** is.
+
+<Term lang="en" term="Pole">
+  A point that characterises a filter stage in the mathematical analysis of filters (the Laplace transform). Reid pictures it as a tent pole lifting a sheet at one precise spot. One pole, 6 dB per octave; two poles, 12; four, 24.
+</Term>
+
+<Table title="Identical poles (same cutoff for every stage)">
+
+| Poles | Slope far above | At the cutoff |
+|---|---|---|
+| 1 | 6 dB/octave | −3 dB |
+| 2 | 12 dB/octave | −6 dB |
+| 3 | 18 dB/octave | −9 dB |
+| 4 | 24 dB/octave | −12 dB |
+
+</Table>
+
+With passive components it is not that simple: cascaded stages interfere, and each ends up with its own cutoff. The curve then shows four knees. Analogue synths therefore separate the stages with amplifiers (often operational amplifiers): this is an **active filter**.
+
+<Callout lang="en" kind="warning">
+  Even active, a filter never has four perfectly stacked poles: according to Reid, components are only guaranteed to within a few percent. Second secret: a 4-pole tends to 24 dB per octave up high, but goes through regions at 6, 12 and 18 dB. Try “Spread out” stages in the card.
+</Callout>
+
+## Every filter sounds different
+
+If “24 dB per octave” were enough to describe a filter, the Minimoog and the later ARPs would sound alike. They do not, Reid points out, any more than the MS20 and the Oberheim SEM, both 12 dB. Same slope, different knees and phases.
+
+The sources do not even put the cutoff in the same place. For the engineer it is the −3 dB point of the whole filter; on a Moog ladder it is the cutoff of **each** stage, and the whole filter is already −12 dB there (Huovilainen). A Butterworth of the same order stays at −3 dB at its cutoff, with a much sharper knee (J. O. Smith).
+
+<Stats items={[{ value: '−12 dB', label: 'Moog ladder at the cutoff (4 stages)' }, { value: '−3 dB', label: '4-pole Butterworth at the cutoff' }]} />
+
+<Callout lang="en" kind="tip">
+  Two of Reid's anecdotes. Synton's Fénix uses 5 poles to get a true 24 dB per octave across the audio band. Conversely, a design error in the ARP 4075 filter capped its cutoff too low, hence a dull sound: changing four resistors was enough to fix it.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Hearing the slope">
+  <div slot="messenger">
+
+1. Hold `PANEL` for a second. Oscillator 1 `WAVESHAPE` at noon (saw), `MIXER` `OSC 1` at 5 o'clock, the rest at 7.
+2. `RESONANCE` at 7, `CUTOFF` around 11. Hold a low note.
+3. Switch `MODE` from `4P LOW PASS` (24 dB/octave) to `2P LOW PASS` (12 dB/octave) without touching `CUTOFF`: the manual calls it “slightly brighter”. Harmonics above the cutoff fall half as fast.
+4. These modes are taken from different stages of the same Moog ladder: the manual talks about mixing the pole outputs.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`, `MIXER` `VCO 1` at 1023, `VCO 2` and `MULTI` at 0.
+2. `RESONANCE` at 0, `CUTOFF` around 500, `KEYTRACK` at 0%. Hold a low note.
+3. The manual does not state the lowpass slope, and you cannot change it. Sweep `CUTOFF` slowly and listen to how fast the harmonics die away.
+4. Play the same note with the same setting on the Messenger in `4P LOW PASS`: two filters, two colours. Reid's third secret, by ear.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- At the **cutoff**, the sound is already 3 dB down: the filter acts before it.
+- Each **pole** adds 6 dB per octave; a real 4-pole goes through 6, 12 and 18 before reaching 24.
+- Same slope does not mean same sound: **every filter** has its own knees and phases.
+
+</Takeaway>

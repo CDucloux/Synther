@@ -40,6 +40,11 @@ Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Soun
 - **Huovilainen, DAFx 2004** (lu le 2026-12-01) : échelle de Moog, quatre étages à −3 dB chacun à la coupure (−12 dB en tout), résonance par retour inversé, tanh à chaque étage. Modèle du filtre du moteur (`src/lib/va/dsp.ts`), courbe du labo calculée par la formule du circuit linéaire (`src/lib/filter.ts`) ; le labo s'auto-oscille.
 - **Manuels** : Messenger p. 11-12 et 16-17, minilogue XD p. 20-21 (le XD n'a qu'un passe-bas, pente non précisée).
 
+### Sources lues pour la leçon 6 « Pentes et pôles » (2026-12-01)
+- **Synth Secrets n° 5** (« Further With Filters », septembre 1999), texte intégral : coupure à −3 dB, 6 dB par octave (exemple à 1 kHz), scie à 100 Hz filtrée à 3 kHz (30 harmoniques intactes, juste plus sourd), échelles logarithmiques, pôles (image du piquet de tente, transformée de Laplace), étages passifs qui interagissent (quatre coudes), filtres actifs (amplificateurs entre étages), tolérances des composants, zones à 6, 12, 18 dB, Minimoog et ARP, MS20 et SEM, Fénix à 5 pôles, ARP 4075. Le « 12 kHz » de l'ARP 4075 n'est pas repris (chiffre non recoupé).
+- **J. O. Smith** (filtre RC, Butterworth) et **Huovilainen** (−12 dB à la coupure de l'échelle à 4 étages) : divergence sur la définition de la coupure, dite dans la leçon.
+- **Manuels** : Messenger p. 16-17 (modes par mélange des sorties des pôles, 4P 24 dB, 2P 12 dB « un peu plus brillant ») ; minilogue XD p. 21 (pente non précisée, pas de choix).
+
 ### Sources lues pour la leçon 4 « Amplificateur et enveloppe »
 - **Puckette**, sections 1.5, 4.1 (ADSR : cinq paramètres, relâchement précoce, nouvel appui) et 4.2 (montée linéaire mal perçue, courbes), plus 1.3 (décibels).
 - **Synth Secrets n° 7** : enveloppe = évolution d'un paramètre ; même courbe vers VCA ou VCF ; trigger et gate ; AD ; redéclenchement (Odyssey) contre jeu lié (Minimoog).

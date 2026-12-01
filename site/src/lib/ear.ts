@@ -3,7 +3,7 @@
 import { strike } from './percussion';
 import { startPwm } from './pwm';
 import { playBeforeAfter } from './phase';
-import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote } from './audio';
+import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
 import { waveTypes, type WaveType } from './waves';
@@ -83,6 +83,26 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       stopClicks?.();
     };
   }
+  if (question.slopes) {
+    // La même note deux fois : d'abord avec la première pente, puis avec la seconde.
+    const ctx = audioContext();
+    if (!ctx) return null;
+    const half = seconds / 2;
+    const start = ctx.currentTime + 0.05;
+    const voices = question.slopes.map((poles, index) =>
+      startVoice({
+        wave,
+        freq,
+        level: 0.12,
+        at: start + index * half,
+        length: half - 0.12,
+        ...(poles ? { cutoff: question.cutoff, poles } : {}),
+      }),
+    );
+    return timed(() => {
+      for (const voice of voices) voice?.stop();
+    });
+  }
   if (question.tremolo) {
     const voice = playTremolo(freq, question.tremolo, seconds);
     return timed(voice && (() => voice.stop()));
@@ -118,7 +138,7 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       : instrument === 'piano'
         ? playNote({ ...PIANO, freq }, seconds, onEnd)
         : playNote(
-            { wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined },
+            { wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? (question.poles ?? 4) : undefined },
             seconds,
             onEnd,
           );
