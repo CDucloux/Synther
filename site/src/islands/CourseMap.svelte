@@ -7,7 +7,7 @@
   import { langHref } from '../lib/paths';
   import { doneLessons, onProgress } from '../lib/progress';
 
-  let { lang, initial = 'synth' }: { lang: Lang; initial?: CourseModule['id'] } = $props();
+  let { lang, initial = course[0].id }: { lang: Lang; initial?: CourseModule['id'] } = $props();
   let selected = $state<CourseModule['id']>(initial);
   let done = $state<string[]>([]);
 

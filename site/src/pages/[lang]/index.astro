@@ -12,8 +12,8 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const description =
   lang === 'fr'
-    ? 'Apprendre la synthèse analogique, la basse et la théorie musicale, en écoutant.'
-    : 'Learn analog synthesis, bass and music theory, by ear.';
+    ? 'Apprendre la théorie musicale, la synthèse analogique et la basse, en écoutant.'
+    : 'Learn music theory, analog synthesis and bass, by ear.';
 ---
 
 <Base lang={lang} title="Synther" description={description} tab="home" tabbed>

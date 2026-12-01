@@ -11,7 +11,7 @@ export function getStaticPaths() {
   return languages.flatMap((lang) => modules.map((module) => ({ params: { lang, module } })));
 }
 const lang = Astro.params.lang as Lang;
-const initial = (Astro.params.module ?? 'synth') as CourseModule['id'];
+const initial = (Astro.params.module ?? course[0].id) as CourseModule['id'];
 ---
 
 <Base lang={lang} title={t(lang, 'tabCourse')} tab="course" tabbed>

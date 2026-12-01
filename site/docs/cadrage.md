@@ -2,7 +2,7 @@
 
 Repris du doc de cadrage validé avec l'utilisateur le 2026-11-29. Niveaux : voir la grille dans `site/CLAUDE.md`.
 
-## Module 1 : synthèse soustractive
+## Synthèse soustractive (module 2 du site)
 
 ### Refonte sur Synth Secrets (proposition du 2026-11-29, à valider par l'utilisateur)
 Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Sound, **Synth Secrets** de Gordon Reid (63 parties, mai 1999 à juillet 2004), et aller en profondeur ; réordonner si utile. Les 63 articles ont été téléchargés et lus en texte intégral le 2026-11-29 (`original-sources/sos/`, exclu de git : texte protégé, à reformuler avec nos mots). Numéros entre parenthèses = parties de la série (SS).
@@ -62,7 +62,7 @@ Demande de l'utilisateur : fonder la synthèse sur les articles de Sound On Soun
 - **Moog, *Messenger User's Manual*** (N3, `manuals/`) et le banc d'essai de Gordon Reid, Sound On Sound, septembre 2025 (N4).
 - **Korg, *minilogue xd Owner's Manual*** (N3, `manuals/`, existe en français).
 
-## Module 2 : théorie musicale
+## Théorie musicale (module 1 du site)
 
 Décidé avec l'utilisateur le 2026-11-29 : extension jazz facultative (oui), lecture de portée (non).
 
@@ -101,7 +101,7 @@ Sources lisibles ici (vérifié le 2026-11-29) : **Open Music Theory v1** (Shaff
 - **Hutchinson** 2.3 (15 armures, ordre des dièses et des bémols, cycle des quintes), 3.2 (relative, homonyme), 9.4 (quatre fonctions : tonique, prolongation, préparation, dominante), 9.7-9.8 (I-V-vi-IV, i-VII-VI-VII).
 - **de Clercq & Temperley 2011** : IV le plus fréquent avant et après I, puis V et ♭VII.
 
-Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec le module 1 (harmoniques, intervalles, consonance) et avec la future basse.
+Angle : partir du rock et de la musique populaire, remonter aux règles classiques quand elles éclairent. Double vue clavier et manche de basse ; pont avec la synthèse (harmoniques, intervalles, consonance) et avec la future basse.
 
 ### Manuels
 - **Open Music Theory, version 2 (Gotham, Gullings, Hamm, Hughes, Jarvis, Lavengood, Peterson).** N2, gratuit, licence CC BY-SA (tout passage adapté : citer et garder la licence). https://viva.pressbooks.pub/openmusictheory/
@@ -123,13 +123,13 @@ Angle : partir du rock et de la musique populaire, remonter aux règles classiqu
 - **London, *Hearing in Time*, 2e éd., Oxford University Press, 2012.** N2.
 - **Huron, *Sweet Anticipation*, MIT Press, 2006.** N2.
 
-## Module 3 : basse électrique
+## Basse électrique (module 3 du site)
 
 Cadré avec l'utilisateur le 2026-11-29 : niveau intermédiaire, basse 4 cordes Mi La Ré Sol, tablature.
 
 ### Sources lues pour la leçon 1
 - **Fender, *Owner's Manual for Fender Bass Guitars*.** N3. Accordage 4 cordes E A D G, harmonique de 12e case au milieu exact de la corde, réglage de l'intonation (harmonique contre note frettée). La page de support Fender renvoie 404 ; copie lue sur archive.org (lien dans la leçon).
-- **Joe Wolfe, UNSW** (voir module 2).
+- **Joe Wolfe, UNSW** (voir théorie musicale).
 
 - **Senn, Kilchenmann, von Georgi & Bullerjahn, *Frontiers in Psychology* 7:1487, 2016** et **Kilchenmann & Senn, *Frontiers in Psychology* 6:1232, 2015.** N1, libre accès (PMC). Microtiming en funk et swing : version recalée et version jouée jugées aussi groovy, écarts exagérés pénalisés ; basse pas systématiquement en avance ou en retard (médianes −10 ms basse, −8 ms batterie).
 - **Bass Musician Magazine** (Kevin Guin, 2020) et **No Treble** (Marek Bero, 2026). N4 : notes étouffées (technique, rôle rythmique), sans chiffres. Pas de source N1-N3 trouvée sur cette technique ; blogs de cours exclus.

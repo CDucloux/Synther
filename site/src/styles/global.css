@@ -70,10 +70,20 @@ a {
   color: var(--muted);
 }
 
+/* Titre du site : Monoton (lettres à filets parallèles, esprit enseigne néon), en dégradé violet
+   avec un léger halo (demande de l'utilisateur : « une police stylée rétro qui claque »). */
 .brand {
-  font-size: 17px;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  background: linear-gradient(180deg, var(--hint-ink) 0%, var(--accent) 55%, var(--accent-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgb(139 124 255 / 0.35));
 }
 
 .icon-btn {

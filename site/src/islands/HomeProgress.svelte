@@ -15,11 +15,11 @@
     return onProgress(() => (done = doneLessons()));
   });
 
-  const synth = course[0];
-  const total = synth.lessons.length;
-  const nextIndex = $derived(synth.lessons.findIndex((lesson) => !done.includes(lesson.slug)));
-  const next = $derived(nextIndex >= 0 ? synth.lessons[nextIndex] : undefined);
-  const doneCount = $derived(synth.lessons.filter((lesson) => done.includes(lesson.slug)).length);
+  const first = course[0];
+  const total = first.lessons.length;
+  const nextIndex = $derived(first.lessons.findIndex((lesson) => !done.includes(lesson.slug)));
+  const next = $derived(nextIndex >= 0 ? first.lessons[nextIndex] : undefined);
+  const doneCount = $derived(first.lessons.filter((lesson) => done.includes(lesson.slug)).length);
   const started = $derived(doneCount > 0);
 
   function moduleDone(lessons: { slug: string }[]): number {
@@ -31,7 +31,7 @@
 
 {#if next}
   <section class="card">
-    <p class="eyebrow">{synth.short[lang]} · {t(lang, 'lesson')} {nextIndex + 1} / {total}</p>
+    <p class="eyebrow">{first.short[lang]} · {t(lang, 'lesson')} {nextIndex + 1} / {total}</p>
     <h2 class="resume-title">{next.title[lang]}</h2>
     {#if next.available}
       <p class="eyebrow" style="font-weight: 500">
