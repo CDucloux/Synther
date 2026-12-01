@@ -1309,7 +1309,9 @@ html {
   transition: width var(--dur-slow) var(--ease-out);
 }
 
-/* Changement de page : fondu enchaîné, la barre du bas reste en place.
+/* Changement de page : la nouvelle page remplace l'ancienne aussitôt, avec une apparition très
+   courte (retour de l'utilisateur : le fondu enchaîné de 300 ms donnait une impression de lag).
+   La barre du bas reste en place.
    L'activation (@view-transition) est en ligne dans Base.astro : ici, elle
    arriverait trop tard et le navigateur sauterait souvent la transition. */
 
@@ -1321,23 +1323,21 @@ html {
   animation: none;
 }
 
+::view-transition-group(root) {
+  animation: none;
+}
+
 ::view-transition-old(root) {
-  animation: page-out var(--dur-fast) var(--ease-in-out) both;
+  display: none;
 }
 
 ::view-transition-new(root) {
-  animation: page-in var(--dur-base) var(--ease-out) both;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
+  animation: page-in var(--dur-instant) var(--ease-out) both;
 }
 
 @keyframes page-in {
   from {
-    opacity: 0;
+    opacity: 0.5;
   }
 }
 

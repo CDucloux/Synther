@@ -30,6 +30,10 @@ const latin =
 const face = (family: string, url: string, weight: string) =>
   `@font-face{font-family:'${family}';font-style:normal;font-display:block;font-weight:${weight};src:url(${url}) format('woff2');unicode-range:${latin}}`;
 const fontFaces = [face('Manrope Variable', manrope, '200 800'), face('IBM Plex Mono', plexMono, '500'), face('Faster One', fasterOne, '400')].join('');
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const speculation = JSON.stringify({
+  prerender: [{ where: { href_matches: `${baseUrl}*` }, eagerness: 'moderate' }],
+});
 ---
 
 <!doctype html>
@@ -60,6 +64,9 @@ const fontFaces = [face('Manrope Variable', manrope, '200 800'), face('IBM Plex 
     <link rel="icon" type="image/svg+xml" href={asset('icon.svg')} />
     <link rel="apple-touch-icon" href={asset('icon-192.png')} />
     <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <!-- Page suivante préparée d'avance (Chrome) dès que le doigt se pose sur un lien (souris : survol) :
+         au relâcher, elle est déjà prête et s'affiche aussitôt. -->
+    <script type="speculationrules" is:inline set:html={speculation}></script>
     <!-- Hors ligne : service worker qui garde tout le site en cache (integrations/offline.mjs). -->
     <script is:inline define:vars={{ sw: asset('sw.js'), scope: import.meta.env.BASE_URL, prod: import.meta.env.PROD }}>
       if (prod && 'serviceWorker' in navigator) {

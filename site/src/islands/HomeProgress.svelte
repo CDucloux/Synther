@@ -151,10 +151,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    transition: opacity var(--dur-base) var(--ease-out);
   }
   /* Visiteur qui a déjà une progression : l'accueil attend d'avoir lu la progression pour
-     s'afficher (classe posée avant le rendu dans index.astro), sinon il changerait sous les yeux. */
+     s'afficher (classe posée avant le rendu dans index.astro), sinon il changerait sous les yeux.
+     Il apparaît d'un coup, sans fondu (retour de l'utilisateur : le fondu ajoutait du lag). */
   :global(.returning) .home:not(.home--ready) {
     opacity: 0;
   }
