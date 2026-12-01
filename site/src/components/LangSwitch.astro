@@ -1,6 +1,10 @@
 ---
-// Bascule FR / EN : mène à la même page dans l'autre langue. Pastille et libellés
-// ont leur nom de transition : la pastille glisse sous les libellés d'une page à l'autre.
+// Choix de la langue : liste déroulante avec drapeaux, qui mène à la même page dans l'autre langue.
+// Drapeaux en SVG dessinés ici (pas d'emoji : Windows n'affiche pas les drapeaux emoji).
+// <details> natif : s'ouvre et se ferme sans script ; le petit script ferme la liste au clic
+// à l'extérieur, à la touche Échap, et quand on en ouvre une autre.
+import Flag from './Flag.astro';
+import Icon from './Icon.svelte';
 import { languages, t, type Lang } from '../lib/i18n';
 import { switchLangHref } from '../lib/paths';
 
@@ -9,26 +13,164 @@ interface Props {
 }
 const { lang } = Astro.props;
 const path = Astro.url.pathname;
+const names: Record<Lang, string> = { fr: 'Français', en: 'English' };
+const uid = Math.random().toString(36).slice(2, 8);
 ---
 
-<nav
-  class="seg"
-  aria-label={t(lang, 'language')}
-  style={`--seg-count: ${languages.length}; --seg-index: ${languages.indexOf(lang)}`}
->
-  <span class="seg__thumb" style="view-transition-name: lang-thumb" aria-hidden="true"></span>
-  {
-    languages.map((code) => (
-      <a
-        class="seg__item"
-        href={switchLangHref(path, code)}
-        hreflang={code}
-        lang={code}
-        aria-current={code === lang ? 'true' : undefined}
-        style={`view-transition-name: lang-${code}`}
-      >
-        {code.toUpperCase()}
-      </a>
-    ))
+<details class="lang" data-lang-menu>
+  <summary class="lang__button" data-ripple aria-label={`${t(lang, 'language')} : ${names[lang]}`}>
+    <span class="lang__flag" aria-hidden="true">
+      <Flag code={lang} uid={`${uid}-current`} />
+    </span>
+    <span class="lang__code">{lang.toUpperCase()}</span>
+    <span class="lang__chevron" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2.2} /></span>
+  </summary>
+  <ul class="lang__menu" role="list">
+    {
+      languages.map((code) => (
+        <li>
+          <a
+            class="lang__option"
+            data-ripple
+            href={switchLangHref(path, code)}
+            hreflang={code}
+            lang={code}
+            aria-current={code === lang ? 'true' : undefined}
+          >
+            <span class="lang__flag" aria-hidden="true">
+              <Flag code={code} uid={`${uid}-${code}`} />
+            </span>
+            <span class="lang__name">{names[code]}</span>
+            {code === lang && (
+              <span class="lang__check" aria-hidden="true">
+                <Icon name="check" size={16} stroke={2.4} />
+              </span>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  function closeAll(except?: Element): void {
+    document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu][open]').forEach((menu) => {
+      if (menu !== except) menu.open = false;
+    });
   }
-</nav>
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    closeAll(target?.closest('[data-lang-menu]') ?? undefined);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = document.querySelector<HTMLDetailsElement>('[data-lang-menu][open]');
+    if (!open) return;
+    open.open = false;
+    open.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .lang {
+    position: relative;
+  }
+  .lang__button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: 700 13px var(--font-sans);
+    letter-spacing: 0.04em;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .lang__button::-webkit-details-marker {
+    display: none;
+  }
+  .lang__button::marker {
+    content: '';
+  }
+  .lang__button:hover,
+  .lang[open] .lang__button {
+    background: var(--border);
+  }
+  .lang__chevron {
+    display: flex;
+    color: var(--muted);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .lang[open] .lang__chevron {
+    transform: rotate(180deg);
+  }
+  .lang__flag {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .lang__flag :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .lang__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 40;
+    min-width: 172px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-1);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+    transform-origin: top right;
+    animation: lang-open var(--dur-base) var(--ease-out);
+  }
+  @keyframes lang-open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+  .lang__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--ink-2);
+    font: 600 15px var(--font-sans);
+    text-decoration: none;
+  }
+  .lang__option:hover,
+  .lang__option:focus-visible {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .lang__option[aria-current='true'] {
+    color: var(--ink);
+  }
+  .lang__name {
+    flex: 1;
+  }
+  .lang__check {
+    display: flex;
+    color: var(--accent);
+  }
+</style>

@@ -92,7 +92,7 @@ a {
   text-decoration: none;
 }
 
-/* Contrôle segmenté (bascule de langue, choix d'onde, choix de module).
+/* Contrôle segmenté (choix d'onde, choix de module).
    Le fond du segment choisi est une pastille (.seg__thumb, premier enfant)
    qui glisse d'un segment à l'autre : --seg-count segments, --seg-index choisi. */
 .seg {
@@ -1286,12 +1286,6 @@ html {
 
 ::view-transition-group(tabbar) {
   animation: none;
-}
-
-/* La pastille de la bascule FR / EN glisse d'une page à l'autre. */
-::view-transition-group(lang-thumb) {
-  animation-duration: var(--dur-slide);
-  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(root) {
