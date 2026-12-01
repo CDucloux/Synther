@@ -1,0 +1,126 @@
+// Questions d'oreille : jouer l'extrait d'une question et lire ses réponses.
+// Partagé par le test de fin de leçon (EarTest) et l'échauffement de l'accueil (HomeWarmup).
+import { strike } from './percussion';
+import { startPwm } from './pwm';
+import { playBeforeAfter } from './phase';
+import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote } from './audio';
+import type { CourseModule, EarQuestion } from './course';
+import type { Lang } from './i18n';
+import { waveTypes, type WaveType } from './waves';
+
+/** Instrument qui joue les notes d'une question : celui du module de la leçon. */
+export type Instrument = 'synth' | 'bass' | 'piano';
+
+export function instrumentOf(module: CourseModule['id']): Instrument {
+  return module === 'bass' ? 'bass' : module === 'theory' ? 'piano' : 'synth';
+}
+
+const DURATION = 1.5;
+
+const WAVE_LABELS: Record<WaveType, Record<Lang, string>> = {
+  sine: { fr: 'Sinus', en: 'Sine' },
+  triangle: { fr: 'Triangle', en: 'Triangle' },
+  square: { fr: 'Carré', en: 'Square' },
+  sawtooth: { fr: 'Dent de scie', en: 'Sawtooth' },
+};
+
+/** Durée de l'extrait, en secondes. */
+export function clipSeconds(question: EarQuestion): number {
+  return question.seconds ?? DURATION;
+}
+
+/** Réponses proposées : celles de la question, sinon les quatre ondes. */
+export function answerOptions(question: EarQuestion, lang: Lang): string[] {
+  return question.options?.map((option) => option[lang]) ?? waveTypes.map((type) => WAVE_LABELS[type][lang]);
+}
+
+/** Index de la bonne réponse. */
+export function answerIndex(question: EarQuestion): number {
+  return question.answer ?? waveTypes.indexOf(question.wave);
+}
+
+/**
+ * Joue l'extrait d'une question. `onEnd` est appelé à la fin de l'extrait.
+ * Renvoie de quoi l'arrêter, ou null si le son ne peut pas partir.
+ */
+export function playQuestion(question: EarQuestion, instrument: Instrument, onEnd: () => void): (() => void) | null {
+  const seconds = clipSeconds(question);
+  const { wave, freq, pulse, detuneHz, sequence, gate, beats } = question;
+  const timed = (stop: (() => void) | null): (() => void) | null => {
+    if (!stop) return null;
+    const timer = window.setTimeout(onEnd, seconds * 1000);
+    return () => {
+      window.clearTimeout(timer);
+      stop();
+    };
+  };
+
+  if (sequence) {
+    // Notes l'une après l'autre, sur toute la durée de l'extrait ; clics sur les temps si demandé.
+    const sound =
+      instrument === 'bass'
+        ? BASS_PLUCK
+        : instrument === 'piano'
+          ? PIANO
+          : { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined };
+    const stopNotes = playSequence(
+      sequence.map((note) => ({ freq: note, gate })),
+      seconds / sequence.length,
+      sound,
+      undefined,
+      onEnd,
+    );
+    if (!stopNotes) return null;
+    const stopClicks = beats
+      ? playSequence(
+          Array.from({ length: beats }, (_, index) => ({ freq: index === 0 ? CLICK_HZ.bar : CLICK_HZ.beat })),
+          seconds / beats,
+          CLICK,
+        )
+      : null;
+    return () => {
+      stopNotes();
+      stopClicks?.();
+    };
+  }
+  if (question.tremolo) {
+    const voice = playTremolo(freq, question.tremolo, seconds);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.mix) {
+    const voice = playBeforeAfter({ source: question.mix.source, freq, delay: question.mix.delayMs / 1000 }, seconds);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.pwm) {
+    const voice = startPwm({ mode: 'pulse', freq, ...question.pwm }, seconds);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.hit) {
+    const voice = strike(question.hit);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.envelope) {
+    const { target, ...env } = question.envelope;
+    const note = startEnvelopedNote(env, target, freq);
+    if (!note) return null;
+    const release = window.setTimeout(() => note.release(), seconds * 0.66 * 1000);
+    const stop = timed(() => {
+      note.release();
+    });
+    return () => {
+      window.clearTimeout(release);
+      stop?.();
+    };
+  }
+  const voice =
+    instrument === 'bass'
+      ? playNote({ ...BASS_PLUCK, freq }, seconds, onEnd)
+      : instrument === 'piano'
+        ? playNote({ ...PIANO, freq }, seconds, onEnd)
+        : playNote(
+            { wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined },
+            seconds,
+            onEnd,
+          );
+  return voice ? () => voice.stop() : null;
+}

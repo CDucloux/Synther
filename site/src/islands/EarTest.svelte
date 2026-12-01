@@ -5,16 +5,13 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
-  import { strike } from '../lib/percussion';
-  import { startPwm } from '../lib/pwm';
-  import { playBeforeAfter } from '../lib/phase';
-  import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, playNote, playTremolo, playSequence, startEnvelopedNote, type Playing } from '../lib/audio';
+  import { answerIndex, answerOptions, clipSeconds, playQuestion } from '../lib/ear';
+  import { noteName } from '../lib/waves';
   import type { EarQuestion } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { duration, easeOut, rise } from '../lib/motion';
   import { langHref } from '../lib/paths';
   import { markDone } from '../lib/progress';
-  import { noteName, waveTypes, type WaveType } from '../lib/waves';
 
   interface Props {
     lang: Lang;
@@ -28,12 +25,6 @@
   }
   let { lang, slug, lessonLabel, questions, bass = false, piano = false }: Props = $props();
 
-  const labels: Record<WaveType, Record<Lang, string>> = {
-    sine: { fr: 'Sinus', en: 'Sine' },
-    triangle: { fr: 'Triangle', en: 'Triangle' },
-    square: { fr: 'Carré', en: 'Square' },
-    sawtooth: { fr: 'Dent de scie', en: 'Sawtooth' },
-  };
   const ui = {
     test: { fr: 'Test d’oreille', en: 'Ear test' },
     question: { fr: 'Quelle onde entends-tu ?', en: 'Which wave do you hear?' },
@@ -62,88 +53,27 @@
     clip: { fr: 's', en: 's' },
   };
 
-  const DURATION = 1.5;
   let step = $state(0);
   let picked = $state<number | null>(null);
   let score = $state(0);
   let finished = $state(false);
   let playing = $state(false);
-  let voice: Playing | null = null;
+  let stop: (() => void) | null = null;
 
   const question = $derived(questions[step]);
   // Réponses de la question : celles qu'elle donne, sinon les quatre ondes.
-  const options = $derived(question.options?.map((option) => option[lang]) ?? waveTypes.map((type) => labels[type][lang]));
-  const answer = $derived(question.answer ?? waveTypes.indexOf(question.wave));
-  const seconds = $derived(question.seconds ?? DURATION);
+  const options = $derived(answerOptions(question, lang));
+  const answer = $derived(answerIndex(question));
+  const seconds = $derived(clipSeconds(question));
   const answered = $derived(picked !== null);
   const last = $derived(step === questions.length - 1);
   const passed = $derived(score >= Math.ceil((questions.length * 2) / 3));
 
-  let stopSequence: (() => void) | null = null;
-  let stopClicks: (() => void) | null = null;
 
   function play(): void {
-    voice?.stop();
-    stopSequence?.();
-    stopClicks?.();
-    const { wave, freq, pulse, detuneHz, sequence, gate, beats } = question;
-    if (sequence) {
-      // Notes l'une après l'autre, sur toute la durée de l'extrait ; clics sur les temps si demandé.
-      stopSequence = playSequence(
-        sequence.map((note) => ({ freq: note, gate })),
-        seconds / sequence.length,
-        bass ? BASS_PLUCK : piano ? PIANO : { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined },
-        undefined,
-        () => (playing = false),
-      );
-      stopClicks = beats
-        ? playSequence(
-            Array.from({ length: beats }, (_, index) => ({ freq: index === 0 ? CLICK_HZ.bar : CLICK_HZ.beat })),
-            seconds / beats,
-            CLICK,
-          )
-        : null;
-      playing = stopSequence !== null;
-      return;
-    }
-    if (question.tremolo) {
-      voice = playTremolo(freq, question.tremolo, seconds);
-      playing = voice !== null;
-      window.setTimeout(() => (playing = false), seconds * 1000);
-      return;
-    }
-    if (question.mix) {
-      voice = playBeforeAfter({ source: question.mix.source, freq, delay: question.mix.delayMs / 1000 }, seconds);
-      playing = voice !== null;
-      window.setTimeout(() => (playing = false), seconds * 1000);
-      return;
-    }
-    if (question.pwm) {
-      voice = startPwm({ mode: 'pulse', freq, ...question.pwm }, seconds);
-      playing = voice !== null;
-      window.setTimeout(() => (playing = false), seconds * 1000);
-      return;
-    }
-    if (question.hit) {
-      voice = strike(question.hit);
-      playing = voice !== null;
-      window.setTimeout(() => (playing = false), seconds * 1000);
-      return;
-    }
-    if (question.envelope) {
-      const { target, ...env } = question.envelope;
-      const note = startEnvelopedNote(env, target, freq);
-      playing = note !== null;
-      window.setTimeout(() => note?.release(), seconds * 0.66 * 1000);
-      window.setTimeout(() => (playing = false), seconds * 1000);
-      return;
-    }
-    voice = bass
-      ? playNote({ ...BASS_PLUCK, freq }, seconds, () => (playing = false))
-      : piano
-        ? playNote({ ...PIANO, freq }, seconds, () => (playing = false))
-        : playNote({ wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? 4 : undefined }, seconds, () => (playing = false));
-    playing = voice !== null;
+    stop?.();
+    stop = playQuestion(question, bass ? 'bass' : piano ? 'piano' : 'synth', () => (playing = false));
+    playing = stop !== null;
   }
 
   function pick(index: number): void {
@@ -154,9 +84,8 @@
 
   function advance(): void {
     if (!answered) return;
-    voice?.stop();
-    stopSequence?.();
-    stopClicks?.();
+    stop?.();
+    stop = null;
     playing = false;
     if (last) {
       finished = true;
@@ -174,11 +103,7 @@
     finished = false;
   }
 
-  onDestroy(() => {
-    voice?.stop();
-    stopSequence?.();
-    stopClicks?.();
-  });
+  onDestroy(() => stop?.());
 
   /** Apparition des marques juste / faux : léger zoom. */
   function pop(): { start: number; duration: number; easing: (p: number) => number } {

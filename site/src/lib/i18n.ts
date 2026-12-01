@@ -8,11 +8,8 @@ export type Localized = Record<Lang, string>;
 
 /** Chaînes de l'interface, par clé. */
 const strings = {
-  homeTitle: { fr: 'Reprendre là où tu t’es arrêté', en: 'Pick up where you left off' },
-  startTitle: { fr: 'Par où commencer', en: 'Where to start' },
   continue: { fr: 'Continuer', en: 'Continue' },
   start: { fr: 'Commencer', en: 'Start' },
-  modules: { fr: 'Tes modules', en: 'Your modules' },
   soon: { fr: 'À venir', en: 'Coming soon' },
   lesson: { fr: 'Leçon', en: 'Lesson' },
   lessons: { fr: 'leçons', en: 'lessons' },
@@ -25,7 +22,6 @@ const strings = {
   current: { fr: 'Prochaine leçon', en: 'Next lesson' },
   resume: { fr: 'Reprendre', en: 'Resume' },
   allDone: { fr: 'Tout est terminé pour l’instant', en: 'All caught up for now' },
-  nextSoon: { fr: 'Prochaine leçon bientôt', en: 'Next lesson coming soon' },
   tabHome: { fr: 'Accueil', en: 'Home' },
   tabCourse: { fr: 'Parcours', en: 'Course' },
   mainNav: { fr: 'Navigation principale', en: 'Main navigation' },
