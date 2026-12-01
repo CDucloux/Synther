@@ -44,7 +44,7 @@ Corps :
 - Paragraphe d'ouverture : la notion en deux ou trois phrases, sans préambule.
 - Sections `##` courtes (titres concrets, pas « Introduction »). Paragraphes de 3 phrases au plus, phrases de moins de 25 mots, tutoiement.
 - Après chaque notion qui s'entend : une carte d'écoute
-  `<ListenCard client:visible lang="fr" label="Écoute un La3" />`
+  `<ListenCard client:visible={{ rootMargin: '600px' }} lang="fr" label="Écoute un La3" />` (toujours avec ce `rootMargin` : l'îlot est prêt avant d'arriver à l'écran)
   (props : `wave` = `sine` | `triangle` | `square` | `sawtooth`, `freqs={[110, 220, 440]}` pour comparer). Besoin d'un autre type d'écoute (filtre, enveloppe) : créer ou étendre un îlot avec le skill **site-lab**.
 - **Pas de texte plat** : chaque section a au moins un composant (liste et usage dans `site/docs/design.md`, « Composants du texte des leçons ») : `Term` (définition), `Table` + `Wave` (tableau), `Stats` (chiffres clés), `Formula`, `Callout` (astuce, piège), `QuickCheck` (question éclair), `OctaveLadder`, `Spectrum`, ou un îlot propre à la leçon. Pas deux composants identiques à la suite ; un paragraphe de texte entre deux.
 - Quand c'est pertinent, une section « Sur ton synthé » avec `<OnYourSynth lang="fr" title="…">` : `<div slot="messenger">` et `<div slot="xd">` contenant chacun une liste numérotée Markdown (lignes vides autour), contrôles en `code` (positions réelles, notation du dépôt).

@@ -61,7 +61,7 @@ Les touches blanches portent sept noms. Après Si, on retrouve Do, une octave pl
 
 Les cinq touches noires complètent la série : douze notes en tout avant de retrouver la première. Touche une note pour l'entendre.
 
-<Keyboard client:visible lang="fr" title="Une octave, de Do à Do" from={60} />
+<Keyboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Une octave, de Do à Do" from={60} />
 
 ## Le demi-ton et le ton
 
@@ -75,9 +75,9 @@ L'octave compte douze demi-tons, tous égaux : c'est le **tempérament égal**. 
 
 Mi-Fa et Si-Do n'ont pas de touche noire entre elles : ce sont des demi-tons. Partout ailleurs, deux touches blanches voisines sont à un ton.
 
-<Keyboard client:visible lang="fr" title="Mi-Fa et Si-Do : des demi-tons" from={60} marks={[64, 65, 71, 72]} />
+<Keyboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Mi-Fa et Si-Do : des demi-tons" from={60} marks={[64, 65, 71, 72]} />
 
-<QuickCheck client:visible lang="fr" question="De Do à Ré, combien de demi-tons ?" options={['1', '2', '3']} answer={1} mono explain="Do, Do♯, Ré : deux pas d'une touche, soit un ton." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="De Do à Ré, combien de demi-tons ?" options={['1', '2', '3']} answer={1} mono explain="Do, Do♯, Ré : deux pas d'une touche, soit un ton." />
 
 ## Dièses, bémols, enharmonie
 
@@ -87,7 +87,7 @@ Le **dièse** (♯) monte une note d'un demi-ton, le **bémol** (♭) la descend
   Deux noms pour un même son, comme Do♯ et Ré♭. Le nom dépend de la gamme où l'on se trouve.
 </Term>
 
-<Keyboard client:visible lang="fr" title="Les touches noires, côté bémols" from={60} labels="all" flats />
+<Keyboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Les touches noires, côté bémols" from={60} labels="all" flats />
 
 <Callout lang="fr" kind="tip">
   Lequel choisir ? Cela dépend du contexte, et surtout de la gamme jouée : la leçon « Gammes » montrera comment trancher.
@@ -111,13 +111,13 @@ Pour dire *quel* La, on ajoute un numéro d'octave. Le numéro change au Do : Si
   La France et le monde anglophone décalent les numéros d'une unité : le La à 440 Hz est La3 en français, A4 en anglais. Un manuel ou un logiciel anglais affiche donc un chiffre de plus.
 </Callout>
 
-<QuickCheck client:visible lang="fr" question="La3, en notation anglaise ?" options={['A3', 'A4', 'A5']} answer={1} mono explain="Même son à 440 Hz : La3 en français, A4 en anglais." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La3, en notation anglaise ?" options={['A3', 'A4', 'A5']} answer={1} mono explain="Même son à 440 Hz : La3 en français, A4 en anglais." />
 
 ## Sur le manche
 
 Sur une basse, chaque case monte d'un demi-ton. Douze cases font une octave : la 12e case rejoue la note à vide, une octave plus haut.
 
-<Fretboard client:visible lang="fr" title="Tous les Do du manche" pitchClasses={[0]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Tous les Do du manche" pitchClasses={[0]} />
 
 Repère la forme : l'octave d'une note se trouve deux cordes plus haut et deux cases plus loin. Touche les cases pour l'entendre.
 

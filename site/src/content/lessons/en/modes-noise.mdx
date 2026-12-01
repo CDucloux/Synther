@@ -55,7 +55,7 @@ Like the string, the skin vibrates in **modes**. The simplest moves up and down 
 
 They are named by two numbers (d, c): **d** still diameters, **c** still circles, the rim included. Pick a mode: green and grey always move opposite to each other.
 
-<DrumModes client:visible lang="en" title="The modes of a drum skin" />
+<DrumModes client:visible={{ rootMargin: '600px' }} lang="en" title="The modes of a drum skin" />
 
 The still circles do not fall at simple fractions of the radius. Their position, and the frequency of each mode, come from a family of mathematical functions: **Bessel functions**.
 
@@ -82,7 +82,7 @@ Put the first frequencies of a string and a skin with the same fundamental side 
 
 The string moves up in equal steps. The skin packs its modes closer and closer, at ratios that are not whole numbers. Higher up the spectrum, they become so many that they form a continuous cluster.
 
-<QuickCheck client:visible lang="en" question="The (0,2) mode vibrates at 2.295 times the fundamental. Is it a harmonic?" options={['Yes', 'No']} answer={1} explain="A harmonic is a whole multiple of the fundamental (2, 3, 4…). 2.295 is not: it is a non-harmonic mode." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The (0,2) mode vibrates at 2.295 times the fundamental. Is it a harmonic?" options={['Yes', 'No']} answer={1} explain="A harmonic is a whole multiple of the fundamental (2, 3, 4…). 2.295 is not: it is a non-harmonic mode." />
 
 ## Why no clear note
 
@@ -108,7 +108,7 @@ Filtered and cut short by an envelope, this noise makes a very convincing basis 
 
 Listen to white noise, then filter it: low-pass for the low end, band-pass for one region, high-pass for the top. Then shorten the hit: a low, short noise suggests a tom, a high, very short one a closed cymbal.
 
-<NoiseHit client:visible lang="en" title="Filtered noise" />
+<NoiseHit client:visible={{ rootMargin: '600px' }} lang="en" title="Filtered noise" />
 
 These are only sketches: the lessons “Timpani, kick and snare” and “Cymbals, bells, cowbell” build the real recipes.
 

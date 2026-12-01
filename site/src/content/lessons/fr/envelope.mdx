@@ -62,7 +62,7 @@ L'enveloppe la plus courante est l'**ADSR**. Trois de ses réglages sont des dur
 
 Maintiens le bouton pour jouer, lâche-le pour lancer le relâchement. Essaie les trois préréglages, puis règle chaque étape.
 
-<EnvLab client:visible lang="fr" title="Une note, quatre étapes" />
+<EnvLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une note, quatre étapes" />
 
 <Callout lang="fr" kind="tip">
   Les étapes sont des courbes, pas des droites. Une montée de volume en ligne droite ne sonne pas régulière : presque tout le changement s'entend au début, puis plus grand-chose.
@@ -74,7 +74,7 @@ Le clavier envoie deux informations : un **déclenchement** (*trigger*) au momen
 
 Lâche la touche pendant l'attaque ou le déclin : l'enveloppe abandonne ce qui reste et passe directement au relâchement, depuis le niveau atteint.
 
-<QuickCheck client:visible lang="fr" question="Maintien à 0 %, déclin de 0,5 s. Tu tiens la touche 3 s : qu'entends-tu à 2 s ?" options={['Le son au maximum', 'Le son à mi-volume', 'Plus rien']} answer={2} explain="Le déclin descend vers le niveau de maintien, ici 0 : au bout d'une demi-seconde environ, la note s'est éteinte, même touche tenue." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Maintien à 0 %, déclin de 0,5 s. Tu tiens la touche 3 s : qu'entends-tu à 2 s ?" options={['Le son au maximum', 'Le son à mi-volume', 'Plus rien']} answer={2} explain="Le déclin descend vers le niveau de maintien, ici 0 : au bout d'une demi-seconde environ, la note s'est éteinte, même touche tenue." />
 
 <Callout lang="fr" kind="warning">
   Jeu lié sur le Messenger : par défaut, comme le Minimoog, les enveloppes ne repartent pas si tu enchaînes les notes sans lever les doigts. `MULTI-TRIG` les fait repartir à chaque appui.

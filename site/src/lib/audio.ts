@@ -7,7 +7,7 @@ import type { WaveType } from './waves';
 import { loadPiano, PIANO, PianoNote, type PianoSound } from './piano';
 import { roomOutput } from './room';
 import { OPEN, VaNode, loadVa, waveTable, type OscWave, type VaSettings } from './va';
-import { bassLoaded, bassMidi, loadBass, sampledBass, SampledVoice, type Link } from './bass-samples';
+import { bassLoaded, bassMidi, loadBass, loadBassMain, sampledBass, SampledVoice, type Link } from './bass-samples';
 
 export { PIANO, type PianoSound } from './piano';
 
@@ -18,6 +18,7 @@ export function warmPiano(midis?: number[]): void {
 }
 
 let context: AudioContext | null = null;
+const WAKE_EVENTS = ['pointerup', 'touchend', 'keydown', 'click'] as const;
 
 /** Contexte audio partagé, créé au premier geste de l'utilisateur. */
 export function audioContext(): AudioContext | null {
@@ -25,9 +26,17 @@ export function audioContext(): AudioContext | null {
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
   if (!context) {
-    context = new Ctor();
+    context = new Ctor({ latencyHint: 'interactive' });
     // Le moteur de synthé (AudioWorklet) se charge tout de suite, en tâche de fond.
     void loadVa(context);
+    // Contexte créé avant tout geste (préparation d'une carte) : il démarre au premier toucher de la
+    // page, quel qu'il soit (défilement compris), pour être déjà prêt quand on joue.
+    const created = context;
+    const wake = (): void => {
+      if (created.state === 'suspended') void created.resume();
+      if (created.state === 'running') for (const type of WAKE_EVENTS) document.removeEventListener(type, wake, true);
+    };
+    for (const type of WAKE_EVENTS) document.addEventListener(type, wake, true);
   }
   if (context.state === 'suspended') void context.resume();
   return context;
@@ -560,16 +569,29 @@ function bassNote(ctx: AudioContext, freq: number, sound: StringSound, from?: Pl
 /** Gain des échantillons pour sonner aussi fort que la corde calculée. */
 const SAMPLE_GAIN = 1.3;
 
-/** Charge les échantillons de ces notes de basse ; résolu quand ils sont prêts (ou en échec). */
-function loadBassNotes(ctx: AudioContext, notes: { freq: number; ghost?: boolean }[]): Promise<unknown> {
-  const wanted = notes.flatMap((note) => {
+/** Notes de basse dans l'étendue enregistrée, en numéros MIDI. */
+function bassWanted(notes: { freq: number; ghost?: boolean }[]): { midi: number; ghost?: boolean }[] {
+  return notes.flatMap((note) => {
     const midi = bassMidi(note.freq);
     return midi === null ? [] : [{ midi, ghost: note.ghost }];
   });
-  return loadBass(ctx, wanted);
 }
 
-/** Vrai si toutes ces notes de basse (dans l'étendue enregistrée) ont leurs échantillons chargés. */
+/** Charge tous les échantillons de ces notes de basse (nuances, prises, relâchers). */
+function loadBassNotes(ctx: AudioContext, notes: { freq: number; ghost?: boolean }[]): Promise<unknown> {
+  return loadBass(ctx, bassWanted(notes));
+}
+
+/**
+ * Prépare d'avance les notes de basse d'une carte (manche, tablature) : l'enregistrement principal
+ * de chaque note, un fichier par note, en tâche de fond. Le premier toucher joue alors sans attendre.
+ */
+export function warmBass(notes: { freq: number; ghost?: boolean }[]): void {
+  const ctx = audioContext();
+  if (ctx) void loadBassMain(ctx, bassWanted(notes));
+}
+
+/** Vrai si toutes ces notes de basse (dans l'étendue enregistrée) ont de quoi jouer. */
 function bassReady(notes: { freq: number; ghost?: boolean }[]): boolean {
   return notes.every((note) => {
     const midi = bassMidi(note.freq);
@@ -587,10 +609,11 @@ const BASS_WAIT = 2500;
 export function prepareBass(notes: { freq: number; ghost?: boolean }[]): Promise<void> {
   const ctx = audioContext();
   if (!ctx || bassReady(notes)) return Promise.resolve();
-  return Promise.race([
-    loadBassNotes(ctx, notes).then(() => undefined),
-    new Promise<void>((resolve) => window.setTimeout(resolve, BASS_WAIT)),
-  ]);
+  // D'abord un fichier par note (en tête de file), puis le reste (nuances, prises) en tâche de fond.
+  const main = loadBassMain(ctx, bassWanted(notes), true).then(() => {
+    void loadBassNotes(ctx, notes);
+  });
+  return Promise.race([main, new Promise<void>((resolve) => window.setTimeout(resolve, BASS_WAIT))]);
 }
 
 function isString(sound: Sound): sound is StringSound {

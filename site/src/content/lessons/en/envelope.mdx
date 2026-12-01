@@ -62,7 +62,7 @@ The most common envelope is the **ADSR**. Three of its settings are durations, o
 
 Hold the button to play, let go to start the release. Try the three presets, then set each stage.
 
-<EnvLab client:visible lang="en" title="One note, four stages" />
+<EnvLab client:visible={{ rootMargin: '600px' }} lang="en" title="One note, four stages" />
 
 <Callout lang="en" kind="tip">
   The stages are curves, not straight lines. A straight-line rise in volume does not sound even: almost all the change is heard at the start, then hardly anything.
@@ -74,7 +74,7 @@ The keyboard sends two signals: a **trigger** when the key goes down, and a **ga
 
 Let go during the attack or decay: the envelope drops what is left and goes straight to the release, from the level reached.
 
-<QuickCheck client:visible lang="en" question="Sustain at 0 %, decay of 0.5 s. You hold the key for 3 s: what do you hear at 2 s?" options={['Full volume', 'Half volume', 'Nothing']} answer={2} explain="The decay falls towards the sustain level, here 0: after about half a second the note has died, even with the key held." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Sustain at 0 %, decay of 0.5 s. You hold the key for 3 s: what do you hear at 2 s?" options={['Full volume', 'Half volume', 'Nothing']} answer={2} explain="The decay falls towards the sustain level, here 0: after about half a second the note has died, even with the key held." />
 
 <Callout lang="en" kind="warning">
   Legato on the Messenger: by default, like the Minimoog, the envelopes do not restart if you chain notes without lifting your fingers. `MULTI-TRIG` restarts them on every key press.

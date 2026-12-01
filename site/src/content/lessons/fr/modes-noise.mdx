@@ -55,7 +55,7 @@ Comme la corde, la peau vibre selon des **modes**. Le plus simple monte et desce
 
 On les nomme par deux nombres (d, c) : **d** diamètres immobiles, **c** cercles immobiles, le bord compris. Choisis un mode : vert et gris bougent toujours à l'opposé l'un de l'autre.
 
-<DrumModes client:visible lang="fr" title="Les modes d'une peau de tambour" />
+<DrumModes client:visible={{ rootMargin: '600px' }} lang="fr" title="Les modes d'une peau de tambour" />
 
 Les cercles immobiles ne tombent pas à des fractions simples du rayon. Leur place, et la fréquence de chaque mode, viennent d'une famille de fonctions mathématiques : les **fonctions de Bessel**.
 
@@ -82,7 +82,7 @@ Mets côte à côte les premières fréquences d'une corde et d'une peau de mêm
 
 La corde avance par pas égaux. La peau entasse ses modes de plus en plus serrés, à des rapports qui ne sont pas des nombres entiers. Plus haut dans le spectre, ils deviennent si nombreux qu'ils forment un paquet continu.
 
-<QuickCheck client:visible lang="fr" question="Le mode (0,2) vibre à 2,295 fois la fondamentale. Est-ce une harmonique ?" options={['Oui', 'Non']} answer={1} explain="Une harmonique est un multiple entier de la fondamentale (2, 3, 4…). 2,295 n'en est pas un : c'est un mode non harmonique." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le mode (0,2) vibre à 2,295 fois la fondamentale. Est-ce une harmonique ?" options={['Oui', 'Non']} answer={1} explain="Une harmonique est un multiple entier de la fondamentale (2, 3, 4…). 2,295 n'en est pas un : c'est un mode non harmonique." />
 
 ## Pourquoi pas de note nette
 
@@ -108,7 +108,7 @@ Filtré et coupé court par une enveloppe, ce bruit fait une base de percussion 
 
 Écoute le bruit blanc, puis filtre-le : passe-bas pour le grave, passe-bande pour une région, passe-haut pour l'aigu. Raccourcis ensuite le coup : un bruit grave et bref évoque un tom, un bruit aigu et très bref une cymbale fermée.
 
-<NoiseHit client:visible lang="fr" title="Bruit filtré" />
+<NoiseHit client:visible={{ rootMargin: '600px' }} lang="fr" title="Bruit filtré" />
 
 Ce ne sont que des esquisses : les leçons « Timbales, grosse caisse, caisse claire » et « Cymbales, cloches, cowbell » assemblent les vraies recettes.
 

@@ -44,22 +44,78 @@ function fileKey(midi: number, layer: Layer, take: number): string {
   return `${midi}${layer}${take}`;
 }
 
-function load(ctx: AudioContext, name: string): Promise<AudioBuffer | null> {
+/**
+ * File d'attente des téléchargements : quatre à la fois au plus (un téléphone en 4G sature vite),
+ * les fichiers attendus pour jouer tout de suite passent devant ceux qu'on prépare d'avance.
+ */
+const waiting: (() => void)[] = [];
+let active = 0;
+const PARALLEL = 4;
+
+function nextDownload(): void {
+  while (active < PARALLEL && waiting.length) {
+    active += 1;
+    waiting.shift()?.();
+  }
+}
+
+function load(ctx: AudioContext, name: string, urgent = false): Promise<AudioBuffer | null> {
   const known = loading.get(name);
-  if (known) return known;
-  const promise = fetch(asset(`audio/bass/${name}.mp3`))
-    .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(name))))
-    .then((data) => ctx.decodeAudioData(data))
-    .then((buffer) => {
-      buffers.set(name, buffer);
-      return buffer;
-    })
-    .catch(() => {
-      loading.delete(name);
-      return null;
-    });
+  if (known) {
+    // Déjà en file : on le fait passer devant si on en a besoin tout de suite.
+    if (urgent) promote.get(name)?.();
+    return known;
+  }
+  let launch: () => void = () => undefined;
+  const promise = new Promise<AudioBuffer | null>((resolve) => {
+    launch = () => {
+      promote.delete(name);
+      fetch(asset(`audio/bass/${name}.mp3`))
+        .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(name))))
+        .then((data) => ctx.decodeAudioData(data))
+        .then((buffer) => {
+          buffers.set(name, buffer);
+          resolve(buffer);
+        })
+        .catch(() => {
+          loading.delete(name);
+          resolve(null);
+        })
+        .finally(() => {
+          active -= 1;
+          nextDownload();
+        });
+    };
+  });
+  const run = () => launch();
+  promote.set(name, () => {
+    const index = waiting.indexOf(run);
+    if (index > 0) {
+      waiting.splice(index, 1);
+      waiting.unshift(run);
+    }
+  });
+  if (urgent) waiting.unshift(run);
+  else waiting.push(run);
   loading.set(name, promise);
+  nextDownload();
   return promise;
+}
+
+const promote = new Map<string, () => void>();
+
+/** Enregistrement principal d'une note : nuance mp (jeu courant), ou note étouffée. */
+function mainFile(midi: number, ghost?: boolean): string {
+  return fileKey(midi, ghost ? 'x' : 'b', 1);
+}
+
+/**
+ * Charge l'enregistrement principal de ces notes (un fichier par note) : de quoi jouer tout de suite.
+ * `urgent` : on va jouer maintenant, ces fichiers passent en tête de file.
+ */
+export function loadBassMain(ctx: AudioContext, notes: { midi: number; ghost?: boolean }[], urgent = false): Promise<unknown> {
+  const names = new Set(notes.filter((note) => note.midi >= BASS_FIRST && note.midi <= BASS_LAST).map((note) => mainFile(note.midi, note.ghost)));
+  return Promise.all([...names].map((name) => load(ctx, name, urgent)));
 }
 
 /** Note MIDI jouable par les échantillons, ou null hors de l'étendue enregistrée. */
@@ -79,9 +135,9 @@ export function loadBass(ctx: AudioContext, notes: { midi: number; ghost?: boole
   return Promise.all([...names].map((name) => load(ctx, name)));
 }
 
-/** Vrai si les échantillons principaux de cette note sont chargés. */
+/** Vrai si cette note a de quoi jouer (une nuance au moins ; les autres se remplacent entre voisines). */
 export function bassLoaded(midi: number, ghost = false): boolean {
-  return ghost ? buffers.has(fileKey(midi, 'x', 1)) : PLUCK_LAYERS.every((layer) => buffers.has(fileKey(midi, layer, 1)));
+  return ghost ? buffers.has(fileKey(midi, 'x', 1)) : PLUCK_LAYERS.some((layer) => buffers.has(fileKey(midi, layer, 1)));
 }
 
 /** Une prise de la couche voulue (en alternant), ou d'une couche voisine si elle manque. */

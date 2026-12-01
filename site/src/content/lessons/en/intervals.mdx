@@ -49,7 +49,7 @@ A melody, a chord, a bass line: it all comes down to gaps between notes. That ga
 
 Its number is counted in letter names, first and last included. From C to E: C, D, E, three letters, that is a **third**. From C to G: five letters, a **fifth**.
 
-<QuickCheck client:visible lang="en" question="From D to A, which number?" options={['Fourth', 'Fifth', 'Sixth']} answer={1} explain="D, E, F, G, A: five letters, start and end included. That is a fifth." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="From D to A, which number?" options={['Fourth', 'Fifth', 'Sixth']} answer={1} explain="D, E, F, G, A: five letters, start and end included. That is a fifth." />
 
 ## Number and quality
 
@@ -79,7 +79,7 @@ The number is not enough: C-E and C-E♭ are both thirds. The **quality** tells 
 
 The **tritone** spans three whole tones, hence its name: it is the augmented fourth, which sounds the same as the diminished fifth.
 
-<IntervalView client:visible lang="en" title="Hear and place each interval" />
+<IntervalView client:visible={{ rootMargin: '600px' }} lang="en" title="Hear and place each interval" />
 
 ## Why some sound pure
 
@@ -108,14 +108,14 @@ Equal temperament cuts the octave into twelve identical half steps: the pure rat
 
 The bass is tuned in fourths: each interval keeps the same shape, whatever the starting note.
 
-<Fretboard client:visible lang="en" title="From C: third, fourth, fifth, octave" frets={7} marks={[{ string: 'A', fret: 3, label: 'C' }, { string: 'D', fret: 2, label: 'M3' }, { string: 'D', fret: 3, label: 'P4' }, { string: 'D', fret: 5, label: 'P5' }, { string: 'G', fret: 5, label: 'P8' }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="From C: third, fourth, fifth, octave" frets={7} marks={[{ string: 'A', fret: 3, label: 'C' }, { string: 'D', fret: 2, label: 'M3' }, { string: 'D', fret: 3, label: 'P4' }, { string: 'D', fret: 5, label: 'P5' }, { string: 'G', fret: 5, label: 'P8' }]} />
 
 - **Fourth**: same fret, next string.
 - **Fifth**: next string, two frets further.
 - **Major third**: next string, one fret back.
 - **Octave**: two strings up, two frets further.
 
-<QuickCheck client:visible lang="en" question="G at the 3rd fret of the E string: its fifth?" options={['A string, fret 5', 'A string, fret 3', 'D string, fret 5']} answer={0} explain="Next string, two frets further: 5th fret of the A string, a D." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="G at the 3rd fret of the E string: its fifth?" options={['A string, fret 5', 'A string, fret 3', 'D string, fret 5']} answer={0} explain="Next string, two frets further: 5th fret of the A string, a D." />
 
 <Takeaway lang="en">
 

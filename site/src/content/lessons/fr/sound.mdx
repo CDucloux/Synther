@@ -58,11 +58,11 @@ L'oreille n'entend pas toutes les fréquences pareil. Elle est la plus fine au m
 
 <Stats items={[{ value: '1 à 4 kHz', label: 'zone où l’oreille est la plus sensible' }, { value: '16 kHz', label: 'encore assez bien entendu par les enfants' }]} />
 
-<ListenCard client:visible lang="fr" label="Écoute un La3" />
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="fr" label="Écoute un La3" />
 
 Plus la fréquence est haute, plus le son paraît aigu. **Doubler** la fréquence fait monter d'une **octave** : la note garde son nom, un étage plus haut.
 
-<OctaveLadder client:visible lang="fr" title="Trois La, trois octaves" badge="×2 à chaque marche" />
+<OctaveLadder client:visible={{ rootMargin: '600px' }} lang="fr" title="Trois La, trois octaves" badge="×2 à chaque marche" />
 
 ## L'énigme de Pythagore
 
@@ -70,7 +70,7 @@ Une découverte est attribuée à Pythagore, il y a 2 500 ans (beaucoup de ce qu
 
 Une corde deux fois plus courte (1:2) : agréable. Un rapport 2:3 : agréable aussi. Un rapport quelconque, comme 1:1,21 : ça frotte. Écoute les trois.
 
-<RatioListen client:visible lang="fr" title="Deux cordes ensemble" />
+<RatioListen client:visible={{ rootMargin: '600px' }} lang="fr" title="Deux cordes ensemble" />
 
 Pourquoi les nombres entiers ? La réponse est dans la manière dont une corde peut vibrer.
 
@@ -84,7 +84,7 @@ Une corde est fixée à ses deux bouts. Pincée au milieu, elle vibre d'un seul 
 
 Pose un doigt au milieu de la corde, sans l'appuyer, et pince-la : elle vibre en deux moitiés, deux fois plus vite. Au tiers, en trois parties, trois fois plus vite. Une fraction non entière est impossible : un bout devrait bouger.
 
-<StringModes client:visible lang="fr" title="Les modes d'une corde" />
+<StringModes client:visible={{ rootMargin: '600px' }} lang="fr" title="Les modes d'une corde" />
 
 <Callout lang="fr" kind="tip">
   Ce n'est pas propre aux cordes. L'air d'une pièce ne peut pas bouger contre les murs, d'où ses résonances ; l'air d'un tuyau d'orgue suit la même règle.
@@ -115,7 +115,7 @@ Les octaves tombent juste. Les autres harmoniques s'écartent un peu des notes d
 
 Voilà l'énigme résolue. La 3e harmonique de la corde longue est à la même fréquence que la 2e de la corde courte (rapport 2:3). Les deux sons partagent des harmoniques, et c'est ce partage qu'on entend comme agréable.
 
-<QuickCheck client:visible lang="fr" mono question="La 3e harmonique d'une note à 100 Hz ?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="L'harmonique n est à n fois la fondamentale : 3 × 100 = 300 Hz, une octave et une quinte au-dessus." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" mono question="La 3e harmonique d'une note à 100 Hz ?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="L'harmonique n est à n fois la fondamentale : 3 × 100 = 300 Hz, une octave et une quinte au-dessus." />
 
 ## Fourier : l'onde et ses harmoniques
 
@@ -127,7 +127,7 @@ Le mathématicien français Joseph Fourier a montré que **toute** vibration pé
   Forme d'onde et harmoniques sont deux façons de décrire la même chose. Quand ton synthé affiche « scie » ou « carré », il veut dire : telle recette d'harmoniques.
 </Callout>
 
-<Spectrum client:visible lang="fr" title="Deux recettes d'harmoniques" waves={['square', 'sawtooth']} />
+<Spectrum client:visible={{ rootMargin: '600px' }} lang="fr" title="Deux recettes d'harmoniques" waves={['square', 'sawtooth']} />
 
 ## Les ondes du synthé
 
@@ -146,13 +146,13 @@ Les oscillateurs des synthés analogiques produisent quatre formes classiques. C
 
 La dent de scie est la plus riche : toutes les harmoniques, de plus en plus faibles. Presque tous les synthés jamais construits en proposent une approximation.
 
-<ListenCard client:visible lang="fr" label="Écoute une dent de scie" wave="sawtooth" freqs={[110, 220]} />
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="fr" label="Écoute une dent de scie" wave="sawtooth" freqs={[110, 220]} />
 
 ## Soustraire des harmoniques
 
 Prends une dent de scie et ne garde que ses cinq premières harmoniques. La forme d'onde change, et le son aussi. Tu viens de faire de la **synthèse soustractive** : l'outil qui retire des harmoniques s'appelle un **filtre**.
 
-<HarmonicBuilder client:visible lang="fr" title="Garder les N premières harmoniques" />
+<HarmonicBuilder client:visible={{ rootMargin: '600px' }} lang="fr" title="Garder les N premières harmoniques" />
 
 <Callout lang="fr" kind="warning">
   Ici on coupe net au-delà d'un rang. Un vrai filtre atténue en douceur, et pas de la même façon selon sa conception : c'est l'objet des leçons sur le filtre.

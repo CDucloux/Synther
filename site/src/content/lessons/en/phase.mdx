@@ -54,7 +54,7 @@ Mix two identical sines: you get the same sound, louder. Delay one by half a per
   The offset of one wave relative to another, counted in degrees like an angle: a whole period is 360°, half a period 180°. Reid explains it with a point turning on a wheel.
 </Term>
 
-<PhaseMix client:visible lang="en" title="A wave and its offset copy" />
+<PhaseMix client:visible={{ rootMargin: '600px' }} lang="en" title="A wave and its offset copy" />
 
 A single sine is described by its frequency and amplitude. As soon as you mix two, you also need their offset: the sum ranges from double to silence depending on the phase.
 
@@ -75,7 +75,7 @@ A phase offset is only a delay seen at a given frequency. The same delay does no
 
 </Table>
 
-<QuickCheck client:visible lang="en" question="A copy delayed by 5 ms: what happens to a 200 Hz sine?" options={['It cancels', 'It doubles']} answer={1} explain="At 200 Hz, one period lasts 5 ms: the copy is offset by a whole turn (360°), so it is back in phase. The two add up." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A copy delayed by 5 ms: what happens to a 200 Hz sine?" options={['It cancels', 'It doubles']} answer={1} explain="At 200 Hz, one period lasts 5 ms: the copy is offset by a whole turn (360°), so it is back in phase. The two add up." />
 
 ## A saw that jumps an octave
 
@@ -91,7 +91,7 @@ With a real sound, richer than a saw, some harmonics drop a little, others rise,
 
 Mix any sound with its delayed copy: each frequency gets its own offset. On a spectrum analyser, the response looks like a comb, with evenly spaced notches.
 
-<CombLab client:visible lang="en" title="A signal and its delayed copy" />
+<CombLab client:visible={{ rootMargin: '600px' }} lang="en" title="A signal and its delayed copy" />
 
 <Formula caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × delay)|</b></Formula>
 
@@ -113,7 +113,7 @@ Its **phase response** tells how much it delays each frequency. It follows from 
 
 <Stats items={[{ value: '≈ 0°', label: 'well below cutoff' }, { value: '−45°', label: 'at cutoff' }, { value: '→ −90°', label: 'well above' }]} />
 
-<FilterPhase client:visible lang="en" title="A 100 Hz square through an RC filter" />
+<FilterPhase client:visible={{ rootMargin: '600px' }} lang="en" title="A 100 Hz square through an RC filter" />
 
 This is Reid's example: a 100 Hz square, a filter cut at 400 Hz. If the filter only touched the levels, you would get the first shape. With the phase shifts, the wave is clearly distorted.
 

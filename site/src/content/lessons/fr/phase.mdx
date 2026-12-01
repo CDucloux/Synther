@@ -54,7 +54,7 @@ Mélange deux sinus identiques : tu obtiens le même son, plus fort. Retarde l'u
   Décalage d'une onde par rapport à une autre, compté en degrés comme un angle : une période entière fait 360°, une demi-période 180°. Reid l'explique par un point qui tourne sur une roue.
 </Term>
 
-<PhaseMix client:visible lang="fr" title="Une onde et sa copie décalée" />
+<PhaseMix client:visible={{ rootMargin: '600px' }} lang="fr" title="Une onde et sa copie décalée" />
 
 Un sinus seul se décrit par sa fréquence et son amplitude. Dès qu'on en mélange deux, il faut aussi leur décalage : la somme va du double au silence selon la phase.
 
@@ -75,7 +75,7 @@ Un décalage de phase n'est qu'un retard vu à une fréquence donnée. Le même 
 
 </Table>
 
-<QuickCheck client:visible lang="fr" question="Une copie retardée de 5 ms : que devient un sinus à 200 Hz ?" options={['Il s’annule', 'Il double']} answer={1} explain="À 200 Hz, une période dure 5 ms : la copie est décalée d'un tour complet (360°), donc de nouveau en phase. Les deux s'additionnent." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une copie retardée de 5 ms : que devient un sinus à 200 Hz ?" options={['Il s’annule', 'Il double']} answer={1} explain="À 200 Hz, une période dure 5 ms : la copie est décalée d'un tour complet (360°), donc de nouveau en phase. Les deux s'additionnent." />
 
 ## Une scie qui saute à l'octave
 
@@ -91,7 +91,7 @@ Avec un son réel, plus riche qu'une scie, certaines harmoniques baissent un peu
 
 Mélange n'importe quel son à sa copie retardée : chaque fréquence reçoit son propre décalage. Sur un analyseur de spectre, la réponse ressemble à un peigne, avec des trous régulièrement espacés.
 
-<CombLab client:visible lang="fr" title="Un signal et sa copie retardée" />
+<CombLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Un signal et sa copie retardée" />
 
 <Formula caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × retard)|</b></Formula>
 
@@ -113,7 +113,7 @@ Sa **réponse en phase** dit de combien il retarde chaque fréquence. Elle se ca
 
 <Stats items={[{ value: '≈ 0°', label: 'bien sous la coupure' }, { value: '−45°', label: 'à la coupure' }, { value: '→ −90°', label: 'bien au-dessus' }]} />
 
-<FilterPhase client:visible lang="fr" title="Un carré à 100 Hz dans un filtre RC" />
+<FilterPhase client:visible={{ rootMargin: '600px' }} lang="fr" title="Un carré à 100 Hz dans un filtre RC" />
 
 C'est l'exemple de Reid : un carré à 100 Hz, un filtre coupé à 400 Hz. Si le filtre ne touchait qu'aux volumes, on obtiendrait la première forme. Avec les déphasages, l'onde est nettement déformée.
 

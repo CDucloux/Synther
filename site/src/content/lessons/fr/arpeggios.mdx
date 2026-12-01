@@ -74,7 +74,7 @@ Ce sont les deux tierces empilées qui donnent la couleur de l'accord.
 
 Majeur et mineur sont courants ; le diminué est plus rare, l'augmenté (deux tierces majeures) l'est encore plus. Écoute les arpèges et compare leurs formes.
 
-<ScaleView client:visible lang="fr" kind="triads" bass title="Arpèges depuis Do" />
+<ScaleView client:visible={{ rootMargin: '600px' }} lang="fr" kind="triads" bass title="Arpèges depuis Do" />
 
 ## Les formes sur le manche
 
@@ -85,7 +85,7 @@ Depuis une fondamentale, chaque arpège garde la même forme, sur n'importe quel
 - **Quinte** : corde suivante, deux cases plus loin.
 - **Octave** : deux cordes plus haut, deux cases plus loin.
 
-<BassTab client:visible lang="fr" title="Do, Lam, Fa, Sol : 1 3 5 8" tab="A3 D2 D5 G5 E5 A3 A7 D7 E1 A0 A3 D3 E3 A2 A5 D5" bpm={80} />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Do, Lam, Fa, Sol : 1 3 5 8" tab="A3 D2 D5 G5 E5 A3 A7 D7 E1 A0 A3 D3 E3 A2 A5 D5" bpm={80} />
 
 <Exercise title="Quatre accords, quatre formes" icon="stack">
 
@@ -111,7 +111,7 @@ La fondamentale est la note de départ de l'accord empilé en tierces. La **note
 
 Tierce à la basse : premier renversement. Quinte à la basse : second renversement. Quand tu vois une barre oblique, c'est ta note qui est écrite après.
 
-<QuickCheck client:visible lang="fr" question="Le guitariste joue Sol majeur, tu joues Si en bas. Quel symbole ?" options={['Sol/Si', 'Si/Sol', 'Sim']} answer={0} explain="Accord de Sol, Si à la basse : Sol/Si. Si est la tierce de Sol : premier renversement." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le guitariste joue Sol majeur, tu joues Si en bas. Quel symbole ?" options={['Sol/Si', 'Si/Sol', 'Sim']} answer={0} explain="Accord de Sol, Si à la basse : Sol/Si. Si est la tierce de Sol : premier renversement." />
 
 <SongRef lang="fr" artist="Muse" title="New Born" player="Chris Wolstenholme" at="intro" spotify="2VrJMuLt2m9HbifGrKWHqk">
 
@@ -127,7 +127,7 @@ Des bassistes l'ont revendiqué. Tom Hamilton raconte qu'au début d'Aerosmith o
 
 Dans l'intro de « Sweet Emotion », Tom Hamilton tourne autour de La7 (La, Do♯, Mi, Sol, selon bonedo) : le La sur deux octaves, la septième Sol, et la tierce Do♯ seulement en fin de mesure. C'est elle qui dit « majeur ». Le Ré, lui, est une note étrangère à l'accord.
 
-<BassTab client:visible lang="fr" title="Aerosmith, « Sweet Emotion »" tab="A12 ~ A12 ~ G12 A12 A12 G14 A12 A12 ~ ~ D12 A12 A12 D11" bpm={96} locked perBeat={4} />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Aerosmith, « Sweet Emotion »" tab="A12 ~ A12 ~ G12 A12 A12 G14 A12 A12 ~ ~ D12 A12 A12 D11" bpm={96} locked perBeat={4} />
 
 <Callout lang="fr" kind="tip">
   Ces lignes descendent sous 50 Hz : au casque ou sur un vrai ampli, sinon le haut-parleur du téléphone les fait disparaître.

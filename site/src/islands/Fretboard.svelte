@@ -2,9 +2,9 @@
   // Manche de basse 4 cordes à la verticale (tête en haut, cordes Mi La Ré Sol de gauche à droite) :
   // il tient dans la largeur d'un téléphone. Hauteur des cases aux proportions réelles
   // (1 − 2^(−case/12)), notes repérées en violet, chaque case jouable.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
-  import { BASS_PLUCK, playNote, type Playing } from '../lib/audio';
+  import { BASS_PLUCK, playNote, warmBass, type Playing } from '../lib/audio';
   import type { Lang } from '../lib/i18n';
   import {
     BASS_STRINGS,
@@ -54,6 +54,9 @@
     if (pitchClasses.includes(pitchClass(bassNote(string, fret)))) return pitchName(bassNote(string, fret), lang);
     return null;
   }
+
+  // Chaque case du manche est jouable : on prépare d'avance un enregistrement par note.
+  onMount(() => warmBass(strings.flatMap((string) => fretList.map((fret) => ({ freq: midiToFreq(bassNote(string, fret)) })))));
 
   function play(string: BassString, fret: number): void {
     voice?.stop();

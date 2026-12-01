@@ -94,13 +94,13 @@ Each fret goes up one half step. Twelve frets on, the frequency has doubled: tha
 
 Each fret shortens the string by the same ratio, so frets get closer together going up. The neck drawing below keeps those proportions.
 
-<Fretboard client:visible lang="en" title="Every note, frets 0 to 12" names />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="Every note, frets 0 to 12" names />
 
 ## Neck landmarks
 
 Three frets act as landmarks. The 5th and 7th line up from string to string, and the 12th is the master landmark: it replays each string one octave higher.
 
-<Fretboard client:visible lang="en" title="Frets 5, 7 and 12" marks={[{ string: 'E', fret: 5 }, { string: 'E', fret: 7 }, { string: 'E', fret: 12 }, { string: 'A', fret: 5 }, { string: 'A', fret: 7 }, { string: 'A', fret: 12 }, { string: 'D', fret: 5 }, { string: 'D', fret: 7 }, { string: 'D', fret: 12 }, { string: 'G', fret: 5 }, { string: 'G', fret: 7 }, { string: 'G', fret: 12 }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="Frets 5, 7 and 12" marks={[{ string: 'E', fret: 5 }, { string: 'E', fret: 7 }, { string: 'E', fret: 12 }, { string: 'A', fret: 5 }, { string: 'A', fret: 7 }, { string: 'A', fret: 12 }, { string: 'D', fret: 5 }, { string: 'D', fret: 7 }, { string: 'D', fret: 12 }, { string: 'G', fret: 5 }, { string: 'G', fret: 7 }, { string: 'G', fret: 12 }]} />
 
 The 12th-fret harmonic comes from the exact midpoint of the string. The 12th fret itself sits slightly short of that midpoint: pressing stretches the string a little, and the build compensates.
 
@@ -123,11 +123,11 @@ The same A in three places: A string fret 12, open A string, D string fret 7 (*G
 
 A note's octave sits **two strings up and two frets further**. Same shape everywhere on the neck: only one thing to remember.
 
-<Fretboard client:visible lang="en" title="G, C, D and their octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="G, C, D and their octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
 
 A real line built on this shape: the verse of “Sweet Emotion”. Tom Hamilton alternates the A at the 5th fret (E string) with its octave, 7th fret of the D string, with a G (3rd fret) slurred into the A.
 
-<BassTab client:visible lang="en" title="Aerosmith, “Sweet Emotion”" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={96} locked perBeat={4} />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Aerosmith, “Sweet Emotion”" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={96} locked perBeat={4} />
 
 Choosing the octave also chooses where the line sits in the band: down under the guitars, or up front.
 
@@ -137,7 +137,7 @@ Bass played high on the D and G strings: on Hook's amp, the low notes didn't com
 
 </SongRef>
 
-<QuickCheck client:visible lang="en" question="C at the 3rd fret of the A string: its octave?" options={['G string, fret 5', 'D string, fret 5', 'G string, fret 3']} answer={0} explain="Two strings up (A to G) and two frets further (3 to 5)." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="C at the 3rd fret of the A string: its octave?" options={['G string, fret 5', 'D string, fret 5', 'G string, fret 3']} answer={0} explain="Two strings up (A to G) and two frets further (3 to 5)." />
 
 <Takeaway lang="en">
 

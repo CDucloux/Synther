@@ -79,7 +79,7 @@ On the panel, the `OCTAVE` switch reads in feet, like organ stops. Halving the l
 
 The wave decides the harmonics, and so the timbre (lesson "Sound"). Moog already offered three outputs in 1964: sawtooth, triangle and pulse. Both your synths keep this trio.
 
-<Spectrum client:visible lang="en" title="The waves of your VCO" waves={['triangle', 'square', 'sawtooth']} />
+<Spectrum client:visible={{ rootMargin: '600px' }} lang="en" title="The waves of your VCO" waves={['triangle', 'square', 'sawtooth']} />
 
 The minilogue XD switches from one wave to another with a `WAVE` switch. The Messenger has a continuous `WAVESHAPE` knob: you glide from triangle to saw, then to square, then to an ever thinner pulse.
 
@@ -91,7 +91,7 @@ The minilogue XD switches from one wave to another with a `WAVE` switch. The Mes
 
 Moog's module went from 10 to 50%; the Messenger goes down to about 2%. Reid notes that many synths cover 5 to 95%, while others, like the Minimoog, offer only a few fixed widths.
 
-<PulseWidth client:visible lang="en" title="Play with the width" />
+<PulseWidth client:visible={{ rootMargin: '600px' }} lang="en" title="Play with the width" />
 
 The bars follow a dotted arch. Reid shows that this arch is a function called **sinc**: wherever it touches zero, a harmonic vanishes. For a width of 1/N, the zeros fall on harmonics N, 2N, 3N…
 
@@ -107,7 +107,7 @@ Where does this formula come from? A pulse is the difference of two sawtooths of
 
 You often read that a 25% pulse is a sawtooth missing one harmonic in four. Reid corrects this common belief. The missing harmonics are the right ones, but the others do not keep the saw's amplitudes (1/n): they follow the arch.
 
-<QuickCheck client:visible lang="en" question="25% pulse: is harmonic 2 half the fundamental, as in a sawtooth?" options={['Yes, half', 'No, about 0.7 times']} answer={1} explain="|sin(π × 2 × 0.25)| / 2 = 0.5 against |sin(π × 0.25)| ≈ 0.71 for the fundamental: a ratio of about 0.7, not 0.5. The amplitudes no longer follow 1/n." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="25% pulse: is harmonic 2 half the fundamental, as in a sawtooth?" options={['Yes, half', 'No, about 0.7 times']} answer={1} explain="|sin(π × 2 × 0.25)| / 2 = 0.5 against |sin(π × 0.25)| ≈ 0.71 for the fundamental: a ratio of about 0.7, not 0.5. The amplitudes no longer follow 1/n." />
 
 In the card, set the width to 25% or 20% and press "Saw with holes". You see and hear the common belief's version: a saw with one harmonic in N removed. Its wave is not a pulse but a **staircase** with N steps.
 
@@ -123,7 +123,7 @@ In the card, set the width to 25% or 20% and press "Saw with holes". You see and
 
 Since the width sets the harmonics, PWM keeps the timbre moving. But that does not explain the wide, almost "chorused" sound you hear. Reid offers another reading.
 
-<PwmLab client:visible lang="en" title="A pulse modulated by an LFO" />
+<PwmLab client:visible={{ rootMargin: '600px' }} lang="en" title="A pulse modulated by an LFO" />
 
 Follow the edges of the wave. The **rising edges** stay evenly spaced: they keep the note's pitch. The **falling edges** spread apart as the width grows and close in as it shrinks: their pitch swings around the note.
 
@@ -141,7 +141,7 @@ Mixing two oscillators thickens the sound. Tuned exactly, they merge into one. S
 
 With 220 Hz and 221 Hz, the sound swells once per second. The gap is often counted in **cents**: 100 cents make a half step.
 
-<DetuneCard client:visible lang="en" title="Two almost-tuned oscillators" />
+<DetuneCard client:visible={{ rootMargin: '600px' }} lang="en" title="Two almost-tuned oscillators" />
 
 Back to PWM: Reid draws a trick from it for synths that lack it. Two sawtooths, the second pitch-modulated by a square LFO, sound very close to a modulated pulse. Try the "Two saws" mode of the PWM card.
 

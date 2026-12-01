@@ -58,11 +58,11 @@ The ear does not hear every frequency equally. It is sharpest in the middle of t
 
 <Stats items={[{ value: '1 to 4 kHz', label: 'where the ear is most sensitive' }, { value: '16 kHz', label: 'still heard fairly well by children' }]} />
 
-<ListenCard client:visible lang="en" label="Listen to an A4" />
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="en" label="Listen to an A4" />
 
 The higher the frequency, the higher the pitch. **Doubling** the frequency takes you up an **octave**: the note keeps its name, one floor up.
 
-<OctaveLadder client:visible lang="en" title="Three As, three octaves" badge="×2 at each step" />
+<OctaveLadder client:visible={{ rootMargin: '600px' }} lang="en" title="Three As, three octaves" badge="×2 at each step" />
 
 ## Pythagoras's puzzle
 
@@ -70,7 +70,7 @@ A discovery is credited to Pythagoras, 2,500 years ago (much of what he is credi
 
 A string half as long (1:2): pleasant. A 2:3 ratio: pleasant too. Any other ratio, like 1:1.21: it grates. Listen to all three.
 
-<RatioListen client:visible lang="en" title="Two strings together" />
+<RatioListen client:visible={{ rootMargin: '600px' }} lang="en" title="Two strings together" />
 
 Why whole numbers? The answer lies in how a string can vibrate.
 
@@ -84,7 +84,7 @@ A string is fixed at both ends. Plucked in the middle, it vibrates in a single l
 
 Rest a finger on the middle of the string, without pressing, and pluck: it vibrates in two halves, twice as fast. At one third, in three parts, three times as fast. A non-whole fraction is impossible: one end would have to move.
 
-<StringModes client:visible lang="en" title="The modes of a string" />
+<StringModes client:visible={{ rootMargin: '600px' }} lang="en" title="The modes of a string" />
 
 <Callout lang="en" kind="tip">
   This is not just about strings. The air in a room cannot move against the walls, hence its resonances; the air in an organ pipe follows the same rule.
@@ -115,7 +115,7 @@ The octaves land exactly. The other harmonics drift a little from the piano's no
 
 That solves the puzzle. The 3rd harmonic of the long string sits at the same frequency as the 2nd harmonic of the short one (2:3 ratio). The two sounds share harmonics, and we hear that sharing as pleasant.
 
-<QuickCheck client:visible lang="en" mono question="The 3rd harmonic of a 100 Hz note?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="Harmonic n is at n times the fundamental: 3 × 100 = 300 Hz, an octave and a fifth above." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" mono question="The 3rd harmonic of a 100 Hz note?" options={['150 Hz', '300 Hz', '400 Hz']} answer={1} explain="Harmonic n is at n times the fundamental: 3 × 100 = 300 Hz, an octave and a fifth above." />
 
 ## Fourier: the wave and its harmonics
 
@@ -127,7 +127,7 @@ The French mathematician Joseph Fourier showed that **any** periodic vibration b
   Waveform and harmonics are two ways of describing the same thing. When your synth says “saw” or “square”, it means: this recipe of harmonics.
 </Callout>
 
-<Spectrum client:visible lang="en" title="Two harmonic recipes" waves={['square', 'sawtooth']} />
+<Spectrum client:visible={{ rootMargin: '600px' }} lang="en" title="Two harmonic recipes" waves={['square', 'sawtooth']} />
 
 ## The synth's waveforms
 
@@ -146,13 +146,13 @@ Analogue synth oscillators produce four classic shapes. Each has its recipe, giv
 
 The sawtooth is the richest: every harmonic, each weaker than the last. Almost every synth ever built offers an approximation of it.
 
-<ListenCard client:visible lang="en" label="Listen to a sawtooth" wave="sawtooth" freqs={[110, 220]} />
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="en" label="Listen to a sawtooth" wave="sawtooth" freqs={[110, 220]} />
 
 ## Taking harmonics away
 
 Take a sawtooth and keep only its first five harmonics. The waveform changes, and so does the sound. You have just done **subtractive synthesis**: the tool that removes harmonics is called a **filter**.
 
-<HarmonicBuilder client:visible lang="en" title="Keep the first N harmonics" />
+<HarmonicBuilder client:visible={{ rootMargin: '600px' }} lang="en" title="Keep the first N harmonics" />
 
 <Callout lang="en" kind="warning">
   Here the cut is clean above one rank. A real filter attenuates gradually, and differently depending on its design: that is the subject of the filter lessons.

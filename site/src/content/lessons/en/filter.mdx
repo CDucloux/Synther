@@ -58,7 +58,7 @@ The oscillator gives a wave rich in harmonics. The filter removes some of them: 
 
 The sawtooth contains every harmonic: perfect raw material. Listen to it, then lower the cutoff: the harmonics above fade away, the sound darkens.
 
-<FilterLab client:visible lang="en" title="Sawtooth at 110 Hz, filtered" />
+<FilterLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sawtooth at 110 Hz, filtered" />
 
 There is also the highpass (it removes the lows) and the bandpass (it keeps only a zone around the cutoff). The Messenger offers all three; the minilogue XD only has a lowpass.
 
@@ -96,7 +96,7 @@ As resonance rises, the lows drop a little. On the Moog ladder this dip is stron
   The lab's filter is a Moog ladder computed stage by stage: push resonance to the end and it starts whistling on its own. On a ladder, the knob's cutoff is each stage's: at that frequency a 4-pole is already at −12 dB (−3 dB per stage).
 </Callout>
 
-<QuickCheck client:visible lang="en" question="Cutoff at 440 Hz, 24 dB/octave slope: at 880 Hz, amplitude is…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="One octave up, 24 dB less: four times 6 dB, amplitude halved four times, so divided by 16." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Cutoff at 440 Hz, 24 dB/octave slope: at 880 Hz, amplitude is…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="One octave up, 24 dB less: four times 6 dB, amplitude halved four times, so divided by 16." />
 
 ## Moving the cutoff
 

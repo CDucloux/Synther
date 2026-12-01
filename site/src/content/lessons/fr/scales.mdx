@@ -46,7 +46,7 @@ La gamme majeure suit toujours le même motif. Deux blocs de quatre notes identi
 
 Elle utilise chaque nom de note une fois, dans l'ordre, sans en sauter. Joue les trois gammes de Do et regarde où tombent les demi-tons.
 
-<ScaleView client:visible lang="fr" title="Trois gammes depuis Do" />
+<ScaleView client:visible={{ rootMargin: '600px' }} lang="fr" title="Trois gammes depuis Do" />
 
 ## Les degrés et leurs noms
 
@@ -66,7 +66,7 @@ Chaque note de la gamme est un **degré**, numéroté depuis la tonique. Certain
 
 La médiante est à mi-chemin entre tonique et dominante. La **sensible** est à un demi-ton sous la tonique : l'oreille attend qu'elle monte s'y poser.
 
-<QuickCheck client:visible lang="fr" question="En Sol majeur, quelle note est la dominante ?" options={['Do', 'Ré', 'Fa♯']} answer={1} explain="Sol, La, Si, Do, Ré : le 5e degré est Ré, une quinte au-dessus de la tonique." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="En Sol majeur, quelle note est la dominante ?" options={['Do', 'Ré', 'Fa♯']} answer={1} explain="Sol, La, Si, Do, Ré : le 5e degré est Ré, une quinte au-dessus de la tonique." />
 
 ## La gamme mineure
 
@@ -78,13 +78,13 @@ La gamme mineure naturelle abaisse d'un demi-ton les degrés **3, 6 et 7** de la
 
 Il existe deux autres mineures, l'harmonique (seuls 3 et 6 baissés) et la mélodique. Toutes deux (la mélodique en montant) gardent le 7e degré à un demi-ton de la tonique, donc une vraie sensible ; on les verra avec les accords.
 
-<QuickCheck client:visible lang="fr" question="Do mineur naturel : quelles notes changent par rapport à Do majeur ?" options={['Mi, La, Si', 'Ré, Fa, Sol', 'Mi seulement']} answer={0} explain="Les degrés 3, 6 et 7 baissent : Mi♭, La♭, Si♭." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Do mineur naturel : quelles notes changent par rapport à Do majeur ?" options={['Mi, La, Si', 'Ré, Fa, Sol', 'Mi seulement']} answer={0} explain="Les degrés 3, 6 et 7 baissent : Mi♭, La♭, Si♭." />
 
 ## La pentatonique mineure
 
 Cinq notes : **1, ♭3, 4, 5, ♭7**. Elle n'a ni demi-ton ni triton, donc aucune note ne frotte vraiment contre les autres. C'est ce qui la rend si facile à improviser, et si présente dans le rock.
 
-<Fretboard client:visible lang="fr" title="La mineur pentatonique sur tout le manche" frets={12} pitchClasses={[9, 0, 2, 4, 7]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="La mineur pentatonique sur tout le manche" frets={12} pitchClasses={[9, 0, 2, 4, 7]} />
 
 Sur le manche, le motif se répète d'une octave à l'autre : apprends une case de quatre frettes, puis déplace-la.
 

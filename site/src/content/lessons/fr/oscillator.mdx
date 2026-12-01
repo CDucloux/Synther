@@ -79,7 +79,7 @@ Sur la façade, le sélecteur `OCTAVE` se lit en pieds, comme les jeux d'un orgu
 
 L'onde décide des harmoniques, donc du timbre (leçon « Le son »). Moog proposait déjà trois sorties en 1964 : dent de scie, triangle et impulsion. Tes deux synthés gardent ce trio.
 
-<Spectrum client:visible lang="fr" title="Les ondes de ton VCO" waves={['triangle', 'square', 'sawtooth']} />
+<Spectrum client:visible={{ rootMargin: '600px' }} lang="fr" title="Les ondes de ton VCO" waves={['triangle', 'square', 'sawtooth']} />
 
 Le minilogue XD passe d'une onde à l'autre avec un inverseur `WAVE`. Le Messenger a un bouton continu `WAVESHAPE` : on glisse du triangle à la scie, puis au carré, puis à une impulsion de plus en plus fine.
 
@@ -91,7 +91,7 @@ Le minilogue XD passe d'une onde à l'autre avec un inverseur `WAVE`. Le Messeng
 
 Le module de Moog allait de 10 à 50 % ; le Messenger descend jusqu'à environ 2 %. Reid note que beaucoup de synthés couvrent 5 à 95 %, et que d'autres, comme le Minimoog, n'offrent que quelques largeurs fixes.
 
-<PulseWidth client:visible lang="fr" title="Joue avec la largeur" />
+<PulseWidth client:visible={{ rootMargin: '600px' }} lang="fr" title="Joue avec la largeur" />
 
 Les barres suivent une arche en pointillés. Reid montre que cette arche est une fonction appelée **sinc** : là où elle touche zéro, une harmonique disparaît. Pour une largeur de 1/N, les zéros tombent sur les harmoniques N, 2N, 3N…
 
@@ -107,7 +107,7 @@ D'où vient cette formule ? Une impulsion est la différence de deux dents de sc
 
 On lit souvent qu'une impulsion à 25 % est une dent de scie privée d'une harmonique sur quatre. Reid corrige cette idée reçue. Les harmoniques manquantes sont bien les bonnes, mais les autres ne gardent pas les amplitudes de la scie (1/n) : elles suivent l'arche.
 
-<QuickCheck client:visible lang="fr" question="Impulsion à 25 % : l'harmonique 2 vaut-elle la moitié de la fondamentale, comme dans une dent de scie ?" options={['Oui, la moitié', 'Non, environ 0,7 fois']} answer={1} explain="|sin(π × 2 × 0,25)| / 2 = 0,5 contre |sin(π × 0,25)| ≈ 0,71 pour la fondamentale : un rapport d'environ 0,7, pas 0,5. Les amplitudes ne suivent plus 1/n." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Impulsion à 25 % : l'harmonique 2 vaut-elle la moitié de la fondamentale, comme dans une dent de scie ?" options={['Oui, la moitié', 'Non, environ 0,7 fois']} answer={1} explain="|sin(π × 2 × 0,25)| / 2 = 0,5 contre |sin(π × 0,25)| ≈ 0,71 pour la fondamentale : un rapport d'environ 0,7, pas 0,5. Les amplitudes ne suivent plus 1/n." />
 
 Dans la carte, place la largeur sur 25 % ou 20 % et appuie sur « Scie trouée ». Tu vois et tu entends la version de l'idée reçue : une scie dont on a retiré une harmonique sur N. Son onde n'est pas une impulsion mais un **escalier** à N marches.
 
@@ -123,7 +123,7 @@ Dans la carte, place la largeur sur 25 % ou 20 % et appuie sur « Scie trouée �
 
 Puisque la largeur fixe les harmoniques, la PWM fait bouger le timbre en permanence. Mais cela n'explique pas le son ample, comme « chorusé », qu'on entend. Reid propose une autre lecture.
 
-<PwmLab client:visible lang="fr" title="Une impulsion modulée par un LFO" />
+<PwmLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une impulsion modulée par un LFO" />
 
 Suis les fronts de l'onde. Les **fronts montants** restent régulièrement espacés : ils gardent la hauteur de la note. Les **fronts descendants** s'écartent quand la largeur grandit et se resserrent quand elle diminue : leur hauteur oscille autour de la note.
 
@@ -141,7 +141,7 @@ Mélanger deux oscillateurs épaissit le son. Accordés exactement, ils se fonde
 
 Avec 220 Hz et 221 Hz, le son ondule une fois par seconde. L'écart se compte souvent en **cents** : 100 cents font un demi-ton.
 
-<DetuneCard client:visible lang="fr" title="Deux oscillateurs presque accordés" />
+<DetuneCard client:visible={{ rootMargin: '600px' }} lang="fr" title="Deux oscillateurs presque accordés" />
 
 Retour à la PWM : Reid en tire une astuce pour les synthés qui n'en ont pas. Deux dents de scie, la seconde modulée en hauteur par un LFO carré, sonnent presque comme une impulsion modulée. Essaie le mode « Deux scies » de la carte PWM.
 

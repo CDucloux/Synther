@@ -49,7 +49,7 @@ Une mélodie, un accord, une ligne de basse : tout se ramène à des écarts ent
 
 Son nombre se compte en notes, la première et la dernière incluses. De Do à Mi : Do, Ré, Mi, trois notes, c'est une **tierce**. De Do à Sol : cinq notes, une **quinte**.
 
-<QuickCheck client:visible lang="fr" question="De Ré à La, quel nombre ?" options={['Quarte', 'Quinte', 'Sixte']} answer={1} explain="Ré, Mi, Fa, Sol, La : cinq notes, départ et arrivée compris. C'est une quinte." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="De Ré à La, quel nombre ?" options={['Quarte', 'Quinte', 'Sixte']} answer={1} explain="Ré, Mi, Fa, Sol, La : cinq notes, départ et arrivée compris. C'est une quinte." />
 
 ## Nombre et qualité
 
@@ -79,7 +79,7 @@ Le nombre ne suffit pas : Do-Mi et Do-Mi♭ sont deux tierces. La **qualité** l
 
 Le **triton** compte trois tons, d'où son nom : c'est la quarte augmentée, qui sonne comme la quinte diminuée.
 
-<IntervalView client:visible lang="fr" title="Écoute et place chaque intervalle" />
+<IntervalView client:visible={{ rootMargin: '600px' }} lang="fr" title="Écoute et place chaque intervalle" />
 
 ## Pourquoi certains sonnent purs
 
@@ -108,14 +108,14 @@ Le tempérament égal découpe l'octave en douze demi-tons identiques : les rapp
 
 La basse est accordée en quartes : chaque intervalle garde la même forme, quelle que soit la note de départ.
 
-<Fretboard client:visible lang="fr" title="Depuis Do : tierce, quarte, quinte, octave" frets={7} marks={[{ string: 'A', fret: 3, label: 'Do' }, { string: 'D', fret: 2, label: '3M' }, { string: 'D', fret: 3, label: '4J' }, { string: 'D', fret: 5, label: '5J' }, { string: 'G', fret: 5, label: '8ve' }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Depuis Do : tierce, quarte, quinte, octave" frets={7} marks={[{ string: 'A', fret: 3, label: 'Do' }, { string: 'D', fret: 2, label: '3M' }, { string: 'D', fret: 3, label: '4J' }, { string: 'D', fret: 5, label: '5J' }, { string: 'G', fret: 5, label: '8ve' }]} />
 
 - **Quarte** : même case, corde suivante.
 - **Quinte** : corde suivante, deux cases plus loin.
 - **Tierce majeure** : corde suivante, une case en arrière.
 - **Octave** : deux cordes plus haut, deux cases plus loin.
 
-<QuickCheck client:visible lang="fr" question="Sol à la case 3 de la corde de Mi : sa quinte ?" options={['Corde La, case 5', 'Corde La, case 3', 'Corde Ré, case 5']} answer={0} explain="Corde suivante, deux cases plus loin : case 5 de la corde de La, un Ré." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sol à la case 3 de la corde de Mi : sa quinte ?" options={['Corde La, case 5', 'Corde La, case 3', 'Corde Ré, case 5']} answer={0} explain="Corde suivante, deux cases plus loin : case 5 de la corde de La, un Ré." />
 
 <Takeaway lang="fr">
 

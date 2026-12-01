@@ -47,7 +47,7 @@ The major scale always follows the same pattern. Two identical four-note blocks 
 
 It uses every letter name once, in order, without skipping. Play the three C scales and watch where the half steps fall.
 
-<ScaleView client:visible lang="en" title="Three scales from C" />
+<ScaleView client:visible={{ rootMargin: '600px' }} lang="en" title="Three scales from C" />
 
 ## Scale degrees and their names
 
@@ -67,7 +67,7 @@ Each note of the scale is a **degree**, numbered from the tonic. Some have names
 
 The mediant sits halfway between tonic and dominant. The **leading tone** is a half step below the tonic: the ear expects it to rise and land there.
 
-<QuickCheck client:visible lang="en" question="In G major, which note is the dominant?" options={['C', 'D', 'F♯']} answer={1} explain="G, A, B, C, D: the 5th degree is D, a fifth above the tonic." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In G major, which note is the dominant?" options={['C', 'D', 'F♯']} answer={1} explain="G, A, B, C, D: the 5th degree is D, a fifth above the tonic." />
 
 ## The minor scale
 
@@ -79,13 +79,13 @@ The natural minor scale lowers degrees **3, 6 and 7** of the major by a half ste
 
 Two other minors exist, harmonic (only 3 and 6 lowered) and melodic. Both (melodic when ascending) keep the 7th degree a half step below the tonic, so a true leading tone; we will see them with chords.
 
-<QuickCheck client:visible lang="en" question="C natural minor: which notes change from C major?" options={['E, A, B', 'D, F, G', 'E only']} answer={0} explain="Degrees 3, 6 and 7 drop: E♭, A♭, B♭." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="C natural minor: which notes change from C major?" options={['E, A, B', 'D, F, G', 'E only']} answer={0} explain="Degrees 3, 6 and 7 drop: E♭, A♭, B♭." />
 
 ## The minor pentatonic
 
 Five notes: **1, ♭3, 4, 5, ♭7**. It has no half step and no tritone, so no note really clashes with the others. That makes it so easy to improvise with, and so common in rock.
 
-<Fretboard client:visible lang="en" title="A minor pentatonic across the neck" frets={12} pitchClasses={[9, 0, 2, 4, 7]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="A minor pentatonic across the neck" frets={12} pitchClasses={[9, 0, 2, 4, 7]} />
 
 On the neck, the pattern repeats from one octave to the next: learn one four-fret box, then move it.
 

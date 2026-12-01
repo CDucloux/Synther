@@ -94,13 +94,13 @@ Chaque case monte d'un demi-ton. Douze cases plus loin, la fréquence a doublé 
 
 Chaque case raccourcit la corde dans le même rapport : les cases se resserrent donc vers l'aigu. Le dessin du manche ci-dessous respecte ces proportions.
 
-<Fretboard client:visible lang="fr" title="Toutes les notes, cases 0 à 12" names />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Toutes les notes, cases 0 à 12" names />
 
 ## Les repères du manche
 
 Trois cases servent de repères. La 5 et la 7 se retrouvent d'une corde à l'autre, et la 12 est le repère maître : elle rejoue chaque corde une octave plus haut.
 
-<Fretboard client:visible lang="fr" title="Cases 5, 7 et 12" marks={[{ string: 'E', fret: 5 }, { string: 'E', fret: 7 }, { string: 'E', fret: 12 }, { string: 'A', fret: 5 }, { string: 'A', fret: 7 }, { string: 'A', fret: 12 }, { string: 'D', fret: 5 }, { string: 'D', fret: 7 }, { string: 'D', fret: 12 }, { string: 'G', fret: 5 }, { string: 'G', fret: 7 }, { string: 'G', fret: 12 }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Cases 5, 7 et 12" marks={[{ string: 'E', fret: 5 }, { string: 'E', fret: 7 }, { string: 'E', fret: 12 }, { string: 'A', fret: 5 }, { string: 'A', fret: 7 }, { string: 'A', fret: 12 }, { string: 'D', fret: 5 }, { string: 'D', fret: 7 }, { string: 'D', fret: 12 }, { string: 'G', fret: 5 }, { string: 'G', fret: 7 }, { string: 'G', fret: 12 }]} />
 
 L'harmonique de la 12e case naît au milieu exact de la corde. La frette 12, elle, est placée un peu avant ce milieu : en appuyant, tu tends légèrement la corde, et la facture compense.
 
@@ -123,11 +123,11 @@ Le même La à trois endroits du manche : case 12 de la corde de La, corde à vi
 
 L'octave d'une note se trouve **deux cordes plus haut et deux cases plus loin**. Même forme partout sur le manche : une seule chose à retenir.
 
-<Fretboard client:visible lang="fr" title="Sol, Do, Ré et leurs octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Sol, Do, Ré et leurs octaves" marks={[{ string: 'E', fret: 3 }, { string: 'D', fret: 5 }, { string: 'A', fret: 3 }, { string: 'G', fret: 5 }, { string: 'A', fret: 5 }, { string: 'G', fret: 7 }]} />
 
 Une vraie ligne bâtie sur cette forme : le couplet de « Sweet Emotion ». Tom Hamilton alterne le La de la case 5 (corde de Mi) et son octave, case 7 de la corde de Ré, avec un Sol (case 3) lié vers le La.
 
-<BassTab client:visible lang="fr" title="Aerosmith, « Sweet Emotion »" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={96} locked perBeat={4} />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Aerosmith, « Sweet Emotion »" tab="D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5 D7 ~ E5 ~ D7 E5 ~ E5 D7 ~ E3 E5 D7 ~ E3 E5" bpm={96} locked perBeat={4} />
 
 Choisir l'octave, c'est aussi choisir la place de la ligne dans le groupe : en bas sous les guitares, ou en haut, devant.
 
@@ -137,7 +137,7 @@ Basse jouée haut sur Ré et Sol : sur l'ampli de Hook, les graves ne passaient 
 
 </SongRef>
 
-<QuickCheck client:visible lang="fr" question="Do à la case 3 de la corde de La : son octave ?" options={['Corde Sol, case 5', 'Corde Ré, case 5', 'Corde Sol, case 3']} answer={0} explain="Deux cordes plus haut (La vers Sol) et deux cases plus loin (3 vers 5)." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Do à la case 3 de la corde de La : son octave ?" options={['Corde Sol, case 5', 'Corde Ré, case 5', 'Corde Sol, case 3']} answer={0} explain="Deux cordes plus haut (La vers Sol) et deux cases plus loin (3 vers 5)." />
 
 <Takeaway lang="fr">
 
