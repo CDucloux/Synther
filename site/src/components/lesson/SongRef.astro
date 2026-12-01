@@ -3,6 +3,8 @@
 // Carte sobre (demande de l'utilisateur) : une ligne musicien · moment, une phrase sourcée, puis le lecteur Spotify
 // intégré (extrait de 30 s, ou titre entier si connecté) quand l'identifiant du titre
 // est connu et vérifié (oEmbed Spotify : titre et artiste) ; sinon lien de recherche. Jamais d'identifiant inventé.
+// Lecteur chargé à la demande (audit du 2026-12-01 : deux lecteurs = 64 requêtes, 5 Mo et plus d'une
+// seconde de processeur bloqué à l'arrivée sur la leçon) : une carte légère, le vrai lecteur au toucher.
 // Ce que dit le texte (jeu, matériel) doit venir d'une source citée dans la leçon.
 import Icon from '../Icon.svelte';
 import type { Lang } from '../../lib/i18n';
@@ -32,15 +34,13 @@ const meta = [player, at].filter(Boolean).join(' · ');
   <div class="song__text"><slot /></div>
   {
     spotify ? (
-      <iframe
-        class="song__embed"
-        title={`Spotify : ${artist}, ${title}`}
-        src={`https://open.spotify.com/embed/track/${spotify}?utm_source=generator&theme=0`}
-        width="100%"
-        height="152"
-        loading="lazy"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      />
+      <button class="song__load" type="button" data-ripple data-spotify={spotify} data-title={`Spotify : ${artist}, ${title}`}>
+        <span class="song__play" aria-hidden="true"><Icon name="play" size={18} stroke={2.2} /></span>
+        <span class="song__name">
+          <span class="song__title">{quoted}</span>
+          <span class="song__sub">{artist} · Spotify</span>
+        </span>
+      </button>
     ) : (
       <a class="song__link" data-ripple href={`https://open.spotify.com/search/${query}`} target="_blank" rel="noopener">
         {artist} · {quoted}{year ? `\u00a0(${year})` : ''}
@@ -49,6 +49,20 @@ const meta = [player, at].filter(Boolean).join(' · ');
     )
   }
 </aside>
+
+<script>
+  // Toucher la carte : le vrai lecteur Spotify prend sa place (même hauteur que la carte ouverte).
+  document.addEventListener('click', (event) => {
+    const card = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-spotify]') : null;
+    if (!card) return;
+    const frame = document.createElement('iframe');
+    frame.className = 'song__embed';
+    frame.title = card.dataset.title ?? 'Spotify';
+    frame.src = `https://open.spotify.com/embed/track/${card.dataset.spotify}?utm_source=generator&theme=0`;
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    card.replaceWith(frame);
+  });
+</script>
 
 <style>
   .song {
@@ -70,7 +84,7 @@ const meta = [player, at].filter(Boolean).join(' · ');
   .song__text :global(p) {
     margin: 0;
   }
-  .song__embed {
+  .song :global(.song__embed) {
     display: block;
     width: 100%;
     height: 152px;
@@ -80,8 +94,62 @@ const meta = [player, at].filter(Boolean).join(' · ');
     color-scheme: normal;
     background: var(--surface-2);
   }
+  .song__load {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 64px;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-1);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .song__load:hover {
+    background: var(--surface-2);
+  }
+  .song__play {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .song__name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .song__title {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .song__play :global(path) {
+    fill: currentColor;
+  }
+  .song__sub {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
   /* Hors ligne : le lecteur Spotify ne peut pas se charger, on le masque (le texte reste). */
-  :global(html.offline) .song__embed {
+  :global(html.offline) .song :global(.song__embed),
+  :global(html.offline) .song__load {
     display: none;
   }
   .song__link {

@@ -21,7 +21,9 @@
   const FREQ = 100;
   const LOW = 20;
   const HIGH = 20000;
-  const id = `rc-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `rc-${uid}`;
 
   let view = $state<View>('phase');
   let position = $state(40);

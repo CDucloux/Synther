@@ -20,7 +20,9 @@
   let offset = $state(1);
   let voice: Voice | null = null;
   let playing = $state(false);
-  const id = `detune-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `detune-${uid}`;
 
   const cents = $derived(centsBetween(freq, offset));
   const format = (value: number, digits = 1): string =>

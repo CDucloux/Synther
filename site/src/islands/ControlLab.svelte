@@ -22,7 +22,9 @@
   type ControlKind = 'none' | 'hand' | 'env' | 'lfo';
   type Shape = 'organ' | 'trombone' | 'thunder';
 
-  const id = `ctl-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `ctl-${uid}`;
   const SOURCES: SourceKind[] = ['osc', 'noise'];
   const CONTROLS: ControlKind[] = ['none', 'hand', 'env', 'lfo'];
   const SHAPES: Shape[] = ['organ', 'trombone', 'thunder'];

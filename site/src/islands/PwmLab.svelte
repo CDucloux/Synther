@@ -20,7 +20,9 @@
   const RATE_MIN = 0.1;
   const RATE_MAX = 8;
   const SCALE_HZ = 8;
-  const id = `pwm-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `pwm-${uid}`;
 
   let mode = $state<PwmMode>('pulse');
   let ratePosition = $state(45);

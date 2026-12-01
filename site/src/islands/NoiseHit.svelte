@@ -14,7 +14,9 @@
   }
   let { lang, title }: Props = $props();
 
-  const id = `noise-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `noise-${uid}`;
   const FILTERS: NoiseFilter[] = ['none', 'lowpass', 'bandpass', 'highpass'];
   const LOW = 60;
   const HIGH = 16000;

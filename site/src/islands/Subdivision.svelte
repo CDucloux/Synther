@@ -22,7 +22,9 @@
   let tempo = $state(bpm);
   let current = $state(-1);
   let stops: (() => void)[] = [];
-  const id = `sub-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `sub-${uid}`;
 
   const names: Record<number, Record<Lang, string>> = {
     1: { fr: 'Noires', en: 'Quarters' },

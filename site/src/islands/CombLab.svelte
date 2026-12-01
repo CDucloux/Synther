@@ -20,7 +20,9 @@
   const MAX_HZ = 5000;
   const DELAY_MIN = 0.2;
   const DELAY_MAX = 10;
-  const id = `comb-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `comb-${uid}`;
 
   let source = $state<Source>('noise');
   let position = $state(50);

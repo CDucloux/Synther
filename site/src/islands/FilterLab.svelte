@@ -26,7 +26,9 @@
   const HEIGHT = 150;
   const TOP_DB = 24;
   const BOTTOM_DB = -60;
-  const id = `filter-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `filter-${uid}`;
 
   /** Curseur de coupure, 0 à 100, réparti en octaves égales de 60 Hz à 10 kHz. */
   let position = $state(Math.round((Math.log(startCutoff / LOW) / Math.log(HIGH / LOW)) * 100));

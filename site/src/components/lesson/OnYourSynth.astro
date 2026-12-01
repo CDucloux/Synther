@@ -10,7 +10,12 @@ interface Props {
   title?: string;
 }
 const { lang, title } = Astro.props;
-const group = `synth-${Math.random().toString(36).slice(2, 9)}`;
+// Nom du groupe de boutons radio : tiré du titre et de la page (une seule boîte par titre et par page),
+// stable d'une compilation à l'autre (le service worker ne retélécharge que les pages modifiées).
+const seed = `${Astro.url.pathname}|${title ?? ''}`;
+let hash = 0;
+for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+const group = `synth-${hash.toString(36)}`;
 const tabs = [
   { id: 'messenger', label: 'Messenger' },
   { id: 'xd', label: 'minilogue XD' },

@@ -17,7 +17,9 @@
 
   type Shape = 'sine' | 'sawtooth';
   const SHAPES: Shape[] = ['sine', 'sawtooth'];
-  const id = `phase-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `phase-${uid}`;
 
   let shape = $state<Shape>('sine');
   let degrees = $state(0);

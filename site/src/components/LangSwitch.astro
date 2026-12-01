@@ -14,7 +14,9 @@ interface Props {
 const { lang } = Astro.props;
 const path = Astro.url.pathname;
 const names: Record<Lang, string> = { fr: 'Français', en: 'English' };
-const uid = Math.random().toString(36).slice(2, 8);
+/** Identifiant des dessins de drapeaux : fixe (une seule liste par page), pour que la page ne change
+    pas d'une compilation à l'autre (le service worker ne retélécharge que les pages modifiées). */
+const uid = 'lang';
 ---
 
 <details class="lang" data-lang-menu>

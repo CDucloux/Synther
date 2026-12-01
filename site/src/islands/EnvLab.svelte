@@ -39,7 +39,9 @@
   let playedHold = $state<number | null>(null);
   let note: EnvelopedNote | null = null;
   let frame = 0;
-  const id = `env-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `env-${uid}`;
 
   const env = $derived<Adsr>({ attack: toSeconds(attack), decay: toSeconds(decay), sustain: sustain / 100, release: toSeconds(release) });
   const WIDTH = 320;

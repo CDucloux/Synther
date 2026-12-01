@@ -9,7 +9,7 @@ export default defineConfig({
   // Chemin = nom du dépôt GitHub (Pages le reprend tel quel, majuscules comprises) ; en local : /synther.
   base: `/${process.env.SITE_REPO ?? 'synther'}`,
   trailingSlash: 'always',
-  // Pages chargées d'avance dès que leur lien est visible : navigation sans attente.
-  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  // Pas de préchargement Astro (audit du 2026-12-01 : il téléchargeait chaque lien visible, en double
+  // avec la préparation au toucher de Chrome, règles de spéculation dans Base.astro).
   integrations: [svelte(), mdx(), offline()],
 });

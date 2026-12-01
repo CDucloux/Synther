@@ -24,7 +24,9 @@
   let holes = $state(false);
   let voice: Voice | null = null;
   let playing = $state(false);
-  const id = `pulse-${Math.random().toString(36).slice(2, 8)}`;
+  // Identifiant stable (même valeur à la compilation et dans le navigateur, page inchangée d'une compilation à l'autre).
+  const uid = $props.id();
+  const id = `pulse-${uid}`;
 
   /** Rang N si la largeur tombe (à 0,5 % près) sur 1/N : 50 → 2, 33 → 3, 17 → 6… */
   const step = $derived.by(() => {
