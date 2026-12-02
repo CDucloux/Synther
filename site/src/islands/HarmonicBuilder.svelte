@@ -4,6 +4,7 @@
   // (scie réduite à ses cinq premières harmoniques), en continu : le principe de la synthèse soustractive.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
@@ -123,7 +124,7 @@
   </div>
   <div class="builder__control">
     <label class="card__label" for="kept-{wave}">{ui.kept[lang]}</label>
-    <input id="kept-{wave}" class="range" type="range" min="1" max={TOTAL} step="1" bind:value={kept} />
+    <Slider id="kept-{wave}" min={1} max={TOTAL} step={1} bind:value={kept} />
     <span class="mono builder__count">{kept}</span>
   </div>
   <p class="data-card__note" aria-live="polite">{note[lang]}</p>

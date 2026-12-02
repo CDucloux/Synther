@@ -5,6 +5,7 @@
   // règle la durée. La courbe montre le filtre (réponse calculée par le navigateur).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { noiseResponse, startNoise, strike, type NoiseFilter, type NoiseSettings, type NoiseVoice } from '../lib/percussion';
   import { t, type Lang } from '../lib/i18n';
@@ -122,12 +123,12 @@
   <div class="noise__axis mono" aria-hidden="true"><span>60 Hz</span><span>1 kHz</span><span>16 kHz</span></div>
   <div class="noise__control" class:noise__control--off={filter === 'none'}>
     <label class="card__label" for="{id}-freq">{ui.freq[lang]}</label>
-    <input id="{id}-freq" class="range" type="range" min="0" max="100" step="1" bind:value={position} disabled={filter === 'none'} />
+    <Slider id="{id}-freq" min={0} max={100} step={1} bind:value={position} disabled={filter === 'none'} />
     <span class="mono noise__value">{format(cutoff)}</span>
   </div>
   <div class="noise__control">
     <label class="card__label" for="{id}-length">{ui.length[lang]}</label>
-    <input id="{id}-length" class="range" type="range" min="0" max="100" step="1" bind:value={length} />
+    <Slider id="{id}-length" min={0} max={100} step={1} bind:value={length} />
     <span class="mono noise__value">{Math.round(decay * 1000)} ms</span>
   </div>
   <p class="data-card__note" aria-live="polite">{notes[filter][lang]}</p>

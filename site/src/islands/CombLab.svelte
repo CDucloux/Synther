@@ -5,6 +5,7 @@
   // (J. O. Smith, Introduction to Digital Filters). Bascule pour couper la copie et comparer.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { t, type Lang } from '../lib/i18n';
   import { combGain, startMix, type MixVoice } from '../lib/phase';
@@ -134,7 +135,7 @@
     <label class="card__label" for={id}>{ui.delay[lang]}</label>
     <span class="mono">{delayMs.toLocaleString(lang, { maximumFractionDigits: delayMs < 1 ? 2 : 1 })} ms</span>
   </div>
-  <input id={id} class="range" type="range" min="0" max="100" step="1" bind:value={position} />
+  <Slider id={id} min={0} max={100} step={1} bind:value={position} />
 
   <button class="comb__toggle" class:comb__toggle--on={copy} aria-pressed={copy} data-ripple onclick={flip}>
     <Icon name="stack" size={18} stroke={2} />{ui.copy[lang]}

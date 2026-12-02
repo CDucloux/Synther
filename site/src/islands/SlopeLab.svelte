@@ -5,6 +5,7 @@
   // au même endroit, comme dans un filtre passif en cascade). Ce qu'on voit est ce qu'on entend.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { exclusive, startVoice, type Voice } from '../lib/audio';
   import { filterResponse, stageCutoff, toDb, type Poles } from '../lib/filter';
@@ -153,7 +154,7 @@
   </div>
   <div class="control">
     <label for="{id}-cutoff" class="card__label">{ui.cutoff[lang]}</label>
-    <input id="{id}-cutoff" class="range" type="range" min="0" max="100" step="1" bind:value={position} />
+    <Slider id="{id}-cutoff" min={0} max={100} step={1} bind:value={position} marks={[{ at: 0, label: '100' }, { at: 50, label: '1 k' }, { at: 100, label: '10 k' }]} />
     <span class="mono control__value" aria-live="polite">{cutoff} Hz</span>
   </div>
   <p class="data-card__note mono">{ui.readout[lang](format(atCutoff), format(octaveUp))}</p>

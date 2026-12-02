@@ -5,6 +5,7 @@
   // pour entendre le filtre siffler seul. La courbe est celle du circuit qu'on entend (`lib/filter.ts`).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Knob from '../components/Knob.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { exclusive, startVoice, type Voice } from '../lib/audio';
   import { filterResponse, toDb, type FilterMode } from '../lib/filter';
@@ -200,15 +201,9 @@
       <button class="seg__item" aria-pressed={mode === value} onclick={() => (mode = value)}>{ui.modes[value][lang]}</button>
     {/each}
   </div>
-  <div class="control">
-    <label for="{id}-cutoff" class="card__label">{ui.cutoff[lang]}</label>
-    <input id="{id}-cutoff" class="range" type="range" min="0" max="100" step="0.1" bind:value={position} disabled={sweeping} />
-    <span class="mono control__value">{cutoff} Hz</span>
-  </div>
-  <div class="control">
-    <label for="{id}-res" class="card__label">{ui.resonance[lang]}</label>
-    <input id="{id}-res" class="range" type="range" min="0" max="110" step="1" bind:value={resonance} />
-    <span class="mono control__value">{resonance} %</span>
+  <div class="knobs">
+    <Knob id="{id}-cutoff" label={ui.cutoff[lang]} text="{cutoff} Hz" min={0} max={100} step={0.1} bind:value={position} disabled={sweeping} />
+    <Knob id="{id}-res" label={ui.resonance[lang]} text="{resonance} %" min={0} max={110} step={1} bind:value={resonance} />
   </div>
   <div class="row-controls">
     <div class="seg" role="group" aria-label={ui.source[lang]} style="--seg-count: 2; --seg-index: {input ? 0 : 1}">

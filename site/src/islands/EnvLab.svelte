@@ -3,6 +3,7 @@
   // On joue en maintenant le bouton (la touche) : le relâcher lance le relâchement, comme un clavier.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Knob from '../components/Knob.svelte';
   import { startEnvelopedNote, type EnvelopedNote, type EnvelopeTarget, exclusive } from '../lib/audio';
   import { envelopePath, levelAt, type Adsr } from '../lib/envelope';
   import type { Lang } from '../lib/i18n';
@@ -162,25 +163,11 @@
       <button class="preset-chip" data-ripple onclick={() => choosePreset(index)}>{item.name[lang]}</button>
     {/each}
   </div>
-  <div class="control">
-    <label for="{id}-a" class="card__label">{ui.attack[lang]}</label>
-    <input id="{id}-a" class="range" type="range" min="0" max="100" bind:value={attack} />
-    <span class="mono control__value">{format(env.attack)}</span>
-  </div>
-  <div class="control">
-    <label for="{id}-d" class="card__label">{ui.decay[lang]}</label>
-    <input id="{id}-d" class="range" type="range" min="0" max="100" bind:value={decay} />
-    <span class="mono control__value">{format(env.decay)}</span>
-  </div>
-  <div class="control">
-    <label for="{id}-s" class="card__label">{ui.sustain[lang]}</label>
-    <input id="{id}-s" class="range" type="range" min="0" max="100" bind:value={sustain} />
-    <span class="mono control__value">{sustain} %</span>
-  </div>
-  <div class="control">
-    <label for="{id}-r" class="card__label">{ui.release[lang]}</label>
-    <input id="{id}-r" class="range" type="range" min="0" max="100" bind:value={release} />
-    <span class="mono control__value">{format(env.release)}</span>
+  <div class="knobs">
+    <Knob id="{id}-a" label={ui.attack[lang]} text={format(env.attack)} bind:value={attack} />
+    <Knob id="{id}-d" label={ui.decay[lang]} text={format(env.decay)} bind:value={decay} />
+    <Knob id="{id}-s" label={ui.sustain[lang]} text="{sustain} %" bind:value={sustain} />
+    <Knob id="{id}-r" label={ui.release[lang]} text={format(env.release)} bind:value={release} />
   </div>
   <button
     class="cta cta--accent hold"
@@ -199,11 +186,6 @@
 </section>
 
 <style>
-  /* Noms de réglage plus longs (« Relâchement »), valeurs plus courtes. */
-  .data-card {
-    --control-label: 96px;
-    --control-value: 64px;
-  }
   .hold {
     touch-action: none;
     user-select: none;

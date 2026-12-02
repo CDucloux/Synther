@@ -3,6 +3,7 @@
   // clic de métronome sur les temps, note de basse sur chaque subdivision, grille qui s'allume.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, CLICK, CLICK_HZ, playSequence, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
@@ -121,7 +122,7 @@
   </div>
   <div class="grid__tempo">
     <label for={id} class="card__label">{ui.tempo[lang]}</label>
-    <input id={id} class="range" type="range" min="50" max="140" step="5" bind:value={tempo} onchange={() => stops.length && (halt(), start())} />
+    <Slider id={id} min={50} max={140} step={5} bind:value={tempo} onchange={() => stops.length && (halt(), start())} />
     <span class="mono">{tempo} BPM</span>
   </div>
   <p class="data-card__note" aria-live="polite">{ui.note[lang](division)}</p>

@@ -5,6 +5,7 @@
   // crache. La carte dit si un ADSR saurait faire le contour, et pourquoi pas.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Knob from '../components/Knob.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { audioContext, exclusive } from '../lib/audio';
   import { HOLD, STAGES_SECONDS, STAGE_PRESETS, adsrLimit, playStages, stageCurve, type StagePreset, type Stages } from '../lib/stages';
@@ -85,7 +86,6 @@
       top: { fr: 'Impossible avec un ADSR : son maximum arrive toujours à la fin de l’attaque.', en: 'Impossible with an ADSR: its maximum always comes at the end of the attack.' },
       sustain: { fr: 'Impossible avec un ADSR : son niveau tenu est toujours celui de la fin du déclin.', en: 'Impossible with an ADSR: its held level is always the one at the end of the decay.' },
     },
-    level: { fr: 'Niveau', en: 'Level' },
     swell: { fr: 'T3', en: 'T3' },
     held: { fr: 'touche tenue', en: 'key held' },
   };
@@ -184,17 +184,11 @@
       <button class="preset-chip" data-ripple aria-pressed={preset === name} onclick={() => choose(name)}>{ui.presets[name][lang]}</button>
     {/each}
   </div>
-  {#each [1, 3, 5] as index (index)}
-    <div class="control">
-      <label for="{id}-l{index}" class="card__label">{ui.level[lang]} L{(index + 1) / 2}</label>
-      <input id="{id}-l{index}" class="range" type="range" min="0" max="100" step="1" value={Math.round(stages[index] * 100)} oninput={(event) => setStage(index, Number(event.currentTarget.value) / 100)} />
-      <span class="mono control__value">{Math.round(stages[index] * 100)} %</span>
-    </div>
-  {/each}
-  <div class="control">
-    <label for="{id}-t3" class="card__label">{ui.swell[lang]}</label>
-    <input id="{id}-t3" class="range" type="range" min="0" max="120" step="1" value={Math.round(stages[4] * 100)} oninput={(event) => setStage(4, Number(event.currentTarget.value) / 100)} />
-    <span class="mono control__value">{seconds(stages[4])}</span>
+  <div class="knobs">
+    {#each [1, 3, 5] as index (index)}
+      <Knob id="{id}-l{index}" label="L{(index + 1) / 2}" text="{Math.round(stages[index] * 100)} %" value={Math.round(stages[index] * 100)} oninput={(value) => setStage(index, value / 100)} />
+    {/each}
+    <Knob id="{id}-t3" label={ui.swell[lang]} text={seconds(stages[4])} max={120} value={Math.round(stages[4] * 100)} oninput={(value) => setStage(4, value / 100)} />
   </div>
   <p class="data-card__note" aria-live="polite">{note}</p>
 </section>

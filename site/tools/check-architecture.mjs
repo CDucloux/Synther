@@ -10,7 +10,8 @@
 //    (il n'importe que ses voisins purs, jamais index.ts ni processor.ts).
 // 4. Pas d'import circulaire dans lib/ (imports de valeurs).
 // 5. Taille : 500 lignes au plus par fichier de code, 800 pour les données d'un module du parcours.
-// 6. Briques communes : graphiques par lib/plot.ts, styles communs dans global.css (pas de copie).
+// 6. Briques communes : graphiques par lib/plot.ts, styles communs dans global.css (pas de copie),
+//    curseurs par components/Slider.svelte ou Knob.svelte (jamais un <input type="range"> à nu dans un îlot).
 // Les exceptions (LEGACY) sont figées : la liste ne peut que raccourcir.
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
@@ -74,7 +75,7 @@ const LEGACY = {
 };
 
 /** Classes définies dans global.css (bloc « Cartes interactives ») qu'aucun îlot ne doit redéfinir. */
-const SHARED_CLASSES = ['.plot', '.plot__label', '.control', '.control__value', '.row-controls', '.toggle-pill', '.presets', '.preset-chip'];
+const SHARED_CLASSES = ['.plot', '.plot__label', '.control', '.control__value', '.row-controls', '.toggle-pill', '.presets', '.preset-chip', '.slider', '.knobs', '.knob'];
 
 async function files(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -163,6 +164,7 @@ for (const file of all) {
     const handPath = /\?\s*'L'\s*:\s*'M'/.test(text);
     if (handPath && !LEGACY.paths.includes(name)) problems.push(`${name} : tracé SVG construit à la main ; utiliser linePath de lib/plot.ts.`);
     if (!handPath && LEGACY.paths.includes(name)) problems.push(`${name} : n'a plus de tracé à la main, le retirer de LEGACY.paths.`);
+    if (layer === 'islands' && /type=["']range["']/.test(text)) problems.push(`${name} : curseur du navigateur à nu ; utiliser components/Slider.svelte (ou Knob.svelte pour une façade de synthé).`);
     if (/Math\.log10\([^)]*\)\s*\/\s*Math\.log10\(/.test(text)) problems.push(`${name} : axe logarithmique recopié ; utiliser logAxis de lib/plot.ts.`);
     const style = text.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '';
     for (const shared of SHARED_CLASSES) {

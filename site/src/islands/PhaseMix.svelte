@@ -5,6 +5,7 @@
   // impaires s'annulent, les paires s'ajoutent : une scie une octave plus haut (Synth Secrets 4).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { t, type Lang } from '../lib/i18n';
   import { startMix, type MixVoice } from '../lib/phase';
@@ -152,7 +153,7 @@
     <label class="card__label" for={id}>{ui.phase[lang]}</label>
     <span class="mono">{degrees}°</span>
   </div>
-  <input id={id} class="range" type="range" min="0" max="360" step="15" bind:value={degrees} />
+  <Slider id={id} min={0} max={360} step={15} bind:value={degrees} />
   <span class="mono phase__delay">{ui.delay[lang]} {(delay * 1000).toLocaleString(lang, { maximumFractionDigits: 2 })} ms · {freq} Hz</span>
   <p class="data-card__note" aria-live="polite">{note}</p>
 </section>

@@ -1096,13 +1096,227 @@ html {
 
 .control {
   display: grid;
-  grid-template-columns: var(--control-label, 84px) 1fr var(--control-value, 72px);
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'label value' 'slider slider';
   align-items: center;
-  gap: var(--space-3);
+  column-gap: var(--space-3);
+}
+
+.control > .card__label {
+  grid-area: label;
+}
+
+.control > .slider {
+  grid-area: slider;
 }
 
 .control__value {
+  grid-area: value;
+  padding: 3px var(--space-2);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
   text-align: right;
+}
+
+/* Curseur (composant Slider, maquette A validée) : piste épaisse, part remplie en violet lumineux, gros
+   bouton blanc auréolé. Le curseur du navigateur, transparent, reste dessus pour le toucher et le clavier.
+   --fill (0 à 1) est posé par le composant. */
+.slider {
+  --thumb: 24px;
+  position: relative;
+  width: 100%;
+  height: var(--tap-min);
+}
+
+.slider--marks {
+  margin-bottom: var(--space-2);
+}
+
+.slider__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+
+.slider__fill {
+  display: block;
+  width: calc(var(--thumb) / 2 + var(--fill) * (100% - var(--thumb)));
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.slider__thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--fill) * (100% - var(--thumb)));
+  width: var(--thumb);
+  height: var(--thumb);
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 2px 6px color-mix(in srgb, var(--bg-0) 80%, transparent);
+  pointer-events: none;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.slider__input:active ~ .slider__thumb {
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 2px 6px color-mix(in srgb, var(--bg-0) 80%, transparent);
+}
+
+.slider__input:focus-visible ~ .slider__thumb {
+  outline: 2px solid var(--hint-ink);
+  outline-offset: 3px;
+}
+
+.slider--off {
+  opacity: 0.5;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.slider--off .slider__input {
+  cursor: default;
+}
+
+.slider__marks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 12px);
+  height: 12px;
+  pointer-events: none;
+}
+
+.slider__mark {
+  position: absolute;
+  left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+  /* Repère du début calé à gauche, de la fin calé à droite, centré entre les deux. */
+  transform: translateX(calc(var(--at) * -100%));
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--muted);
+}
+
+/* Potards (composant Knob, maquette C validée) pour les cartes qui imitent une façade : rangée de
+   potards, arc de valeur violet sur 270°, index blanc, nom et valeur dessous. */
+.knobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: var(--space-2);
+}
+
+.knob {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 10px 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-0);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.knob--off {
+  opacity: 0.45;
+}
+
+.knob__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.knob__dial {
+  width: 100%;
+  max-width: 76px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.knob--off .knob__dial {
+  cursor: default;
+}
+
+.knob__input:focus-visible + .knob__dial {
+  outline: 2px solid var(--hint-ink);
+  outline-offset: 2px;
+}
+
+.knob__dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.knob__track,
+.knob__fill {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.knob__track {
+  stroke: var(--surface-2);
+}
+
+.knob__fill {
+  stroke: var(--accent);
+}
+
+.knob__body {
+  fill: var(--surface-2);
+  stroke: var(--border);
+}
+
+.knob__index {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.knob__label {
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.knob__value {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink);
 }
 
 .row-controls {
@@ -1405,13 +1619,6 @@ html {
   gap: var(--space-2);
 }
 
-.range {
-  width: 100%;
-  height: var(--tap-min);
-  margin: 0;
-  accent-color: var(--accent);
-  touch-action: pan-y;
-}
 
 .play--small {
   width: 40px;

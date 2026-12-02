@@ -6,6 +6,7 @@
   // Le tracé montre le volume réellement entendu (analyseur sur la sortie).
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { audioContext, exclusive } from '../lib/audio';
   import { CURVE, envelopePath, heldLevel, type Adsr } from '../lib/envelope';
@@ -295,7 +296,7 @@
   {#if control === 'hand'}
     <div class="ctl__control">
       <label class="card__label" for="{id}-hand">{ui.volume[lang]}</label>
-      <input id="{id}-hand" class="range" type="range" min="0" max="100" step="1" bind:value={hand} />
+      <Slider id="{id}-hand" min={0} max={100} step={1} bind:value={hand} />
     </div>
   {:else if control === 'env'}
     <div class="seg" role="group" style="--seg-count: {SHAPES.length}; --seg-index: {SHAPES.indexOf(shape)}">
@@ -323,7 +324,7 @@
   {:else if control === 'lfo'}
     <div class="ctl__control ctl__control--rate">
       <label class="card__label" for="{id}-rate">{ui.rate[lang]}</label>
-      <input id="{id}-rate" class="range" type="range" min="0" max="100" step="1" bind:value={ratePosition} />
+      <Slider id="{id}-rate" min={0} max={100} step={1} bind:value={ratePosition} />
       <span class="mono ctl__value">{rateLabel} Hz</span>
     </div>
   {/if}

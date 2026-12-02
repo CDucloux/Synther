@@ -6,6 +6,7 @@
   // de Reid sans PWM, deux dents de scie dont la seconde est modulée en hauteur par un LFO carré.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { t, type Lang } from '../lib/i18n';
   import { edgeDeviation, startPwm, widthAt, type PwmMode, type PwmVoice } from '../lib/pwm';
@@ -182,12 +183,12 @@
 
   <div class="pwm__control">
     <label class="card__label" for="{id}-rate">{ui.rate[lang]}</label>
-    <input id="{id}-rate" class="range" type="range" min="0" max="100" step="1" bind:value={ratePosition} />
+    <Slider id="{id}-rate" min={0} max={100} step={1} bind:value={ratePosition} />
     <span class="mono pwm__value">{format(rate, rate < 1 ? 2 : 1)} Hz</span>
   </div>
   <div class="pwm__control">
     <label class="card__label" for="{id}-depth">{ui.depth[lang]}</label>
-    <input id="{id}-depth" class="range" type="range" min="0" max="45" step="1" bind:value={depthPercent} />
+    <Slider id="{id}-depth" min={0} max={45} step={1} bind:value={depthPercent} />
     <span class="mono pwm__value">{50 - depthPercent} {lang === 'fr' ? 'à' : 'to'} {50 + depthPercent} %</span>
   </div>
 

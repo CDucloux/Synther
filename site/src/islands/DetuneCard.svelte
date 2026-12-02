@@ -3,6 +3,7 @@
   // courbe du volume qui monte et descend (Sethares, ch. 3 : rythme des battements = écart des fréquences).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
@@ -121,13 +122,11 @@
     <label for={id} class="card__label">{ui.gap[lang]}</label>
     <span class="mono" aria-live="polite">+{format(offset)} Hz · {format(cents)} cents</span>
   </div>
-  <input
+  <Slider
     id={id}
-    class="range"
-    type="range"
-    min="0"
-    max="30"
-    step="0.5"
+    min={0}
+    max={30}
+    step={0.5}
     bind:value={offset}
     oninput={() => voice?.setDetune(offset)}
   />

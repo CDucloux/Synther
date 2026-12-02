@@ -5,6 +5,7 @@
   // n'est pas une impulsion de largeur 1/N, c'est un escalier à N marches (amplitudes en 1/n gardées).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import Slider from '../components/Slider.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { startVoice, type Voice, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
@@ -161,7 +162,7 @@
     <label for={id} class="card__label">{ui.duty[lang]}</label>
     <span class="mono" aria-live="polite">{step ? Math.round(100 / step) : percent} %</span>
   </div>
-  <input id={id} class="range" type="range" min="4" max="50" step="1" bind:value={percent} oninput={change} />
+  <Slider id={id} min={4} max={50} step={1} bind:value={percent} oninput={change} />
   <button class="pulse__compare" class:pulse__compare--on={holes} aria-pressed={holes} disabled={!step} data-ripple onclick={compare}>
     <Icon name="stairs" size={18} stroke={2} />{ui.compare[lang]}
   </button>
