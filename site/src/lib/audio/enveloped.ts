@@ -26,23 +26,38 @@ export class EnvelopedNote {
 
   constructor(
     ctx: AudioContext,
-    private readonly env: Adsr,
+    private env: Adsr,
     target: EnvelopeTarget,
     freq: number,
-    level = 0.12,
+    private readonly level = 0.12,
   ) {
     this.ctx = ctx;
-    const shape: [number, number, number, number] = [Math.max(env.attack, 0.002), Math.max(env.decay, 0.001), env.sustain, Math.max(env.release, 0.002)];
-    const settings: Partial<VaSettings> =
-      target === 'amp'
-        ? { wave1: 'saw', cutoff: 4000, poles: 2, amp: shape, level, linearAttack: true }
-        : { wave1: 'saw', cutoff: CUTOFF_BASE, envAmount: CUTOFF_OCTAVES, poles: 2, filter: shape, amp: [0.005, 0.1, 1, shape[3]], level, linearAttack: true };
+    const settings = this.settings(env, target);
     this.va = new VaNode(ctx, settings, roomOutput(ctx));
     this.start = ctx.currentTime + 0.01;
     this.va.note(freq, this.start);
   }
 
-  /** Secondes écoulées depuis l'appui. */
+  /** Réglages du moteur pour cette enveloppe et cette cible. */
+  private settings(env: Adsr, target: EnvelopeTarget): Partial<VaSettings> {
+    const shape: [number, number, number, number] = [Math.max(env.attack, 0.002), Math.max(env.decay, 0.001), env.sustain, Math.max(env.release, 0.002)];
+    return target === 'amp'
+      ? { wave1: 'saw', cutoff: 4000, envAmount: 0, poles: 2, amp: shape, level: this.level, linearAttack: true }
+      : { wave1: 'saw', cutoff: CUTOFF_BASE, envAmount: CUTOFF_OCTAVES, poles: 2, filter: shape, amp: [0.005, 0.1, 1, shape[3]], level: this.level, linearAttack: true };
+  }
+
+  /**
+   * Nouvelle enveloppe ou nouvelle cible pendant que la note sonne : le moteur relit l'enveloppe à
+   * chaque échantillon, la note en cours suit donc le réglage depuis l'étape où elle en est.
+   */
+  update(env: Adsr, target: EnvelopeTarget): void {
+    this.env = env;
+    const settings = this.settings(env, target);
+    this.va.set(settings);
+    this.va.param('cutoff', (param) => param.setTargetAtTime(settings.cutoff ?? CUTOFF_BASE, this.ctx.currentTime, 0.01));
+  }
+
+/** Secondes écoulées depuis l'appui. */
   elapsed(): number {
     return Math.max(0, this.ctx.currentTime - this.start);
   }

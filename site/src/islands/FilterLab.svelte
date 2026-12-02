@@ -117,13 +117,16 @@
           : ui.flat[lang],
   );
 
+  // Lire le réglage avant de tester la voix : sinon Svelte ne le suit pas tant que rien ne joue.
   $effect(() => {
-    voice?.setCutoff(settings.cutoff);
-    voice?.setResonance(settings.resonance);
-    voice?.setMode(settings.mode);
+    const { cutoff: next, resonance: amount, mode: kind } = settings;
+    voice?.setCutoff(next);
+    voice?.setResonance(amount);
+    voice?.setMode(kind);
   });
   $effect(() => {
-    voice?.setInput(input ? 1 : 0);
+    const level = input ? 1 : 0;
+    voice?.setInput(level);
   });
 
   function tick(time: number): void {

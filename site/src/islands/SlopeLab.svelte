@@ -79,10 +79,12 @@
   };
   const format = (db: number): string => formatDb(db, lang);
 
+  // Lire le réglage avant de tester la voix : sinon Svelte ne le suit pas tant que rien ne joue.
   $effect(() => {
-    voice?.setCutoff(settings.cutoff);
-    voice?.setPoles(settings.poles);
-    voice?.setSpread(settings.spread);
+    const next = settings;
+    voice?.setCutoff(next.cutoff);
+    voice?.setPoles(next.poles);
+    voice?.setSpread(next.spread);
   });
 
   function toggle(): void {

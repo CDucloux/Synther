@@ -56,9 +56,10 @@ export function adsrLimit(stages: Stages): 'start' | 'top' | 'sustain' | null {
 
 /**
  * Joue une note de cuivre (deux scies, passe-bas ouvert par le même contour que le volume) façonnée
- * par `stages`, touche tenue HOLD secondes. Renvoie l'arrêt.
+ * par `stages`, touche tenue HOLD secondes. Renvoie l'arrêt, et `update` pour changer le contour
+ * pendant que la note sonne (le moteur le relit à chaque échantillon).
  */
-export function playStages(ctx: AudioContext, stages: Stages, freq = 196, at = ctx.currentTime + 0.05): { stop: () => void } {
+export function playStages(ctx: AudioContext, stages: Stages, freq = 196, at = ctx.currentTime + 0.05): { stop: () => void; update: (stages: Stages) => void } {
   const va = new VaNode(
     ctx,
     {
@@ -89,6 +90,9 @@ export function playStages(ctx: AudioContext, stages: Stages, freq = 196, at = c
     stop: () => {
       window.clearTimeout(timer);
       stop();
+    },
+    update: (next: Stages) => {
+      if (!stopped) va.set({ stages: [...next] as Stages });
     },
   };
 }

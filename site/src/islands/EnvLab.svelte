@@ -122,6 +122,13 @@
     release = toPosition(chosen.release);
   }
 
+  // Réglage changé pendant que la note sonne : elle le suit tout de suite (lire avant de tester la note,
+  // sinon Svelte ne suit pas le réglage).
+  $effect(() => {
+    const [next, kind] = [env, target];
+    note?.update(next, kind);
+  });
+
   // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
   const solo = exclusive(() => {
     lift();

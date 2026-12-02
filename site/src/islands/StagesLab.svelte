@@ -33,6 +33,7 @@
   let playing = $state(false);
   let playhead = $state(-1);
   let stopSound: (() => void) | null = null;
+  let updateSound: ((stages: Stages) => void) | null = null;
   let frame = 0;
 
   const x = (time: number): number => (time / STAGES_SECONDS) * WIDTH;
@@ -105,11 +106,13 @@
     next[index] = value;
     stages = next;
     preset = null;
+    updateSound?.(next);
   }
 
   function halt(): void {
     stopSound?.();
     stopSound = null;
+    updateSound = null;
     cancelAnimationFrame(frame);
     playing = false;
     playhead = -1;
@@ -124,7 +127,9 @@
     const ctx = audioContext();
     if (!ctx) return;
     const start = ctx.currentTime + 0.05;
-    stopSound = playStages(ctx, $state.snapshot(stages) as Stages, 196, start).stop;
+    const sound = playStages(ctx, $state.snapshot(stages) as Stages, 196, start);
+    stopSound = sound.stop;
+    updateSound = sound.update;
     playing = true;
     const step = (): void => {
       const time = ctx.currentTime - start;

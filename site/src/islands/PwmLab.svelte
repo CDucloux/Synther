@@ -143,8 +143,10 @@
     }
   }
 
+  // Lire le réglage avant de tester la voix : sinon Svelte ne le suit pas tant que rien ne joue.
   $effect(() => {
-    voice?.set(rate, depth);
+    const [speed, amount] = [rate, depth];
+    voice?.set(speed, amount);
   });
 
   // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.

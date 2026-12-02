@@ -94,8 +94,10 @@
     voice?.setCopy(copy);
   }
 
+  // Lire le réglage avant de tester la voix : sinon Svelte ne le suit pas tant que rien ne joue.
   $effect(() => {
-    voice?.setDelay(delay);
+    const next = delay;
+    voice?.setDelay(next);
   });
 
   // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.

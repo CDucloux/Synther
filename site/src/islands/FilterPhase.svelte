@@ -94,8 +94,10 @@
     }
   }
 
+  // Lire le réglage avant de tester la voix : sinon Svelte ne le suit pas tant que rien ne joue.
   $effect(() => {
-    voice?.setCoefficients(coefficients.real, coefficients.imag);
+    const { real, imag } = coefficients;
+    voice?.setCoefficients(real, imag);
   });
 
   // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.
