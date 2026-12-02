@@ -16,7 +16,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 ## 2. Le son : toujours par le moteur
 
-- `site/src/lib/audio.ts` : `startVoice({ wave, freq, cutoff, level, pulse, detuneHz })` renvoie une `Voice` (`setWave`, `setPulse`, `setFreq`, `setDetune`, `setCutoff`, `stop`) ; `pulse` = impulsion de rapport cyclique donné, `detuneHz` = second oscillateur désaccordé ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
+- `site/src/lib/audio.ts` (point d'entrée ; code dans `site/src/lib/audio/`, un fichier par instrument ou rôle) : `startVoice({ wave, freq, cutoff, level, pulse, detuneHz })` renvoie une `Voice` (`setWave`, `setPulse`, `setFreq`, `setDetune`, `setCutoff`, `stop`) ; `pulse` = impulsion de rapport cyclique donné, `detuneHz` = second oscillateur désaccordé ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
 - Besoin d'un nouveau module (résonance du filtre, enveloppe ADSR = attaque, déclin, maintien, relâchement, LFO = oscillateur basse fréquence) : l'ajouter **dans `audio.ts`** (méthode de `Voice` ou nouvelle fonction), jamais de `AudioContext` créé dans un îlot.
 - Le son ne démarre qu'après un geste de l'utilisateur (bouton). Arrêter la voix dans `onDestroy`.
 - Volume de sortie modeste (`level` ≈ 0,1) : l'utilisateur écoute souvent au casque.
@@ -36,7 +36,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 ## 4. La page
 
 - Pas de page de labo autonome : la page et l'onglet « Labos » ont été supprimés à la demande de l'utilisateur (2026-12-01). Un îlot interactif vit **dans une leçon**.
-- Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course.ts`.
+- Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course/<module>.ts`.
 - Un seul son à la fois : `const solo = exclusive(() => { /* arrêter le son et remettre l'affichage */ })` (de `lib/audio`) et `solo.claim()` juste avant de jouer, dans la même fonction (obligatoire : `tools/check-solo.mjs` fait échouer la compilation sinon).
 - Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible={{ rootMargin: '600px' }}` (prêt avant d'arriver à l'écran).
 

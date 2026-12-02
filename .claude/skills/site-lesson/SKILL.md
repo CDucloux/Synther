@@ -9,7 +9,7 @@ Lire d'abord `site/CLAUDE.md` (choix de l'utilisateur, grille des sources, desig
 
 ## 1. Situer la leçon
 
-- Trouver la leçon dans `site/src/lib/course.ts` (module, rang, slug, prérequis = leçon précédente).
+- Trouver la leçon dans `site/src/lib/course/<module>.ts` (`theory.ts`, `synth.ts`, `bass.ts`) (module, rang, slug, prérequis = leçon précédente).
 - Relire la leçon précédente (`site/src/content/lessons/fr/<slug>.mdx`) pour la continuité : ne pas réexpliquer ce qui est acquis, s'appuyer dessus.
 - Fixer **une seule idée centrale** et 3 à 5 notions au plus. Ce qui dépasse va dans une leçon suivante.
 
@@ -65,7 +65,7 @@ Corps :
 
 ## 4. Brancher la leçon dans le plan
 
-Dans `site/src/lib/course.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille**, explication d'une phrase qui dit pourquoi ça sonne ainsi.
+Dans `site/src/lib/course/<module>.ts`, pour la leçon : `available: true`, `subtitle`, `minutes` (lecture + écoutes, souvent 5 à 10), `lab` si un labo existe, et `test` : **3 questions d'oreille**, explication d'une phrase qui dit pourquoi ça sonne ainsi.
 - Reconnaître une onde : `{ wave, freq, explain }` (réponses = les quatre ondes).
 - Autre question : `{ wave, freq, pulse?, detuneHz?, sequence?, seconds?, prompt, options: [{ fr, en }…], answer, explain }` (impulsion, désaccord, notes jouées l'une après l'autre avec `sequence` pour un intervalle ; `hz(midi)` dans `course.ts` donne la fréquence). Besoin d'un autre son (coupure de filtre, attaque d'enveloppe) : étendre le moteur et `EarQuestion` (skill **site-lab**).
 

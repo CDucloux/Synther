@@ -1,0 +1,86 @@
+// Types du plan du parcours : questions d'oreille, leçons, modules.
+
+import type { Hit } from '../percussion';
+import type { Localized } from '../i18n';
+import type { WaveType } from '../waves';
+import type { PhraseOptions } from '../trigger';
+
+export interface EarQuestion {
+  /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
+  wave: WaveType;
+  /** Fréquence jouée, en hertz. */
+  freq: number;
+  /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
+  pulse?: number;
+  /** Second oscillateur à `freq + detuneHz` hertz. */
+  detuneHz?: number;
+  /** Notes jouées l'une après l'autre (fréquences en hertz), au lieu de `freq` seule. */
+  sequence?: number[];
+  /** Part de chaque note de `sequence` tenue (0,9 = lié, 0,3 = piqué). */
+  gate?: number;
+  /** Clics de métronome répartis sur l'extrait (un par temps). */
+  beats?: number;
+  /** Coupure du filtre passe-bas, en hertz. */
+  cutoff?: number;
+  /** Résonance du filtre, de 0 à 1. */
+  resonance?: number;
+  /** Pente du filtre (nombre de pôles, 6 dB/octave chacun) ; 4 par défaut quand `cutoff` est donné. */
+  poles?: 1 | 2 | 3 | 4;
+  /** Type de filtre (passe-bas par défaut). */
+  mode?: 'lowpass' | 'highpass' | 'bandpass';
+  /** Coupure balayée par un LFO : vitesse (Hz) et profondeur (octaves de part et d'autre). */
+  sweep?: { rate: number; octaves: number };
+  /**
+   * Avant / après : la même note deux fois de suite, filtrée par `[premier, second]` nombre de pôles
+   * (0 = sans filtre), à la coupure `cutoff`.
+   */
+  slopes?: [0 | 1 | 2 | 3 | 4, 0 | 1 | 2 | 3 | 4];
+  /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
+  envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
+  /** Phrase rapide au clavier mono (`trigger.ts`) : contour, déclenchement simple ou multiple, jeu lié ou non. */
+  phrase?: PhraseOptions;
+  /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
+  tremolo?: number;
+  /** Impulsion dont un LFO triangle module la largeur (PWM, `pwm.ts`) : vitesse (Hz), profondeur (0 à 0,45). */
+  pwm?: { rate: number; depth: number };
+  /** Le signal seul pendant la première moitié, puis mêlé à sa copie retardée de `delayMs` (`phase.ts`). */
+  mix?: { source: 'sine' | 'sawtooth' | 'noise'; delayMs: number };
+  /** Coup de percussion (modes et bruit filtré, `percussion.ts`) au lieu d'une note. */
+  hit?: Hit;
+  /** Durée de l'extrait, en secondes (1,5 par défaut). */
+  seconds?: number;
+  /** Question posée ; par défaut « Quelle onde entends-tu ? ». */
+  prompt?: Localized;
+  /** Réponses proposées ; par défaut les quatre ondes. */
+  options?: Localized[];
+  /** Index de la bonne réponse dans `options`. */
+  answer?: number;
+  /** Explication montrée après la réponse. */
+  explain: Localized;
+}
+
+export interface Lesson {
+  slug: string;
+  title: Localized;
+  subtitle?: Localized;
+  minutes?: number;
+  available: boolean;
+  /** Leçon d'extension facultative (jazz), signalée sur la carte du parcours. */
+  extension?: boolean;
+  /** Cette leçon ouvre une partie du module : titre affiché sur la carte du parcours. */
+  part?: Localized;
+  /**
+   * Prérequis conseillés (slugs, tous modules). Par défaut : la leçon précédente de la même partie.
+   * Indicatifs seulement : toute leçon rédigée s'ouvre à tout moment.
+   */
+  requires?: string[];
+  test?: EarQuestion[];
+}
+
+export interface CourseModule {
+  id: 'synth' | 'theory' | 'bass';
+  title: Localized;
+  short: Localized;
+  icon: 'wave' | 'note' | 'bass';
+  lessons: Lesson[];
+}

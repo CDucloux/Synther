@@ -13,9 +13,11 @@ En ligne : https://cducloux.github.io/Synther/
 ## Organisation
 
 ```
-src/lib/course.ts          plan du parcours : modules, leçons, tests d'oreille
+src/lib/course.ts          plan du parcours : assemble les modules, navigation (prérequis, leçons rédigées)
+src/lib/course/            types.ts (questions, leçons, modules), helpers.ts, un fichier de données par module (theory, synth, bass)
 src/content/lessons/       texte des leçons, un fichier MDX par langue (fr/, en/)
-src/lib/audio.ts           moteur audio (oscillateur, filtre, amplificateur)
+src/lib/audio.ts           point d'entrée du moteur audio (ré-exporte audio/)
+src/lib/audio/             context (contexte partagé, un seul son à la fois), voice (synthé), enveloped, piano, string (corde calculée), bass (échantillons), sequence (notes et suites)
 src/lib/waves.ts           formes d'onde, harmoniques, noms de notes
 src/lib/progress.ts        progression enregistrée dans le navigateur
 src/lib/i18n.ts            textes de l'interface FR/EN
@@ -27,7 +29,7 @@ public/                    icônes, manifeste, service worker (hors ligne)
 
 ## Ajouter une leçon
 
-1. Passer la leçon à `available: true` dans `src/lib/course.ts` (titre, durée, questions du test).
+1. Passer la leçon à `available: true` dans `src/lib/course/<module>.ts` (titre, durée, questions du test).
 2. Écrire `src/content/lessons/fr/<slug>.mdx` et `src/content/lessons/en/<slug>.mdx` (sources obligatoires).
 
 ## Commandes
