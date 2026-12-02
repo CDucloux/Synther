@@ -27,4 +27,19 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+/**
+ * Fiches son du dépôt (`sounds/<machine>/<id>.yaml`, validées par scripts/build.py) : la carte
+ * `SheetSound` des leçons les joue avec le moteur du site. Identifiant = « messenger/i-feel-love-bass ».
+ */
+const sounds = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: '../sounds' }),
+  schema: z.object({ synth: z.enum(['messenger', 'minilogue-xd']), title: z.string(), confidence: z.number() }).passthrough(),
+});
+
+/** Schémas des machines (`template/schema/<machine>.yaml`) : valeurs neutres et options des sélecteurs. */
+const machines = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: '../template/schema' }),
+  schema: z.object({ name: z.string() }).passthrough(),
+});
+
+export const collections = { lessons, sounds, machines };

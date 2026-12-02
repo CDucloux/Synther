@@ -8,7 +8,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { midiHz, StepPlayer, type Step } from './stepper';
+import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
 
 export type BassKind = 'round' | 'plucked' | 'sub';
 
@@ -65,11 +65,13 @@ function patch(settings: SynthBassSettings) {
 /** La ligne de basse, en boucle (carte) ou `count` notes (test). */
 export class SynthBass {
   private readonly va: VaNode;
+  private readonly ctx: AudioContext;
   private readonly player: StepPlayer;
   private settings: SynthBassSettings;
   onEnd: (() => void) | null = null;
 
   constructor(ctx: AudioContext, settings: SynthBassSettings, loop: boolean, count = BASS_LINE.length) {
+    this.ctx = ctx;
     this.settings = settings;
     this.va = new VaNode(ctx, patch(settings), roomOutput(ctx));
     this.player = new StepPlayer(ctx, this.va, BASS_LINE.slice(0, count), {
@@ -86,7 +88,7 @@ export class SynthBass {
 
   set(settings: SynthBassSettings): void {
     this.settings = settings;
-    this.va.set(patch(settings));
+    liveSet(this.va, this.ctx, patch(settings));
   }
 
   stop(): void {

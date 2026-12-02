@@ -34,6 +34,14 @@ export interface VaSettings {
   osc1: number;
   osc2: number;
   noise: number;
+  /** Sous-oscillateur une octave sous l'oscillateur 1 (niveau 0 à 1) et sa forme. */
+  sub: number;
+  subWave: OscWave;
+  /** Enveloppe de filtre vers la hauteur, en demi-tons : des deux oscillateurs, du second seul. */
+  envPitch: number;
+  envPitch2: number;
+  /** Modulation de fréquence de l'oscillateur 2 par l'oscillateur 1 (écart relatif, 0 = aucune). */
+  fm: number;
   /** Écart du second oscillateur, en demi-tons (décimales = désaccord fin), plus `detuneHz` hertz. */
   interval: number;
   detuneHz: number;
@@ -78,6 +86,11 @@ export const DEFAULTS: VaSettings = {
   osc1: 1,
   osc2: 0,
   noise: 0,
+  sub: 0,
+  subWave: 'pulse',
+  envPitch: 0,
+  envPitch2: 0,
+  fm: 0,
   interval: 0,
   detuneHz: 0,
   sync: false,
@@ -115,6 +128,7 @@ export class VaVoice {
   private readonly rate: number;
   private readonly one = new Oscillator();
   private readonly two = new Oscillator();
+  private readonly three = new Oscillator();
   private readonly ladder: Ladder;
   readonly ampEnv: Envelope;
   private readonly filterEnv: Envelope;
@@ -183,21 +197,28 @@ export class VaVoice {
       this.lfoPhase = (this.lfoPhase + set.lfoRate / this.rate) % 1;
       lfo = Math.sin(2 * Math.PI * this.lfoPhase);
     }
-    const base = set.lfoPitch ? this.freq * Math.pow(2, (set.lfoPitch * lfo) / 12) : this.freq;
+    const [fa, fd, fs, fr] = set.filter;
+    const sweep = set.stages ? this.filterStages.next(set.stages) : this.filterEnv.next(fa, fd, fs, fr);
+    const bend = set.lfoPitch * lfo + set.envPitch * sweep;
+    const base = bend ? this.freq * Math.pow(2, bend / 12) : this.freq;
     const pitch1 = base * Math.pow(2, this.drift1.next() / 1200);
-    const pitch2 = (base * Math.pow(2, set.interval / 12) + set.detuneHz) * Math.pow(2, this.drift2.next() / 1200);
+    let pitch2 = (base * Math.pow(2, (set.interval + set.envPitch2 * sweep) / 12) + set.detuneHz) * Math.pow(2, this.drift2.next() / 1200);
     this.one.wave = set.wave1;
     this.two.wave = set.wave2;
     this.one.width = set.width;
     this.two.width = set.width;
     const first = this.one.tick(pitch1 / this.rate);
+    if (set.fm) pitch2 = Math.max(0, pitch2 * (1 + set.fm * first.value));
     const second = set.osc2 > 0 || set.sync ? this.two.tick(pitch2 / this.rate, set.sync ? first.wrapped : -1).value : 0;
     let mix = set.osc1 * first.value + set.osc2 * second;
+    if (set.sub > 0) {
+      this.three.wave = set.subWave;
+      this.three.width = 0.5;
+      mix += set.sub * this.three.tick(pitch1 / 2 / this.rate).value;
+    }
     if (set.noise > 0) mix += set.noise * (Math.random() * 2 - 1);
     this.ampEnv.linear = set.linearAttack;
     this.filterEnv.linear = set.linearAttack;
-    const [fa, fd, fs, fr] = set.filter;
-    const sweep = set.stages ? this.filterStages.next(set.stages) : this.filterEnv.next(fa, fd, fs, fr);
     let out = mix;
     if (set.cutoff < OPEN || set.resonance > 0 || set.envAmount !== 0 || set.mode !== 'lowpass') {
       const track = set.keyTrack * Math.log2(this.freq / 261.63);

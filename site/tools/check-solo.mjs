@@ -39,6 +39,7 @@ const STARTERS = [
   'playLeads',
   'playSync',
   'playSyncs',
+  'playSheet',
   'startLfo',
   'startAm',
   'playAm',

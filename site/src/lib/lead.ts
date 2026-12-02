@@ -9,7 +9,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { midiHz, StepPlayer, type Step } from './stepper';
+import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
 
 export interface LeadSettings {
   legato: boolean;
@@ -79,11 +79,13 @@ function steps(legato: boolean, count: number): Step[] {
 /** La mélodie, en boucle (carte) ou `count` notes (test). */
 export class Lead {
   private readonly va: VaNode;
+  private readonly ctx: AudioContext;
   private readonly player: StepPlayer;
   private settings: LeadSettings;
   onEnd: (() => void) | null = null;
 
   constructor(ctx: AudioContext, settings: LeadSettings, loop: boolean, count = MELODY.length) {
+    this.ctx = ctx;
     this.settings = settings;
     this.va = new VaNode(ctx, patch(settings), roomOutput(ctx));
     const line = steps(settings.legato, count);
@@ -105,7 +107,7 @@ export class Lead {
 
   set(settings: LeadSettings): void {
     this.settings = settings;
-    this.va.set(patch(settings));
+    liveSet(this.va, this.ctx, patch(settings));
   }
 
   stop(): void {

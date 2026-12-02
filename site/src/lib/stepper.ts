@@ -4,7 +4,7 @@
 // enveloppes, seule la hauteur change (et glisse si la voix a du glide), comme une liaison au clavier mono.
 // `onStep` reçoit chaque pas au moment où il est programmé (un peu avant de sonner) pour régler la voix.
 
-import type { VaNode } from './audio';
+import type { VaNode, VaSettings } from './va';
 
 export interface Step {
   /** Hauteur en hertz, ou `null` pour un silence. */
@@ -125,4 +125,15 @@ export class StepPlayer {
 /** Fréquence d'une note MIDI. */
 export function midiHz(midi: number): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+/**
+ * Règle la voix en direct. Coupure et résonance sont des paramètres audio du processeur (un simple
+ * `set` ne les change pas après la création) : on les fait glisser en 10 ms vers la nouvelle valeur.
+ */
+export function liveSet(va: VaNode, ctx: BaseAudioContext, settings: Partial<VaSettings>): void {
+  va.set(settings);
+  const { cutoff, resonance } = settings;
+  if (cutoff !== undefined) va.param('cutoff', (param) => param.setTargetAtTime(cutoff, ctx.currentTime, 0.01));
+  if (resonance !== undefined) va.param('resonance', (param) => param.setTargetAtTime(resonance, ctx.currentTime, 0.01));
 }

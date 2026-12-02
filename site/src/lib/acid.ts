@@ -8,7 +8,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { midiHz, StepPlayer, type Step } from './stepper';
+import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
 
 export interface AcidSettings {
   wave: 'saw' | 'square';
@@ -92,11 +92,13 @@ function forStep(settings: AcidSettings, accent: boolean, slidIn: boolean) {
 /** Le motif en boucle ; `set` agit au pas suivant. */
 export class Acid {
   private readonly va: VaNode;
+  private readonly ctx: AudioContext;
   private readonly player: StepPlayer;
   private settings: AcidSettings;
   onEnd: (() => void) | null = null;
 
   constructor(ctx: AudioContext, settings: AcidSettings, loop: boolean, count = ACID_STEPS) {
+    this.ctx = ctx;
     this.settings = settings;
     this.va = new VaNode(ctx, { ...base(settings), ...forStep(settings, false, false) }, roomOutput(ctx));
     const steps: Step[] = acidPattern(settings)
@@ -113,7 +115,7 @@ export class Acid {
         step.slide = this.settings.slide && cell[2];
         const accent = Boolean(step.accent);
         // Le pas est programmé un peu en avance : on règle la voix au moment où il sonne.
-        window.setTimeout(() => this.va.set({ ...base(this.settings), ...forStep(this.settings, accent, slidIn) }), Math.max(0, (at - ctx.currentTime) * 1000));
+        window.setTimeout(() => liveSet(this.va, this.ctx, { ...base(this.settings), ...forStep(this.settings, accent, slidIn) }), Math.max(0, (at - ctx.currentTime) * 1000));
       },
     });
     this.player.onEnd = () => this.onEnd?.();
@@ -126,7 +128,7 @@ export class Acid {
 
   set(settings: AcidSettings): void {
     this.settings = settings;
-    this.va.set(base(settings));
+    liveSet(this.va, this.ctx, base(settings));
   }
 
   stop(): void {
