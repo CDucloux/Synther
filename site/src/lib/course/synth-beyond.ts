@@ -122,7 +122,64 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('additive', 'La synthèse additive', 'Additive synthesis', { requires: ['sound'] }),
+  {
+    slug: 'additive',
+    title: { fr: 'La synthèse additive', en: 'Additive synthesis' },
+    subtitle: { fr: 'Des sinus, chacun son contour, plus du bruit', en: 'Sines, each with its own contour, plus noise' },
+    minutes: 8,
+    available: true,
+    requires: ['sound'],
+    test: [
+      {
+        wave: 'sine',
+        freq: 196,
+        additive: { contour: 'organ', length: 1.8, noise: 0 },
+        seconds: 2,
+        prompt: { fr: 'Pendant la note, le timbre…', en: 'During the note, the timbre…' },
+        options: [
+          { fr: 'Il reste figé, comme un orgue', en: 'It stays frozen, like an organ' },
+          { fr: 'Il s’assombrit en s’éteignant', en: 'It darkens as it dies away' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Chaque harmonique garde son niveau du début à la fin : riche, mais figé. Reid y voit la raison pour laquelle un orgue sonne comme un orgue.',
+          en: 'Each harmonic keeps its level from start to finish: rich, but frozen. Reid sees this as the reason an organ sounds like an organ.',
+        },
+      },
+      {
+        wave: 'sine',
+        freq: 196,
+        additive: { contour: 'pluck', length: 1.8, noise: 0 },
+        seconds: 2,
+        prompt: { fr: 'Pendant la note, le timbre…', en: 'During the note, the timbre…' },
+        options: [
+          { fr: 'Il reste figé, comme un orgue', en: 'It stays frozen, like an organ' },
+          { fr: 'Il s’assombrit en s’éteignant', en: 'It darkens as it dies away' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'L’harmonique n s’éteint en T / n : les aigus partent les premiers, comme sur une corde pincée.',
+          en: 'Harmonic n dies away in T / n: the highs go first, as on a plucked string.',
+        },
+      },
+      {
+        wave: 'sine',
+        freq: 196,
+        additive: { contour: 'swell', length: 2.2, noise: 0 },
+        seconds: 2.4,
+        prompt: { fr: 'Au fil de la note, les aigus…', en: 'As the note goes on, the highs…' },
+        options: [
+          { fr: 'S’éteignent les premiers', en: 'Die away first' },
+          { fr: 'Enflent, puis tombent à la fin', en: 'Swell, then drop at the end' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Les harmoniques 3 à 6 montent pendant que le fondamental s’éteint : un contour qu’un seul filtre ne sait pas faire.',
+          en: 'Harmonics 3 to 6 rise while the fundamental dies away: a contour no single filter can make.',
+        },
+      },
+    ],
+  },
   soon('formants', 'Formants et voix', 'Formants and the voice', { requires: ['additive', 'filter'] }),
   soon('vocoder', 'Le vocodeur', 'The vocoder', { requires: ['formants'] }),
   soon('sample-hold', 'Sample and hold et séquenceurs', 'Sample and hold and sequencers', {

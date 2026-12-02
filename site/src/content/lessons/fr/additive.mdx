@@ -1,0 +1,120 @@
+---
+lesson: additive
+lang: fr
+sections: [harmonics, mixer, envelope, alert, noise, keys]
+description: "Additionner des sinus ne suffit pas : ce qui fait vivre un son additif, c'est le contour propre à chaque harmonique, et un peu de bruit."
+sources:
+  - title: "An Introduction To Additive Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 14, Sound On Sound, juin 2000"
+    kind: article
+    note: "Fil de la leçon (une onde = une série d'harmoniques, scie sur neuf harmoniques, harmoniques égales, l'orgue à tirettes comme synthé additif, un timbre figé sonne comme un orgue, contours par harmonique : corde pincée où l'harmonique n s'éteint en T / n, harmoniques 3 et 4 qui enflent, impossible avec une seule chaîne de filtre, besoin de nombreux oscillateurs, LFO et enveloppes par harmonique, modèle « sinus plus bruit »)"
+    url: "https://www.soundonsound.com/techniques/introduction-additive-synthesis"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 10.4"
+    kind: book
+    note: "La scie comme somme de sinus : l'harmonique n à 1/n"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14 (OCTAVE de chaque oscillateur ; SUB OSC une octave sous l'oscillateur 1), p. 15 (OSC 2 FREQ, de −7 à +7 demi-tons), p. 16 (MIXER : deux oscillateurs, sous-oscillateur et bruit)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (VCO 1 et VCO 2 : OCTAVE, PITCH de −1200 à +1200 cents), p. 17 (MULTI ENGINE en générateur de bruit), p. 20 (MIXER : VCO 1, VCO 2, MULTI)"
+---
+
+import AdditiveLab from '../../../islands/AdditiveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+La leçon 1 l'a montré : toute onde se décompose en sinus. La synthèse additive fait le chemin inverse, elle **additionne** des sinus pour construire un timbre. L'idée est simple ; ce qui la rend vivante l'est moins.
+
+## Une onde, une recette d'harmoniques
+
+Une onde et la liste de ses harmoniques décrivent la même chose. Reid reconstruit une scie avec ses neuf premières harmoniques, chacune à 1/n : l'onde obtenue en est déjà très proche.
+
+<Term lang="fr" term="Synthèse additive">
+  Construire un son en mélangeant des sinus, chacun à sa fréquence et à son niveau. Avec des fréquences multiples d'une fondamentale, on obtient une note ; on parle aussi de synthèse de Fourier.
+</Term>
+
+Change la recette et l'onde change. Neuf harmoniques au même niveau donnent un son bien plus brillant que la scie ; trois harmoniques impaires bien dosées esquissent un carré.
+
+## L'orgue, synthé additif
+
+Sur un module, il faudrait un oscillateur sinus et un VCA par harmonique, puis un mélangeur : très lourd. Un instrument plus ancien le fait pourtant depuis longtemps : l'orgue à tirettes, comme le Hammond.
+
+Chaque tirette ajoute à la note un son presque sinusoïdal, à un rang harmonique donné, et règle son niveau. Les combinaisons sont innombrables. Mais un orgue sonne toujours comme un orgue.
+
+<Callout lang="fr" kind="tip">
+  Le secret de Reid : un orgue sonne comme un orgue non pas à cause de son onde, mais parce que son timbre **ne change pas** pendant la note. Aussi riche soit-elle, une onde figée sonne « orgue ».
+</Callout>
+
+## Un contour par harmonique
+
+Ajouter un filtre et un VCA à la sortie, c'est revenir au soustractif. Reid fait mieux : chaque harmonique reçoit **sa propre enveloppe**. Plus besoin de filtre, les harmoniques font tout le travail.
+
+Pour une corde pincée : l'harmonique 1 s'éteint en un temps T, la 2 en T / 2, la 3 en T / 3… Le son part brillant et s'assombrit en mourant.
+
+<AdditiveLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Six harmoniques, six contours" />
+
+Écoute l'orgue, puis la corde pincée, puis les aigus qui enflent. Chaque rangée montre le volume d'une harmonique au fil de la note ; tourne la durée pendant qu'elle joue.
+
+## Ce que le soustractif ne sait pas faire
+
+La corde pincée, une scie et un filtre fermé par une enveloppe l'imitent assez bien. Les aigus qui enflent pendant que le fondamental s'éteint, non : un synthé à une seule chaîne de filtre ne fait monter les aigus qu'en ouvrant tout le spectre.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu veux que l'harmonique 5 enfle pendant que les autres s'éteignent. Il te faut…" options={['un filtre plus raide', 'une enveloppe propre à cette harmonique', 'plus de résonance']} answer={1} explain="Un filtre agit sur tout le spectre à la fois. Seule une enveloppe par harmonique fait évoluer chacune dans son sens : c'est l'additif." />
+
+Le revers : un vrai synthé additif manipule des dizaines d'harmoniques. Pour un son réaliste, chacune veut aussi son LFO, ses enveloppes de hauteur et de volume, la vélocité. En analogique, cela remplirait une maison ; d'où l'additif numérique.
+
+## Sinus plus bruit
+
+Retire d'un son de flûte ou de trompette toutes ses harmoniques : il reste du **bruit**. Discret, mais sans lui le son ne convainc pas.
+
+<Table title="Un synthé additif complet (d'après Reid)">
+
+| Élément | Rôle |
+|---|---|
+| Sinus, un par harmonique | le corps de la note |
+| Une enveloppe par sinus | l'évolution du timbre |
+| Générateur de bruit | le souffle, l'attaque |
+| Filtre et enveloppe sur le bruit | la couleur du souffle, qui change dans la note |
+
+</Table>
+
+C'est le modèle « sinus plus bruit ». Quand on analyse un son réel pour en tirer les réglages, on parle de synthèse par modélisation spectrale. Monte le souffle de la carte : la note gagne de l'air.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="De l'additif à deux oscillateurs">
+  <div slot="messenger">
+
+1. Reid le rappelle : deux oscillateurs accordés à l'octave ou à la quinte, c'est déjà de l'additif.
+2. `OCTAVE` : oscillateur 2 une octave au-dessus de l'oscillateur 1 ; ou `OSC 2 FREQ` à +7 demi-tons pour la quinte.
+3. Le `MIXER` sert de tirettes : dose `OSC 1`, `OSC 2` et `SUB`, une octave sous l'oscillateur 1.
+4. Une pointe de `NOISE` au mixeur : le modèle « sinus plus bruit » en petit.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 2` une `OCTAVE` au-dessus de `VCO 1`, ou `PITCH` à +700 cents pour la quinte.
+2. Au `MIXER`, `VCO 1` et `VCO 2` servent de tirettes.
+3. Le `MULTI ENGINE` en `NOISE`, un peu de `MULTI` au mixeur : du souffle sous la note.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- L'additif **additionne** des sinus ; une recette figée sonne toujours comme un orgue.
+- Le vivant vient d'un **contour par harmonique** : il remplace le filtre et va au-delà.
+- Les sons réels demandent aussi du **bruit**, filtré et enveloppé : sinus plus bruit.
+
+</Takeaway>

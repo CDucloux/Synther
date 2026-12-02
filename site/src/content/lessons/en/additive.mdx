@@ -1,0 +1,120 @@
+---
+lesson: additive
+lang: en
+sections: [harmonics, mixer, envelope, alert, noise, keys]
+description: "Adding sines is not enough: what brings an additive sound to life is each harmonic's own contour, and a little noise."
+sources:
+  - title: "An Introduction To Additive Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 14, Sound On Sound, June 2000"
+    kind: article
+    note: "Backbone of the lesson (a wave = a series of harmonics, a saw from nine harmonics, equal harmonics, the drawbar organ as an additive synth, a frozen timbre sounds like an organ, per-harmonic contours: a plucked string where harmonic n dies away in T / n, harmonics 3 and 4 swelling, impossible with a single filter path, the need for many oscillators, per-harmonic LFOs and envelopes, the “sinusoids plus noise” model)"
+    url: "https://www.soundonsound.com/techniques/introduction-additive-synthesis"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 10.4"
+    kind: book
+    note: "The saw as a sum of sines: harmonic n at 1/n"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14 (each oscillator's OCTAVE; SUB OSC one octave below oscillator 1), p. 15 (OSC 2 FREQ, −7 to +7 semitones), p. 16 (MIXER: two oscillators, sub oscillator and noise)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (VCO 1 and VCO 2: OCTAVE, PITCH from −1200 to +1200 cents), p. 17 (MULTI ENGINE as a noise generator), p. 20 (MIXER: VCO 1, VCO 2, MULTI)"
+---
+
+import AdditiveLab from '../../../islands/AdditiveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Lesson 1 showed it: any wave breaks down into sines. Additive synthesis goes the other way, it **adds up** sines to build a timbre. The idea is simple; what brings it to life is less so.
+
+## A wave, a recipe of harmonics
+
+A wave and the list of its harmonics describe the same thing. Reid rebuilds a saw from its first nine harmonics, each at 1/n: the result is already very close.
+
+<Term lang="en" term="Additive synthesis">
+  Building a sound by mixing sines, each at its own frequency and level. With frequencies that are multiples of a fundamental you get a note; it is also called Fourier synthesis.
+</Term>
+
+Change the recipe and the wave changes. Nine harmonics at the same level sound far brighter than the saw; three well-dosed odd harmonics sketch a square.
+
+## The organ, an additive synth
+
+On a modular, it would take one sine oscillator and one VCA per harmonic, then a mixer: very heavy. Yet an older instrument has done it for a long time: the drawbar organ, like the Hammond.
+
+Each drawbar adds a nearly sinusoidal sound at a given harmonic rank, and sets its level. The combinations are countless. But an organ always sounds like an organ.
+
+<Callout lang="en" kind="tip">
+  Reid's secret: an organ sounds like an organ not because of its waveform, but because its timbre **does not change** during the note. However rich, a frozen wave sounds “organ”.
+</Callout>
+
+## One contour per harmonic
+
+Adding a filter and a VCA at the output is a step back to subtractive. Reid does better: each harmonic gets **its own envelope**. No filter needed, the harmonics do all the work.
+
+For a plucked string: harmonic 1 dies away in a time T, harmonic 2 in T / 2, harmonic 3 in T / 3… The sound starts bright and darkens as it dies.
+
+<AdditiveLab client:visible={{ rootMargin: '600px' }} lang="en" title="Six harmonics, six contours" />
+
+Listen to the organ, then the plucked string, then the swelling highs. Each row shows one harmonic's loudness through the note; turn the length while it plays.
+
+## What subtractive cannot do
+
+A saw and a filter closed by an envelope imitate the plucked string fairly well. Highs that swell while the fundamental dies away, no: a synth with a single filter path can only raise the highs by opening the whole spectrum.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You want harmonic 5 to swell while the others die away. You need…" options={['a steeper filter', 'an envelope of its own for that harmonic', 'more resonance']} answer={1} explain="A filter acts on the whole spectrum at once. Only one envelope per harmonic moves each in its own direction: that is additive." />
+
+The catch: a real additive synth handles dozens of harmonics. For a realistic sound, each also wants its own LFO, pitch and loudness envelopes, velocity. In analogue that would fill a house; hence digital additive.
+
+## Sines plus noise
+
+Take every harmonic out of a flute or trumpet sound: **noise** remains. Discreet, but without it the sound does not convince.
+
+<Table title="A complete additive synth (after Reid)">
+
+| Element | Role |
+|---|---|
+| Sines, one per harmonic | the body of the note |
+| One envelope per sine | how the timbre evolves |
+| Noise generator | the breath, the attack |
+| Filter and envelope on the noise | the colour of the breath, changing through the note |
+
+</Table>
+
+That is the “sinusoids plus noise” model. When a real sound is analysed to derive the settings, it is called spectral modelling synthesis. Raise the card's breath: the note gains some air.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Additive with two oscillators">
+  <div slot="messenger">
+
+1. Reid points it out: two oscillators tuned an octave or a fifth apart is already additive.
+2. `OCTAVE`: oscillator 2 one octave above oscillator 1; or `OSC 2 FREQ` at +7 semitones for the fifth.
+3. The `MIXER` works as drawbars: dose `OSC 1`, `OSC 2` and `SUB`, one octave below oscillator 1.
+4. A touch of `NOISE` in the mixer: the “sinusoids plus noise” model in miniature.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 2` one `OCTAVE` above `VCO 1`, or `PITCH` at +700 cents for the fifth.
+2. In the `MIXER`, `VCO 1` and `VCO 2` work as drawbars.
+3. The `MULTI ENGINE` on `NOISE`, a little `MULTI` in the mixer: breath under the note.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Additive **adds up** sines; a frozen recipe always sounds like an organ.
+- Life comes from **one contour per harmonic**: it replaces the filter and goes further.
+- Real sounds also need **noise**, filtered and enveloped: sines plus noise.
+
+</Takeaway>

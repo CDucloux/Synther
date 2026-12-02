@@ -9,6 +9,7 @@ import { startVca } from './vca';
 import { startLfo } from './lfo';
 import { playAm } from './am';
 import { playFm } from './fm';
+import { playAdditive } from './additive';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -132,6 +133,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       window.clearTimeout(release);
       stop?.();
     };
+  }
+  if (question.additive) {
+    const note = playAdditive(question.additive, freq);
+    return timed(note && (() => note.stop()));
   }
   if (question.fm) {
     const voice = playFm(question.fm, seconds - 0.05);

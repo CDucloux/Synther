@@ -9,6 +9,7 @@ import type { VcaSettings } from '../vca';
 import type { LfoSettings } from '../lfo';
 import type { AmSettings } from '../am';
 import type { FmSettings } from '../fm';
+import type { AdditiveSettings } from '../additive';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -48,6 +49,8 @@ export interface EarQuestion {
   stages?: Stages;
   /** Scie passée dans un VCA (`vca.ts`) : gain initial (V) et quantité d'enveloppe ; touche lâchée à mi-extrait. */
   vca?: VcaSettings;
+  /** Note additive (`additive.ts`) : six sinus, chacun son contour (orgue, corde pincée, aigus qui enflent), souffle. */
+  additive?: AdditiveSettings;
   /** Porteuse sinus modulée en fréquence (`fm.ts`) : fréquence, rapport C:M, indice β. */
   fm?: FmSettings;
   /**
