@@ -12,6 +12,7 @@ import type { FmSettings } from '../fm';
 import type { AdditiveSettings } from '../additive';
 import type { BrassSettings } from '../brass';
 import type { PluckSettings } from '../guitar';
+import type { PianoSettings } from '../synth-piano';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -57,6 +58,8 @@ export interface EarQuestion {
   brass?: BrassSettings & { notes?: number[] };
   /** Corde pincée (`guitar.ts`) : un coup par réglage, l'un après l'autre, sur la corde de sol. */
   pluck?: PluckSettings[];
+  /** Piano de synthé (`synth-piano.ts`) : un Do du registre par réglage, l'un après l'autre. */
+  synthPiano?: PianoSettings[];
   /** Porteuse sinus modulée en fréquence (`fm.ts`) : fréquence, rapport C:M, indice β. */
   fm?: FmSettings;
   /**

@@ -7,13 +7,14 @@ import { t, type Lang, type Localized } from './i18n';
 import type { CourseModule, Lesson } from './course/types';
 import { theory } from './course/theory';
 import { synth } from './course/synth';
-import { synthBeyond } from './course/synth-beyond';
+import { synthBeyond, synthSounds } from './course/synth-beyond';
+import { synthInstruments } from './course/synth-instruments';
 import { bass } from './course/bass';
 
 export type { CourseModule, EarQuestion, Lesson } from './course/types';
 
 /** Ordre des modules = ordre du parcours (accueil, carte, numéros). */
-export const course: CourseModule[] = [theory, { ...synth, lessons: [...synth.lessons, ...synthBeyond] }, bass];
+export const course: CourseModule[] = [theory, { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds] }, bass];
 
 /** Leçon `slug` et son module, ou undefined. */
 export function findLesson(slug: string): { module: CourseModule; lesson: Lesson; index: number } | undefined {

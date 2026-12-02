@@ -1,0 +1,161 @@
+---
+lesson: piano
+lang: fr
+sections: [keys, harmonics, envelope, tuning, wave, knob, stack, mixer]
+description: "Un piano frappe ses cordes au lieu de les pincer, et son âme est le toucher. Ce que Reid en tire, et comment le Roland JX10 fabrique un piano avec une synchro, deux enveloppes et deux patchs superposés."
+sources:
+  - title: "Synthesizing Pianos"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 42, Sound On Sound, octobre 2002"
+    kind: article
+    note: "Aucun synthé soustractif, additif ou FM n'a fait un piano convaincant ; 88 touches, près de 250 cordes (simples, paires, triples) ; le marteau fait du point frappé un nœud ; marteaux placés du septième au quinzième de la corde ; cordes triples impossibles à accorder exactement ; impact puis longue chute qui ralentit ; vélocité, suivi du clavier sur le volume et la chute ; trois temps (coup, transition, queue) ; impact par deux oscillateurs accordés plus haut ; accord étiré ; pédale de sustain et résonance sympathique"
+    url: "https://www.soundonsound.com/techniques/synthesizing-pianos"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 43, Sound On Sound, novembre 2002"
+    kind: article
+    note: "Synchro dure : la hauteur est celle du maître, la hauteur de l'esclave change le timbre ; Piano 1B : DCO1 carré 8', DCO2 scie 4' synchronisée à 14 demi-tons et 10 cents, Env1 (A 0, D 1, S 6, R 35) balaie l'esclave à fond ; mélangeur DCO1 à 24, DCO2 à 99 plus Env2 ; Env2 (A 0, D 70, S 0, R 40) ; suivi du clavier des enveloppes"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10 (2)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 44, Sound On Sound, décembre 2002"
+    kind: article
+    note: "La magie du piano est son étendue dynamique ; vélocité mesurée par le temps de course de la touche ; quatre courbes de dynamique du JX10 ; filtre du Piano 1B : passe-haut coupé, passe-bas à 53 sur 99, résonance 2, suivi du clavier 24, Env2 à environ 14 % ; VCA à environ 96 %, courbe 2 (presque muet au toucher doux, Reid préférerait la 3) ; chorus coupé ; résultat : un piano électrique, pas un piano acoustique"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-piano-roland-jx10"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10 (3)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 45, Sound On Sound, janvier 2003"
+    kind: article
+    note: "Piano 1A : scie maître, impulsion esclave un peu moins de 33 demi-tons plus haut, synchro et FM (SNC2), pas de balayage, donc pas de « clunk », plus brillant ; H1: Acoustic Piano = 1A et 1B superposés (mode Dual, 50/50, désaccord de 13), aftertouch à zéro ; plus riche et vivant : 1B le coup, 1A le corps, harmoniques désaccordées qui battent, 1B domine la fin"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-part-3"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14 (OCTAVE), p. 15 (SYNC 1->2, MOD DESTINATION F ENV->OSC 2 FREQ, OSC 2 FREQ), p. 16 (MIXER), p. 19 (DECAY, SUSTAIN, F ENV VEL)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 6 (DAMPER), p. 15 (POLY), p. 16 (OCTAVE, PITCH, WAVE), p. 17 (SYNC), p. 21 (KEYTRACK), p. 22 (EG TARGET PITCH 2, AMP EG), p. 35 (Amp Velocity)"
+---
+
+import PianoSynthLab from '../../../islands/PianoSynthLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Le piano pose les mêmes problèmes que la guitare, en pire. Reid le dit d'emblée : aucun synthé soustractif, additif ou FM n'a jamais produit un piano acoustique convaincant. Mais un synthé des années 1980, le Roland JX10, en fait un piano utilisable, et ses astuces servent bien au-delà du piano.
+
+## Sept octaves, près de 250 cordes
+
+Un piano de concert a 88 touches, soit plus de sept octaves : aucun autre instrument courant n'en couvre autant. Ses marteaux frappent près de 250 cordes.
+
+Les cordes changent d'un bout à l'autre : dans le grave, une seule corde filée par note ; puis des paires ; puis des groupes de trois. Le timbre change donc autant que la hauteur le long du clavier.
+
+## Un marteau n'est pas un médiator
+
+Sur une guitare, le point pincé bouge le plus. Sur un piano, c'est l'inverse : le marteau reste un instant contre la corde, et le point frappé devient un **nœud**. Les harmoniques qui devraient bouger à cet endroit manquent.
+
+Pendant ce bref contact, la corde est coupée en deux morceaux qui vibrent chacun à leur hauteur. Puis le marteau rebondit et la corde entière se met à vibrer. Les facteurs placent les marteaux entre le septième et le quinzième de la corde, et pas au même endroit partout.
+
+<Callout lang="fr" kind="tip">
+  Une note est faite de deux ou trois cordes, qu'on ne peut jamais accorder exactement pareil. Elles se déphasent, s'échangent de l'énergie, se renforcent puis s'annulent : une vie intérieure qu'aucun filtre n'imite.
+</Callout>
+
+## Volume et brillance
+
+Reid découpe une note en trois temps : le coup du marteau, une transition où le timbre change très vite, puis une longue queue où le fondamental domine.
+
+<Table title="Une note de piano (d'après Reid)">
+
+| Ce qu'on entend | Sur le synthé |
+|---|---|
+| Un impact, puis une longue chute qui ralentit | enveloppe sans maintien, longue chute |
+| Frappée fort : plus forte et plus brillante | vélocité vers le volume et vers le filtre |
+| Grave : la note dure plus longtemps | chute plus courte vers l'aigu (suivi du clavier) |
+| Aigu : plus brillante au départ, mais perd vite ses aigus | coupure qui suit le clavier, enveloppe de filtre plus courte |
+| Le coup du marteau | deux oscillateurs accordés plus haut, très brefs |
+
+</Table>
+
+La transition, elle, résiste : Reid ne connaît personne qui l'ait reproduite. C'est là que le JX10 a son astuce.
+
+## Un accord un peu faux
+
+Une corde réelle a des harmoniques un peu trop hautes, et cela compte sur un instrument qui joue sept octaves à la fois. Le La deux octaves au-dessus d'un autre doit être accordé un peu plus haut que le calcul, sinon il paraît faux.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="D'après Reid, que donne un piano accordé mathématiquement juste ?" options={['Un son plus pur', 'Un son faux et terne', 'Aucune différence audible']} answer={1} explain="L'oreille est habituée aux harmoniques étirées du piano : un accord parfaitement juste sonne faux et terne. Sur un synthé, il faudrait un suivi du clavier un peu supérieur à 100 %." />
+
+## Le truc du JX10 : la synchro
+
+La **synchro dure** relie deux oscillateurs : à chaque cycle du maître, l'esclave repart de zéro. Deux règles en découlent.
+
+<Term lang="fr" term="Synchro dure">
+  L'esclave est remis à zéro à chaque cycle du maître. La note a la hauteur du maître ; la hauteur de l'esclave, elle, change le timbre.
+</Term>
+
+Le patch Piano 1B du JX10 l'utilise ainsi : un carré 8' comme maître, une scie 4' synchronisée, accordée 14 demi-tons et 10 cents plus haut. Une enveloppe éclair (attaque 0, chute 1 sur 99) balaie la hauteur de l'esclave au maximum : le timbre jaillit puis retombe. C'est le « clunk » du marteau.
+
+<PianoSynthLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Le piano du JX10" />
+
+Coupe le coup de synchro, puis la deuxième couche : l'attaque s'amollit, le corps maigrit. Change de registre : l'aigu s'éteint bien plus vite que le grave.
+
+## Le toucher
+
+Pour Reid, la magie du piano n'est ni sa puissance ni son étendue : c'est son **étendue dynamique**. Aucun instrument ne laisse caresser certaines notes en martelant les autres.
+
+Un Prophet-5 ou un Jupiter-8 ignorent la vélocité. Le JX10 la mesure et propose quatre courbes de réponse, une par destination. Le Piano 1B envoie le toucher vers le volume (courbe 2, proportionnelle) et vers la brillance (courbe 1, qui ne monte vraiment qu'au toucher fort).
+
+<Callout lang="fr" kind="warning">
+  Avec la courbe 2, une note jouée doucement devient presque muette. Sur un vrai piano, un marteau qui atteint la corde fait toujours une note audible : Reid préférerait une courbe qui garde un plancher.
+</Callout>
+
+## Deux patchs valent mieux qu'un
+
+Seul, le Piano 1B sonne comme un piano électrique. Le JX10 lui ajoute le Piano 1A : une scie qui synchronise une impulsion près de 33 demi-tons plus haut, avec de la FM en plus, mais sans balayage. Plus brillant, plus de corps, pas de « clunk ».
+
+<Table title="Les deux couches du H1: Acoustic Piano (d'après Reid)">
+
+| Couche | Oscillateurs | Rôle |
+|---|---|---|
+| Piano 1B | carré maître, scie esclave à 14 demi-tons, balayée | le coup du marteau, puis la fin de la note |
+| Piano 1A | scie maître, impulsion esclave vers 33 demi-tons, synchro et FM | le corps, la brillance |
+
+</Table>
+
+Superposées à volume égal et un peu désaccordées, elles se complètent : leurs harmoniques battent entre elles, comme les cordes d'un même chœur. Deux sons proches mais différents donnent mieux qu'un seul ; deux sons identiques ne donneraient qu'un chorus.
+
+Le verdict de Reid : un piano « analogique » expressif, du côté du Rhodes et du Wurlitzer, jamais un piano acoustique. L'aftertouch reste à zéro : une fois frappée, une note de piano ne se change plus.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Le coup de synchro du JX10">
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : pas d'accords, mais le même coup de marteau sur une ligne. `OSC 1` en carré, `OSC 2` en scie, `SYNC 1->2` en marche.
+2. `OSC 2 FREQ` vers le haut, puis à l'oreille ; `OCTAVE` d'`OSC 2` un cran au-dessus d'`OSC 1` pour approcher les 14 demi-tons du JX10. `MIXER` : `OSC 2` fort, `OSC 1` vers le quart.
+3. `MOD DESTINATION` sur `F ENV->OSC 2 FREQ`, `MOD AMOUNT` positif : l'enveloppe de filtre balaie l'esclave. Enveloppe de filtre : `ATTACK` au minimum, `DECAY` très court.
+4. Enveloppe de volume : `ATTACK` au minimum, `DECAY` long, `SUSTAIN` au minimum. `CUTOFF` vers le milieu, `KB TRACKING` en marche.
+5. `F ENV VEL` : le toucher ouvre le filtre et renforce le balayage.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SQR`, `VCO 2` sur `SAW`, `SYNC` en marche. `VCO 2` `OCTAVE` un cran au-dessus, `PITCH` monté à l'oreille.
+2. `EG` sur `TARGET` `PITCH 2` : l'enveloppe balaie seulement l'esclave. `ATTACK` à 0, `DECAY` très court, `EG INT` positif et franc.
+3. `AMP EG` : `ATTACK` à 0, `DECAY` long, `SUSTAIN` à 0. `CUTOFF` vers le milieu, `KEYTRACK` à 50 %.
+4. `Amp Velocity` (PROGRAM EDIT) pour un toucher vivant ; l'`EG` sert ici au balayage, donc la brillance ne suit pas le toucher.
+5. Joue en `POLY` (quatre voix) ; une pédale `DAMPER` tient les notes comme celle d'un piano.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le marteau fait du point frappé un **nœud** ; plusieurs cordes un peu désaccordées font vivre la note.
+- Le JX10 imite le coup du marteau par un **balayage de synchro** très bref, et le piano tient surtout au **toucher**.
+- Deux patchs proches mais différents, **superposés** et désaccordés, sonnent plus vivants qu'un seul.
+
+</Takeaway>

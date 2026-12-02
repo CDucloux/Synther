@@ -1,0 +1,161 @@
+---
+lesson: piano
+lang: en
+sections: [keys, harmonics, envelope, tuning, wave, knob, stack, mixer]
+description: "A piano strikes its strings instead of plucking them, and its soul is touch. What Reid draws from it, and how the Roland JX10 builds a piano from sync, two envelopes and two layered patches."
+sources:
+  - title: "Synthesizing Pianos"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 42, Sound On Sound, October 2002"
+    kind: article
+    note: "No subtractive, additive or FM synth has made a convincing piano; 88 keys, nearly 250 strings (single, pairs, triples); the hammer makes the struck point a node; hammers placed from a seventh to a fifteenth of the string; triple strings impossible to tune exactly; impact then a long decay that slows down; velocity and key tracking on loudness and decay; three stages (strike, transition, tail); impact from two oscillators tuned higher; stretched tuning; sustain pedal and sympathetic resonance"
+    url: "https://www.soundonsound.com/techniques/synthesizing-pianos"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 43, Sound On Sound, November 2002"
+    kind: article
+    note: "Hard sync: the pitch is the master's, the slave's pitch changes the timbre; Piano 1B: DCO1 8' square, DCO2 4' saw synced at 14 semitones and 10 cents, Env1 (A 0, D 1, S 6, R 35) sweeps the slave at full depth; mixer DCO1 at 24, DCO2 at 99 plus Env2; Env2 (A 0, D 70, S 0, R 40); envelope key tracking"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10 (2)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 44, Sound On Sound, December 2002"
+    kind: article
+    note: "The magic of the piano is its dynamic range; velocity measured from the key's travel time; the JX10's four dynamics curves; Piano 1B filter: high-pass off, low-pass at 53 of 99, resonance 2, key follow 24, Env2 at about 14 %; VCA at about 96 %, curve 2 (almost silent at soft touch, Reid would prefer curve 3); chorus off; result: an electric piano, not an acoustic one"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-piano-roland-jx10"
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10 (3)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 45, Sound On Sound, January 2003"
+    kind: article
+    note: "Piano 1A: saw master, pulse slave a little under 33 semitones higher, sync plus FM (SNC2), no sweep, so no “clunk”, brighter; H1: Acoustic Piano = 1A and 1B layered (Dual mode, 50/50, detune of 13), aftertouch at zero; richer and livelier: 1B the strike, 1A the body, detuned harmonics beating, 1B dominates the end"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-part-3"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 14 (OCTAVE), p. 15 (SYNC 1->2, MOD DESTINATION F ENV->OSC 2 FREQ, OSC 2 FREQ), p. 16 (MIXER), p. 19 (DECAY, SUSTAIN, F ENV VEL)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 6 (DAMPER), p. 15 (POLY), p. 16 (OCTAVE, PITCH, WAVE), p. 17 (SYNC), p. 21 (KEYTRACK), p. 22 (EG TARGET PITCH 2, AMP EG), p. 35 (Amp Velocity)"
+---
+
+import PianoSynthLab from '../../../islands/PianoSynthLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The piano raises the same problems as the guitar, only worse. Reid says it straight away: no subtractive, additive or FM synth has ever produced a convincing acoustic piano. But a 1980s synth, the Roland JX10, makes a usable piano, and its tricks reach well beyond the piano.
+
+## Seven octaves, nearly 250 strings
+
+A concert grand has 88 keys, more than seven octaves: no other common instrument covers as much. Its hammers strike nearly 250 strings.
+
+The strings change from one end to the other: in the bass, a single wound string per note; then pairs; then groups of three. So the tone changes as much as the pitch along the keyboard.
+
+## A hammer is not a pick
+
+On a guitar, the plucked point moves the most. On a piano, it is the opposite: the hammer stays against the string for an instant, and the struck point becomes a **node**. The harmonics that should move there are missing.
+
+During this brief contact, the string is split into two pieces that each vibrate at their own pitch. Then the hammer bounces off and the whole string starts vibrating. Makers place the hammers between a seventh and a fifteenth of the string, and not at the same place everywhere.
+
+<Callout lang="en" kind="tip">
+  A note is made of two or three strings, which can never be tuned exactly alike. They drift out of phase, swap energy, reinforce then cancel each other: an inner life no filter imitates.
+</Callout>
+
+## Loudness and brightness
+
+Reid splits a note into three stages: the hammer strike, a transition where the tone changes very fast, then a long tail dominated by the fundamental.
+
+<Table title="A piano note (after Reid)">
+
+| What you hear | On the synth |
+|---|---|
+| An impact, then a long decay that slows down | envelope with no sustain, long decay |
+| Struck hard: louder and brighter | velocity to loudness and to the filter |
+| Low: the note lasts longer | shorter decay towards the top (key tracking) |
+| High: brighter at first, but loses its highs fast | cutoff tracking the keyboard, shorter filter envelope |
+| The hammer strike | two oscillators tuned higher, very brief |
+
+</Table>
+
+The transition resists: Reid knows of nobody who has reproduced it. That is where the JX10 has its trick.
+
+## A slightly false tuning
+
+A real string has harmonics a little too high, and that matters on an instrument that plays seven octaves at once. The A two octaves above another must be tuned a little higher than the maths says, or it sounds flat.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="According to Reid, what does a mathematically perfect piano tuning give?" options={['A purer sound', 'A sound that is out of tune and dull', 'No audible difference']} answer={1} explain="The ear is used to the piano’s stretched harmonics: a perfectly true tuning sounds out of tune and dull. On a synth, you would need key tracking slightly above 100 %." />
+
+## The JX10's trick: sync
+
+**Hard sync** ties two oscillators together: at every cycle of the master, the slave starts again from zero. Two rules follow.
+
+<Term lang="en" term="Hard sync">
+  The slave is reset at every cycle of the master. The note has the master's pitch; the slave's pitch changes the timbre.
+</Term>
+
+The JX10's Piano 1B patch uses it like this: an 8' square as master, a synced 4' saw tuned 14 semitones and 10 cents higher. A lightning envelope (attack 0, decay 1 out of 99) sweeps the slave's pitch at full depth: the tone flares then falls back. That is the hammer's “clunk”.
+
+<PianoSynthLab client:visible={{ rootMargin: '600px' }} lang="en" title="The JX10 piano" />
+
+Turn off the sync blip, then the second layer: the attack softens, the body thins out. Change register: the top dies much faster than the bass.
+
+## Touch
+
+For Reid, the magic of the piano is neither its power nor its range: it is its **dynamic range**. No instrument lets you caress some notes while hammering others.
+
+A Prophet-5 or a Jupiter-8 ignores velocity. The JX10 measures it and offers four response curves, one per destination. Piano 1B sends touch to loudness (curve 2, proportional) and to brightness (curve 1, which only really rises at hard touch).
+
+<Callout lang="en" kind="warning">
+  With curve 2, a note played softly becomes almost silent. On a real piano, a hammer that reaches the string always makes an audible note: Reid would prefer a curve that keeps a floor.
+</Callout>
+
+## Two patches are better than one
+
+On its own, Piano 1B sounds like an electric piano. The JX10 adds Piano 1A: a saw that syncs a pulse nearly 33 semitones higher, with FM on top, but no sweep. Brighter, more body, no “clunk”.
+
+<Table title="The two layers of H1: Acoustic Piano (after Reid)">
+
+| Layer | Oscillators | Role |
+|---|---|---|
+| Piano 1B | square master, saw slave at 14 semitones, swept | the hammer strike, then the end of the note |
+| Piano 1A | saw master, pulse slave around 33 semitones, sync and FM | the body, the brightness |
+
+</Table>
+
+Layered at equal level and slightly detuned, they complement each other: their harmonics beat against each other, like the strings of one note. Two close but different sounds beat a single one; two identical sounds would only give a chorus.
+
+Reid's verdict: an expressive “analogue” piano, in Rhodes and Wurlitzer territory, never an acoustic piano. Aftertouch stays at zero: once struck, a piano note cannot be changed.
+
+## On your synth
+
+<OnYourSynth lang="en" title="The JX10 sync blip">
+  <div slot="messenger">
+
+1. The Messenger is monophonic: no chords, but the same hammer strike on a line. `OSC 1` on square, `OSC 2` on saw, `SYNC 1->2` on.
+2. `OSC 2 FREQ` upwards, then by ear; `OSC 2` `OCTAVE` one step above `OSC 1` to approach the JX10's 14 semitones. `MIXER`: `OSC 2` loud, `OSC 1` around a quarter.
+3. `MOD DESTINATION` on `F ENV->OSC 2 FREQ`, positive `MOD AMOUNT`: the filter envelope sweeps the slave. Filter envelope: `ATTACK` at minimum, very short `DECAY`.
+4. Loudness envelope: `ATTACK` at minimum, long `DECAY`, `SUSTAIN` at minimum. `CUTOFF` around the middle, `KB TRACKING` on.
+5. `F ENV VEL`: touch opens the filter and strengthens the sweep.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SQR`, `VCO 2` on `SAW`, `SYNC` on. `VCO 2` `OCTAVE` one step up, `PITCH` raised by ear.
+2. `EG` on `TARGET` `PITCH 2`: the envelope sweeps only the slave. `ATTACK` at 0, very short `DECAY`, clearly positive `EG INT`.
+3. `AMP EG`: `ATTACK` at 0, long `DECAY`, `SUSTAIN` at 0. `CUTOFF` around the middle, `KEYTRACK` at 50 %.
+4. `Amp Velocity` (PROGRAM EDIT) for a lively touch; the `EG` is busy with the sweep here, so brightness does not follow touch.
+5. Play in `POLY` (four voices); a `DAMPER` pedal holds the notes like a piano's.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The hammer makes the struck point a **node**; several slightly detuned strings bring the note to life.
+- The JX10 imitates the hammer with a very brief **sync sweep**, and the piano is above all about **touch**.
+- Two close but different patches, **layered** and detuned, sound livelier than one.
+
+</Takeaway>

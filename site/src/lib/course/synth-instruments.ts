@@ -1,0 +1,207 @@
+// Module « synth » du parcours, partie 5 (imiter des instruments, Synth Secrets n° 24 à 59) : leçons et
+// tests d'oreille. Inséré à sa place dans synth-beyond.ts.
+
+import type { Lesson } from './types';
+import { soon, part } from './helpers';
+
+export const synthInstruments: Lesson[] = [
+  {
+    slug: 'brass',
+    title: { fr: 'Cuivres', en: 'Brass' },
+    subtitle: { fr: 'Une scie, des aigus en retard, du growl', en: 'A saw, late highs, some growl' },
+    part: part('Imiter des instruments', 'Imitating instruments'),
+    minutes: 10,
+    available: true,
+    requires: ['vca', 'filter'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 233.08,
+        brass: { register: 'trumpet', breath: 0.6, growl: false, vibrato: false, fault: 'square' },
+        seconds: 3,
+        prompt: { fr: 'Ce son sonne plutôt…', en: 'This sound is more…' },
+        options: [
+          { fr: 'Cuivré : une scie, toute la série', en: 'Brassy: a saw, the whole series' },
+          { fr: 'Creux : un carré, sans harmoniques paires', en: 'Hollow: a square, no even harmonics' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un carré n’a que les harmoniques impaires, comme une clarinette. Le cuivre produit toute la série : il lui faut une scie.',
+          en: 'A square only has odd harmonics, like a clarinet. Brass produces the whole series: it needs a saw.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 233.08,
+        brass: { register: 'trumpet', breath: 0.6, growl: false, vibrato: false, fault: 'instant', notes: [233.08, 311.13] },
+        seconds: 2.4,
+        prompt: { fr: 'Au début de chaque note, les aigus…', en: 'At the start of each note, the highs…' },
+        options: [
+          { fr: 'Arrivent un peu après le grave', en: 'Arrive a little after the low end' },
+          { fr: 'Sont là dès le départ', en: 'Are there from the very start' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Attaque et filtre instantanés : tout le spectre arrive d’un coup. Sur un vrai cuivre, les aigus parlent après le grave.',
+          en: 'Instant attack and filter: the whole spectrum arrives at once. On real brass, the highs speak after the low end.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 116.54,
+        brass: { register: 'trombone', breath: 0.85, growl: true, vibrato: false, fault: 'none', notes: [116.54, 155.56] },
+        seconds: 2.4,
+        prompt: { fr: 'Au tout début de chaque note, on entend…', en: 'At the very start of each note, you hear…' },
+        options: [
+          { fr: 'Un grognement bref dans le timbre', en: 'A brief growl in the tone' },
+          { fr: 'Un vibrato régulier', en: 'A steady vibrato' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Un triangle vers 80 Hz secoue le filtre pendant l’attaque, puis s’efface : le growl, qui imite le début instable de la note.',
+          en: 'A triangle around 80 Hz shakes the filter during the attack, then fades: the growl, imitating the note’s unstable start.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'guitar',
+    title: { fr: 'Cordes pincées et guitare', en: 'Plucked strings and guitar' },
+    subtitle: { fr: 'Où l’on pince, ce que la caisse ajoute', en: 'Where you pluck, what the body adds' },
+    minutes: 10,
+    available: true,
+    requires: ['brass'],
+    test: [
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'acoustic', position: 0.5, hardness: 0.6 },
+          { model: 'acoustic', position: 0.1, hardness: 0.6 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Quelle note a été pincée au milieu de la corde ?', en: 'Which note was plucked in the middle of the string?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Au milieu, toutes les harmoniques paires manquent : le son est rond et creux. Près du chevalet, presque toute la série est là : plus brillant, plus nasal.',
+          en: 'In the middle, all even harmonics are missing: the sound is round and hollow. Near the bridge, almost the whole series is there: brighter, more nasal.',
+        },
+      },
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'acoustic', position: 0.2, hardness: 1 },
+          { model: 'acoustic', position: 0.2, hardness: 0.1 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Quelle note a été pincée avec le doigt plutôt qu’un médiator dur ?', en: 'Which note was plucked with a finger rather than a hard pick?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un doigt large et mou arrondit la corde au point pincé : c’est un passe-bas, les aigus disparaissent.',
+          en: 'A wide, soft finger rounds the string at the plucking point: it acts as a low-pass, the highs vanish.',
+        },
+      },
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'synth', position: 0.25, hardness: 0.6 },
+          { model: 'acoustic', position: 0.25, hardness: 0.6 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Laquelle est le patch de synthé ?', en: 'Which one is the synth patch?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Une impulsion à 25 % a les mêmes trous qu’une corde pincée au quart, mais un filtre éteint toutes ses harmoniques d’un bloc. Sur la corde, chacune meurt à son rythme.',
+          en: 'A 25 % pulse has the same gaps as a string plucked at a quarter, but a filter dims all its harmonics as one block. On the string, each one dies at its own pace.',
+        },
+      },
+    ],
+  },
+  soon('drums', 'Timbales, grosse caisse, caisse claire', 'Timpani, kick and snare', { requires: ['modes-noise'] }),
+  soon('metals', 'Cymbales, cloches, cowbell', 'Cymbals, bells, cowbell', { requires: ['drums', 'am-ring'] }),
+  {
+    slug: 'piano',
+    title: { fr: 'Le piano', en: 'The piano' },
+    subtitle: { fr: 'Marteaux, toucher et couches', en: 'Hammers, touch and layers' },
+    minutes: 10,
+    available: true,
+    requires: ['guitar'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 261.63,
+        synthPiano: [
+          { register: 'middle', velocity: 0.8, sweep: false, layer: false },
+          { register: 'middle', velocity: 0.8, sweep: true, layer: false },
+        ],
+        seconds: 4,
+        prompt: { fr: 'Laquelle a le « clunk » du marteau à l’attaque ?', en: 'Which one has the hammer’s “clunk” at the attack?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un balayage très rapide de l’oscillateur synchronisé fait un éclair de timbre au début : c’est le coup du marteau du Piano 1B.',
+          en: 'A very fast sweep of the synced oscillator makes a flash of tone at the start: the hammer strike of Piano 1B.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 261.63,
+        synthPiano: [
+          { register: 'middle', velocity: 1, sweep: true, layer: true },
+          { register: 'middle', velocity: 0.15, sweep: true, layer: true },
+        ],
+        seconds: 4,
+        prompt: { fr: 'Laquelle a été jouée avec le toucher le plus fort ?', en: 'Which one was played with the hardest touch?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Le toucher règle le volume et l’ouverture du filtre : une note frappée fort est plus forte et plus brillante.',
+          en: 'Touch sets loudness and filter opening: a note struck hard is louder and brighter.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 261.63,
+        synthPiano: [
+          { register: 'middle', velocity: 0.8, sweep: true, layer: false },
+          { register: 'middle', velocity: 0.8, sweep: true, layer: true },
+        ],
+        seconds: 4,
+        prompt: { fr: 'Laquelle superpose deux patchs désaccordés ?', en: 'Which one layers two detuned patches?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Deux patchs proches mais différents, un peu désaccordés : leurs harmoniques battent entre elles, le son est plus riche et plus vivant.',
+          en: 'Two close but different patches, slightly detuned: their harmonics beat against each other, the sound is richer and livelier.',
+        },
+      },
+    ],
+  },
+  soon('string-ensembles', 'Ensembles de cordes et PWM', 'String ensembles and PWM', { requires: ['polyphony', 'effects'] }),
+  soon('bowed-strings', 'Cordes frottées et articulation', 'Bowed strings and articulation', { requires: ['string-ensembles'] }),
+  soon('flutes', 'Flûtes', 'Flutes', { requires: ['brass'] }),
+  soon('hammond', 'Orgue Hammond et Leslie', 'Hammond organ and Leslie', { requires: ['additive', 'effects'] }),
+];
