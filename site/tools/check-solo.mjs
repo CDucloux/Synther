@@ -24,6 +24,8 @@ const STARTERS = [
   'startLfo',
   'startAm',
   'playAm',
+  'startFm',
+  'playFm',
   'playPhrase',
   'playStages',
   'startMix',

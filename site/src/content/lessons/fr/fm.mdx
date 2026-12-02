@@ -1,0 +1,161 @@
+---
+lesson: fm
+lang: fr
+sections: [wave, harmonics, knob, table, envelope, stack, loop, keys]
+description: "Un vibrato à fréquence audio devient un timbre : bandes à C ± n·M, indice qui règle la richesse, rapport C:M harmonique ou métallique, opérateurs et réinjection."
+sources:
+  - title: "An Introduction To Frequency Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 12, Sound On Sound, avril 2000"
+    kind: article
+    note: "Découverte de Chowning en cherchant des vibratos, bandes latérales à C ± n·M, indice de modulation β, β faible proche de l'AM, β = 5 et porteuse affaiblie, β constant sur le clavier, largeur de bande (mélange, AM, FM : exemple 500 et 300 Hz), timbre réglé par l'amplitude de la modulante sans filtre"
+    url: "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+  - title: "More On Frequency Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 13, Sound On Sound, mai 2000"
+    kind: article
+    note: "Rapports C:M, fréquences négatives repliées en phase inversée, fonctions de Bessel, 1:1 comme une scie filtrée, 1:2 comme un carré, 1:3, rapports non entiers, FM sur synthé analogique, opérateurs et algorithmes, deux modulantes ou deux porteuses, réinjection"
+    url: "https://www.soundonsound.com/techniques/more-frequency-modulation"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 5.4"
+    kind: book
+    note: "Fréquence modulée trop vite pour que l'oreille suive : un changement de timbre ; découverte de John Chowning ; porteuse, modulante, indice ; composantes à la porteuse plus ou moins des multiples de la modulante, dont l'indice règle la force"
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node79.html"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 10 (le triangle, bon point de départ pour la FM), p. 14 (OCTAVE de chaque oscillateur, 16' à 2'), p. 15 (WAVESHAPE : triangle vers 11 h ; OSC 2 FREQ de −7 à +7 demi-tons ; MOD DESTINATION 1->2 FM : l'oscillateur 1 module la fréquence de l'oscillateur 2, dosé par MOD AMOUNT)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 17 (CROSS MOD DEPTH : l'oscillateur 1 module la hauteur de l'oscillateur 2), p. 19-20 (oscillateur VPM du MULTI ENGINE : une porteuse et une modulante ; SHAPE règle l'indice, SHIFT + SHAPE le rapport, de 1:4 à 2:1 et plus)"
+---
+
+import FmLab from '../../../islands/FmLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+L'AM était un trémolo poussé dans l'audible. La FM fait de même avec le vibrato : une modulante fait varier la fréquence de la porteuse si vite que l'oreille ne suit plus la hauteur. Elle entend un **nouveau timbre**, souvent bien plus riche qu'en AM.
+
+## Un vibrato devenu timbre
+
+John Chowning, à l'université Stanford, essayait des vibratos de plus en plus rapides. Passé un certain point, le vibrato disparaissait et un son complexe prenait sa place. Yamaha en a tiré ses synthés FM, d'où l'idée que la FM serait numérique. Reid insiste : la théorie vaut aussi pour des oscillateurs analogiques.
+
+<Term lang="fr" term="FM">
+  Modulation de fréquence (frequency modulation) : la modulante fait varier la fréquence de la porteuse. Lente, c'est un vibrato ; à fréquence audio, c'est un timbre.
+</Term>
+
+Le calcul exact est redoutable, Reid lui-même ne le résout pas. Mais deux règles suffisent pour s'y retrouver, et la carte plus bas fait les calculs à ta place.
+
+## Des bandes à C ± n·M
+
+Comme l'AM, la FM crée des bandes latérales. Mais au lieu de deux, elle en crée toute une série, de part et d'autre de la porteuse.
+
+<Formula caption="C = porteuse, M = modulante, n = 0, 1, 2, 3…">bandes = C ± n × M</Formula>
+
+La fréquence de la modulante fixe donc **où** tombent les bandes, à intervalles réguliers autour de la porteuse. Leur force, elle, dépend d'un autre réglage.
+
+<FmLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Porteuse, modulante, indice" />
+
+La barre épaisse est la porteuse, les autres les bandes latérales ; une barre pâle est en phase inversée. Joue, puis tourne l'indice : les bandes s'allument de plus en plus loin.
+
+## L'indice règle la richesse
+
+L'**indice de modulation** β vaut l'excursion de la porteuse (de combien sa fréquence s'écarte) divisée par la fréquence de la modulante. Il grandit avec l'amplitude de la modulante.
+
+<Table title="Ce que fait l'indice (d'après Reid)">
+
+| Indice β | Spectre |
+|---|---|
+| 0 | la porteuse seule, un sinus |
+| 0,1 environ | deux petites bandes voisines : proche de l'AM |
+| 5 environ | une large série de bandes, porteuse affaiblie |
+
+</Table>
+
+L'amplitude de chaque paire de bandes suit une fonction de Bessel de l'indice. Pour un certain indice, la porteuse disparaît même tout à fait. Reid compare l'étendue des spectres avec une porteuse de 500 Hz et une modulante de 300 Hz :
+
+<Stats items={[{ value: '200 Hz', label: 'mélange simple (300 à 500 Hz)' }, { value: '600 Hz', label: 'AM (200 à 800 Hz)' }, { value: '3 600 Hz', label: 'FM, β = 5 : 2 × 300 × (1 + 5)' }]} />
+
+## Le rapport C:M
+
+Ce qui compte n'est pas la fréquence en hertz, mais le **rapport** entre porteuse et modulante. Les bandes qui tombent sous zéro se replient en fréquence positive, en phase inversée, et se mêlent aux autres.
+
+<Table title="Rapports C:M et timbres (d'après Reid, indice moyen)">
+
+| Rapport | Composantes | Ressemble à |
+|---|---|---|
+| 1:1 | toutes les harmoniques | une scie filtrée |
+| 1:2 | harmoniques impaires | un carré filtré, son creux |
+| 1:3 | sans les harmoniques 3, 6, 9… | une impulsion de 33 % |
+| non entier | aucune fondamentale commune | cloche, métal |
+
+</Table>
+
+Avec un rapport entier, le son est harmonique et sa fondamentale tombe sur la porteuse, même si elle n'est pas la plus forte. Essaie les quatre préréglages de la carte, puis tourne le rapport entre deux entiers.
+
+<Callout lang="fr" kind="tip">
+  Pour garder un timbre sur tout le clavier, la modulante doit suivre la porteuse, et l'indice rester constant. Une octave plus haut, M double : l'amplitude de la modulante doit doubler aussi. Presque impossible à caler en analogique, d'où la FM numérique.
+</Callout>
+
+## Le timbre sans filtre
+
+En soustractif, une enveloppe sur le filtre règle la brillance. En FM, l'amplitude de la modulante fixe l'indice, donc l'étendue du spectre : une enveloppe sur la modulante remplace le filtre.
+
+Reid monte une expérience à sept modules : le volume de la porteuse descend pendant que l'indice monte. Le son devient de plus en plus brillant en s'éteignant, l'inverse des sons naturels. Et les changements de timbre en route, aucun filtre ne les imiterait.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu montes l'amplitude de la modulante, sans toucher aux fréquences. Le son…" options={['monte en hauteur', 's’enrichit en aigus', 'devient plus fort']} answer={1} explain="L'amplitude de la modulante fixe l'indice : plus de bandes latérales, plus loin de la porteuse. La hauteur reste celle fixée par le rapport C:M." />
+
+## Opérateurs et algorithmes
+
+Les schémas de FM deviennent vite illisibles. On les simplifie avec l'**opérateur**.
+
+<Term lang="fr" term="Opérateur">
+  Un oscillateur avec son enveloppe et son VCA. Placé en bas d'un schéma, il est porteuse et on l'entend ; placé au-dessus, il est modulante d'un autre opérateur.
+</Term>
+
+Une disposition d'opérateurs s'appelle un **algorithme**. Une modulante peut en moduler une autre, en cascade. Deux modulantes sur une porteuse donnent la somme des deux timbres prévus ; une modulante sur deux porteuses agit sur chacune comme si elle était seule. Les porteuses se mélangent ensuite comme des partiels : par exemple, un son tenu et une attaque complexe à part.
+
+## La réinjection
+
+Branche la sortie d'un opérateur sur sa propre entrée de modulation : c'est la **réinjection** (feedback). Un sinus de 100 Hz se module alors à 100 Hz, rapport 1:1, et donne une série harmonique complète. Le niveau réinjecté règle la brillance.
+
+<Callout lang="fr" kind="warning">
+  Avec deux opérateurs en boucle et des fréquences sans rapport entier, chaque passage complique le spectre du suivant. Le son tourne presque aussitôt au bruit : inutilisable pour une note, précieux pour des percussions.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Faire de la FM">
+  <div slot="messenger">
+
+1. `WAVESHAPE` des deux oscillateurs sur le triangle, vers 11 h : le manuel le conseille comme départ pour la FM.
+2. `MOD DESTINATION` sur `1->2 FM`, puis monte `MOD AMOUNT` : l'oscillateur 1 module la fréquence de l'oscillateur 2. C'est l'indice.
+3. Au `MIXER`, ne garde que `OSC 2` : c'est la porteuse. Même `OCTAVE` pour les deux : rapport 1:1. Oscillateur 1 une octave au-dessus de l'oscillateur 2 : 1:2, plus creux.
+4. Décale `OSC 2 FREQ` hors des intervalles simples : le son devient métallique.
+
+  </div>
+  <div slot="xd">
+
+1. `CROSS MOD DEPTH` : l'oscillateur 1 module la hauteur de l'oscillateur 2. Monte-le avec `VCO 2` seul au mixeur.
+2. Le `MULTI ENGINE` en `VPM`, type `Sin1` : une porteuse et une modulante sinus, une FM « de manuel ».
+3. `SHAPE` règle l'indice (`MOD DEPTH`), `SHIFT` + `SHAPE` le rapport (`RATIO OFFSET` : 1:4, 1:2, 1:1, 2:1…).
+4. Les types `Decay1` et `Decay2` font baisser l'indice pendant la note : le timbre s'assombrit sans filtre.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- La FM place des bandes à **C ± n·M** : la modulante fixe où elles tombent.
+- L'**indice** (amplitude de la modulante) règle leur nombre et leur force : il remplace le filtre.
+- Un **rapport** C:M entier donne un son harmonique (1:1 scie, 1:2 carré), un rapport non entier une cloche.
+
+</Takeaway>

@@ -1,0 +1,161 @@
+---
+lesson: fm
+lang: en
+sections: [wave, harmonics, knob, table, envelope, stack, loop, keys]
+description: "A vibrato at audio rate becomes a timbre: sidebands at C ± n·M, an index that sets the richness, a harmonic or metallic C:M ratio, operators and feedback."
+sources:
+  - title: "An Introduction To Frequency Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 12, Sound On Sound, April 2000"
+    kind: article
+    note: "Chowning's discovery while trying vibratos, sidebands at C ± n·M, the modulation index β, low β close to AM, β = 5 and a weakened carrier, keeping β constant across the keyboard, bandwidth (mixing, AM, FM: the 500 and 300 Hz example), timbre set by the modulator's amplitude without a filter"
+    url: "https://www.soundonsound.com/techniques/introduction-frequency-modulation"
+  - title: "More On Frequency Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 13, Sound On Sound, May 2000"
+    kind: article
+    note: "C:M ratios, negative frequencies folded back with inverted phase, Bessel functions, 1:1 like a filtered saw, 1:2 like a square, 1:3, non-integer ratios, FM on analogue synths, operators and algorithms, two modulators or two carriers, feedback"
+    url: "https://www.soundonsound.com/techniques/more-frequency-modulation"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 5.4"
+    kind: book
+    note: "Frequency changed too fast for the ear to follow: a change of timbre; John Chowning's discovery; carrier, modulator, index; components at the carrier plus or minus multiples of the modulator, their strength set by the index"
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node79.html"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 10 (the triangle, a good starting point for FM), p. 14 (each oscillator's OCTAVE, 16' to 2'), p. 15 (WAVESHAPE: triangle around 11 o'clock; OSC 2 FREQ from −7 to +7 semitones; MOD DESTINATION 1->2 FM: oscillator 1 modulates oscillator 2's frequency, set by MOD AMOUNT)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 17 (CROSS MOD DEPTH: oscillator 1 modulates oscillator 2's pitch), p. 19-20 (the MULTI ENGINE's VPM oscillator: one carrier and one modulator; SHAPE sets the index, SHIFT + SHAPE the ratio, from 1:4 to 2:1 and beyond)"
+---
+
+import FmLab from '../../../islands/FmLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+AM was tremolo pushed into the audible range. FM does the same with vibrato: a modulator varies the carrier's frequency so fast that the ear can no longer follow the pitch. It hears a **new timbre**, often far richer than with AM.
+
+## A vibrato turned timbre
+
+John Chowning, at Stanford University, was trying faster and faster vibratos. Past a certain point the vibrato vanished and a complex sound took its place. Yamaha built its FM synths on it, hence the idea that FM must be digital. Reid insists: the theory holds just as well for analogue oscillators.
+
+<Term lang="en" term="FM">
+  Frequency modulation: the modulator varies the carrier's frequency. Slow, it is vibrato; at audio rate, it is a timbre.
+</Term>
+
+The exact maths is fearsome, and Reid himself does not solve it. But two rules are enough to find your way, and the card below does the sums for you.
+
+## Sidebands at C ± n·M
+
+Like AM, FM creates sidebands. But instead of two, it creates a whole series on both sides of the carrier.
+
+<Formula caption="C = carrier, M = modulator, n = 0, 1, 2, 3…">sidebands = C ± n × M</Formula>
+
+So the modulator's frequency sets **where** the sidebands fall, at regular spacings around the carrier. Their strength depends on another setting.
+
+<FmLab client:visible={{ rootMargin: '600px' }} lang="en" title="Carrier, modulator, index" />
+
+The thick bar is the carrier, the others are sidebands; a pale bar has inverted phase. Play, then turn the index: the sidebands light up further and further out.
+
+## The index sets the richness
+
+The **modulation index** β is the carrier's deviation (how far its frequency swings) divided by the modulator's frequency. It grows with the modulator's amplitude.
+
+<Table title="What the index does (after Reid)">
+
+| Index β | Spectrum |
+|---|---|
+| 0 | the carrier alone, a sine |
+| about 0.1 | two small neighbouring sidebands: close to AM |
+| about 5 | a wide series of sidebands, a weakened carrier |
+
+</Table>
+
+The amplitude of each pair of sidebands follows a Bessel function of the index. At one particular index the carrier even vanishes completely. Reid compares how wide the spectra are with a 500 Hz carrier and a 300 Hz modulator:
+
+<Stats items={[{ value: '200 Hz', label: 'simple mix (300 to 500 Hz)' }, { value: '600 Hz', label: 'AM (200 to 800 Hz)' }, { value: '3,600 Hz', label: 'FM, β = 5: 2 × 300 × (1 + 5)' }]} />
+
+## The C:M ratio
+
+What matters is not the frequency in hertz but the **ratio** between carrier and modulator. Sidebands falling below zero fold back to positive frequencies, with inverted phase, and blend with the others.
+
+<Table title="C:M ratios and timbres (after Reid, moderate index)">
+
+| Ratio | Components | Sounds like |
+|---|---|---|
+| 1:1 | every harmonic | a filtered saw |
+| 1:2 | odd harmonics | a filtered square, hollow |
+| 1:3 | no harmonics 3, 6, 9… | a 33 % pulse |
+| non-integer | no common fundamental | bell, metal |
+
+</Table>
+
+With an integer ratio the sound is harmonic and its fundamental sits on the carrier, even if it is not the loudest component. Try the card's four presets, then turn the ratio between two whole numbers.
+
+<Callout lang="en" kind="tip">
+  To keep a timbre across the keyboard, the modulator must track the carrier and the index must stay constant. An octave up, M doubles: the modulator's amplitude must double too. Nearly impossible to calibrate in analogue, hence digital FM.
+</Callout>
+
+## Timbre without a filter
+
+In subtractive synthesis, an envelope on the filter sets the brightness. In FM, the modulator's amplitude sets the index, and so the spread of the spectrum: an envelope on the modulator replaces the filter.
+
+Reid patches a seven-module experiment: the carrier's loudness falls while the index rises. The sound gets brighter and brighter as it dies away, the opposite of natural sounds. And no filter could mimic the changes of timbre along the way.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You raise the modulator's amplitude without touching the frequencies. The sound…" options={['rises in pitch', 'gains treble', 'gets louder']} answer={1} explain="The modulator's amplitude sets the index: more sidebands, further from the carrier. The pitch stays where the C:M ratio puts it." />
+
+## Operators and algorithms
+
+FM diagrams quickly become unreadable. They are simplified with the **operator**.
+
+<Term lang="en" term="Operator">
+  An oscillator with its own envelope and VCA. At the bottom of a diagram it is a carrier and you hear it; above, it is a modulator of another operator.
+</Term>
+
+An arrangement of operators is called an **algorithm**. A modulator can modulate another, in a cascade. Two modulators on one carrier give the sum of the two predicted timbres; one modulator on two carriers acts on each as if it were alone. The carriers are then mixed like partials: for example, a held tone plus a separate complex attack.
+
+## Feedback
+
+Patch an operator's output into its own modulation input: that is **feedback**. A 100 Hz sine then modulates itself at 100 Hz, a 1:1 ratio, and gives a complete harmonic series. The feedback level sets the brightness.
+
+<Callout lang="en" kind="warning">
+  With two operators in a loop and frequencies with no integer relationship, each pass complicates the next one's spectrum. The sound turns to noise almost at once: useless for a note, precious for percussion.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Doing FM">
+  <div slot="messenger">
+
+1. Both oscillators' `WAVESHAPE` on the triangle, around 11 o'clock: the manual recommends it as a starting point for FM.
+2. `MOD DESTINATION` to `1->2 FM`, then raise `MOD AMOUNT`: oscillator 1 modulates oscillator 2's frequency. That is the index.
+3. In the `MIXER`, keep only `OSC 2`: it is the carrier. Same `OCTAVE` for both: a 1:1 ratio. Oscillator 1 an octave above oscillator 2: 1:2, more hollow.
+4. Move `OSC 2 FREQ` away from simple intervals: the sound turns metallic.
+
+  </div>
+  <div slot="xd">
+
+1. `CROSS MOD DEPTH`: oscillator 1 modulates oscillator 2's pitch. Raise it with only `VCO 2` up in the mixer.
+2. Set the `MULTI ENGINE` to `VPM`, type `Sin1`: one sine carrier and one sine modulator, textbook FM.
+3. `SHAPE` sets the index (`MOD DEPTH`), `SHIFT` + `SHAPE` the ratio (`RATIO OFFSET`: 1:4, 1:2, 1:1, 2:1…).
+4. The `Decay1` and `Decay2` types lower the index during the note: the tone darkens without a filter.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- FM places sidebands at **C ± n·M**: the modulator sets where they fall.
+- The **index** (the modulator's amplitude) sets how many and how strong: it replaces the filter.
+- An integer C:M **ratio** gives a harmonic sound (1:1 saw, 1:2 square), a non-integer ratio a bell.
+
+</Takeaway>
