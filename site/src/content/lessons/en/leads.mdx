@@ -1,0 +1,133 @@
+---
+lesson: leads
+lang: en
+sections: [keys, tuning, wave, filter, note, knob]
+description: "A mono lead sings when played legato: the envelopes do not restart, the pitch slides from note to note (glide), the mod wheel adds vibrato, and a little drive pushes it in front of everything else."
+sources:
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 18, Sound On Sound, October 2000"
+    kind: article
+    note: "Lowest, highest, last or first-note priority; American synths almost all lowest-note priority, Japanese ones mostly highest; single triggering (Minimoog: no new articulation while a key is held) or multiple (ARP); releasing a key drops back to the held note without an attack, and with a little portamento the pitch swoops: staccato solos over several octaves"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "Harold Faltermeyer's Favorite Synths"
+    venue: "Red Bull Music Academy Daily, 23 July 2015"
+    kind: article
+    note: "Faltermeyer: all the “Axel F” melodies were made on the Roland Jupiter-8; layered oscillators “very fat”"
+    url: "https://daily.redbullmusicacademy.com/2015/07/harold-faltermeyer-favorite-synths"
+  - title: "Gary Numan: A New Flame"
+    author: "Jonathan Miller"
+    venue: "Sound On Sound, July 1996"
+    kind: article
+    note: "“Are 'Friends' Electric?” and the Tubeway Army sound came from a Minimoog found by chance at Spaceward studio; Numan wanted a Minimoog as powerful as two guitars"
+    url: "https://www.soundonsound.com/people/gary-numan-new-flame"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE, LFO 2 to PITCH, MOD wheel), p. 16 (the mixer does not saturate), p. 17 (FB/EXT IN feeds the mixer output back), p. 19 (MULTI-TRIG: by default, no retrigger when playing legato, like the Minimoog), p. 30 (CONFIG 1.3: legato-only glide)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE UNISON: four voices as one, like a mono synth; PORTAMENTO), p. 21 (DRIVE), p. 23 (LFO, TARGET PITCH), p. 32 (joystick), p. 35 (EG Legato, Portamento Mode)"
+---
+
+import LeadLab from '../../../islands/LeadLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A lead is the line you sing: the melody up front. The patch matters, but what makes it sing is legato playing. The notes join instead of following one another.
+
+## Legato playing
+
+On a mono synth, only one note sounds at a time. What happens when you press a key before releasing the previous one? Reid shows that every synth has its own answer.
+
+<Term lang="en" term="Single triggering">
+  The envelopes restart only once every key has been released. Played legato, the pitch changes but the attack does not replay. That is how the Minimoog behaves, and the Messenger by default.
+</Term>
+
+With multiple triggering, every key restarts the envelopes. Legato can no longer be heard: each note has its own attack.
+
+## Glide
+
+Add a little glide, or portamento, and the pitch slides to the next note instead of jumping. On the Messenger, an option limits it to legato playing: you choose note by note, with your fingers, what slides and what jumps.
+
+<LeadLab client:visible={{ rootMargin: '600px' }} lang="en" title="Mono lead" />
+
+The plot shows the pitch of the first six notes. Detached, clean steps; legato, slopes. Push the glide too far and the notes no longer arrive in time.
+
+<Callout lang="en" kind="tip">
+  Reid describes an old trick: hold a low note and play well-detached high notes over it. Between two notes, the synth drops back to the low note without an attack, sliding. One hand gives you a solo across two or three octaves.
+</Callout>
+
+## The mod wheel and vibrato
+
+The mod wheel sends a slow LFO to the pitch: the note wavers, like a singer's voice. You push it on long notes, not on fast ones.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="For an expressive vibrato, the wheel is pushed…" options={['all the time, fully up', 'on held notes, after the attack', 'only on the first note']} answer={1} explain="Like a violinist, you let the note settle, then make it waver. A constant vibrato sounds mechanical." />
+
+## Drive to cut through
+
+A lead has to sit above the bass and the chords. Two stacked saws, a touch of resonance and a slightly pushed filter input give a dense sound that does not get buried.
+
+<Table title="What makes a lead sing">
+
+| Gesture | Setting | Effect |
+|---|---|---|
+| play legato | single triggering | no new attack |
+| slide | glide | the pitch travels to the next note |
+| waver | wheel to pitch | the note wavers |
+| drive | filter input pushed | denser, rougher sound |
+
+</Table>
+
+On the Messenger, the mixer does not saturate; `FB/EXT IN` feeds its output back into its input and gives that grit.
+
+## Two leads from the playlist
+
+<SongRef lang="en" artist="Harold Faltermeyer" title="Axel F" year={1984} player="Harold Faltermeyer" spotify="2kgqupahrJpYB4r1poTXEY">
+
+Every melody played on a Roland Jupiter-8, according to Faltermeyer (*RBMA*, 2015).
+
+</SongRef>
+
+<SongRef lang="en" artist="Gary Numan" title="Are 'Friends' Electric?" year={1979} player="Gary Numan" spotify="7JyuLsDvmTxJt4wfCQUqeR">
+
+Born from a Minimoog found by chance in the studio (*Sound On Sound*, 1996).
+
+</SongRef>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A singing lead">
+  <div slot="messenger">
+
+1. `OSC 1` and `OSC 2` on saw (12 o'clock), `OCTAVE` `8'` for `OSC 1` and `4'` for `OSC 2`, pulled down a little in the `MIXER`.
+2. Filter on `4P`, `CUTOFF` around 12 o'clock, `RESONANCE` around 10 o'clock, `KB TRACKING` on, `EG AMOUNT` around 1:30.
+3. `MULTI-TRIG` off. In `CONFIG 1.3`, `PGM 1` lit: glide only plays legato. `GLIDE` around 10 o'clock.
+4. `LFO 2 RATE` around 5 to 6 Hz, by ear, `DESTINATION` `PITCH`: the `MOD` wheel sets the vibrato.
+5. `FB/EXT IN` around 10 o'clock for grit.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` on `UNISON` (four voices as one, like a mono synth), `DEPTH` low.
+2. `VCO 1` and `VCO 2` on `SAW`, `VCO 2` at `OCTAVE` `4'` and a little lower in the `MIXER`.
+3. `PROGRAM EDIT`, `OTHER SETTINGS`: `EG Legato` `On`, `Portamento Mode` `Auto`. `PORTAMENTO` around 30.
+4. `LFO` on `TRI`, `TARGET` `PITCH`, `INT` at 0; `JOYSTICK`: `Y+ Assign` to `LFO INT` for vibrato on the joystick.
+5. `DRIVE` on 50.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A lead sings when played **legato**: single triggering, no new attack.
+- **Glide** joins the notes; limited to legato, your fingers choose what slides.
+- The **mod wheel** puts vibrato on held notes; a little drive pushes the lead to the front.
+
+</Takeaway>

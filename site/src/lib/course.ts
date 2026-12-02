@@ -7,7 +7,8 @@ import { t, type Lang, type Localized } from './i18n';
 import type { CourseModule, Lesson } from './course/types';
 import { theory } from './course/theory';
 import { synth } from './course/synth';
-import { synthBeyond, synthSounds } from './course/synth-beyond';
+import { synthBeyond } from './course/synth-beyond';
+import { synthSounds } from './course/synth-sounds';
 import { synthInstruments } from './course/synth-instruments';
 import { bass } from './course/bass';
 

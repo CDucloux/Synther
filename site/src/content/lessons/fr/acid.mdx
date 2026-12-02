@@ -1,0 +1,152 @@
+---
+lesson: acid
+lang: fr
+sections: [bass, stairs, knob, filter, note, keys]
+description: "La basse acid vient d'une petite machine de Roland, la TB-303 : un oscillateur, un filtre résonant, une enveloppe courte, et surtout un séquenceur à accents et liaisons. Le son naît des potards qu'on tourne pendant que le motif tourne."
+sources:
+  - title: "Roland TB-303 Bass Line"
+    author: "Tony Bacon"
+    venue: "Electronics & Music Maker, avril 1982"
+    kind: article
+    note: "Banc d'essai : scie ou carré, potards Cut-off, Resonance, Env Mod, Decay, Accent ; accents et liaisons programmés pas à pas ; motifs de 16 pas ; pensée comme partenaire de la boîte à rythmes TR-606 ; 215 livres"
+    url: "https://www.muzines.co.uk/articles/roland-tb-303-bass-line/4250"
+  - title: "TB-3 Touch Bassline"
+    author: "Roland"
+    kind: web
+    note: "Rappel de l'original : scie et carré, filtre en échelle à 18 dB par octave"
+    url: "https://www.roland.com/us/products/tb-3/"
+  - title: "Mastering the TB-303 Sequencer in Roland Cloud"
+    author: "Christian Moraga"
+    venue: "Roland Articles, 3 mars 2025"
+    kind: web
+    note: "Les accents de la 303 montent le volume et la coupure ; une liaison relie deux notes"
+    url: "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/"
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 18, Sound On Sound, octobre 2000"
+    kind: article
+    note: "Parmi les façons de jouer un synthé : tourner la résonance et la coupure d'une TB-303 pendant que son séquenceur fait tourner un motif"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "Daft Punk (interview)"
+    author: "Fredrik Strage"
+    venue: "POP n° 23, 1997 (reproduit sur popviminns.wordpress.com)"
+    kind: article
+    note: "« Da Funk » écrit après des semaines de G-funk ; Bangalter : ils ont « sali » les sons autant que possible ; pas de modèle de synthé cité"
+    url: "https://popviminns.wordpress.com/2010/06/14/daft-punk-2/"
+  - title: "The 13 most iconic TB-303 basslines of all time"
+    venue: "Mixdown"
+    kind: web
+    note: "Attribue la basse de « Da Funk » à une TB-303 passée dans une pédale de distorsion (attribution de presse, non confirmée par le groupe dans les sources trouvées)"
+    url: "https://mixdownmag.com.au/features/the-13-most-iconic-tb-303-basslines-of-all-time/"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE), p. 17 (CUTOFF, EG AMOUNT, RESONANCE), p. 19 (enveloppes, F ENV VEL), p. 22 à 24 (séquenceur : HOLD = liaison, PARAM RECORD), p. 30 (CONFIG 1.3 : glide en jeu lié)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (WAVE), p. 21 (CUTOFF, RESONANCE, DRIVE), p. 22 (EG), p. 25 à 27 (séquenceur, Motion Sequence), p. 35 (Portamento Mode)"
+---
+
+import AcidLab from '../../../islands/AcidLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+La basse acid est une basse pincée poussée à bout : résonance haute, enveloppe de filtre marquée, notes courtes. Elle vient d'une machine précise, la TB-303 de Roland. Et son secret est moins dans le patch que dans la façon de la jouer.
+
+## Une petite boîte de 1982
+
+En 1982, la revue *Electronics & Music Maker* teste la TB-303 Bass Line. C'est une petite boîte pensée pour accompagner la boîte à rythmes TR-606. Elle n'a qu'un oscillateur, et presque rien à régler.
+
+<Table title="Les commandes de la TB-303 (banc d'essai de 1982)">
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| Forme | scie ou carré |
+| Cut-off | coupure du filtre passe-bas |
+| Resonance | pic à la coupure |
+| Env Mod | profondeur de l'enveloppe sur la coupure |
+| Decay | durée de la chute de cette enveloppe |
+| Accent | force des notes accentuées |
+
+</Table>
+
+Roland décrit le filtre d'origine comme une échelle à 18 dB par octave, un peu moins raide que les 24 dB d'un Moog. Le reste du son vient du séquenceur.
+
+## Accents et liaisons
+
+Le séquenceur de la 303 joue des motifs de 16 pas. Chaque pas peut porter deux marques en plus de sa note.
+
+<Term lang="fr" term="Accent">
+  Le pas sonne plus fort et plus brillant : Roland précise que l'accent monte à la fois le volume et la coupure.
+</Term>
+
+<Term lang="fr" term="Liaison (slide)">
+  La note se lie à la suivante : pas de nouvelle attaque, et la hauteur glisse vers la note d'après.
+</Term>
+
+C'est le mélange de notes normales, de notes qui claquent et de notes qui glissent qui donne le groove. Sans eux, seize notes identiques font une mitraillette.
+
+## Jouer les potards
+
+Reid cite ce geste parmi les façons de « jouer » un synthé : tourner la résonance et la coupure d'une 303 pendant que le séquenceur tourne. Le motif ne change pas ; le son, lui, ne cesse de bouger. Lance la carte et fais-le.
+
+<AcidLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Basse acid" />
+
+Le tracé montre l'ouverture du filtre sur deux pas : une note normale, puis une note accentuée qui monte plus haut et retombe plus vite. Le motif est original, en do, à 125 à la noire.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le « couinement » acid vient surtout de…" options={['la saturation', 'la résonance haute balayée par l’enveloppe', 'la forme carrée']} answer={1} explain="À chaque note, l’enveloppe fait passer le pic de résonance sur les harmoniques : c’est ce balayage rapide qui couine. La saturation ne fait que l’épaissir." />
+
+## Saturer
+
+La 303 sonne fine. Pour la faire grogner, on la sature. Sur la carte, « Saturation » pousse l'entrée du filtre : le son se tasse et devient plus agressif.
+
+<Callout lang="fr" kind="warning">
+  Pas de `RES BASS` pour l'acid : la maigreur du grave quand la résonance monte fait partie du caractère.
+</Callout>
+
+## Un classique de la playlist
+
+<SongRef lang="fr" artist="Daft Punk" title="Da Funk" year={1995} spotify="0MyY4WcN7DIfbSmp5yej5z">
+
+Le groupe disait avoir « sali » ses sons autant que possible (*POP*, 1997).
+
+</SongRef>
+
+La presse attribue la basse de « Da Funk » à une TB-303 passée dans une pédale de distorsion. Nous n'avons pas trouvé de déclaration du groupe qui le confirme : prends-le comme une piste, pas comme un fait.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Une basse acid">
+  <div slot="messenger">
+
+1. `OSC 1` seul au `MIXER`, `WAVESHAPE` en scie (12 h) ou vers le carré (13 h). `SUB OSC` et `OSC 2` coupés.
+2. Filtre `4P`, `CUTOFF` vers 12 h, `RESONANCE` vers 15 h, `RES BASS` éteint.
+3. `EG AMOUNT` entre +40 et +80 % (14 h à 16 h), filtre `DECAY` vers 10 h, `SUSTAIN` au minimum.
+4. Séquenceur (p. 22 à 24) : `HOLD` lie un pas au précédent. Dans `CONFIG 1.3`, `PGM 1` allumé : le glide ne joue qu'en lié, donc seulement sur les liaisons. `GLIDE` vers 9 h.
+5. Accents : en `PARAM RECORD`, enregistre un `EG AMOUNT` plus haut sur quelques pas. Puis tourne `CUTOFF` pendant la lecture.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW` (ou `SQR`), `VCO 2` et `MULTI ENGINE` coupés au `MIXER`.
+2. `CUTOFF` vers 300, `RESONANCE` vers 800, `DRIVE` sur 50 ou 100.
+3. `EG` : `TARGET` `CUTOFF`, `INT` vers +60 %, `ATTACK` à 0, `DECAY` vers 300. `AMP EG` : `SUSTAIN` vers 700, `RELEASE` court.
+4. `PORTAMENTO` bas, `Portamento Mode` sur `Auto` (p. 35) : le glissé ne joue qu'en lié.
+5. Séquenceur de 16 pas (p. 25 à 27) ; la `Motion Sequence` peut enregistrer `EG INT` pas à pas pour faire des accents.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- L'acid, c'est une **TB-303** : un oscillateur, un filtre résonant, une enveloppe courte réglée par ENV MOD et DECAY.
+- Les **accents** (plus fort, plus brillant) et les **liaisons** (sans attaque, en glissant) font le groove.
+- Le son se **joue** : on tourne coupure et résonance pendant que le motif tourne.
+
+</Takeaway>

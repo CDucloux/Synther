@@ -1,0 +1,133 @@
+---
+lesson: leads
+lang: fr
+sections: [keys, tuning, wave, filter, note, knob]
+description: "Un lead mono chante quand il se joue lié : les enveloppes ne repartent pas, la hauteur glisse d'une note à l'autre (glide), la molette ajoute le vibrato, et un peu de saturation le fait passer devant le reste."
+sources:
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 18, Sound On Sound, octobre 2000"
+    kind: article
+    note: "Priorité à la note la plus grave, la plus aiguë, la dernière ou la première ; synthés américains presque tous priorité grave, japonais surtout priorité aiguë ; déclenchement unique (Minimoog : pas de nouvelle articulation tant qu'une touche reste enfoncée) ou multiple (ARP) ; en relâchant une touche on retombe sur la note tenue sans attaque, avec un peu de portamento la hauteur glisse : solos staccato sur plusieurs octaves"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "Harold Faltermeyer's Favorite Synths"
+    venue: "Red Bull Music Academy Daily, 23 juillet 2015"
+    kind: article
+    note: "Faltermeyer : toutes les mélodies d'« Axel F » ont été faites sur le Roland Jupiter-8 ; oscillateurs empilés « très gras »"
+    url: "https://daily.redbullmusicacademy.com/2015/07/harold-faltermeyer-favorite-synths"
+  - title: "Gary Numan: A New Flame"
+    author: "Jonathan Miller"
+    venue: "Sound On Sound, juillet 1996"
+    kind: article
+    note: "« Are 'Friends' Electric? » et le son de Tubeway Army viennent d'un Minimoog trouvé par hasard au studio Spaceward ; Numan voulait un Minimoog aussi puissant que deux guitares"
+    url: "https://www.soundonsound.com/people/gary-numan-new-flame"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE, LFO 2 vers PITCH, molette MOD), p. 16 (le mélangeur ne sature pas), p. 17 (FB/EXT IN réinjecte la sortie du mélangeur), p. 19 (MULTI-TRIG : par défaut, pas de redéclenchement en jeu lié, comme le Minimoog), p. 30 (CONFIG 1.3 : glide en jeu lié seulement)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE UNISON : les quatre voix en une, comme un synthé mono ; PORTAMENTO), p. 21 (DRIVE), p. 23 (LFO, TARGET PITCH), p. 32 (manette), p. 35 (EG Legato, Portamento Mode)"
+---
+
+import LeadLab from '../../../islands/LeadLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un lead, c'est la ligne qu'on chante : la mélodie au premier plan. Le patch compte, mais ce qui le fait chanter, c'est le jeu lié. Les notes se rejoignent au lieu de se succéder.
+
+## Le jeu lié
+
+Sur un synthé mono, une seule note sonne à la fois. Que se passe-t-il quand on enfonce une touche avant d'avoir lâché la précédente ? Reid montre que chaque synthé a sa réponse.
+
+<Term lang="fr" term="Déclenchement unique">
+  Les enveloppes ne repartent que si toutes les touches ont été lâchées. En jeu lié, la hauteur change mais l'attaque ne se rejoue pas. C'est le comportement du Minimoog, et celui du Messenger par défaut.
+</Term>
+
+En déclenchement multiple, chaque touche relance les enveloppes. Le jeu lié ne s'entend plus : chaque note a son attaque.
+
+## Le glide
+
+Ajoute un peu de glide, ou portamento, et la hauteur glisse vers la note suivante au lieu de sauter. Sur le Messenger, une option le limite au jeu lié : on choisit note par note, avec les doigts, ce qui glisse et ce qui saute.
+
+<LeadLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Lead mono" />
+
+Le tracé montre la hauteur des six premières notes. En détaché, des marches nettes ; en lié, des pentes. Monte trop le glide et les notes n'arrivent plus à temps.
+
+<Callout lang="fr" kind="tip">
+  Reid décrit un vieux tour : tiens une note grave, joue des notes aiguës bien détachées par-dessus. Entre deux notes, le synthé retombe sur la note grave sans attaque, en glissant. Une seule main donne un solo sur deux ou trois octaves.
+</Callout>
+
+## La molette et le vibrato
+
+La molette de modulation envoie un LFO lent vers la hauteur : la note ondule, comme la voix d'un chanteur. On la pousse sur les notes longues, pas sur les notes rapides.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pour un vibrato expressif, la molette est poussée…" options={['en permanence, à fond', 'sur les notes tenues, après l’attaque', 'seulement sur la première note']} answer={1} explain="Comme le violoniste, on laisse la note se poser puis on la fait vibrer. Un vibrato constant sonne mécanique." />
+
+## Saturer pour passer devant
+
+Un lead doit passer au-dessus de la basse et des accords. Deux scies empilées, une pointe de résonance, et une entrée de filtre un peu poussée donnent un son dense qui ne se laisse pas recouvrir.
+
+<Table title="Ce qui fait chanter un lead">
+
+| Geste | Réglage | Effet |
+|---|---|---|
+| jouer lié | déclenchement unique | pas de nouvelle attaque |
+| glisser | glide | la hauteur rejoint la note suivante |
+| faire vibrer | molette vers la hauteur | la note ondule |
+| saturer | entrée du filtre poussée | son dense, plus rauque |
+
+</Table>
+
+Sur le Messenger, le mélangeur ne sature pas ; `FB/EXT IN` réinjecte sa sortie à l'entrée et donne ce grain.
+
+## Deux leads de la playlist
+
+<SongRef lang="fr" artist="Harold Faltermeyer" title="Axel F" year={1984} player="Harold Faltermeyer" spotify="2kgqupahrJpYB4r1poTXEY">
+
+Toutes les mélodies jouées sur un Roland Jupiter-8, selon Faltermeyer (*RBMA*, 2015).
+
+</SongRef>
+
+<SongRef lang="fr" artist="Gary Numan" title="Are 'Friends' Electric?" year={1979} player="Gary Numan" spotify="7JyuLsDvmTxJt4wfCQUqeR">
+
+Né d'un Minimoog trouvé par hasard en studio (*Sound On Sound*, 1996).
+
+</SongRef>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un lead qui chante">
+  <div slot="messenger">
+
+1. `OSC 1` et `OSC 2` en scie (12 h), `OCTAVE` `8'` pour `OSC 1` et `4'` pour `OSC 2`, qu'on baisse un peu au `MIXER`.
+2. Filtre `4P`, `CUTOFF` vers 12 h, `RESONANCE` vers 10 h, `KB TRACKING` en marche, `EG AMOUNT` vers 13 h 30.
+3. `MULTI-TRIG` éteint. Dans `CONFIG 1.3`, `PGM 1` allumé : le glide ne joue qu'en lié. `GLIDE` vers 10 h.
+4. `LFO 2 RATE` vers 5 à 6 Hz, à l'oreille, `DESTINATION` `PITCH` : la molette `MOD` dose le vibrato.
+5. `FB/EXT IN` vers 10 h pour le grain.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` sur `UNISON` (les quatre voix en une, comme un synthé mono), `DEPTH` bas.
+2. `VCO 1` et `VCO 2` sur `SAW`, `VCO 2` en `OCTAVE` `4'` et un peu plus bas au `MIXER`.
+3. `PROGRAM EDIT`, `OTHER SETTINGS` : `EG Legato` sur `On`, `Portamento Mode` sur `Auto`. `PORTAMENTO` vers 30.
+4. `LFO` en `TRI`, `TARGET` `PITCH`, `INT` à 0 ; `JOYSTICK` : `Y+ Assign` sur `LFO INT` pour le vibrato à la manette.
+5. `DRIVE` sur 50.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un lead chante en **jeu lié** : déclenchement unique, pas de nouvelle attaque.
+- Le **glide** relie les notes ; limité au jeu lié, on choisit avec les doigts ce qui glisse.
+- La **molette** pose le vibrato sur les notes tenues ; un peu de saturation fait passer le lead devant.
+
+</Takeaway>

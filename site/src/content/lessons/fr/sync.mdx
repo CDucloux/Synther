@@ -1,0 +1,128 @@
+---
+lesson: sync
+lang: fr
+sections: [saw, wave, harmonics, envelope, note, knob]
+description: "En synchro dure, un oscillateur maître remet l'autre à zéro à chaque cycle. La note reste celle du maître ; la hauteur de l'esclave ne change plus que le timbre. Balayée à chaque note, elle fait « parler » le lead."
+sources:
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 43, Sound On Sound, novembre 2002"
+    kind: article
+    note: "Synchro dure : la hauteur entendue est celle du maître ; si l'esclave est plus aigu, changer sa hauteur change le timbre ; formes en rampe aux multiples entiers ; patch Sync In du Roland RS95 ; une enveloppe qui balaie la hauteur de l'esclave (Moog Prodigy, ARP Odyssey)"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102"
+  - title: "Hard Sync Without Aliasing"
+    author: "Eli Brandt"
+    venue: "International Computer Music Conference (ICMC), 2001"
+    kind: paper
+    note: "Le maître remet la phase de l'esclave à zéro ; fondamentale = fréquence du maître ; spectre avec un pic de formant qui suit la fréquence de l'esclave ; la richesse vient du balayage de l'esclave ; une synchro numérique naïve crée du repliement (rugosité, sons sous la fondamentale, inharmonicité)"
+    url: "https://www.cs.cmu.edu/~eli/papers/icmc01-hardsync.pdf"
+  - title: "Prophet-5 / Prophet-10"
+    author: "Sequential"
+    kind: web
+    note: "« Le son de synchro dure, reconnaissable entre tous, utilisé dans « Let's Go » des Cars » ; l'oscillateur A se synchronise sur le B"
+    url: "https://sequential.com/classics-reissued/prophet-5-10/"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (SYNC 1->2 : l'effet s'accentue à mesure que l'OSC 2 monte au-dessus de l'OSC 1 ; OSC 2 FREQ ±7 demi-tons ; MOD DESTINATION F ENV->OSC 2 FREQ et MOD AMOUNT), p. 16 (MIXER)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 17 (SYNC, RING, CROSS MOD DEPTH du VCO 2), p. 22 (EG : TARGET PITCH 2, la hauteur du VCO 2 seul)"
+---
+
+import SyncLab from '../../../islands/SyncLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Le lead sync est l'un des sons les plus reconnaissables du synthé : agressif, nasillard, comme s'il prononçait chaque note. Il naît d'un réglage d'oscillateurs, pas du filtre.
+
+## Un oscillateur en remet un autre à zéro
+
+On relie deux oscillateurs. Le premier, le maître, impose son rythme : à chaque fois qu'il termine un cycle, il force le second, l'esclave, à repartir du début, où qu'il en soit.
+
+<Term lang="fr" term="Synchro dure (hard sync)">
+  L'esclave est remis à zéro à chaque cycle du maître. Sa forme est coupée net puis recommencée, au rythme du maître.
+</Term>
+
+Reid en tire deux règles. La note entendue est celle du maître. Et si l'esclave est plus aigu, changer sa hauteur ne change plus la note, mais le timbre.
+
+## Ce que l'on entend
+
+Lance la carte et tourne l'écart de l'esclave, synchro en marche : la mélodie ne bouge pas, le timbre se tord. Coupe la synchro : l'esclave joue de nouveau sa propre note.
+
+<SyncLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Synchro d'oscillateurs" />
+
+Le tracé montre deux cycles du maître. L'esclave y fait quelques cycles, puis est coupé net au trait pointillé. Quand l'esclave tombe sur un multiple entier du maître (une octave pile, par exemple), sa forme redevient une rampe propre ; entre les deux, elle porte un saut.
+
+<Table title="Synchro coupée, synchro en marche">
+
+| | Synchro coupée | Synchro en marche |
+|---|---|---|
+| Note entendue | celle de l'esclave | celle du maître |
+| Monter l'esclave | la note monte | le timbre change |
+| Spectre | celui d'une scie | un pic qui suit l'esclave |
+
+</Table>
+
+## Un formant qui se déplace
+
+Eli Brandt, qui a étudié la synchro en numérique, décrit le spectre ainsi : des harmoniques du maître, avec une bosse vers la fréquence de l'esclave. Monter l'esclave déplace cette bosse, comme une voyelle qui change.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Synchro en marche, tu montes l'esclave d'une quinte. La note…" options={['monte d’une quinte', 'ne change pas, le timbre change', 's’arrête']} answer={1} explain="Le maître remet l’esclave à zéro à chaque cycle : la période, donc la note, reste la sienne. Seule la forme dans chaque cycle change." />
+
+Brandt montre aussi qu'une synchro numérique faite naïvement grince : chaque coupure crée du repliement. Le moteur du site adoucit chaque remise à zéro pour l'éviter.
+
+## Le balayage par note
+
+Un réglage fixe donne un timbre fixe. Le lead sync vient du mouvement : à chaque note, une enveloppe fait partir l'esclave très haut puis le ramène. Reid cite ce câblage sur des monos comme le Moog Prodigy. Active « Balayage par note » : chaque note « parle ».
+
+<Callout lang="fr" kind="tip">
+  On n'entend que l'esclave : coupe le maître au mélangeur. Sa note reste imposée, mais son timbre ne vient pas se mêler au son synchronisé.
+</Callout>
+
+## Où l'entendre
+
+Aucun morceau de la playlist n'a une synchro documentée dans les sources trouvées. Voici l'exemple que cite Sequential, le fabricant du Prophet-5.
+
+<SongRef lang="fr" artist="The Cars" title="Let's Go" year={1979} spotify="43G3McVkRa8V7oGQzfQuRr">
+
+Le « son de synchro dure » du Prophet-5, selon Sequential.
+
+</SongRef>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un lead sync">
+  <div slot="messenger">
+
+1. `OSC 1` en `16'`, `OSC 2` en scie (12 h) et en `8'` ou `4'`. `SYNC 1->2` allumé.
+2. `MIXER` : `OSC 1` à zéro, `OSC 2` à fond.
+3. Tourne `OSC 2 FREQ` : le timbre change, pas la note.
+4. Balayage : `MOD DESTINATION` sur `F ENV->OSC 2 FREQ`, `MOD AMOUNT` vers 15 h. Filtre `ATTACK` à 7 h, `DECAY` vers 11 h, `SUSTAIN` au minimum.
+5. Filtre ouvert (`CUTOFF` vers 15 h), `EG AMOUNT` à 12 h : c'est la synchro qui fait le timbre.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` et `VCO 2` sur `SAW`, `SYNC` sur `ON` (levier du `VCO 2`).
+2. `MIXER` : `VCO 1` à 0, `VCO 2` au maximum.
+3. Tourne `PITCH` du `VCO 2` : le timbre change, pas la note.
+4. Balayage : `EG` `TARGET` sur `PITCH 2` (le `VCO 2` seul), `INT` vers +60 %, `ATTACK` à 0, `DECAY` vers 400.
+5. `CUTOFF` assez ouvert, `RESONANCE` basse.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- En **synchro dure**, le maître remet l'esclave à zéro : la note est celle du maître.
+- Monter l'esclave change le **timbre** : un pic de formant qui se déplace.
+- Le lead sync vient du **balayage** de l'esclave à chaque note, par une enveloppe.
+
+</Takeaway>

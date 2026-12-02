@@ -1,0 +1,128 @@
+---
+lesson: sync
+lang: en
+sections: [saw, wave, harmonics, envelope, note, knob]
+description: "With hard sync, a master oscillator resets the other one on every cycle. The note stays the master's; the slave's pitch now only changes the tone. Swept on every note, it makes the lead talk."
+sources:
+  - title: "Synthesizing Acoustic Pianos On The Roland JX10"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 43, Sound On Sound, November 2002"
+    kind: article
+    note: "Hard sync: the pitch you hear is the master's; if the slave is higher, changing its pitch changes the tone; ramp shapes at integer multiples; Sync In patch on the Roland RS95; an envelope sweeping the slave's pitch (Moog Prodigy, ARP Odyssey)"
+    url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102"
+  - title: "Hard Sync Without Aliasing"
+    author: "Eli Brandt"
+    venue: "International Computer Music Conference (ICMC), 2001"
+    kind: paper
+    note: "The master resets the slave's phase; fundamental = master frequency; spectrum with a formant peak that follows the slave frequency; richness comes from sweeping the slave; naive digital sync aliases (roughness, sub-fundamental tones, inharmonicity)"
+    url: "https://www.cs.cmu.edu/~eli/papers/icmc01-hardsync.pdf"
+  - title: "Prophet-5 / Prophet-10"
+    author: "Sequential"
+    kind: web
+    note: "“The unmistakable hard sync sound, famously used in ‘Let's Go’ by The Cars”; oscillator A syncs to B"
+    url: "https://sequential.com/classics-reissued/prophet-5-10/"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (SYNC 1->2: the effect grows as OSC 2 rises above OSC 1; OSC 2 FREQ ±7 semitones; MOD DESTINATION F ENV->OSC 2 FREQ and MOD AMOUNT), p. 16 (MIXER)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 17 (VCO 2 SYNC, RING, CROSS MOD DEPTH), p. 22 (EG: TARGET PITCH 2, the pitch of VCO 2 alone)"
+---
+
+import SyncLab from '../../../islands/SyncLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The sync lead is one of the most recognisable synth sounds: aggressive, nasal, as if it pronounced every note. It comes from an oscillator setting, not from the filter.
+
+## One oscillator resets another
+
+Link two oscillators. The first one, the master, sets the pace: each time it finishes a cycle, it forces the second one, the slave, back to the start, wherever it was.
+
+<Term lang="en" term="Hard sync">
+  The slave is reset on every master cycle. Its waveform is cut off and started again, at the master's rate.
+</Term>
+
+Reid draws two rules from this. The note you hear is the master's. And if the slave is higher, changing its pitch no longer changes the note, but the tone.
+
+## What you hear
+
+Start the card and turn the slave interval with sync on: the melody stays put, the tone twists. Turn sync off: the slave plays its own note again.
+
+<SyncLab client:visible={{ rootMargin: '600px' }} lang="en" title="Oscillator sync" />
+
+The plot shows two master cycles. The slave runs a few cycles in each, then is cut off at the dotted line. When the slave lands on a whole multiple of the master (exactly an octave, for example), its shape becomes a clean ramp again; in between, it carries a jump.
+
+<Table title="Sync off, sync on">
+
+| | Sync off | Sync on |
+|---|---|---|
+| Note you hear | the slave's | the master's |
+| Raising the slave | the note rises | the tone changes |
+| Spectrum | a saw's | a peak that follows the slave |
+
+</Table>
+
+## A moving formant
+
+Eli Brandt, who studied sync in the digital domain, describes the spectrum this way: harmonics of the master, with a bump around the slave frequency. Raising the slave moves that bump, like a changing vowel.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="With sync on, you raise the slave by a fifth. The note…" options={['rises a fifth', 'stays the same, the tone changes', 'stops']} answer={1} explain="The master resets the slave on every cycle: the period, and so the note, stays the master's. Only the shape within each cycle changes." />
+
+Brandt also shows that naive digital sync grates: every reset causes aliasing. The site's engine smooths each reset to avoid it.
+
+## Sweeping on every note
+
+A fixed setting gives a fixed tone. The sync lead comes from movement: on every note, an envelope sends the slave very high, then brings it back. Reid mentions this wiring on monos such as the Moog Prodigy. Turn on “Sweep per note”: every note talks.
+
+<Callout lang="en" kind="tip">
+  Only the slave is heard: turn the master down in the mixer. It still imposes its note, but its own tone does not blend into the synced sound.
+</Callout>
+
+## Where to hear it
+
+No song in the playlist has documented sync in the sources found. Here is the example Sequential, the maker of the Prophet-5, gives.
+
+<SongRef lang="en" artist="The Cars" title="Let's Go" year={1979} spotify="43G3McVkRa8V7oGQzfQuRr">
+
+The Prophet-5 “hard sync sound”, according to Sequential.
+
+</SongRef>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A sync lead">
+  <div slot="messenger">
+
+1. `OSC 1` at `16'`, `OSC 2` on saw (12 o'clock) at `8'` or `4'`. `SYNC 1->2` on.
+2. `MIXER`: `OSC 1` at zero, `OSC 2` full up.
+3. Turn `OSC 2 FREQ`: the tone changes, not the note.
+4. Sweep: `MOD DESTINATION` on `F ENV->OSC 2 FREQ`, `MOD AMOUNT` around 3 o'clock. Filter `ATTACK` at 7 o'clock, `DECAY` around 11 o'clock, `SUSTAIN` at minimum.
+5. Filter open (`CUTOFF` around 3 o'clock), `EG AMOUNT` at 12 o'clock: sync makes the tone.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` and `VCO 2` on `SAW`, `SYNC` `ON` (the `VCO 2` lever).
+2. `MIXER`: `VCO 1` at 0, `VCO 2` at maximum.
+3. Turn the `VCO 2` `PITCH`: the tone changes, not the note.
+4. Sweep: `EG` `TARGET` on `PITCH 2` (`VCO 2` alone), `INT` around +60 %, `ATTACK` at 0, `DECAY` around 400.
+5. `CUTOFF` fairly open, `RESONANCE` low.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- With **hard sync**, the master resets the slave: the note is the master's.
+- Raising the slave changes the **tone**: a formant peak that moves.
+- The sync lead comes from **sweeping** the slave on every note with an envelope.
+
+</Takeaway>

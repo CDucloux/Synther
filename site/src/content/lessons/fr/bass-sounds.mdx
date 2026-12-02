@@ -1,0 +1,144 @@
+---
+lesson: bass-sounds
+lang: fr
+sections: [bass, envelope, mixer, filter, note, knob]
+description: "Une basse de synthé se règle surtout avec deux enveloppes : tenue, elle est ronde ; sans maintien, elle est pincée ; sans enveloppe de filtre, elle devient un sub. Puis l'octave du dessous et la résonance, qui mange le grave."
+sources:
+  - title: "Classic Tracks: Donna Summer « I Feel Love »"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, octobre 2009"
+    kind: article
+    note: "Basse jouée sur un Moog modulaire réglé par Robbie Wedel, calée sur une pulsation de référence enregistrée sur une piste de la bande ; idée de la basse due à Giorgio Moroder"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Recreating New Order's Blue Monday Live"
+    author: "Tom Flint"
+    venue: "Sound On Sound, avril 2004"
+    kind: article
+    note: "Roger Lyons : la basse était un Moog Source séquencé par un séquenceur fait maison (Powertran) monté par Bernard Sumner ; le son s'est perdu quand la pile de sauvegarde s'est vidée"
+    url: "https://www.soundonsound.com/people/recreating-new-orders-blue-monday-live"
+  - title: "Classic Tracks: Eurythmics « Sweet Dreams (Are Made Of This) »"
+    author: "Tom Doyle"
+    venue: "Sound On Sound, juillet 2018"
+    kind: article
+    note: "La boîte à rythmes (Movement Systems MCS) déclenchait une séquence jouée par un Roland SH-101 ; Annie Lennox jouait par-dessus un son d'Oberheim OB-X"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-eurythmics-sweet-dreams"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 16 (MIXER : SUB OSC, mélangeur qui ne sature pas), p. 17 (CUTOFF, EG AMOUNT, RESONANCE ; l'échelle classique perd du grave quand la résonance monte, le filtre du Messenger le préserve), p. 18 et 19 (enveloppes, KB TRACKING)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (WAVE, OCTAVE de VCO 1 et VCO 2), p. 21 (CUTOFF, RESONANCE, KEYTRACK), p. 22 (AMP EG, EG)"
+---
+
+import SynthBassLab from '../../../islands/SynthBassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+On entre dans les sons qui n'imitent rien : ceux que seul un synthé sait faire. Le premier, c'est la basse. Elle porte le morceau, et presque tout se joue sur deux enveloppes : celle du volume et celle du filtre.
+
+## Une basse, c'est un rôle
+
+Une basse tient le grave et le rythme. Elle doit sonner sur de grosses enceintes comme sur un téléphone, et laisser de la place à la grosse caisse. C'est pourquoi on part d'une forme riche (scie ou carré) qu'on taille au filtre, plutôt que d'un sinus pur.
+
+<Term lang="fr" term="Sub">
+  La partie la plus grave d'une basse, sous 100 Hz environ, qu'on sent dans le corps plus qu'on ne l'entend. Un « sub » désigne aussi une basse presque pure qui ne fait que ça.
+</Term>
+
+Le reste du travail se fait avec l'oscillateur, le filtre et les enveloppes que tu connais déjà. Ce qui change, c'est leur dosage.
+
+## Trois familles, trois enveloppes
+
+Joue la carte : la même ligne en croches, trois réglages. Chaque famille ne change presque que la forme des enveloppes.
+
+<Table title="Trois basses, ce qui les distingue">
+
+| Famille | Oscillateur | Volume | Filtre |
+|---|---|---|---|
+| Ronde | scie | maintien plein, petit relâchement | s'ouvre un peu à l'attaque |
+| Pincée | scie | chute rapide, sans maintien | chute rapide, sans maintien |
+| Sub | triangle | maintien plein | pas d'enveloppe |
+
+</Table>
+
+<SynthBassLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Trois basses de synthé" />
+
+Le tracé montre une note : le volume en violet, l'ouverture du filtre en pointillé. La ronde tient, la pincée retombe tout de suite. La coupure fixe le corps de la note ; l'enveloppe ajoute le « clac » de l'attaque.
+
+## L'octave du dessous
+
+Pour alourdir une basse, on ajoute un oscillateur une octave plus bas. La mélodie ne change pas, mais le son descend. Sur le Messenger, c'est le rôle du `SUB OSC`, réglé au mélangeur avec les deux oscillateurs.
+
+<Callout lang="fr" kind="tip">
+  Écoute cette partie au casque ou sur de vraies enceintes : sur un petit haut-parleur, l'octave du dessous et le sub disparaissent presque.
+</Callout>
+
+Active « Octave en dessous » sur la carte, puis coupe-le. La différence se sent plus dans le ventre que dans l'oreille.
+
+## La résonance mange le grave
+
+Sur une échelle de Moog classique, monter la résonance creuse le bas du spectre. Le manuel du Messenger le dit, et précise que son filtre à lui préserve le grave. C'est le rôle du bouton `RES BASS`.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Ta basse sonne maigre dès que tu montes la résonance. Sur le Messenger, tu…" options={['baisses le volume', 'actives RES BASS', 'passes au sub']} answer={1} explain="Sur une échelle classique, la résonance coûte du grave. RES BASS garde le bas du spectre même quand la résonance monte." />
+
+Pour une basse acid, au contraire, cette maigreur fait partie du son. On en parle dans la leçon suivante.
+
+## Trois basses mythiques
+
+Ces trois lignes ont été jouées par des synthés tenus par une machine : un séquenceur, ou une boîte à rythmes qui déclenche les notes.
+
+<SongRef lang="fr" artist="Donna Summer" title="I Feel Love" year={1977} player="Giorgio Moroder" spotify="1vCBk33l9HaWp5FOnhSGxk">
+
+Un Moog modulaire, calé sur une pulsation enregistrée sur la bande (*Sound On Sound*, 2009).
+
+</SongRef>
+
+<SongRef lang="fr" artist="New Order" title="Blue Monday" year={1983} spotify="1RSy7B2vfPi84N80QJ6frX">
+
+Un Moog Source piloté par un séquenceur fait maison (*Sound On Sound*, 2004).
+
+</SongRef>
+
+<SongRef lang="fr" artist="Eurythmics" title="Sweet Dreams (Are Made of This)" year={1983} spotify="6zIfdCmmhPCX0cMquBsC37">
+
+Une séquence de Roland SH-101 déclenchée par la boîte à rythmes (*Sound On Sound*, 2018).
+
+</SongRef>
+
+Les trois sont des basses courtes et répétées, plus pincées que rondes : c'est le jeu de la machine qui les rend hypnotiques.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Une basse ronde, puis pincée">
+  <div slot="messenger">
+
+1. `OSC 1` en scie (`WAVESHAPE` à 12 h), `OSC 1` à fond au `MIXER`, `SUB OSC` vers 14 h pour le poids.
+2. Filtre en `4P`, `CUTOFF` vers 13 h, `EG AMOUNT` vers 13 h (+20 %), `KB TRACKING` en marche.
+3. Filtre : `DECAY` vers 10 h, `SUSTAIN` au minimum.
+4. Ronde : volume `SUSTAIN` au maximum, `RELEASE` vers 10 h. Pincée : `DECAY` vers 12 h 30, `SUSTAIN` au minimum.
+5. Résonance au-dessus de 9 h 30 sur une basse : `RES BASS` en marche.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW`, `OCTAVE` `8'` ; `VCO 2` sur `SQR`, `OCTAVE` `16'`, niveau à mi-course au `MIXER` pour l'octave du dessous.
+2. `CUTOFF` vers 400, `RESONANCE` basse, `KEYTRACK` à 50 %.
+3. `EG` : `TARGET` `CUTOFF`, `INT` vers +30 %, `ATTACK` à 0, `DECAY` vers 350.
+4. Ronde : `AMP EG` `SUSTAIN` au maximum, `RELEASE` court. Pincée : `DECAY` vers 450, `SUSTAIN` à 0.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une basse de synthé, c'est surtout deux **enveloppes** : volume tenu = ronde, sans maintien = pincée.
+- L'**octave du dessous** alourdit la basse sans changer la mélodie ; le sub se sent plus qu'il ne s'entend.
+- Sur une échelle classique, la **résonance** creuse le grave ; `RES BASS` le garde sur le Messenger.
+
+</Takeaway>

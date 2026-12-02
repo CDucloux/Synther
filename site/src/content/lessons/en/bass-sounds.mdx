@@ -1,0 +1,144 @@
+---
+lesson: bass-sounds
+lang: en
+sections: [bass, envelope, mixer, filter, note, knob]
+description: "A synth bass is set mostly with two envelopes: held, it is round; with no sustain, it is plucked; with no filter envelope, it becomes a sub. Then the octave below, and resonance, which eats the low end."
+sources:
+  - title: "Classic Tracks: Donna Summer “I Feel Love”"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, October 2009"
+    kind: article
+    note: "Bass played on a Moog modular set up by Robbie Wedel, locked to a reference pulse recorded on a track of the tape; the bass idea came from Giorgio Moroder"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Recreating New Order's Blue Monday Live"
+    author: "Tom Flint"
+    venue: "Sound On Sound, April 2004"
+    kind: article
+    note: "Roger Lyons: the bass was a Moog Source sequenced by a home-made (Powertran) sequencer built by Bernard Sumner; the patch was lost when the backup battery ran out"
+    url: "https://www.soundonsound.com/people/recreating-new-orders-blue-monday-live"
+  - title: "Classic Tracks: Eurythmics “Sweet Dreams (Are Made Of This)”"
+    author: "Tom Doyle"
+    venue: "Sound On Sound, July 2018"
+    kind: article
+    note: "The drum machine (Movement Systems MCS) triggered a sequence played by a Roland SH-101; Annie Lennox played an Oberheim OB-X sound on top"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-eurythmics-sweet-dreams"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 16 (MIXER: SUB OSC, a mixer that does not saturate), p. 17 (CUTOFF, EG AMOUNT, RESONANCE; the classic ladder loses low end as resonance rises, the Messenger filter preserves it), pp. 18 and 19 (envelopes, KB TRACKING)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (WAVE, OCTAVE of VCO 1 and VCO 2), p. 21 (CUTOFF, RESONANCE, KEYTRACK), p. 22 (AMP EG, EG)"
+---
+
+import SynthBassLab from '../../../islands/SynthBassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+We now move to sounds that imitate nothing: the ones only a synth can make. The first is the bass. It carries the track, and almost everything happens in two envelopes: the level envelope and the filter envelope.
+
+## A bass is a role
+
+A bass holds the low end and the rhythm. It must work on big speakers as well as on a phone, and leave room for the kick drum. That is why we start from a rich wave (saw or square) shaped by the filter, rather than from a pure sine.
+
+<Term lang="en" term="Sub">
+  The lowest part of a bass, below about 100 Hz, that you feel in your body more than you hear. A “sub” is also an almost pure bass that does only that.
+</Term>
+
+The rest of the work uses the oscillator, filter and envelopes you already know. What changes is how much of each.
+
+## Three families, three envelopes
+
+Play the card: the same eighth-note line, three settings. Each family changes almost nothing but the shape of the envelopes.
+
+<Table title="Three basses, what sets them apart">
+
+| Family | Oscillator | Level | Filter |
+|---|---|---|---|
+| Round | saw | full sustain, short release | opens a little on the attack |
+| Plucked | saw | fast decay, no sustain | fast decay, no sustain |
+| Sub | triangle | full sustain | no envelope |
+
+</Table>
+
+<SynthBassLab client:visible={{ rootMargin: '600px' }} lang="en" title="Three synth basses" />
+
+The plot shows one note: level in purple, filter opening dashed. The round one holds, the plucked one falls at once. The cutoff sets the body of the note; the envelope adds the “click” of the attack.
+
+## The octave below
+
+To make a bass heavier, add an oscillator one octave lower. The melody does not change, but the sound sinks. On the Messenger, that is the job of the `SUB OSC`, set in the mixer with the two oscillators.
+
+<Callout lang="en" kind="tip">
+  Listen to this part on headphones or real speakers: on a small speaker, the octave below and the sub almost vanish.
+</Callout>
+
+Turn on “Octave below” on the card, then turn it off. You feel the difference in your stomach more than in your ears.
+
+## Resonance eats the low end
+
+On a classic Moog ladder, raising the resonance hollows out the bottom of the spectrum. The Messenger manual says so, and adds that its own filter preserves the low end. That is what the `RES BASS` button does.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your bass thins out as soon as you raise the resonance. On the Messenger, you…" options={['lower the volume', 'turn on RES BASS', 'switch to the sub']} answer={1} explain="On a classic ladder, resonance costs low end. RES BASS keeps the bottom of the spectrum even when resonance rises." />
+
+For an acid bass, on the contrary, that thinness is part of the sound. More on that in the next lesson.
+
+## Three legendary basses
+
+These three lines were played by synths driven by a machine: a sequencer, or a drum machine that triggers the notes.
+
+<SongRef lang="en" artist="Donna Summer" title="I Feel Love" year={1977} player="Giorgio Moroder" spotify="1vCBk33l9HaWp5FOnhSGxk">
+
+A Moog modular, locked to a pulse recorded on the tape (*Sound On Sound*, 2009).
+
+</SongRef>
+
+<SongRef lang="en" artist="New Order" title="Blue Monday" year={1983} spotify="1RSy7B2vfPi84N80QJ6frX">
+
+A Moog Source driven by a home-made sequencer (*Sound On Sound*, 2004).
+
+</SongRef>
+
+<SongRef lang="en" artist="Eurythmics" title="Sweet Dreams (Are Made of This)" year={1983} spotify="6zIfdCmmhPCX0cMquBsC37">
+
+A Roland SH-101 sequence triggered by the drum machine (*Sound On Sound*, 2018).
+
+</SongRef>
+
+All three are short, repeated basses, more plucked than round: the machine's playing is what makes them hypnotic.
+
+## On your synth
+
+<OnYourSynth lang="en" title="A round bass, then a plucked one">
+  <div slot="messenger">
+
+1. `OSC 1` on saw (`WAVESHAPE` at 12 o'clock), `OSC 1` full up in the `MIXER`, `SUB OSC` around 2 o'clock for weight.
+2. Filter on `4P`, `CUTOFF` around 1 o'clock, `EG AMOUNT` around 1 o'clock (+20 %), `KB TRACKING` on.
+3. Filter: `DECAY` around 10 o'clock, `SUSTAIN` at minimum.
+4. Round: level `SUSTAIN` at maximum, `RELEASE` around 10 o'clock. Plucked: `DECAY` around 12:30, `SUSTAIN` at minimum.
+5. Resonance above 9:30 on a bass: `RES BASS` on.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`, `OCTAVE` `8'`; `VCO 2` on `SQR`, `OCTAVE` `16'`, level halfway in the `MIXER` for the octave below.
+2. `CUTOFF` around 400, `RESONANCE` low, `KEYTRACK` at 50 %.
+3. `EG`: `TARGET` `CUTOFF`, `INT` around +30 %, `ATTACK` at 0, `DECAY` around 350.
+4. Round: `AMP EG` `SUSTAIN` at maximum, short `RELEASE`. Plucked: `DECAY` around 450, `SUSTAIN` at 0.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A synth bass is mostly two **envelopes**: held level = round, no sustain = plucked.
+- The **octave below** makes the bass heavier without changing the melody; a sub is felt more than heard.
+- On a classic ladder, **resonance** hollows the low end; `RES BASS` keeps it on the Messenger.
+
+</Takeaway>

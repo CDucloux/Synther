@@ -15,6 +15,10 @@ import type { PluckSettings } from '../guitar';
 import type { PianoSettings } from '../synth-piano';
 import type { EnsembleSettings } from '../ensemble';
 import type { BowSettings } from '../bow';
+import type { SynthBassSettings } from '../synth-bass';
+import type { AcidSettings } from '../acid';
+import type { LeadSettings } from '../lead';
+import type { SyncSettings } from '../hard-sync';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -66,6 +70,14 @@ export interface EarQuestion {
   ensemble?: EnsembleSettings[];
   /** Cordes frottées (`bow.ts`) : trois notes de la phrase avec chaque réglage, l'un après l'autre. */
   bow?: BowSettings[];
+  /** Basse de synthé (`synth-bass.ts`) : huit notes de la ligne avec chaque réglage, l'un après l'autre. */
+  synthBass?: SynthBassSettings[];
+  /** Basse acid (`acid.ts`) : le motif de 16 pas avec chaque réglage, l'un après l'autre. */
+  acid?: AcidSettings[];
+  /** Lead (`lead.ts`) : six notes de la mélodie avec chaque réglage, l'un après l'autre. */
+  lead?: LeadSettings[];
+  /** Lead sync (`hard-sync.ts`) : quatre notes du riff avec chaque réglage, l'un après l'autre. */
+  sync?: SyncSettings[];
   /** Porteuse sinus modulée en fréquence (`fm.ts`) : fréquence, rapport C:M, indice β. */
   fm?: FmSettings;
   /**

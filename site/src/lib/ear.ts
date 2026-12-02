@@ -15,6 +15,10 @@ import { playPlucks } from './guitar';
 import { playPianoNotes } from './synth-piano';
 import { playEnsembles } from './ensemble';
 import { playBows } from './bow';
+import { playSynthBasses } from './synth-bass';
+import { playAcids } from './acid';
+import { playLeads } from './lead';
+import { playSyncs } from './hard-sync';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -143,6 +147,22 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
     const { notes, ...settings } = question.brass;
     const span = seconds / Math.max(1, notes?.length ?? 1);
     const voice = notes ? playBrass(settings, notes.map((note, index) => ({ freq: note, at: index * span, length: span * 0.8 }))) : playBrass(settings);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.synthBass) {
+    const voice = playSynthBasses(question.synthBass, seconds / question.synthBass.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.acid) {
+    const voice = playAcids(question.acid, seconds / question.acid.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.lead) {
+    const voice = playLeads(question.lead, seconds / question.lead.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.sync) {
+    const voice = playSyncs(question.sync, seconds / question.sync.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.bow) {

@@ -1,0 +1,152 @@
+---
+lesson: acid
+lang: en
+sections: [bass, stairs, knob, filter, note, keys]
+description: "Acid bass comes from a small Roland machine, the TB-303: one oscillator, a resonant filter, a short envelope, and above all a sequencer with accents and slides. The sound comes from turning the knobs while the pattern runs."
+sources:
+  - title: "Roland TB-303 Bass Line"
+    author: "Tony Bacon"
+    venue: "Electronics & Music Maker, April 1982"
+    kind: article
+    note: "Review: saw or square, Cut-off, Resonance, Env Mod, Decay and Accent knobs; accents and slides programmed step by step; 16-step patterns; meant as a partner for the TR-606 drum machine; 215 pounds"
+    url: "https://www.muzines.co.uk/articles/roland-tb-303-bass-line/4250"
+  - title: "TB-3 Touch Bassline"
+    author: "Roland"
+    kind: web
+    note: "About the original: saw and square, an 18 dB per octave ladder filter"
+    url: "https://www.roland.com/us/products/tb-3/"
+  - title: "Mastering the TB-303 Sequencer in Roland Cloud"
+    author: "Christian Moraga"
+    venue: "Roland Articles, 3 March 2025"
+    kind: web
+    note: "Accents on the 303 boost volume and filter cutoff; a slide ties two notes together"
+    url: "https://articles.roland.com/mastering-the-tb-303-sequencer-in-roland-cloud/"
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 18, Sound On Sound, October 2000"
+    kind: article
+    note: "Among the ways to play a synth: tweaking the resonance and cutoff of a TB-303 while its sequencer cycles a pattern"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "Daft Punk (interview)"
+    author: "Fredrik Strage"
+    venue: "POP no. 23, 1997 (reprinted on popviminns.wordpress.com)"
+    kind: article
+    note: "“Da Funk” written after weeks of G-funk; Bangalter: they “dirtied” the sounds as much as possible; no synth model named"
+    url: "https://popviminns.wordpress.com/2010/06/14/daft-punk-2/"
+  - title: "The 13 most iconic TB-303 basslines of all time"
+    venue: "Mixdown"
+    kind: web
+    note: "Credits the “Da Funk” bass to a TB-303 through a distortion pedal (a press attribution, not confirmed by the band in the sources found)"
+    url: "https://mixdownmag.com.au/features/the-13-most-iconic-tb-303-basslines-of-all-time/"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE), p. 17 (CUTOFF, EG AMOUNT, RESONANCE), p. 19 (envelopes, F ENV VEL), pp. 22 to 24 (sequencer: HOLD = tie, PARAM RECORD), p. 30 (CONFIG 1.3: legato glide)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (WAVE), p. 21 (CUTOFF, RESONANCE, DRIVE), p. 22 (EG), pp. 25 to 27 (sequencer, Motion Sequence), p. 35 (Portamento Mode)"
+---
+
+import AcidLab from '../../../islands/AcidLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Acid bass is a plucked bass pushed to the edge: high resonance, a strong filter envelope, short notes. It comes from one specific machine, Roland's TB-303. And its secret lies less in the patch than in the way you play it.
+
+## A small box from 1982
+
+In 1982, *Electronics & Music Maker* reviews the TB-303 Bass Line. It is a small box meant to accompany the TR-606 drum machine. It has a single oscillator and almost nothing to set.
+
+<Table title="The TB-303 controls (1982 review)">
+
+| Control | What it does |
+|---|---|
+| Waveform | saw or square |
+| Cut-off | low-pass filter cutoff |
+| Resonance | peak at the cutoff |
+| Env Mod | depth of the envelope on the cutoff |
+| Decay | how long that envelope takes to fall |
+| Accent | strength of the accented notes |
+
+</Table>
+
+Roland describes the original filter as an 18 dB per octave ladder, a little gentler than a Moog's 24 dB. The rest of the sound comes from the sequencer.
+
+## Accents and slides
+
+The 303 sequencer plays 16-step patterns. Each step can carry two marks on top of its note.
+
+<Term lang="en" term="Accent">
+  The step sounds louder and brighter: Roland says the accent raises both the volume and the cutoff.
+</Term>
+
+<Term lang="en" term="Slide">
+  The note is tied to the next one: no new attack, and the pitch glides to the following note.
+</Term>
+
+The mix of plain notes, snapping notes and sliding notes makes the groove. Without them, sixteen identical notes sound like a machine gun.
+
+## Playing the knobs
+
+Reid lists this gesture among the ways to “play” a synth: turning a 303's resonance and cutoff while the sequencer cycles. The pattern does not change; the sound never stops moving. Start the card and do it.
+
+<AcidLab client:visible={{ rootMargin: '600px' }} lang="en" title="Acid bass" />
+
+The plot shows the filter opening over two steps: a plain note, then an accented note that rises higher and falls faster. The pattern is original, in C, at 125 beats per minute.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The acid “squelch” comes mostly from…" options={['the drive', 'high resonance swept by the envelope', 'the square wave']} answer={1} explain="On every note, the envelope sweeps the resonant peak across the harmonics: that fast sweep is what squelches. Drive only thickens it." />
+
+## Driving it
+
+The 303 sounds thin. To make it growl, you drive it. On the card, “Drive” pushes the filter input: the sound compresses and turns more aggressive.
+
+<Callout lang="en" kind="warning">
+  No `RES BASS` for acid: the thinning low end as the resonance rises is part of the character.
+</Callout>
+
+## A classic from the playlist
+
+<SongRef lang="en" artist="Daft Punk" title="Da Funk" year={1995} spotify="0MyY4WcN7DIfbSmp5yej5z">
+
+The duo said they “dirtied” their sounds as much as possible (*POP*, 1997).
+
+</SongRef>
+
+The press credits the “Da Funk” bass to a TB-303 through a distortion pedal. We found no statement from the band confirming it: take it as a lead, not a fact.
+
+## On your synth
+
+<OnYourSynth lang="en" title="An acid bass">
+  <div slot="messenger">
+
+1. `OSC 1` alone in the `MIXER`, `WAVESHAPE` on saw (12 o'clock) or towards square (1 o'clock). `SUB OSC` and `OSC 2` off.
+2. Filter on `4P`, `CUTOFF` around 12 o'clock, `RESONANCE` around 3 o'clock, `RES BASS` off.
+3. `EG AMOUNT` between +40 and +80 % (2 to 4 o'clock), filter `DECAY` around 10 o'clock, `SUSTAIN` at minimum.
+4. Sequencer (pp. 22 to 24): `HOLD` ties a step to the previous one. In `CONFIG 1.3`, `PGM 1` lit: glide only plays legato, so only on the ties. `GLIDE` around 9 o'clock.
+5. Accents: in `PARAM RECORD`, record a higher `EG AMOUNT` on a few steps. Then turn `CUTOFF` during playback.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW` (or `SQR`), `VCO 2` and `MULTI ENGINE` off in the `MIXER`.
+2. `CUTOFF` around 300, `RESONANCE` around 800, `DRIVE` on 50 or 100.
+3. `EG`: `TARGET` `CUTOFF`, `INT` around +60 %, `ATTACK` at 0, `DECAY` around 300. `AMP EG`: `SUSTAIN` around 700, short `RELEASE`.
+4. `PORTAMENTO` low, `Portamento Mode` on `Auto` (p. 35): the glide only plays legato.
+5. 16-step sequencer (pp. 25 to 27); the `Motion Sequence` can record `EG INT` step by step to make accents.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Acid is a **TB-303**: one oscillator, a resonant filter, a short envelope set by ENV MOD and DECAY.
+- **Accents** (louder, brighter) and **slides** (no attack, gliding) make the groove.
+- The sound is **played**: you turn cutoff and resonance while the pattern runs.
+
+</Takeaway>
