@@ -1,0 +1,146 @@
+---
+lesson: string-ensembles
+lang: fr
+sections: [stack, detune, wave, noise, envelope, pulse, mixer, keys]
+description: "Les machines à cordes des années 1970 ne sonnent pas comme un orchestre, mais elles ont un son à elles. Reid le refait pas à pas : deux scies désaccordées, une modulation au hasard, la PWM, puis la PWM sans PWM."
+sources:
+  - title: "Synthesizing Strings: String Machines"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 46, Sound On Sound, février 2003"
+    kind: article
+    note: "Freeman String Synth (trois oscillateurs et trois modulateurs par note, sans chorus), Lowrey String Symphoniser, Korg PS3300 ; deux sinus à 100 et 101 Hz battent à 1 Hz ; deux scies désaccordées : plus épais, trop d'écart = faux ; Jupiter 6 : vibrato sur un seul oscillateur, puis Random (échantillonneur-bloqueur sur du bruit) ; des sinus de même fréquence donnent un sinus, de fréquences différentes un signal sans période ; pas de vélocité, filtre à mi-course, suivi du clavier modéré, volume en trapèze ; chorus externe ; PWM de 50 à 5 %, deux hauteurs par impulsion, quatre avec deux oscillateurs, scie et PWM mélangées"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Synthesizing Strings: PWM & String Sounds"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 47, Sound On Sound, mars 2003"
+    kind: article
+    note: "Spectre d'une impulsion (fonction sinc : une harmonique sur quatre manque à 25 %, mais les autres ne suivent plus 1/n) ; la PWM vue comme deux signaux, l'un fixe, l'autre modulé en hauteur ; deux scies dont l'une est un peu modulée en fréquence donnent presque le son de la PWM ; Korg T2 (deux scies 16', filtres à 75, trapèze, suivi négatif du volume, LFO carré sur l'oscillateur 2, désaccord de 10) ; Super JX10 (deux scies 8', DCO2 à −4, LFO carré, passe-bas à 47) ; superposition 16', 8', 4' ; chorus en dernier"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE, OSC 2 FREQ), p. 19 (ATTACK, RELEASE), p. 21 (LFO 1 : triangle, dent de scie, rampe ou carré, de 0,05 à 12 Hz ; DESTINATION OSC 2 FREQ ou OSC 1 WAVE)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY), p. 16 (PITCH, SHAPE), p. 23 (LFO : SQR, TRI, SAW ; TARGET SHAPE ou PITCH), p. 34 (LFO Target OSC : VCO2 seul), p. 54 (MOD FX : CHORUS, ENSEMBLE)"
+---
+
+import EnsembleLab from '../../../islands/EnsembleLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Les « machines à cordes » des années 1970 n'ont jamais sonné comme un orchestre. Mais leur son épais et mouvant est devenu un instrument à part entière. Reid montre qu'on le refait sur un synthé polyphonique ordinaire, et presque sans effets.
+
+## Les machines à cordes
+
+La première est le String Synth de Ken Freeman : une technique d'orgue bon marché, mais trois oscillateurs et trois modulateurs par note, et un son luxuriant sans chorus. La version vendue au public, le Lowrey String Symphoniser, en avait moins.
+
+Imiter vraiment un pupitre de trente violons demanderait trente oscillateurs, trente enveloppes et trente LFO par note : aucun synthé ne le fait. Il faut tricher, et la triche commence par le désaccord.
+
+## Deux scies désaccordées
+
+Deux sinus de 100 et 101 Hz se renforcent puis s'annulent tour à tour. Le volume monte et descend une fois par seconde : ce sont des **battements**, à la fréquence de l'écart.
+
+<Stats items={[{ value: '100 Hz', label: 'premier sinus' }, { value: '101 Hz', label: 'second sinus' }, { value: '1 Hz', label: 'battement : l’écart entre les deux' }]} />
+
+Une corde réelle donne une onde proche de la scie ; les machines à cordes partaient donc de scies. Deux scies désaccordées battent moins franchement, mais le son s'épaissit. Écoute les étapes sur la carte.
+
+<EnsembleLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Ensemble de cordes" />
+
+Monte le désaccord : passé quelques cents, le son ne s'épaissit plus, il sonne faux, comme un piano de bastringue. Reid garde un écart minimal.
+
+## Moduler un seul oscillateur
+
+Sur son Jupiter 6, Reid ajoute un léger vibrato en triangle sur **un seul** des deux oscillateurs. L'écart entre eux varie sans cesse, et le mélange devient plus riche, surtout si le vibrato ne va pas au même rythme que les battements.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pourquoi moduler un seul oscillateur plutôt que les deux ensemble ?" options={['Pour économiser le LFO', 'Pour que l’écart entre eux change : c’est lui qui fait le chœur', 'Pour monter la hauteur moyenne']} answer={1} explain="Modulés ensemble, les deux oscillateurs gardent le même écart : on n’entend qu’un vibrato. Modulé seul, l’un s’approche puis s’éloigne de l’autre." />
+
+Mais l'oreille finit par entendre le motif : un triangle revient toujours pareil.
+
+## Le hasard plutôt qu'un triangle
+
+On pourrait croire qu'additionner plusieurs copies d'un même sinus, décalées, donne une forme plus compliquée. Non : des sinus de même fréquence, quels que soient leurs phases et leurs niveaux, donnent toujours un sinus. Seules des fréquences différentes donnent un signal qui ne se répète plus.
+
+<Term lang="fr" term="Échantillonneur-bloqueur sur du bruit">
+  Un circuit qui relève la valeur d'un bruit à intervalles réguliers et la tient jusqu'au relevé suivant : des paliers au hasard, sans motif.
+</Term>
+
+Le Jupiter 6 offre ce LFO « Random ». À faible profondeur, ses paliers se fondent : le son paraît épais et instable, « analogique » ou « humain ». Trop profond, la hauteur saute de façon peu naturelle.
+
+## Un tapis
+
+Le reste du patch est simple, et Reid le donne comme une liste de principes.
+
+<Table title="Mettre en forme le son (d'après Reid)">
+
+| Module | Réglage |
+|---|---|
+| Vélocité | coupée partout : les machines à cordes n'en avaient pas |
+| Filtre passe-bas | à mi-course, suivi du clavier modéré, aucune modulation |
+| Volume | un trapèze : montée en douceur, maintien, longue queue |
+
+</Table>
+
+On obtient un « tapis », un fond épais pour un morceau. Pour plus d'éclat, Reid passe ce patch dans une pédale de chorus, jusqu'à approcher les cordes de l'ARP Omni. Mais il veut y arriver sans effets, comme Freeman.
+
+## Ce que cache la PWM
+
+Une impulsion dont un triangle fait varier la largeur (de 50 % à environ 5 % chez Reid) change de spectre en permanence. Ce n'est pas toute l'histoire : Reid montre qu'elle porte **deux hauteurs**. L'une est fixe ; l'autre passe un peu au-dessus, puis un peu au-dessous, au rythme du LFO.
+
+Une seule impulsion modulée sonne donc comme deux oscillateurs dont l'un est modulé en hauteur : c'est un chœur. Avec deux impulsions désaccordées, on obtient quatre hauteurs. Reid y ajoute les deux scies pour corriger un côté creux, et le résultat est un vrai son d'ensemble.
+
+<Callout lang="fr" kind="tip">
+  Au passage, Reid corrige une idée reçue : une impulsion à 25 % n'a pas une harmonique sur quatre, mais ses autres harmoniques ne suivent plus la pente d'une scie. La pente change avec la largeur.
+</Callout>
+
+## La PWM sans PWM
+
+Si la PWM revient à deux hauteurs dont l'une bouge, on peut la refaire avec deux scies : on module un peu la hauteur de l'une des deux. La forme d'onde diffère, le son est presque le même. Reid le prouve sur un synthé numérique réputé froid, le Korg T2.
+
+<Table title="Deux recettes de Reid sans PWM">
+
+| Synthé | Oscillateurs | Modulation | Le reste |
+|---|---|---|---|
+| Korg T2 (M1) | deux scies 16', désaccord vers 10 | LFO carré, très faible, sur l'oscillateur 2 | filtres à 75, trapèze, volume plus fort dans le grave |
+| Roland JX10 | deux scies 8', la seconde à −4 | LFO carré, très faible, sur l'oscillateur 1 | passe-bas à 47 sur 99, aucune vélocité |
+
+</Table>
+
+Pour aller plus loin, Reid superpose deux de ces patchs un peu différents (autre vitesse de LFO, autre écart, autre filtre) : l'oreille sent plus d'un son sans pouvoir les séparer. Trois couches en 16', 8' et 4' imitent violoncelles, altos et violons. Le chorus vient en dernier.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un ensemble de cordes">
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : pas d'accords tenus, mais le même son sur une ligne. `OSC 1` et `OSC 2` en scie (`WAVESHAPE` à midi), même niveau au `MIXER`.
+2. `OSC 2 FREQ` à peine décalé de midi : quelques cents, à l'oreille, jusqu'aux battements lents.
+3. `LFO 1` en carré, `DESTINATION` `OSC 2 FREQ`, `RATE` lent, `LFO 1 DEPTH` à peine au-dessus de midi : la PWM sans PWM.
+4. Variante PWM : `OSC 1` `WAVESHAPE` sur le carré, `LFO 1` en triangle vers `OSC 1 WAVE`.
+5. Filtre à mi-course, `KB TRACKING` en marche ; volume : `ATTACK` lent, `SUSTAIN` au maximum, `RELEASE` long.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` et `VCO 2` sur `SAW`, même niveau au `MIXER`. `VCO 2` `PITCH` de quelques cents.
+2. `LFO` sur `SQR`, `TARGET` `PITCH`, `RATE` lent, `INT` très faible ; `LFO Target OSC` sur `VCO2` (PROGRAM EDIT) : seul le second oscillateur bouge.
+3. Variante PWM : `VCO` sur `SQR`, `LFO` en `TRI` vers `SHAPE`.
+4. `CUTOFF` à mi-course, `KEYTRACK` à 50 %, `EG INT` à 0. `AMP EG` : `ATTACK` lent, `SUSTAIN` au maximum, `RELEASE` long. Vélocités à 0.
+5. En dernier, `MOD FX` en `CHORUS` ou `ENSEMBLE`, et joue en `POLY`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Deux scies **à peine désaccordées** battent et s'épaississent ; trop d'écart sonne faux.
+- Moduler **un seul** oscillateur, au hasard plutôt qu'en triangle, efface le motif.
+- La **PWM** porte deux hauteurs ; deux scies dont l'une bouge un peu la remplacent.
+
+</Takeaway>

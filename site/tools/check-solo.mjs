@@ -26,6 +26,8 @@ const STARTERS = [
   'playPlucks',
   'playPiano',
   'playPianoNotes',
+  'playEnsemble',
+  'playEnsembles',
   'startLfo',
   'startAm',
   'playAm',

@@ -13,6 +13,7 @@ import type { AdditiveSettings } from '../additive';
 import type { BrassSettings } from '../brass';
 import type { PluckSettings } from '../guitar';
 import type { PianoSettings } from '../synth-piano';
+import type { EnsembleSettings } from '../ensemble';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -60,6 +61,8 @@ export interface EarQuestion {
   pluck?: PluckSettings[];
   /** Piano de synthé (`synth-piano.ts`) : un Do du registre par réglage, l'un après l'autre. */
   synthPiano?: PianoSettings[];
+  /** Ensemble de cordes (`ensemble.ts`) : l'accord tenu avec chaque réglage, l'un après l'autre. */
+  ensemble?: EnsembleSettings[];
   /** Porteuse sinus modulée en fréquence (`fm.ts`) : fréquence, rapport C:M, indice β. */
   fm?: FmSettings;
   /**

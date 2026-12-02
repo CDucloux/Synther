@@ -1,0 +1,146 @@
+---
+lesson: string-ensembles
+lang: en
+sections: [stack, detune, wave, noise, envelope, pulse, mixer, keys]
+description: "1970s string machines do not sound like an orchestra, but they have a sound of their own. Reid rebuilds it step by step: two detuned saws, random modulation, PWM, then PWM without PWM."
+sources:
+  - title: "Synthesizing Strings: String Machines"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 46, Sound On Sound, February 2003"
+    kind: article
+    note: "Freeman String Synth (three oscillators and three modulators per note, no chorus), Lowrey String Symphoniser, Korg PS3300; two sines at 100 and 101 Hz beat at 1 Hz; two detuned saws: thicker, too far apart = out of tune; Jupiter 6: vibrato on one oscillator only, then Random (sample and hold on noise); sines of the same frequency give a sine, of different frequencies a signal with no period; no velocity, filter half closed, moderate key tracking, trapezoid loudness; external chorus; PWM from 50 to 5 %, two pitches per pulse, four with two oscillators, saw and PWM mixed"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Synthesizing Strings: PWM & String Sounds"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 47, Sound On Sound, March 2003"
+    kind: article
+    note: "Spectrum of a pulse (sinc function: every fourth harmonic missing at 25 %, but the others no longer follow 1/n); PWM seen as two signals, one fixed, one pitch-modulated; two saws, one slightly frequency-modulated, give almost the PWM sound; Korg T2 (two 16' saws, filters at 75, trapezoid, negative loudness tracking, square LFO on oscillator 2, detune of 10); Super JX10 (two 8' saws, DCO2 at −4, square LFO, low-pass at 47); layering 16', 8', 4'; chorus last"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE, OSC 2 FREQ), p. 19 (ATTACK, RELEASE), p. 21 (LFO 1: triangle, sawtooth, ramp or square, 0.05 to 12 Hz; DESTINATION OSC 2 FREQ or OSC 1 WAVE)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY), p. 16 (PITCH, SHAPE), p. 23 (LFO: SQR, TRI, SAW; TARGET SHAPE or PITCH), p. 34 (LFO Target OSC: VCO2 only), p. 54 (MOD FX: CHORUS, ENSEMBLE)"
+---
+
+import EnsembleLab from '../../../islands/EnsembleLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The “string machines” of the 1970s never sounded like an orchestra. But their thick, moving sound became an instrument in its own right. Reid shows it can be rebuilt on an ordinary polysynth, and almost without effects.
+
+## String machines
+
+The first was Ken Freeman's String Synth: cheap organ technology, but three oscillators and three modulators per note, and a lush sound with no chorus. The version sold to the public, the Lowrey String Symphoniser, had fewer.
+
+Truly imitating a section of thirty violins would take thirty oscillators, thirty envelopes and thirty LFOs per note: no synth does that. You have to cheat, and the cheating starts with detune.
+
+## Two detuned saws
+
+Two sines at 100 and 101 Hz reinforce then cancel each other in turn. The loudness rises and falls once per second: these are **beats**, at the frequency of the gap.
+
+<Stats items={[{ value: '100 Hz', label: 'first sine' }, { value: '101 Hz', label: 'second sine' }, { value: '1 Hz', label: 'beat: the gap between them' }]} />
+
+A real string gives a wave close to a saw, so string machines started from saws. Two detuned saws beat less obviously, but the sound thickens. Listen to the steps on the card.
+
+<EnsembleLab client:visible={{ rootMargin: '600px' }} lang="en" title="String ensemble" />
+
+Raise the detune: past a few cents, the sound stops thickening and sounds out of tune, like a honky-tonk piano. Reid keeps the gap minimal.
+
+## Modulating one oscillator
+
+On his Jupiter 6, Reid adds a light triangle vibrato to **only one** of the two oscillators. The gap between them keeps changing, and the mix grows richer, especially if the vibrato does not run at the same pace as the beats.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Why modulate one oscillator rather than both together?" options={['To save the LFO', 'So the gap between them changes: that is what makes the chorus', 'To raise the average pitch']} answer={1} explain="Modulated together, both oscillators keep the same gap: you only hear vibrato. Modulated alone, one moves towards then away from the other." />
+
+But the ear ends up hearing the pattern: a triangle always comes back the same.
+
+## Random rather than a triangle
+
+You might think that adding several shifted copies of the same sine gives a more complex shape. No: sines of the same frequency, whatever their phases and levels, always give a sine. Only different frequencies give a signal that no longer repeats.
+
+<Term lang="en" term="Sample and hold on noise">
+  A circuit that reads the value of a noise at regular intervals and holds it until the next reading: random steps, with no pattern.
+</Term>
+
+The Jupiter 6 offers this “Random” LFO. At low depth its steps blur together: the sound feels thick and unstable, “analogue” or “human”. Too deep, and the pitch jumps unnaturally.
+
+## A carpet
+
+The rest of the patch is simple, and Reid gives it as a list of principles.
+
+<Table title="Shaping the sound (after Reid)">
+
+| Module | Setting |
+|---|---|
+| Velocity | off everywhere: string machines had none |
+| Low-pass filter | half closed, moderate key tracking, no modulation |
+| Loudness | a trapezoid: gentle rise, sustain, long tail |
+
+</Table>
+
+The result is a “carpet”, a thick bed for a song. For more sheen, Reid runs this patch through a chorus pedal, far enough to approach the ARP Omni's strings. But he wants to get there without effects, as Freeman did.
+
+## What PWM hides
+
+A pulse whose width a triangle varies (from 50 % to about 5 % in Reid's example) changes spectrum constantly. That is not the whole story: Reid shows it carries **two pitches**. One is fixed; the other moves a little above, then a little below, at the LFO's pace.
+
+So a single modulated pulse sounds like two oscillators, one of them pitch-modulated: a chorus. With two detuned pulses, you get four pitches. Reid adds both saws to fix a hollow edge, and the result is a true ensemble sound.
+
+<Callout lang="en" kind="tip">
+  Along the way, Reid corrects a common belief: a 25 % pulse does lack every fourth harmonic, but its other harmonics no longer follow a saw's slope. The slope changes with the width.
+</Callout>
+
+## PWM without PWM
+
+If PWM amounts to two pitches, one of them moving, you can rebuild it with two saws: modulate the pitch of one of them a little. The waveform differs, the sound is almost the same. Reid proves it on a digital synth reputed to be cold, the Korg T2.
+
+<Table title="Two of Reid's recipes without PWM">
+
+| Synth | Oscillators | Modulation | The rest |
+|---|---|---|---|
+| Korg T2 (M1) | two 16' saws, detune around 10 | square LFO, very slight, on oscillator 2 | filters at 75, trapezoid, louder in the bass |
+| Roland JX10 | two 8' saws, the second at −4 | square LFO, very slight, on oscillator 1 | low-pass at 47 of 99, no velocity |
+
+</Table>
+
+To go further, Reid layers two of these slightly different patches (another LFO speed, another gap, another filter): the ear senses more than one sound without being able to separate them. Three layers at 16', 8' and 4' imitate cellos, violas and violins. Chorus comes last.
+
+## On your synth
+
+<OnYourSynth lang="en" title="A string ensemble">
+  <div slot="messenger">
+
+1. The Messenger is monophonic: no held chords, but the same sound on a line. `OSC 1` and `OSC 2` on saw (`WAVESHAPE` at noon), equal levels in the `MIXER`.
+2. `OSC 2 FREQ` barely off noon: a few cents, by ear, until you hear slow beats.
+3. `LFO 1` on square, `DESTINATION` `OSC 2 FREQ`, slow `RATE`, `LFO 1 DEPTH` just above noon: PWM without PWM.
+4. PWM variant: `OSC 1` `WAVESHAPE` on the square, `LFO 1` as a triangle to `OSC 1 WAVE`.
+5. Filter half closed, `KB TRACKING` on; loudness: slow `ATTACK`, `SUSTAIN` at maximum, long `RELEASE`.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` and `VCO 2` on `SAW`, equal levels in the `MIXER`. `VCO 2` `PITCH` a few cents off.
+2. `LFO` on `SQR`, `TARGET` `PITCH`, slow `RATE`, very low `INT`; `LFO Target OSC` on `VCO2` (PROGRAM EDIT): only the second oscillator moves.
+3. PWM variant: `VCO` on `SQR`, `LFO` as `TRI` to `SHAPE`.
+4. `CUTOFF` half way, `KEYTRACK` at 50 %, `EG INT` at 0. `AMP EG`: slow `ATTACK`, `SUSTAIN` at maximum, long `RELEASE`. Velocities at 0.
+5. Last, `MOD FX` on `CHORUS` or `ENSEMBLE`, and play in `POLY`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Two **barely detuned** saws beat and thicken; too wide a gap sounds out of tune.
+- Modulating **only one** oscillator, randomly rather than with a triangle, erases the pattern.
+- **PWM** carries two pitches; two saws, one of them moving slightly, can replace it.
+
+</Takeaway>

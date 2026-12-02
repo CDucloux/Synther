@@ -200,7 +200,73 @@ export const synthInstruments: Lesson[] = [
       },
     ],
   },
-  soon('string-ensembles', 'Ensembles de cordes et PWM', 'String ensembles and PWM', { requires: ['polyphony', 'effects'] }),
+  {
+    slug: 'string-ensembles',
+    title: { fr: 'Ensembles de cordes et PWM', en: 'String ensembles and PWM' },
+    subtitle: { fr: 'Désaccord, hasard, et la PWM sans PWM', en: 'Detune, randomness, and PWM without PWM' },
+    minutes: 10,
+    available: true,
+    requires: ['oscillator', 'modulation'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 130.81,
+        ensemble: [
+          { mode: 'one', detune: 0, depth: 0 },
+          { mode: 'two', detune: 8, depth: 0 },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel fait jouer deux scies un peu désaccordées ?', en: 'Which one plays two slightly detuned saws?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Deux scies à quelques cents d’écart battent entre elles : le son s’épaissit et bouge. Une scie seule reste un bourdonnement figé.',
+          en: 'Two saws a few cents apart beat against each other: the sound thickens and moves. A single saw stays a static buzz.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 130.81,
+        ensemble: [
+          { mode: 'random', detune: 6, depth: 0.7 },
+          { mode: 'vibrato', detune: 6, depth: 0.7 },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel a une modulation régulière, qui revient en boucle ?', en: 'Which one has a regular, repeating modulation?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un triangle revient toujours pareil : l’oreille entend le motif. Le hasard (échantillonneur-bloqueur sur du bruit) n’en laisse aucun.',
+          en: 'A triangle always comes back the same: the ear hears the pattern. Randomness (sample and hold on noise) leaves none.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 130.81,
+        ensemble: [
+          { mode: 'two', detune: 7, depth: 0 },
+          { mode: 'two', detune: 38, depth: 0 },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel est trop désaccordé ?', en: 'Which one is detuned too much?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Au-delà de quelques cents, le désaccord ne fait plus épaissir : le son devient faux, façon piano de bastringue.',
+          en: 'Beyond a few cents, detune no longer thickens: the sound turns out of tune, honky-tonk style.',
+        },
+      },
+    ],
+  },
   soon('bowed-strings', 'Cordes frottées et articulation', 'Bowed strings and articulation', { requires: ['string-ensembles'] }),
   soon('flutes', 'Flûtes', 'Flutes', { requires: ['brass'] }),
   soon('hammond', 'Orgue Hammond et Leslie', 'Hammond organ and Leslie', { requires: ['additive', 'effects'] }),
