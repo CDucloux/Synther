@@ -9,6 +9,7 @@
   import { audioContext, exclusive } from '../lib/audio';
   import { contourCurve, PHRASE_SECONDS, playPhrase, timeline, type Contour } from '../lib/trigger';
   import { t, type Lang } from '../lib/i18n';
+  import { linePath } from '../lib/plot';
 
   interface Props {
     lang: Lang;
@@ -40,9 +41,7 @@
   const line = $derived(timeline(options));
   const levels = $derived(contourCurve(options, RATE));
   const x = (time: number): number => (time / PHRASE_SECONDS) * WIDTH;
-  const curvePath = $derived(
-    levels.map((level, index) => `${index ? 'L' : 'M'}${x(index / RATE).toFixed(1)} ${(CURVE_TOP + (1 - level) * CURVE_HEIGHT).toFixed(1)}`).join(' '),
-  );
+  const curvePath = $derived(linePath(levels.map((level, index) => [x(index / RATE), CURVE_TOP + (1 - level) * CURVE_HEIGHT])));
   const gatePath = $derived.by(() => {
     const low = GATE_TOP + 16;
     let path = `M0 ${low}`;
@@ -195,46 +194,10 @@
       <button class="seg__item" aria-pressed={legato} onclick={() => choose(() => (legato = true))}>{ui.legato[lang]}</button>
       <button class="seg__item" aria-pressed={!legato} onclick={() => choose(() => (legato = false))}>{ui.detached[lang]}</button>
     </div>
-    <button class="seg__item toggle" aria-pressed={multi && reset} disabled={!multi} onclick={() => choose(() => (reset = !reset))}>
+    <button class="seg__item toggle-pill" aria-pressed={multi && reset} disabled={!multi} onclick={() => choose(() => (reset = !reset))}>
       {ui.reset[lang]}
     </button>
   </div>
   <p class="data-card__note" aria-live="polite">{note}</p>
 </section>
 
-<style>
-  .plot {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .plot__label {
-    font: 500 9px var(--font-mono);
-    fill: var(--muted);
-  }
-  .row-controls {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: var(--space-2);
-    align-items: center;
-  }
-  .toggle {
-    min-height: 44px;
-    padding: 0 var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    transition:
-      background var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out),
-      opacity var(--dur-fast) var(--ease-out);
-  }
-  .toggle[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-  .toggle:disabled {
-    opacity: 0.4;
-  }
-</style>

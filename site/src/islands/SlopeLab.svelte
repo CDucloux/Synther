@@ -9,6 +9,7 @@
   import { exclusive, startVoice, type Voice } from '../lib/audio';
   import { filterResponse, stageCutoff, toDb, type Poles } from '../lib/filter';
   import { t, type Lang } from '../lib/i18n';
+  import { dbAxis, formatDb, linePath, logAxis } from '../lib/plot';
 
   interface Props {
     lang: Lang;
@@ -40,15 +41,15 @@
   const settings = $derived({ cutoff, resonance: 0, poles, spread });
 
   // Axes logarithmiques : fréquence de 50 Hz à 20 kHz, niveau en décibels.
-  const x = (freq: number): number => (Math.log10(freq / 50) / Math.log10(20000 / 50)) * WIDTH;
-  const y = (db: number): number => ((TOP_DB - Math.max(BOTTOM_DB, Math.min(TOP_DB, db))) / (TOP_DB - BOTTOM_DB)) * HEIGHT;
+  const x = logAxis(50, 20000, WIDTH);
+  const y = dbAxis(TOP_DB, BOTTOM_DB, HEIGHT);
 
   const curveFreqs = Array.from({ length: 121 }, (_, index) => 50 * Math.pow(400, index / 120));
   const harmonics = Array.from({ length: 200 }, (_, index) => index + 1);
 
   const curve = $derived(filterResponse(curveFreqs, settings));
   const gains = $derived(filterResponse(harmonics.map((n) => n * ROOT), settings));
-  const curvePath = $derived(curve.map((gain, index) => `${index ? 'L' : 'M'}${x(curveFreqs[index]).toFixed(1)} ${y(toDb(gain)).toFixed(1)}`).join(' '));
+  const curvePath = $derived(linePath(curve.map((gain, index) => [x(curveFreqs[index]), y(toDb(gain))])));
   /** Droite de la scie non filtrée : harmonique n à 1/n, soit −20 log10(n) dB. */
   const sawLine = `M${x(ROOT)} ${y(0)} L${x(20000)} ${y(toDb(ROOT / 20000))}`;
   const [atCutoff, octaveUp] = $derived(filterResponse([cutoff, cutoff * 2], settings).map(toDb));
@@ -75,7 +76,7 @@
       en: (count: number) => `${count} of 200 harmonics get through almost untouched (less than 1 dB lost)`,
     },
   };
-  const format = (db: number): string => (Math.round(db * 10) / 10).toString().replace('.', lang === 'fr' ? ',' : '.').replace('-', '−');
+  const format = (db: number): string => formatDb(db, lang);
 
   $effect(() => {
     voice?.setCutoff(settings.cutoff);
@@ -160,15 +161,6 @@
 </section>
 
 <style>
-  .plot {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .plot__label {
-    font: 500 10px var(--font-mono);
-    fill: var(--muted);
-  }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -197,14 +189,5 @@
   }
   .legend__saw {
     border-top: 1px dashed var(--muted);
-  }
-  .control {
-    display: grid;
-    grid-template-columns: 84px 1fr 72px;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  .control__value {
-    text-align: right;
   }
 </style>

@@ -16,6 +16,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 ## 2. Le son : toujours par le moteur
 
+- Briques communes, à réutiliser plutôt que recopier : `site/src/lib/plot.ts` (axes logarithmique et en décibels, tracé SVG, format des décibels) et les classes `.plot`, `.plot__label`, `.control`, `.control__value`, `.row-controls`, `.toggle-pill` de `global.css` (bloc « Cartes interactives »).
 - `site/src/lib/audio.ts` (point d'entrée ; code dans `site/src/lib/audio/`, un fichier par instrument ou rôle) : `startVoice({ wave, freq, cutoff, level, pulse, detuneHz })` renvoie une `Voice` (`setWave`, `setPulse`, `setFreq`, `setDetune`, `setCutoff`, `stop`) ; `pulse` = impulsion de rapport cyclique donné, `detuneHz` = second oscillateur désaccordé ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
 - Besoin d'un nouveau module (résonance du filtre, enveloppe ADSR = attaque, déclin, maintien, relâchement, LFO = oscillateur basse fréquence) : l'ajouter **dans `audio.ts`** (méthode de `Voice` ou nouvelle fonction), jamais de `AudioContext` créé dans un îlot.
 - Le son ne démarre qu'après un geste de l'utilisateur (bouton). Arrêter la voix dans `onDestroy`.

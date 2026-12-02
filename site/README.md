@@ -17,6 +17,7 @@ src/lib/course.ts          plan du parcours : assemble les modules, navigation (
 src/lib/course/            types.ts (questions, leçons, modules), helpers.ts, un fichier de données par module (theory, synth, bass)
 src/content/lessons/       texte des leçons, un fichier MDX par langue (fr/, en/)
 src/lib/audio.ts           point d'entrée du moteur audio (ré-exporte audio/)
+src/lib/plot.ts            briques des graphiques des cartes (axes, tracés, décibels)
 src/lib/audio/             context (contexte partagé, un seul son à la fois), voice (synthé), enveloped, piano, string (corde calculée), bass (échantillons), sequence (notes et suites)
 src/lib/waves.ts           formes d'onde, harmoniques, noms de notes
 src/lib/progress.ts        progression enregistrée dans le navigateur

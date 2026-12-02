@@ -9,6 +9,7 @@
   import { exclusive, startVoice, type Voice } from '../lib/audio';
   import { filterResponse, toDb, type FilterMode } from '../lib/filter';
   import { t, type Lang } from '../lib/i18n';
+  import { dbAxis, formatDb, linePath, logAxis } from '../lib/plot';
 
   interface Props {
     lang: Lang;
@@ -53,15 +54,15 @@
   /** La formule linéaire diverge à 100 % : on dessine la courbe juste avant. */
   const drawn = $derived({ ...settings, resonance: Math.min(settings.resonance, 0.985) });
 
-  const x = (freq: number): number => (Math.log10(freq / 20) / Math.log10(20000 / 20)) * WIDTH;
-  const y = (db: number): number => ((TOP_DB - Math.max(BOTTOM_DB, Math.min(TOP_DB, db))) / (TOP_DB - BOTTOM_DB)) * HEIGHT;
+  const x = logAxis(20, 20000, WIDTH);
+  const y = dbAxis(TOP_DB, BOTTOM_DB, HEIGHT);
 
   const curveFreqs = Array.from({ length: 161 }, (_, index) => 20 * Math.pow(1000, index / 160));
   const harmonics = Array.from({ length: Math.floor(20000 / ROOT) }, (_, index) => index + 1);
 
   const curve = $derived(filterResponse(curveFreqs, drawn));
   const gains = $derived(filterResponse(harmonics.map((n) => n * ROOT), drawn));
-  const curvePath = $derived(curve.map((gain, index) => `${index ? 'L' : 'M'}${x(curveFreqs[index]).toFixed(1)} ${y(toDb(gain)).toFixed(1)}`).join(' '));
+  const curvePath = $derived(linePath(curve.map((gain, index) => [x(curveFreqs[index]), y(toDb(gain))])));
   const peak = $derived(toDb(Math.max(...curve)));
   /** Grave (20 Hz) en passe-bas : 1 / (1 + 4 × résonance). */
   const bass = $derived(toDb(filterResponse([20], drawn)[0]));
@@ -104,7 +105,7 @@
       en: 'Nothing goes into the filter: it stays silent until it oscillates. Turn the resonance all the way up.',
     },
   };
-  const format = (db: number): string => (Math.round(Math.abs(db) * 10) / 10).toString().replace('.', lang === 'fr' ? ',' : '.');
+  const format = (db: number): string => formatDb(Math.abs(db), lang);
   const note = $derived(
     oscillating
       ? (input ? ui.oscillates : ui.alone)[lang](cutoff)
@@ -215,7 +216,7 @@
       <button class="seg__item" aria-pressed={input} onclick={() => (input = true)}>{ui.source[lang]}{lang === 'fr' ? ' : ' : ': '}{ui.saw[lang].toLowerCase()}</button>
       <button class="seg__item" aria-pressed={!input} onclick={() => (input = false)}>{ui.none[lang]}</button>
     </div>
-    <button class="seg__item sweep" aria-pressed={sweeping} onclick={toggleSweep}>
+    <button class="seg__item toggle-pill" aria-pressed={sweeping} onclick={toggleSweep}>
       <Icon name="wave" size={15} />
       {ui.sweep[lang]}
     </button>
@@ -223,48 +224,3 @@
   <p class="data-card__note" aria-live="polite">{note}</p>
 </section>
 
-<style>
-  .plot {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .plot__label {
-    font: 500 10px var(--font-mono);
-    fill: var(--muted);
-  }
-  .control {
-    display: grid;
-    grid-template-columns: 84px 1fr 72px;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  .control__value {
-    text-align: right;
-  }
-  .row-controls {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: var(--space-2);
-    align-items: center;
-  }
-  .sweep {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 var(--space-3);
-    min-height: 44px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    transition:
-      background var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
-  }
-  .sweep[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-</style>

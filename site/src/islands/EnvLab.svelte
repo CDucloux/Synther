@@ -199,15 +199,6 @@
 </section>
 
 <style>
-  .plot {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .plot__label {
-    font: 500 10px var(--font-mono);
-    fill: var(--muted);
-  }
   .presets {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,14 +213,10 @@
     font-size: 14px;
     cursor: pointer;
   }
-  .control {
-    display: grid;
-    grid-template-columns: 96px 1fr 64px;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  .control__value {
-    text-align: right;
+  /* Noms de réglage plus longs (« Relâchement »), valeurs plus courtes. */
+  .data-card {
+    --control-label: 96px;
+    --control-value: 64px;
   }
   .hold {
     touch-action: none;
