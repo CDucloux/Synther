@@ -18,8 +18,8 @@ summary: >-
 
 params:
   osc:
-    oct1: 16
-    oct2: 16
+    oct1: 32
+    oct2: 32
     wave1: 12
     wave2: 13.25
     osc2_freq: 12.1
@@ -48,7 +48,7 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 16'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
+  - "*OCTAVE 1* et *2* sur 32' (la ligne sonne en Do2, 65 Hz). *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
   - "*OSC 2 FREQ* à peine à droite de midi (quelques cents : l'épaisseur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:00, *RESONANCE* ≈ 9:30, *RES BASS* ON, *EG AMOUNT* ≈ 1:15 (+25 %)."
   - "Enveloppe filtre : *DECAY* 10:00 (court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 11:00, *SUSTAIN* 12:00, *RELEASE* 11:00."

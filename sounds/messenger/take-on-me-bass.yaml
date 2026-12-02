@@ -18,8 +18,8 @@ summary: >-
 
 params:
   osc:
-    oct1: 16
-    oct2: 16
+    oct1: 32
+    oct2: 32
     wave1: 11
     wave2: 11
     mod_amount: 13.5
@@ -42,7 +42,7 @@ sequence:
   tempo: 169
   gate: 50
   steps: >-
-    B3 B3 . B3 . . . E4 . E4 E4 . E4 E4 . . |
+    B3 B3 . B3 . . . E4 . E4 . . E4 E4 . . |
     A3 A3 . A3 . . . D4 . D4 D4 . C#4 C#4 . .
 
 settings:
@@ -50,7 +50,7 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 16', *WAVESHAPE 1* et *2* sur 11:00 (triangles)."
+  - "*OCTAVE 1* et *2* sur 32' (la ligne sonne en Si1, 62 Hz), *WAVESHAPE 1* et *2* sur 11:00 (triangles)."
   - "*MOD DESTINATION* sur 1+2 FM, *MOD AMOUNT* ≈ 1:30 : le timbre « électrique » de la FM."
   - "*MIXER* : *OSC 2* à fond, *OSC 1* ≈ 11:00, *SUB OSC* ≈ 11:00 pour le poids."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30, *RESONANCE* ≈ 9:00, *KB TRACKING* ON, *EG AMOUNT* ≈ 1:00 (+20 %)."
@@ -59,7 +59,6 @@ steps:
 tweaks:
   - "Pas assez de « clac » à l'attaque : *MOD AMOUNT* vers 2:00 ou *EG AMOUNT* vers 1:30 (+30 %)."
   - "Trop métallique, ça sonne cloche : *MOD AMOUNT* vers 1:00, *CUTOFF* vers 1:00."
-  - "Trop grave ou trop aigu : *OCTAVE 1* et *2* d'un cran (8' ou 32')."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 32 pas (*ADV* = silence), *RECORD*, *PLAY*."
 
@@ -89,14 +88,14 @@ analysis:
     text: >-
       La basse est séquencée et quantifiée en croches [2] : le séquenceur du
       Messenger refait exactement ce geste. Le motif suit les accords du
-      couplet (Si mineur, Mi, La, Ré, avec le Do dièse qui ramène au Si) [3][4],
+      couplet (Si mineur, Mi, La, Ré, avec le Do dièse qui ramène au Si) [3],
       avec les silences qui donnent le rebond. Au mix, une basse sèche, sans
       effet.
 
 traceability:
   - "Documenté [1] : synthés de la séance Tarney (Juno-60, DX7, PPG Wave), basse construite en séquence. Documenté [2] : preset DX7 E.Bass 1, croches quantifiées, vélocité maximale, d'après les pistes séparées."
-  - "Transcrit [3][4] : notes et rythme à 169 BPM (Si, Mi, La, Ré, Do dièse) ; la tablature [4] place un Mi de plus en 2e mesure que le projet [3], on a suivi [4], symétrique de la mesure de Ré."
-  - "Reconstitué : FM du DX7 imitée par la FM analogique du Messenger, filtre et enveloppes à l'oreille ; notes saisies deux octaves plus haut (étendue du clavier)."
+  - "Transcrit [3] (projet Ableton relu le 2 décembre 2026, piste Bass) : notes, rythme et octave réelle, Si1, Mi2, La1, Ré2, Do dièse 2, en croches à 169 BPM. Corrigé ce jour : un Mi en trop (pris sur une tablature Songsterr, plus lisible par nos outils) et une octave fausse (16' faisait sonner la ligne en Si2)."
+  - "Reconstitué : FM du DX7 imitée par la FM analogique du Messenger, filtre et enveloppes à l'oreille ; notes saisies deux octaves plus haut que le son (étendue du clavier), rattrapées par les 32'."
 
 sources:
   - title: "Classic Tracks: A-ha, Take On Me"
@@ -114,8 +113,3 @@ sources:
     date: août 2021
     url: https://www.imaginando.pt/media/how-to-make-a-has-take-on-me-with-drc
     note: projet Ableton lu (piste Bass), vidéo non visionnée
-  - title: "Take On Me, piste Synth Bass"
-    site: Songsterr, tablature de contributeur
-    date: septembre 2026
-    url: https://www.songsterr.com/a/wsa/aha-take-on-me-tab-s460755
-    note: mesures 13 à 16, 169 BPM

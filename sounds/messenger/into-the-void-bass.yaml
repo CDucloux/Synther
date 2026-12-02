@@ -18,7 +18,7 @@ summary: >-
 
 params:
   osc:
-    oct1: 16
+    oct1: 32
     wave1: 12
     sub_wave: 10.5
   mixer:
@@ -47,7 +47,7 @@ settings:
   - {name: "Clock Div (SETTINGS 9)", value: "PGM 7 *1/8* : un pas = une croche"}
 
 steps:
-  - "Maintenir *PANEL* 1 s (init). *OCTAVE 1* sur 16', *WAVESHAPE 1* à midi (scie)."
+  - "Maintenir *PANEL* 1 s (init). *OCTAVE 1* sur 32', *WAVESHAPE 1* à midi (scie)."
   - "*SUB WAVE* ≈ 10:30 (carré). *MIXER* : *OSC 1* à fond, *SUB* à midi."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 2:00, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
   - "*EG AMOUNT* ≈ 1:00 (+20 %). F ENV : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00."
@@ -66,7 +66,7 @@ analysis:
     text: >-
       Le synthé d'origine n'est pas connu : sur The Fragile, les basses
       passent par le Nord Lead, le Minimoog ou le Bass Station [1]. On part
-      d'une *scie* en 16', riche en harmoniques, que le filtre va sculpter,
+      d'une *scie* en 32', riche en harmoniques, que le filtre va sculpter,
       et d'un *SUB* carré une octave plus bas qui tient le grave quand le
       riff remonte vers le Do.
   - title: "Le filtre : le coup de bec élastique"
@@ -95,7 +95,7 @@ analysis:
 traceability:
   - "Documenté [2] : Into the Void est un remix de « La Mer » dont la ligne de basse a été rejouée « sur un autre instrument » (non nommé)."
   - "Contexte [1] : selon Keith Hillebrandt, pas de synthé basse attitré sur l'album (Minimoog, Nord Lead, Bass Station sur The Wretched) ; un Nord Lead sur presque chaque morceau."
-  - "Transcrit [3] : piste Synth Bass 2, 95 BPM, mesures 33 et 34 (motif répété jusqu'à la mesure 86) ; notes écrites deux octaves plus haut (Do3 → Do5) pour la saisie, la hauteur réelle vient du 16'."
+  - "Transcrit [3] : piste Synth Bass 2, 95 BPM, mesures 33 et 34 (motif répété jusqu'à la mesure 86) ; notes écrites deux octaves plus haut (Do3 → Do5) pour la saisie, la hauteur réelle vient du 32' (corrigé le 2 décembre 2026 : le 16' faisait sonner la ligne une octave trop haut)."
   - "Reconstitué : tout le patch (recette « Moog funk » + grain du feedback), aucun réglage d'origine publié."
 
 sources:

@@ -87,6 +87,8 @@ Test à l'oreille en cas de doute : jouer la note la plus grave de la partie ave
 ## Séquenceur (YAML `sequence`)
 
 Manuel p. 22-24 : une séquence de **64 pas** max par patch. *DIRECTION* sur SEQ, *RECORD*, jouer les notes (*HOLD* = liaison, *ADV* = silence), *RECORD* pour valider (la longueur = nombre de pas saisis), *PLAY*.
+**Octave réelle** (manuel p. 6) : en 8', le premier Do du clavier (le C4 de la grille) sonne Do4, 261,63 Hz ; 16' le descend d'une octave, 32' de deux. Une basse grave saisie deux octaves au-dessus de sa hauteur réelle (Do2 saisi C4) demande donc **32'**, pas 16' (erreur corrigée le 2026-12-02 sur quatre fiches).
+
 Une touche tenue pendant la lecture **transpose** la séquence par rapport au **C5** (2e Do du clavier, sans KB OCTAVE) : saisir le motif autour du C5.
 SETTINGS : 3 *GATE LENGTH* (PGM 1 = 6,25 % … 8 = 50 % … 16 = 100 %), 7 *LENGTH*, 8 *SWING*, 9 *CLOCK DIV* ; *NOTE PROB* / *GATE PROB* (4, 6) pour l'aléatoire ; *PARAM RECORD* (SEQ clignotant) mémorise un réglage de potard par pas.
 Utiliser `sequence` dès qu'un son est une séquence ou un ostinato relevé (tablature, partition) : la grille remplace l'encadré « Jeu » en page 1. YAML en notation anglaise (Bb4), affichage en solfège (Si♭4), octaves numérotées comme dans le manuel (C5 = Do5 = 2e Do du clavier).

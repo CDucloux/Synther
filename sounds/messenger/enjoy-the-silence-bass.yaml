@@ -17,8 +17,8 @@ summary: >-
 
 params:
   osc:
-    oct1: 16
-    oct2: 16
+    oct1: 32
+    oct2: 32
     wave1: 12
     wave2: 12
     sub_wave: 10.5
@@ -39,16 +39,16 @@ params:
   env: {multi_trig: true}
 
 sequence:
-  tempo: 114
+  tempo: 112
   gate: 62.5
   steps: >-
-    C5 . C6 C6 C5 C5 C6 . C5 C6 . C6 C5 C5 C6 . |
-    Eb5 Eb6 . Eb5 Eb5 . Eb6 Eb6 Eb5 Eb6 Eb6 . Eb5 Eb5 . Eb6 |
-    C5 . C6 C6 C5 C5 . C6 C5 . C6 C6 C5 C5 C6 . |
-    Eb5 Eb6 . Eb5 Eb5 Eb5 Eb6 . Eb5 Eb6 . Eb6 Eb5 . Eb6 Eb6
+    C4 . C5 C4 C4 C4 C5 . C4 C5 . C4 C4 C4 C5 . |
+    Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5 Eb4 Eb5 Eb4 . Eb4 Eb4 . Eb5 |
+    C4 C5 C4 . C4 C4 . C5 C4 . C5 C4 C4 C4 C5 . |
+    Eb5 Eb5 . Eb4 Eb4 Eb4 Eb5 . Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5
 
 steps:
-  - "*PANEL* 1 s (init). *OCTAVE 1* et *2* sur 16', deux scies (*WAVESHAPE* à midi)."
+  - "*PANEL* 1 s (init). *OCTAVE 1* et *2* sur 32' (Do2 et Do3 réels), deux scies (*WAVESHAPE* à midi)."
   - "*OSC 2 FREQ* à peine à droite de midi. *SUB WAVE* ≈ 10:30 (carré)."
   - "*MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00, *SUB* ≈ 11:00."
   - "4P LOW PASS, *CUTOFF* ≈ 1:00, *RESONANCE* ≈ 10:30, *RES BASS* ON, *EG AMOUNT* ≈ 12:30 (+10 %), *KB TRACKING* ON."
@@ -92,7 +92,7 @@ analysis:
 
 traceability:
   - "Documenté [1] : Wilder ne se souvient pas exactement, « probablement » Minimoog et ARP 2600 de Flood. Hypothèse [2][3] : ligne travaillée sur le grand modulaire de Flood, un Roland System 700 selon Alex Ball. Le tutoriel Reverb [4] utilise Minimoog et ARP 2600."
-  - "Transcrit [5] : piste Synth Bass, 114 BPM, mesures 1 à 4 ; notes écrites deux octaves plus haut (Do1 → Do5) pour la saisie, la hauteur réelle vient des 16'."
+  - "Transcrit [5] (relu le 2 décembre 2026) : intro, 112 BPM, doubles croches, Do2/Do3 puis Mi bémol 2/3 ; arrangement de contributeur. Corrigé : ancienne grille au rythme différent, trois octaves trop haut (16'). Saisie deux octaves au-dessus du son, rattrapée par les 32'."
   - "Reconstitué : toutes les positions du Messenger (aucun réglage d'origine publié)."
 
 sources:
@@ -110,12 +110,9 @@ sources:
     url: https://www.youtube.com/watch?v=5_k4xupBgU4
     note: description lue, vidéo non visionnée
   - title: "The Synth Sounds of Depeche Mode's Enjoy the Silence"
-    site: Reverb (Will Kurk)
-    date: juillet 2018
+    site: Reverb (Will Kurk), juillet 2018
     url: https://www.youtube.com/watch?v=GScjMk8sPtM
-    note: description lue ; article refusé (403), résumé du moteur de recherche
-  - title: "Enjoy The Silence, piste Synth Bass 1"
-    site: Songsterr
-    date: mars 2026
-    url: https://www.songsterr.com/a/wsa/depeche-mode-enjoy-the-silence-tab-s5782t12
-    note: notes et tempo, transcription non générée par IA
+  - title: "Depeche Mode : Enjoy The Silence (1990)"
+    site: ilovetabs.com (PDF de contributeur)
+    url: https://www.ilovetabs.com/index.php?id=depeche-mode-enjoy-the-silence&lang=en
+    note: « part a » (intro), 112 BPM, résolution double croche
