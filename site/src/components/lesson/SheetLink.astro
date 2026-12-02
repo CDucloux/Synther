@@ -1,0 +1,23 @@
+---
+// Lien vers une fiche son du site (onglet « Fiches ») : même carte sobre que SongRef, une phrase puis le lien.
+// `slug` = adresse de la fiche dans la visionneuse (`/fr/sheets/<slug>/`), tirée du nom du PDF.
+import Icon from '../Icon.svelte';
+import { langHref } from '../../lib/paths';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  /** Nom affiché : « Artiste, Morceau (Rôle) ». */
+  title: string;
+}
+const { lang, slug, title } = Astro.props;
+---
+
+<aside class="song">
+  <div class="song__text"><slot /></div>
+  <a class="song__link" data-ripple href={langHref(lang, `sheets/${slug}`)}>
+    <Icon name="sheet" size={16} stroke={2} />
+    {title}
+  </a>
+</aside>

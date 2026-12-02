@@ -1333,6 +1333,23 @@ html {
   gap: 6px;
 }
 
+/* Quatre préréglages : deux colonnes plutôt qu'une rangée de trois et une orpheline. */
+.presets--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Plusieurs bascules côte à côte, à parts égales. */
+.toggle-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.toggle-row .toggle-pill {
+  justify-content: center;
+}
+
 .preset-chip {
   min-height: var(--tap-min);
   border: 1px solid var(--border);

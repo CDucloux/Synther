@@ -1,0 +1,188 @@
+---
+lesson: brass
+lang: en
+sections: [saw, harmonics, envelope, filter, wave, noise, alert, keys]
+description: "A synth brass sound is built by understanding the instrument: a saw, loudness that rises fast, highs that arrive late, growl at the start and a discreet vibrato."
+sources:
+  - title: "Synthesizing Wind Instruments"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 24, Sound On Sound, April 2001"
+    kind: article
+    note: "Open and closed pipes (odd harmonics, an octave lower), recorder, clarinet, brass with a conical or flared bore (the whole series), soft note against loud note, richer low notes, four starting rules: saw, a filter that opens with loudness, resonance, key tracking a little under 100 %"
+    url: "https://www.soundonsound.com/techniques/synthesizing-wind-instruments"
+  - title: "Synthesizing Brass Instruments"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 25, Sound On Sound, May 2001"
+    kind: article
+    note: "The five contours of a note, the transient approximated by an ADS, a plosive attack rounded off by the circuits, velocity on the attack, a very short release, great brass made with a plain ADSR, highs that speak after the low end, the attack “parp”, aftertouch on brightness, instability of about a dozen cycles, growl on the filter around 80 Hz rather than on pitch, delayed vibrato around 5 Hz, turbulence noise"
+    url: "https://www.soundonsound.com/techniques/synthesizing-brass-instruments"
+  - title: "Brass Synthesis On A Minimoog"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 26, Sound On Sound, June 2001"
+    kind: article
+    note: "The patch: a single saw at 4', mixer at 5, loudness A 100 ms and S 10, filter closed, contour 6.5, filter A 600 ms, D 800 ms, S 5, emphasis 2, 100 % tracking, oscillator 3 as a triangle on the filter set by the mod wheel, vibrato by hand; Tom Rhea's Trumpet, Tuba (noise on the filter) and Jazz Trombone; what breaks brass; playing"
+    url: "https://www.soundonsound.com/techniques/brass-synthesis-minimoog"
+  - title: "Roland SH101 & ARP Axxe Brass Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 27, Sound On Sound, July 2001"
+    kind: article
+    note: "The same patch with a single envelope, legato or detached notes, the SH-101 Tuba (saw at 60 % and square sub-oscillator at 100 %), the Axxe's LFO limited to 20 Hz: vibrato instead of growl, a patch can be rebuilt on any synth"
+    url: "https://www.soundonsound.com/techniques/roland-sh101-arp-axxe-brass-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2, a triangle on the mod wheel, to PITCH), p. 14 (OCTAVE), p. 16 (MIXER), p. 17 (EG AMOUNT), p. 18 (KB TRACKING), p. 19 (MULTI-TRIG, F ENV VEL), p. 21 (LFO 1: shape, DESTINATION CUTOFF), p. 28 (LFO 1 FADE), p. 29 (AFTERTOUCH), p. 30 (CONFIG 1.4: LFO from 0.5 to 120 Hz)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 21 (CUTOFF, RESONANCE, KEYTRACK 0, 50 or 100 %), p. 22 (AMP EG ADSR; EG with attack and decay, TARGET CUTOFF, EG INT), p. 23 (LFO from 0.05 to 28 Hz, TARGET PITCH), p. 32 (joystick Y+ Assign), p. 35 (EG Velocity)"
+---
+
+import BrassLab from '../../../islands/BrassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+import SheetLink from '../../../components/lesson/SheetLink.astro';
+
+To imitate an instrument, Reid gives no ready-made recipe: he first understands how the instrument makes its sound, then rebuilds it module by module. He starts with brass, and that is the method of this whole part.
+
+## Why a saw
+
+A wind instrument is a pipe of vibrating air. Open at both ends, like a recorder, it gives the whole harmonic series, like a string.
+
+Closed at one end, where you blow through a reed or your lips, it changes: the note drops an octave and only the **odd** harmonics remain. That is the hollow sound of the clarinet.
+
+<Table title="Pipes and waves (after Reid)">
+
+| Instrument | Pipe | Harmonics | Closest wave |
+|---|---|---|---|
+| Recorder | open, cylindrical | all | saw or triangle |
+| Clarinet | closed, cylindrical | odd | square |
+| Brass | closed, conical or flared | all | saw |
+
+</Table>
+
+Brass players blow through their lips, so into a closed pipe. But the bore widens into a cone or a bell, and those shapes give back the whole series. Hence the rule: brass starts from a **saw**.
+
+## Louder means brighter
+
+The same harmonics are not enough: the recorder and the trumpet have as many and sound nothing alike. What counts is their balance, and it changes with playing.
+
+<Table title="What brass does, what you set (after Reid)">
+
+| On the instrument | On the synth |
+|---|---|
+| The whole harmonic series | a saw |
+| Played louder, more harmonics | a low-pass that opens with loudness |
+| Played louder, the highs take over | a little resonance |
+| High notes have fewer harmonics | key tracking a little under 100 % |
+
+</Table>
+
+Reid shows a note played softly, reduced to a few harmonics, and the same played loud, where a high harmonic dominates. On a synth, the low-pass does all of this.
+
+## Loudness: fast, but not instant
+
+The start of the note, the **transient**, depends on the breath: gentle, quick, or plosive when the tongue snaps a “T”. In all three cases, the attack, decay and sustain of an ADSR approach it well.
+
+<Term lang="en" term="Transient">
+  The start of a note, before it settles. It often says more about the instrument than the sustained part.
+</Term>
+
+Blowing harder makes the attack faster: velocity should shorten the attack. And as soon as the player stops blowing, the sound stops: a very short release.
+
+<Callout lang="en" kind="tip">
+  Brass that swells during the note would want a five-stage envelope. Reid is reassuring: the great brass of the Odyssey, Prophet-5, OB-X and Memorymoog make do with an ADSR.
+</Callout>
+
+## Brightness: the highs come late
+
+At the start of a brass note, the low end settles first; the high harmonics “speak” later. For some researchers Reid cites, these different speeds are the best clue to recognise an instrument.
+
+A filter that opens more slowly than the loudness rises reproduces this. With a small peak at the start, the “parp” of the breath, before falling back to a sustain.
+
+<BrassLab client:visible={{ rootMargin: '600px' }} lang="en" title="Reid's brass" />
+
+Listen to the phrase, then try the three settings that break brass. Turn the breath while it plays: the attack shortens and the tone brightens.
+
+<Table title="Reid's Minimoog patch">
+
+| Module | Setting |
+|---|---|
+| Oscillator | a single saw, at 4' for the trumpet |
+| Mixer | at 5 out of 10, so as not to overdrive the filter |
+| Loudness | attack 100 ms, sustain at maximum, instant release |
+| Filter | closed, contour at 6.5 out of 10, emphasis at 2, 100 % key tracking |
+| Filter envelope | attack 600 ms, decay 800 ms, sustain at 5 |
+
+</Table>
+
+Why a single saw, with three oscillators? Several drifting oscillators sound like no brass instrument. And the third one has another job: the growl.
+
+## Growl and vibrato
+
+A brass note takes a moment to settle: according to Reid, about a dozen cycles, roughly 50 ms for middle C. Meanwhile, the pitch wavers.
+
+Modulating the pitch would be FM: sidebands that change the timbre. Reid shakes the **filter** instead, with a triangle around 80 Hz, during the attack only: that is the **growl**.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="For the growl, why modulate the filter rather than the pitch?" options={['The filter is faster', 'Modulating the pitch at 80 Hz is FM: new frequencies that change the timbre', 'Pitch cannot be modulated']} answer={1} explain="A fast pitch modulation creates sidebands (FM lesson). On the filter, it unsettles the start of the note without touching the harmonic series." />
+
+Then comes the vibrato, which the player adds once the note has settled. So it is **delayed**, around 5 Hz, and very light: too deep, it sounds electronic. On the Minimoog, Reid does it by hand, with the pitch wheel.
+
+## The breath
+
+In a real pipe, some of the air swirls and makes noise. It is almost inaudible, but it adds realism, coloured by the shape of the instrument.
+
+<Callout lang="en" kind="tip">
+  The raw white noise of a Minimoog or SH-101 sounds wrong: Reid leaves it out. Tom Rhea's Tuba uses it differently: the noise modulates the filter and roughens the sound, with success.
+</Callout>
+
+## What breaks brass
+
+Reid insists: everyone has their own trumpet in mind, from the orchestra to Louis Armstrong, so the settings are guidelines. But three departures lose the brass for sure.
+
+<Callout lang="en" kind="warning">
+  A wave other than the saw, an instant attack or a lot of resonance: the sound stops being brassy. Try all three on the card.
+</Callout>
+
+Playing counts as much as the patch. Tongued notes: play detached, each note retriggers the envelopes. Valve notes: play legato, without retriggering. And low brass, trombone and tuba, fools the ear more easily.
+
+## On your synth
+
+Reid rebuilds the same patch on an SH-101 and an ARP Axxe: once understood, brass can be rebuilt on any subtractive synth.
+
+<OnYourSynth lang="en" title="Reid's brass">
+  <div slot="messenger">
+
+1. Oscillator 1 `WAVESHAPE` on the saw, `OCTAVE` at 4' (trumpet), 8' (trombone) or 16' (tuba). In the `MIXER`, `OSC 1` alone; for a bigger tuba, a little `SUB`, like the SH-101 Tuba.
+2. Filter in `4P LOW PASS`, `CUTOFF` almost closed, `KB TRACKING` on, `RESONANCE` low, `EG AMOUNT` clearly positive.
+3. Filter envelope: medium attack, longer decay, sustain around noon. Amp envelope: short but non-zero attack, `SUSTAIN` at maximum, short `RELEASE`. `F ENV VEL` on: playing hard brightens the sound.
+4. The growl: `SETTINGS`, `CONFIG` 1.4 on `PGM 2` (LFO from 0.5 to 120 Hz). `LFO 1` as a triangle to `CUTOFF`, `RATE` towards the top of its travel, a little `DEPTH`, and `LFO 1 FADE` above noon so it fades after the attack.
+5. The vibrato: `LFO 2` to `PITCH`, around 5 Hz, set with the mod wheel, very little. `MULTI-TRIG` off to slur notes.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`; `VCO 2` and `MULTI` at zero in the `MIXER`.
+2. `CUTOFF` low, `RESONANCE` low, `KEYTRACK` at 100 %.
+3. `EG` on `TARGET` `CUTOFF`, medium `ATTACK`, longer `DECAY`, positive `EG INT`. This `EG` has no sustain: `CUTOFF` sets the brightness of the held note. `EG Velocity` (PROGRAM EDIT) to brighten notes played hard.
+4. `AMP EG`: short but non-zero attack, `SUSTAIN` at maximum, short `RELEASE`.
+5. The `LFO` stops at 28 Hz: no 80 Hz growl. As Reid did on the Axxe, keep the vibrato: `TRI`, `TARGET` `PITCH`, around 5 Hz, very low `INT`, or on the joystick with `Y+ Assign` on `LFO INT`.
+
+  </div>
+</OnYourSynth>
+
+<SheetLink lang="en" slug="van-halen-jump-brass-minilogue-xd" title="Van Halen, Jump (Brass) · minilogue xd">
+  A famous synth brass, in chords on the minilogue xd.
+</SheetLink>
+
+<Takeaway lang="en">
+
+- Brass starts from a **saw**: its conical bore gives the whole harmonic series.
+- Loudness rises fast, the **filter** more slowly: the highs speak late, with a “parp”.
+- The **growl** shakes the filter during the attack; vibrato comes later, light.
+
+</Takeaway>

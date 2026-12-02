@@ -1,0 +1,188 @@
+---
+lesson: brass
+lang: fr
+sections: [saw, harmonics, envelope, filter, wave, noise, alert, keys]
+description: "Un cuivre de synthé se construit en comprenant l'instrument : une scie, un volume qui part vite, des aigus qui arrivent en retard, un growl au début et un vibrato discret."
+sources:
+  - title: "Synthesizing Wind Instruments"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 24, Sound On Sound, avril 2001"
+    kind: article
+    note: "Tuyau ouvert et tuyau fermé (harmoniques impaires, octave plus bas), flûte à bec, clarinette, cuivres à perce conique ou évasée (série complète), note douce contre note forte, notes graves plus riches, quatre règles de départ : scie, filtre qui s'ouvre avec la force, résonance, suivi du clavier un peu sous 100 %"
+    url: "https://www.soundonsound.com/techniques/synthesizing-wind-instruments"
+  - title: "Synthesizing Brass Instruments"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 25, Sound On Sound, mai 2001"
+    kind: article
+    note: "Les cinq contours d'une note, transitoire approché par un ADS, attaque plosive arrondie par les circuits, vélocité sur l'attaque, release très court, grands cuivres faits avec un simple ADSR, aigus qui parlent après le grave, « parp » d'attaque, aftertouch sur la brillance, instabilité d'une douzaine de cycles, growl sur le filtre vers 80 Hz plutôt que sur la hauteur, vibrato retardé vers 5 Hz, bruit de turbulence"
+    url: "https://www.soundonsound.com/techniques/synthesizing-brass-instruments"
+  - title: "Brass Synthesis On A Minimoog"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 26, Sound On Sound, juin 2001"
+    kind: article
+    note: "Le patch : une seule scie en 4', mixer à 5, volume A 100 ms et S 10, filtre fermé, contour 6,5, filtre A 600 ms, D 800 ms, S 5, emphasis 2, suivi à 100 %, oscillateur 3 en triangle sur le filtre dosé à la molette, vibrato à la main ; Trumpet, Tuba (bruit sur le filtre) et Jazz Trombone de Tom Rhea ; ce qui casse le cuivre ; le jeu"
+    url: "https://www.soundonsound.com/techniques/brass-synthesis-minimoog"
+  - title: "Roland SH101 & ARP Axxe Brass Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 27, Sound On Sound, juillet 2001"
+    kind: article
+    note: "Le même patch sur une seule enveloppe, notes liées ou détachées, Tuba du SH-101 (scie 60 % et sous-oscillateur carré 100 %), LFO de l'Axxe limité à 20 Hz : vibrato à la place du growl, un patch se refait sur tout synthé"
+    url: "https://www.soundonsound.com/techniques/roland-sh101-arp-axxe-brass-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2 triangle sur la molette, vers PITCH), p. 14 (OCTAVE), p. 16 (MIXER), p. 17 (EG AMOUNT), p. 18 (KB TRACKING), p. 19 (MULTI-TRIG, F ENV VEL), p. 21 (LFO 1 : forme, DESTINATION CUTOFF), p. 28 (LFO 1 FADE), p. 29 (AFTERTOUCH), p. 30 (CONFIG 1.4 : LFO de 0,5 à 120 Hz)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 21 (CUTOFF, RESONANCE, KEYTRACK 0, 50 ou 100 %), p. 22 (AMP EG ADSR ; EG en attaque et chute, TARGET CUTOFF, EG INT), p. 23 (LFO de 0,05 à 28 Hz, TARGET PITCH), p. 32 (joystick Y+ Assign), p. 35 (EG Velocity)"
+---
+
+import BrassLab from '../../../islands/BrassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+import SheetLink from '../../../components/lesson/SheetLink.astro';
+
+Pour imiter un instrument, Reid ne donne pas de recette toute faite : il comprend d'abord comment l'instrument fait son son, puis le reconstruit module par module. Il commence par les cuivres, et c'est la méthode de toute cette partie.
+
+## Pourquoi une scie
+
+Un instrument à vent est un tuyau d'air qui vibre. Ouvert aux deux bouts, comme une flûte à bec, il donne toute la série harmonique, comme une corde.
+
+Fermé à un bout, là où l'on souffle à travers une anche ou les lèvres, il change : la note descend d'une octave et seules les harmoniques **impaires** restent. C'est le son creux de la clarinette.
+
+<Table title="Tuyaux et ondes (d'après Reid)">
+
+| Instrument | Tuyau | Harmoniques | Onde proche |
+|---|---|---|---|
+| Flûte à bec | ouvert, cylindrique | toutes | scie ou triangle |
+| Clarinette | fermé, cylindrique | impaires | carré |
+| Cuivres | fermé, conique ou évasé | toutes | scie |
+
+</Table>
+
+Les cuivres soufflent par les lèvres, donc dans un tuyau fermé. Mais leur perce s'élargit en cône ou en pavillon, et ces formes rendent toute la série. D'où la règle : un cuivre part d'une **scie**.
+
+## Fort, c'est plus brillant
+
+Les mêmes harmoniques ne suffisent pas : la flûte à bec et la trompette en ont autant et ne se ressemblent pas. Ce qui compte, c'est leur dosage, et il change avec le jeu.
+
+<Table title="Ce que fait le cuivre, ce que l'on règle (d'après Reid)">
+
+| Sur l'instrument | Sur le synthé |
+|---|---|
+| Toute la série harmonique | une scie |
+| Joué plus fort, plus d'harmoniques | un passe-bas qui s'ouvre avec la force |
+| Joué plus fort, les aigus prennent le dessus | un peu de résonance |
+| Les notes aiguës ont moins d'harmoniques | un suivi du clavier un peu sous 100 % |
+
+</Table>
+
+Reid montre une note jouée doucement, presque réduite à quelques harmoniques, et la même jouée fort, où une harmonique aiguë domine. Sur un synthé, le passe-bas fait tout ce travail.
+
+## Le volume : vite, mais pas d'un coup
+
+Le début de la note, le **transitoire**, dépend du souffle : doux, rapide ou plosif quand la langue claque un « T ». Dans les trois cas, une attaque, une chute et un maintien d'ADSR l'approchent bien.
+
+<Term lang="fr" term="Transitoire">
+  Le début d'une note, avant qu'elle se stabilise. Il en dit souvent plus sur l'instrument que la partie tenue.
+</Term>
+
+Souffler plus fort rend l'attaque plus rapide : la vélocité doit raccourcir l'attaque. Et dès que le joueur arrête de souffler, le son s'arrête : relâchement très court.
+
+<Callout lang="fr" kind="tip">
+  Un cuivre qui enfle pendant la note voudrait une enveloppe à cinq étapes. Reid rassure : les grands cuivres de l'Odyssey, du Prophet-5, de l'OB-X et du Memorymoog se contentent d'un ADSR.
+</Callout>
+
+## La brillance : les aigus en retard
+
+Au début d'une note de cuivre, le grave s'installe d'abord ; les harmoniques aiguës « parlent » plus tard. Pour certains chercheurs cités par Reid, ces vitesses différentes sont le meilleur indice pour reconnaître un instrument.
+
+Un filtre qui s'ouvre plus lentement que le volume monte le reproduit. Avec une petite pointe au début, le « parp » du souffle, avant de redescendre sur un maintien.
+
+<BrassLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Le cuivre de Reid" />
+
+Écoute la phrase, puis essaie les trois réglages qui cassent le cuivre. Tourne le souffle pendant qu'elle joue : l'attaque raccourcit et le timbre s'éclaire.
+
+<Table title="Le patch Minimoog de Reid">
+
+| Module | Réglage |
+|---|---|
+| Oscillateur | une seule scie, en 4' pour la trompette |
+| Mixer | à 5 sur 10, pour ne pas saturer le filtre |
+| Volume | attaque 100 ms, maintien au maximum, relâchement instantané |
+| Filtre | fermé, contour à 6,5 sur 10, résonance à 2, suivi du clavier à 100 % |
+| Enveloppe du filtre | attaque 600 ms, chute 800 ms, maintien à 5 |
+
+</Table>
+
+Pourquoi une seule scie, avec trois oscillateurs ? Plusieurs oscillateurs qui dérivent ne ressemblent à aucun cuivre. Et le troisième sert à autre chose : le growl.
+
+## Growl et vibrato
+
+Une note de cuivre met un moment à se stabiliser : d'après Reid, une douzaine de cycles, environ 50 ms pour un Do du milieu du clavier. Pendant ce temps, la hauteur hésite.
+
+Moduler la hauteur ferait de la FM : des bandes latérales qui changent le timbre. Reid secoue plutôt le **filtre** avec un triangle vers 80 Hz, le temps de l'attaque seulement : c'est le **growl**.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pour le growl, pourquoi moduler le filtre plutôt que la hauteur ?" options={['Le filtre est plus rapide', 'Moduler la hauteur à 80 Hz, c’est de la FM : de nouvelles fréquences qui changent le timbre', 'La hauteur ne se module pas']} answer={1} explain="Une modulation rapide de la hauteur crée des bandes latérales (leçon sur la FM). Sur le filtre, elle rend le début de note instable sans toucher à la série harmonique." />
+
+Ensuite vient le vibrato, que le joueur ajoute une fois la note posée. Il est donc **retardé**, vers 5 Hz, et très léger : trop profond, il sonne électronique. Sur le Minimoog, Reid le fait à la main, à la molette de hauteur.
+
+## Le souffle
+
+Dans un vrai tuyau, une partie de l'air tourbillonne et fait du bruit. Il est presque inaudible, mais il ajoute du réalisme, coloré par la forme de l'instrument.
+
+<Callout lang="fr" kind="tip">
+  Le bruit blanc brut d'un Minimoog ou d'un SH-101 sonne faux : Reid le laisse de côté. Le Tuba de Tom Rhea s'en sert autrement : le bruit module le filtre et rend le son rugueux, avec succès.
+</Callout>
+
+## Ce qui casse le cuivre
+
+Reid insiste : chacun a sa trompette en tête, de l'orchestre à Louis Armstrong, donc les réglages sont des repères. Mais trois écarts font perdre le cuivre à coup sûr.
+
+<Callout lang="fr" kind="warning">
+  Une autre onde que la scie, une attaque instantanée ou beaucoup de résonance : le son cesse d'être cuivré. Essaie les trois dans la carte.
+</Callout>
+
+Le jeu compte autant que le patch. Notes de langue : jouer détaché, chaque note redéclenche les enveloppes. Notes aux pistons : jouer lié, sans redéclencher. Et les cuivres graves, trombone et tuba, trompent l'oreille plus facilement.
+
+## Sur ton synthé
+
+Reid refait le même patch sur un SH-101 et un ARP Axxe : une fois compris, un cuivre se refait sur n'importe quel synthé soustractif.
+
+<OnYourSynth lang="fr" title="Le cuivre de Reid">
+  <div slot="messenger">
+
+1. `WAVESHAPE` de l'oscillateur 1 sur la scie, `OCTAVE` en 4' (trompette), 8' (trombone) ou 16' (tuba). Au `MIXER`, `OSC 1` seul ; pour un tuba plus gros, un peu de `SUB`, comme le Tuba du SH-101.
+2. Filtre en `4P LOW PASS`, `CUTOFF` presque fermé, `KB TRACKING` allumé, `RESONANCE` faible, `EG AMOUNT` nettement positif.
+3. Enveloppe du filtre : attaque moyenne, chute plus longue, maintien vers midi. Enveloppe du volume : attaque courte mais pas nulle, `SUSTAIN` au maximum, `RELEASE` court. `F ENV VEL` allumé : frapper fort éclaire le son.
+4. Le growl : `SETTINGS`, `CONFIG` 1.4 sur `PGM 2` (LFO de 0,5 à 120 Hz). `LFO 1` en triangle vers `CUTOFF`, `RATE` vers le haut de la course, un peu de `DEPTH`, et `LFO 1 FADE` au-dessus de midi pour qu'il s'efface après l'attaque.
+5. Le vibrato : `LFO 2` vers `PITCH`, vers 5 Hz, dosé à la molette, très peu. `MULTI-TRIG` éteint pour lier les notes.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` en `SAW` ; `VCO 2` et `MULTI` à zéro au `MIXER`.
+2. `CUTOFF` bas, `RESONANCE` faible, `KEYTRACK` à 100 %.
+3. `EG` sur `TARGET` `CUTOFF`, `ATTACK` moyen, `DECAY` plus long, `EG INT` positif. Cet `EG` n'a pas de maintien : le `CUTOFF` règle la brillance de la note tenue. `EG Velocity` (PROGRAM EDIT) pour éclaircir les notes frappées fort.
+4. `AMP EG` : attaque courte mais pas nulle, `SUSTAIN` au maximum, `RELEASE` court.
+5. Le `LFO` s'arrête à 28 Hz : pas de growl à 80 Hz. Comme Reid sur l'Axxe, garde le vibrato : `TRI`, `TARGET` `PITCH`, vers 5 Hz, `INT` très faible, ou sur le joystick avec `Y+ Assign` en `LFO INT`.
+
+  </div>
+</OnYourSynth>
+
+<SheetLink lang="fr" slug="van-halen-jump-brass-minilogue-xd" title="Van Halen, Jump (Brass) · minilogue xd">
+  Un cuivre de synthé célèbre, en accords sur le minilogue xd.
+</SheetLink>
+
+<Takeaway lang="fr">
+
+- Un cuivre part d'une **scie** : sa perce conique rend toute la série harmonique.
+- Le volume monte vite, le **filtre** plus lentement : les aigus parlent en retard, avec un « parp ».
+- Le **growl** secoue le filtre pendant l'attaque ; le vibrato vient après, léger.
+
+</Takeaway>

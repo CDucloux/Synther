@@ -21,6 +21,7 @@ const STARTERS = [
   'holdPiano',
   'startPwm',
   'startVca',
+  'playBrass',
   'startLfo',
   'startAm',
   'playAm',
