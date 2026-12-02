@@ -10,7 +10,7 @@
   import { audioContext, exclusive } from '../lib/audio';
   import { CURVE, envelopePath, heldLevel, type Adsr } from '../lib/envelope';
   import { roomOutput } from '../lib/room';
-  import { VaNode } from '../lib/va';
+  import { VaNode } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
 
   interface Props {

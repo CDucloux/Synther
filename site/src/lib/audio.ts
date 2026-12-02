@@ -10,3 +10,5 @@ export { type StringSound, BASS_PLUCK, StringNote } from './audio/string';
 export { warmStrings, preloadBass, prepareBass } from './audio/bass';
 export { CLICK, CLICK_HZ, type Sound, type SequenceNote, type SequenceTiming, playSequence, playNote } from './audio/sequence';
 export { type EnvelopeTarget, EnvelopedNote, playTremolo, startEnvelopedNote } from './audio/enveloped';
+// Voix brute du moteur, pour les cartes qui pilotent elles-mêmes oscillateur et amplificateur (ControlLab).
+export { VaNode } from './va';

@@ -7,6 +7,8 @@ description: Créer ou modifier un labo interactif du site Synther (site/) : îl
 
 Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `site/src/islands/OscLab.svelte` (labo complet) et `ListenCard.svelte` (écoute insérée dans une leçon).
 
+
+**Architecture imposée** : `site/tools/check-architecture.mjs` fait échouer la compilation si une couche importe ce qu'elle ne doit pas (îlots : `lib/audio.ts` et `lib/course.ts` seulement, jamais `lib/audio/`, `lib/course/` ni `lib/va/`), si un fichier dépasse 500 lignes, ou si un îlot recopie une brique commune (`lib/plot.ts`, classes de `global.css`). Règles : `site/CLAUDE.md`, section « Architecture ». Corriger le code, jamais le contrôle.
 ## 1. Ce que le labo doit montrer
 
 - **Une notion**, celle de la leçon qu'il accompagne. Deux à quatre réglages au plus (contrôle segmenté, curseur).

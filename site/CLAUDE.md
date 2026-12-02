@@ -65,6 +65,17 @@ Valeurs dans `src/styles/tokens.css` (copie du design system), règles complète
 - **Mouvement (choix de l'utilisateur)** : **effet ripple** au toucher sur mobile sur tous les boutons et éléments touchables, une **vraie onde** qui part du doigt et s'étend (on voit son bord avancer), **jamais d'effet « pressable »** (rien ne se resserre). **Contrôles segmentés qui glissent** (pastille `.seg__thumb`). **Animations fluides** partout (couleurs, apparitions), mais **changement de page quasi instantané** (retour de l'utilisateur : le fondu entre pages faisait lag ; apparition de 100 ms, page suivante préparée d'avance au toucher, voir `site/docs/design.md`). Tout nouvel élément touchable prend une classe existante (`.cta`, `.row`, `.seg__item`…) ou l'attribut `data-ripple` ; rien n'apparaît ni ne change d'état sans transition. Jetons `--ease-*` / `--dur-*`, code dans `src/lib/motion.ts` ; règles dans `site/docs/design.md`, section Mouvement. Vérifier une animation en la mesurant image par image (Playwright), pas sur une capture isolée.
 - Aucune couleur, taille, arrondi ou durée en dur : toujours les variables CSS de `tokens.css`. Classes communes dans `src/styles/global.css` (`.card`, `.cta`, `.seg`, `.hint`, `.takeaway`, `.row`…).
 
+## Architecture (demande de l'utilisateur : séparation des couches à respecter, imposée)
+
+**Règles vérifiées de façon déterministe** par `tools/check-architecture.mjs`, lancé avant chaque compilation (`npm run build`, donc en CI avant toute mise en ligne) : la moindre infraction **fait échouer la compilation**. Ne jamais contourner ce contrôle ni ajouter d'exception ; corriger le code.
+- **Couches** (dossiers de `src/`) : `content` (MDX) n'importe que `components` et `islands` ; `pages` : `layouts`, `components`, `islands`, `lib` ; `layouts` : `components`, `lib` ; `islands` : `components`, `lib` et seulement les vues partagées `Keyboard` et `Fretboard` ; `components` : `components`, `lib` ; **`lib` n'importe jamais l'interface** (îlots, composants, pages). Une page peut lire `integrations/sheets-list.mjs`, rien d'autre hors de `src/`.
+- **Points d'entrée** : hors de `lib/`, le son passe par `lib/audio.ts` et le plan par `lib/course.ts`, jamais par `lib/audio/`, `lib/course/` ni le moteur `lib/va/` (une carte qui pilote la voix brute prend `VaNode` dans `lib/audio.ts`).
+- **Modules internes** : un fichier de `lib/audio/` importe ses voisins, jamais `lib/audio.ts` ; les données des modules (`lib/course/theory.ts`…) ne s'importent que dans `lib/course.ts` ; `course/types.ts` n'importe que des types ; **`lib/va/dsp.ts` reste pur** (aucun import, testable sous Node).
+- **Aucun import circulaire** dans `lib/`.
+- **Taille** : 500 lignes au plus par fichier de code (800 pour les données d'un module du parcours, au-delà découper par partie). Au-delà : découper, un rôle par fichier.
+- **Briques communes** : tracés et axes des graphiques par `lib/plot.ts` (`linePath`, `logAxis`), styles des cartes interactives dans `global.css` (`.plot`, `.control`, `.row-controls`, `.toggle-pill`…), jamais redéfinis dans un îlot.
+- **Exceptions figées** (`LEGACY` du script, code antérieur à la règle : `BassTab` en taille, six tracés à la main) : la liste ne peut que raccourcir, le script signale quand une entrée peut en sortir.
+
 ## Code
 
 Astro 5 (pages statiques) + Svelte 5 pour les îlots interactifs + MDX pour les leçons. Détails et arborescence : `site/README.md`.

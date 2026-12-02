@@ -7,6 +7,8 @@ description: Écrire ou réécrire une leçon du site d'apprentissage Synther (s
 
 Lire d'abord `site/CLAUDE.md` (choix de l'utilisateur, grille des sources, design) et `site/docs/cadrage.md` (sources retenues par module).
 
+
+**Architecture imposée** : `site/tools/check-architecture.mjs` fait échouer la compilation si une couche importe ce qu'elle ne doit pas (îlots : `lib/audio.ts` et `lib/course.ts` seulement, jamais `lib/audio/`, `lib/course/` ni `lib/va/`), si un fichier dépasse 500 lignes, ou si un îlot recopie une brique commune (`lib/plot.ts`, classes de `global.css`). Règles : `site/CLAUDE.md`, section « Architecture ». Corriger le code, jamais le contrôle.
 ## 1. Situer la leçon
 
 - Trouver la leçon dans `site/src/lib/course/<module>.ts` (`theory.ts`, `synth.ts`, `bass.ts`) (module, rang, slug, prérequis = leçon précédente).

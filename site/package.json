@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node tools/check-solo.mjs && astro check && astro build",
+    "build": "node tools/check-solo.mjs && node tools/check-architecture.mjs && astro check && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
