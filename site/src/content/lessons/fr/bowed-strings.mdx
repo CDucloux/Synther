@@ -1,0 +1,158 @@
+---
+lesson: bowed-strings
+lang: fr
+sections: [saw, harmonics, filter, envelope, wave, knob, tuning, keys]
+description: "Un violon de synthé tient à trois choses : une scie passée dans les résonances d'une caisse, une attaque d'archet et un vibrato qui arrive après. Et surtout au jeu : Reid finit par jouer sans clavier."
+sources:
+  - title: "Synthesizing Bowed Strings: The Violin Family"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 48, Sound On Sound, avril 2003"
+    kind: article
+    note: "Mouvement collé-glissé (frottement statique puis dynamique), une seule onde qui fait le tour de la corde, vitesse de l'archet = volume et non hauteur, point frotté qui retire des harmoniques, force sur le chevalet en dent de scie, double glissement, hauteur un peu basse quand on joue fort, modes de la caisse et âme, résonances vers quelques centaines de Hz et entre 2 et 5 kHz, trois clés (enveloppe, spectre, jeu), notes de loup"
+    url: "https://www.soundonsound.com/techniques/synthesizing-bowed-strings-violin-family"
+  - title: "Practical Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 49, Sound On Sound, mai 2003"
+    kind: article
+    note: "Korg 700 : scie en 4', passe-bas un peu fermé, passe-haut un peu ouvert ; banc de filtres RS360 à 300 Hz, 700 Hz (résonance 3,5) et 3 kHz (résonance 2), réglés par auto-oscillation ; enveloppe percussive = banjo, attaque lente et maintien plein = archet ; vibrato de 5 à 8 Hz, jusqu'à un quart de ton, introduit après l'attaque ; soupçon de portamento"
+    url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis"
+  - title: "Practical Bowed-string Synthesis (continued)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 50, Sound On Sound, juin 2003"
+    kind: article
+    note: "MS20 : scie 4', passe-bas sans résonance, vibrato retardé (LFO triangle à travers un VCA commandé par une enveloppe), suivi du clavier sur la coupure ; Sorceror : passe-haut vers 700 Hz, banc de filtres, manette qui règle à la fois la profondeur du vibrato et le volume, sans enveloppe ; « c'est le jeu, pas la complexité »"
+    url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis-continued"
+  - title: "Articulation & Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 51, Sound On Sound, juillet 2003"
+    kind: article
+    note: "La « tyrannie des notes » du clavier ; thérémine et Ondes Martenot (anneau sur un fil pour la hauteur, touche pour le volume) ; patch VCO vers VCA joué à la main : violon dans l'aigu, violoncelle dans le grave ; la manette fait passer l'onde de la scie au triangle (plus doux = moins d'harmoniques) ; la touche sur un passe-bas donne un cuivre"
+    url: "https://www.soundonsound.com/techniques/articulation-bowed-string-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE ; LFO 2 en triangle, DESTINATION PITCH, profondeur à la molette MOD), p. 14 (OCTAVE 16', 8', 4', 2'), p. 18 (ATTACK, KB TRACKING)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (PORTAMENTO), p. 16 (WAVE SAW, OCTAVE 4'), p. 21 (KEYTRACK), p. 22 (AMP EG), p. 23 (LFO : TRI, TARGET PITCH), p. 32 (manette : X = hauteur, Y+ assignable à LFO INT)"
+---
+
+import BowLab from '../../../islands/BowLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Après les machines à cordes, Reid s'attaque au violon seul. Il conclut qu'un bon violon de synthé tient moins au patch qu'à la façon de le jouer. Les réglages comptent, mais la main compte plus.
+
+## L'archet colle et glisse
+
+L'archet ne fait pas « vibrer » la corde comme un doigt qui pince. Il l'entraîne tant que le frottement la retient, puis elle lâche d'un coup et revient en arrière, avant d'être rattrapée. Ce cycle recommence à chaque période.
+
+<Term lang="fr" term="Mouvement collé-glissé">
+  La corde suit l'archet (frottement statique, fort), décroche (frottement dynamique, faible), revient, puis colle de nouveau. La colophane sur les crins renforce cet accrochage.
+</Term>
+
+Vue du chevalet, la force que la corde transmet monte lentement puis retombe d'un coup : une dent de scie. Voilà pourquoi tous les violons de synthé partent d'une scie. Frotter plus vite rend la note plus forte, pas plus aiguë.
+
+## Où frotter
+
+Comme pour la corde pincée, l'endroit compte. Frottée au milieu, la corde perd ses harmoniques paires ; au tiers, une harmonique sur trois disparaît. Un violoniste joue près du chevalet, où presque toutes restent.
+
+<Callout lang="fr" kind="tip">
+  Appuyer trop fort fait glisser la corde deux fois par période : un son grinçant, que Reid rapproche de la synchro dure. Et plus on joue fort, plus la note baisse un peu.
+</Callout>
+
+La scie n'est que la matière première. Seule, elle sonne comme un orgue ou un cuivre.
+
+## La caisse
+
+Le corps du violon, avec son âme qui relie les deux tables, a ses propres modes. Il renforce certaines zones du spectre : quelques centaines de hertz, puis une bosse large entre 2 et 5 kHz environ. Le grave chute vite, l'aigu au-dessus de la bosse aussi.
+
+<Table title="La caisse refaite par Reid (Korg 700 et banc de filtres RS360)">
+
+| Filtre | Fréquence | Résonance |
+|---|---|---|
+| 1 | 300 Hz | 3,5 |
+| 2 | 700 Hz | 3,5 |
+| 3 | 3 kHz, bosse plus large | 2 |
+
+</Table>
+
+Le banc n'a pas de graduations précises : Reid fait auto-osciller chaque filtre et l'accorde à l'oreille sur une note voisine (Mi3 vers 330 Hz pour le premier). Mais même avec la caisse, une note qui part d'un coup puis s'éteint sonne comme un banjo.
+
+## Au clavier : l'archet
+
+Le violon est d'abord une enveloppe. Reid remplace l'enveloppe percussive par une attaque lente et un maintien plein : l'archet pose la note, la tient, puis la lâche. Écoute la carte, puis coupe l'archet.
+
+<BowLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Violon de synthé" />
+
+Sans archet, il ne reste qu'une porte d'orgue. Sans la caisse, une scie filtrée qui lorgne vers le cuivre. Le tracé montre une note : le volume monte, puis la hauteur se met à onduler.
+
+## Le vibrato vient après
+
+Un violoniste fait vibrer la note en roulant le doigt sur la touche. Reid donne de 5 à 8 Hz, avec une amplitude qui peut atteindre un quart de ton. Mais ce vibrato n'est pas là au coup d'archet : il arrive ensuite, et change d'une note à l'autre.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pourquoi retarder le vibrato ?" options={['Pour économiser le LFO', 'Parce que le violoniste pose d’abord la note, puis la fait vibrer', 'Pour que la note soit plus aiguë']} answer={1} explain="Au coup d’archet, la hauteur est stable ; le doigt se met à rouler ensuite. Un vibrato présent dès l’attaque sonne mécanique." />
+
+Reid note qu'il s'accompagne aussi d'un peu de trémolo. Sur le MS20, il le retarde en faisant passer le LFO par un VCA (amplificateur commandé en tension) qu'ouvre une enveloppe. Il ajoute aussi le plus petit portamento possible : un violoniste cherche un peu sa note.
+
+## Jouer, pas programmer
+
+Sur le Sorceror (EMS), Reid se passe d'enveloppe. Une manette règle à la fois le volume et la profondeur du vibrato : pousser fait naître la note, puis la fait vibrer, d'un seul geste. Son verdict : ce n'est pas la complexité du patch, c'est le jeu.
+
+<Table title="Trois violons de Reid">
+
+| Synthé | Ce qui fait l'archet | Ce qui fait le vibrato |
+|---|---|---|
+| Korg 700 | attaque lente, maintien plein | vibrato retardé, profondeur variée à la main |
+| Korg MS20 | enveloppe HADSR, légère bosse | LFO triangle passé dans un VCA ouvert par une enveloppe |
+| EMS Sorceror | la manette (pas d'enveloppe) | la même manette, en même temps |
+
+</Table>
+
+Le clavier reste pourtant un obstacle : des touches fixes, des notes séparées. Un vrai violon n'a ni l'un ni l'autre.
+
+## Sortir des notes
+
+Reid parle de la « tyrannie » du clavier. Les Ondes Martenot (1928) en sortaient déjà : un anneau glissé le long d'un fil donne la hauteur sans paliers, une touche donne le volume. Reid refait ce geste avec deux modules : un VCO dont la hauteur suit le doigt, un VCA commandé par la pression.
+
+<Term lang="fr" term="Ondes Martenot">
+  Instrument électronique de 1928 : la main droite glisse un anneau pour choisir la hauteur (vibrato en remuant le doigt), la gauche dose le volume avec une touche sensible.
+</Term>
+
+Dans l'aigu, c'est un violon ; deux octaves plus bas, un violoncelle. Reid fait aussi passer l'onde de la scie au triangle quand on joue plus doucement : moins fort, moins brillant. Essaie le pavé de la carte : de gauche à droite la hauteur, de bas en haut la pression, et remue le doigt pour le vibrato.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un violon de synthé">
+  <div slot="messenger">
+
+1. `OSC 1` en scie, `OCTAVE` sur `4'`. `OSC 2` coupé au `MIXER`.
+2. `CUTOFF` vers midi, sans résonance, `KB TRACKING` en marche.
+3. Enveloppe de volume : `ATTACK` vers 9 h, `SUSTAIN` au maximum, `RELEASE` court.
+4. `LFO 2 RATE` vers 6 Hz, à l'oreille, `DESTINATION` `PITCH`. Le vibrato retardé se joue : monte la molette `MOD` juste après l'attaque, un peu, puis plus.
+5. `GLIDE` à peine ouvert : un soupçon, pas plus.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW`, `OCTAVE` sur `4'`, `VCO 2` coupé au `MIXER`.
+2. `CUTOFF` vers 500, `RESONANCE` à 0, `KEYTRACK` à 50 %, `EG INT` à 0.
+3. `AMP EG` : `ATTACK` vers 250, `SUSTAIN` au maximum, `RELEASE` court.
+4. `LFO` en `TRI`, `TARGET` `PITCH`, `RATE` rapide (vers 6 Hz, à l'oreille), `INT` à 0. Dans `PROGRAM EDIT`, `JOYSTICK` : `Y+ Assign` sur `LFO INT`. Pousse la manette après l'attaque pour faire naître le vibrato ; l'axe X donne le glissé.
+5. `PORTAMENTO` tout juste ouvert.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- L'archet donne une **scie** ; la caisse lui ajoute ses résonances, et l'attaque lente fait l'archet.
+- Le **vibrato arrive après** le coup d'archet, vers 5 à 8 Hz, et change d'une note à l'autre.
+- Le violon tient surtout au **jeu** : volume, vibrato et hauteur dosés à la main.
+
+</Takeaway>

@@ -1,0 +1,158 @@
+---
+lesson: bowed-strings
+lang: en
+sections: [saw, harmonics, filter, envelope, wave, knob, tuning, keys]
+description: "A synth violin rests on three things: a saw passed through the resonances of a body, a bowed attack and a vibrato that arrives later. And above all on playing: Reid ends up playing without a keyboard."
+sources:
+  - title: "Synthesizing Bowed Strings: The Violin Family"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 48, Sound On Sound, April 2003"
+    kind: article
+    note: "Stick-slip motion (static then dynamic friction), a single wave travelling round the string, bow speed = loudness not pitch, bowing point that removes harmonics, sawtooth force on the bridge, double slip, pitch slightly flat when played loud, body modes and soundpost, resonances around a few hundred Hz and between 2 and 5 kHz, three keys (envelope, spectrum, playing), wolf notes"
+    url: "https://www.soundonsound.com/techniques/synthesizing-bowed-strings-violin-family"
+  - title: "Practical Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 49, Sound On Sound, May 2003"
+    kind: article
+    note: "Korg 700: 4' saw, low-pass slightly closed, high-pass slightly open; RS360 filter bank at 300 Hz, 700 Hz (resonance 3.5) and 3 kHz (resonance 2), tuned by self-oscillation; percussive envelope = banjo, slow attack and full sustain = bow; vibrato from 5 to 8 Hz, up to a quarter tone, brought in after the attack; a hint of portamento"
+    url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis"
+  - title: "Practical Bowed-string Synthesis (continued)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 50, Sound On Sound, June 2003"
+    kind: article
+    note: "MS20: 4' saw, low-pass without resonance, delayed vibrato (triangle LFO through a VCA driven by an envelope), key tracking on the cutoff; Sorceror: high-pass around 700 Hz, filter bank, a joystick that sets both vibrato depth and loudness, no envelope; “it is the performance, not the complexity”"
+    url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis-continued"
+  - title: "Articulation & Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 51, Sound On Sound, July 2003"
+    kind: article
+    note: "The “tyranny of notes” of the keyboard; theremin and Ondes Martenot (a ring on a wire for pitch, a key for loudness); a VCO into VCA patch played by hand: violin up high, cello down low; the joystick turns the wave from saw to triangle (softer = fewer harmonics); the key on a low-pass gives brass"
+    url: "https://www.soundonsound.com/techniques/articulation-bowed-string-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE; LFO 2 triangle, DESTINATION PITCH, depth on the MOD wheel), p. 14 (OCTAVE 16', 8', 4', 2'), p. 18 (ATTACK, KB TRACKING)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (PORTAMENTO), p. 16 (WAVE SAW, OCTAVE 4'), p. 21 (KEYTRACK), p. 22 (AMP EG), p. 23 (LFO: TRI, TARGET PITCH), p. 32 (joystick: X = pitch, Y+ assignable to LFO INT)"
+---
+
+import BowLab from '../../../islands/BowLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+After string machines, Reid takes on the solo violin. He concludes that a good synth violin owes less to the patch than to the way you play it. Settings matter, but the hand matters more.
+
+## The bow sticks and slips
+
+The bow does not set the string vibrating like a plucking finger. It drags the string along while friction holds it, then the string lets go at once and flies back, until it is caught again. This cycle repeats every period.
+
+<Term lang="en" term="Stick-slip motion">
+  The string follows the bow (static friction, strong), breaks away (dynamic friction, weak), flies back, then sticks again. Rosin on the hair strengthens the grip.
+</Term>
+
+Seen from the bridge, the force the string passes on rises slowly then drops at once: a sawtooth. That is why every synth violin starts from a saw. Bowing faster makes the note louder, not higher.
+
+## Where to bow
+
+As with the plucked string, the place matters. Bowed in the middle, the string loses its even harmonics; at one third, every third harmonic disappears. A violinist plays near the bridge, where almost all of them remain.
+
+<Callout lang="en" kind="tip">
+  Pressing too hard makes the string slip twice per period: a grating sound, which Reid likens to hard sync. And the louder you play, the flatter the note goes.
+</Callout>
+
+The saw is only the raw material. On its own, it sounds like an organ or a brass.
+
+## The body
+
+The violin's body, with its soundpost joining the two plates, has modes of its own. It reinforces some regions of the spectrum: a few hundred hertz, then a broad hump between about 2 and 5 kHz. The bass falls away fast, and so does the treble above the hump.
+
+<Table title="The body rebuilt by Reid (Korg 700 and RS360 filter bank)">
+
+| Filter | Frequency | Resonance |
+|---|---|---|
+| 1 | 300 Hz | 3.5 |
+| 2 | 700 Hz | 3.5 |
+| 3 | 3 kHz, broader hump | 2 |
+
+</Table>
+
+The bank has no precise markings: Reid makes each filter self-oscillate and tunes it by ear to a nearby note (E4 around 330 Hz for the first). But even with the body, a note that starts at once then dies away sounds like a banjo.
+
+## On the keyboard: the bow
+
+The violin is first an envelope. Reid swaps the percussive envelope for a slow attack and full sustain: the bow sets the note down, holds it, then lets it go. Listen to the card, then switch the bow off.
+
+<BowLab client:visible={{ rootMargin: '600px' }} lang="en" title="Synth violin" />
+
+Without the bow, only an organ gate is left. Without the body, a filtered saw that leans toward brass. The plot shows one note: the level rises, then the pitch starts to waver.
+
+## Vibrato comes later
+
+A violinist makes the note waver by rocking the finger on the fingerboard. Reid gives 5 to 8 Hz, with a depth that can reach a quarter tone. But this vibrato is not there at the bow stroke: it arrives afterwards, and changes from one note to the next.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Why delay the vibrato?" options={['To save the LFO', 'Because the violinist first sets the note down, then makes it waver', 'To make the note higher']} answer={1} explain="At the bow stroke the pitch is steady; the finger starts rocking afterwards. A vibrato present from the attack sounds mechanical." />
+
+Reid notes that it also brings a little tremolo. On the MS20, he delays it by passing the LFO through a VCA (voltage-controlled amplifier) opened by an envelope. He also adds the smallest possible portamento: a violinist hunts a little for the note.
+
+## Playing, not programming
+
+On the EMS Sorceror, Reid does without an envelope. A joystick sets both the loudness and the vibrato depth: pushing brings the note in, then makes it waver, in a single gesture. His verdict: it is not the complexity of the patch, it is the performance.
+
+<Table title="Three violins by Reid">
+
+| Synth | What makes the bow | What makes the vibrato |
+|---|---|---|
+| Korg 700 | slow attack, full sustain | delayed vibrato, depth varied by hand |
+| Korg MS20 | HADSR envelope, slight bump | triangle LFO through a VCA opened by an envelope |
+| EMS Sorceror | the joystick (no envelope) | the same joystick, at the same time |
+
+</Table>
+
+Yet the keyboard is still an obstacle: fixed keys, separate notes. A real violin has neither.
+
+## Out of the notes
+
+Reid speaks of the keyboard's “tyranny”. The Ondes Martenot (1928) already escaped it: a ring slid along a wire gives pitch without steps, a key gives loudness. Reid rebuilds this gesture with two modules: a VCO whose pitch follows the finger, a VCA driven by the pressure.
+
+<Term lang="en" term="Ondes Martenot">
+  An electronic instrument from 1928: the right hand slides a ring to choose the pitch (vibrato by wiggling the finger), the left hand doses loudness with a sensitive key.
+</Term>
+
+Up high, it is a violin; two octaves down, a cello. Reid also turns the wave from saw to triangle as you play softer: quieter, less bright. Try the card's pad: pitch from left to right, pressure from bottom to top, and wiggle your finger for vibrato.
+
+## On your synth
+
+<OnYourSynth lang="en" title="A synth violin">
+  <div slot="messenger">
+
+1. `OSC 1` on saw, `OCTAVE` on `4'`. `OSC 2` off in the `MIXER`.
+2. `CUTOFF` around noon, no resonance, `KB TRACKING` on.
+3. Amplitude envelope: `ATTACK` around 9 o'clock, `SUSTAIN` full, `RELEASE` short.
+4. `LFO 2 RATE` around 6 Hz, by ear, `DESTINATION` `PITCH`. The delayed vibrato is played: raise the `MOD` wheel just after the attack, a little, then more.
+5. `GLIDE` barely open: a hint, no more.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`, `OCTAVE` on `4'`, `VCO 2` off in the `MIXER`.
+2. `CUTOFF` around 500, `RESONANCE` at 0, `KEYTRACK` at 50 %, `EG INT` at 0.
+3. `AMP EG`: `ATTACK` around 250, `SUSTAIN` full, `RELEASE` short.
+4. `LFO` on `TRI`, `TARGET` `PITCH`, `RATE` fast (around 6 Hz, by ear), `INT` at 0. In `PROGRAM EDIT`, `JOYSTICK`: `Y+ Assign` to `LFO INT`. Push the joystick after the attack to bring the vibrato in; the X axis gives the slide.
+5. `PORTAMENTO` just barely open.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The bow gives a **saw**; the body adds its resonances, and the slow attack makes the bow.
+- The **vibrato arrives after** the bow stroke, around 5 to 8 Hz, and changes from note to note.
+- The violin rests above all on **playing**: loudness, vibrato and pitch dosed by hand.
+
+</Takeaway>

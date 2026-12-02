@@ -267,7 +267,73 @@ export const synthInstruments: Lesson[] = [
       },
     ],
   },
-  soon('bowed-strings', 'Cordes frottées et articulation', 'Bowed strings and articulation', { requires: ['string-ensembles'] }),
+  {
+    slug: 'bowed-strings',
+    title: { fr: 'Cordes frottées et articulation', en: 'Bowed strings and articulation' },
+    subtitle: { fr: 'Archet, caisse, vibrato retardé, et jouer sans clavier', en: 'Bow, body, delayed vibrato, and playing without a keyboard' },
+    minutes: 10,
+    available: true,
+    requires: ['string-ensembles'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 440,
+        bow: [
+          { bow: false, vibrato: false, body: true },
+          { bow: true, vibrato: true, body: true },
+        ],
+        seconds: 8,
+        prompt: { fr: 'Lequel a une attaque d’archet ?', en: 'Which one has a bowed attack?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'L’archet pose la note en douceur et la tient : attaque lente, maintien plein. Sans lui, la note part d’un coup, comme un orgue.',
+          en: 'The bow sets the note down gently and holds it: slow attack, full sustain. Without it, the note starts at once, like an organ.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 440,
+        bow: [
+          { bow: true, vibrato: true, body: true },
+          { bow: true, vibrato: false, body: true },
+        ],
+        seconds: 8,
+        prompt: { fr: 'Lequel fait vibrer ses notes après l’attaque ?', en: 'Which one makes its notes waver after the attack?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Le vibrato retardé arrive après le coup d’archet, à chaque note : c’est le geste du violoniste. Sans lui, la note reste figée.',
+          en: 'The delayed vibrato arrives after the bow stroke, on every note: that is the violinist’s gesture. Without it, the note stays frozen.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 440,
+        bow: [
+          { bow: true, vibrato: true, body: false },
+          { bow: true, vibrato: true, body: true },
+        ],
+        seconds: 8,
+        prompt: { fr: 'Lequel passe par les résonances de la caisse ?', en: 'Which one goes through the body resonances?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Les trois résonances (vers 300 Hz, 700 Hz et 3 kHz) colorent la scie comme le bois du violon. Sans elles, elle sonne plus nasillarde, presque cuivrée.',
+          en: 'The three resonances (around 300 Hz, 700 Hz and 3 kHz) colour the saw like the violin’s wood. Without them, it sounds more nasal, almost brassy.',
+        },
+      },
+    ],
+  },
   soon('flutes', 'Flûtes', 'Flutes', { requires: ['brass'] }),
   soon('hammond', 'Orgue Hammond et Leslie', 'Hammond organ and Leslie', { requires: ['additive', 'effects'] }),
 ];
