@@ -1,0 +1,126 @@
+---
+lesson: modulation
+lang: en
+sections: [wave, loop, envelope, filter, knob, pulse, sharp, keys]
+description: "An LFO, dosed by the mod wheel, moves the pitch, the loudness or the filter: vibrato, tremolo, sweep, wah-wah and growl."
+sources:
+  - title: "Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 10, Sound On Sound, February 2000"
+    kind: article
+    note: "Backbone of the lesson (static sound, the violinist's vibrato, an LFO dosed by a VCA and the mod wheel, tremolo, filter modulation: slow sweep around 0.1 Hz, wah-wah around 1 to 2 Hz, growl around 10 to 20 Hz, sources and destinations to choose, mod wheel, aftertouch, pedal, PWM versus chorus, audio-rate modulation)"
+    url: "https://www.soundonsound.com/techniques/modulation"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2: triangle from about 0.05 to 12 Hz, dosed by the MOD wheel, to PITCH, CUTOFF or AMP), p. 21 (LFO 1: about 0.05 to 12 Hz, four shapes, bipolar DEPTH, destinations CUTOFF, OSC 2 FREQ, WAVE of oscillator 1 or the SUB; KB RESET)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 9 (joystick: up or down, cutoff and vibrato depth), p. 23 (LFO: SQR, TRI, SAW; 0.05 to 28 Hz; INT from 0 to 511; TARGET CUTOFF, SHAPE, PITCH: wah-wah, tone change, vibrato), p. 32 (Y+ Assign: LFO INT among the settings the joystick can drive)"
+---
+
+import LfoLab from '../../../islands/LfoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Oscillator, filter, envelopes, VCA: you have everything needed to make a sound. Yet a held note stays frozen, like a “beep”. What is missing is movement inside the note: **modulation**.
+
+## A sound that does not move
+
+Envelopes give the note a start and an end. In between, nothing lives. Reid starts with the simplest kind of modulation, the kind that repeats in a loop.
+
+<Term lang="en" term="LFO">
+  Low frequency oscillator: an oscillator too slow to be heard as a note, often below 20 Hz. It makes no sound itself, it moves a setting.
+</Term>
+
+An LFO has a waveform, a rate and a destination. Its shape says how the setting moves, its rate how many times per second.
+
+## Vibrato: modulating pitch
+
+Watch a violinist: they rock their finger on the string. The vibrating length changes a little, and the note rises and falls around its pitch. That is **vibrato**.
+
+On a synth, an LFO sends its voltage to the oscillator. But permanent vibrato would soon grate. So Reid puts a VCA between the LFO and the oscillator, and the **mod wheel** sets that VCA: at zero, no vibrato; push it up and the vibrato comes in.
+
+<LfoLab client:visible={{ rootMargin: '600px' }} lang="en" title="An LFO and its destinations" />
+
+Listen to the vibrato, then raise the mod wheel, then the rate. The card follows live, like a real front panel.
+
+## Tremolo: modulating loudness
+
+The two are often confused, yet the difference is simple. **Vibrato** moves the pitch; **tremolo** moves the loudness. For tremolo, the LFO drives the output VCA, the one from the previous lesson.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The LFO drives the output VCA. You hear…" options={['vibrato', 'tremolo', 'wah-wah']} answer={1} explain="The VCA sets the loudness: the LFO pushes it up and down while the pitch stays put. That is tremolo." />
+
+## The filter: three effects by rate
+
+Now send the LFO to the filter cutoff. The waveform barely changes on screen, but the ear hears it at once. And depending on the rate, Reid tells three effects apart.
+
+<Table title="An LFO on the cutoff (Reid's landmarks)">
+
+| Rate | Effect | Use |
+|---|---|---|
+| around 0.1 Hz | slow filter sweep | ambient sounds |
+| around 1 to 2 Hz | wah-wah | the filter “talks” |
+| around 10 to 20 Hz | growl | brass |
+
+</Table>
+
+Try the card's three presets, then turn the rate slowly from one to the next: the same circuit changes character. Moderate resonance makes the effect clearer.
+
+## The mod wheel is a VCA
+
+Nothing forces you to pick a single effect. A good synth gives each destination its own LFO, and each one a VCA to set its depth. That depth can come from the mod wheel, from **aftertouch** (finger pressure on a key already held down) or from a pedal.
+
+<Callout lang="en" kind="tip">
+  Nobody patches everything at once. Your synth's source and destination selectors decide who drives what: that is where the expression in your playing is decided.
+</Callout>
+
+## Modulating pulse width
+
+One last classic modulation: the LFO varies the width of a pulse wave. That is **PWM**, seen in lesson 4, which gives analogue synths their rich pads and strings.
+
+<Callout lang="en" kind="warning">
+  Do not confuse PWM with chorus. A chorus splits the finished sound, then delays and modulates the copy. PWM moves the harmonics at the source, inside the oscillator.
+</Callout>
+
+## Faster than the ear
+
+All these modulations come from an LFO, below twenty hertz or so. What if the modulation source moved into frequencies we can hear? You would not get a very fast vibrato, but new timbres.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="An LFO on the filter runs at about 15 Hz. You mostly hear…" options={['a slow sweep', 'a wah-wah', 'a growl']} answer={2} explain="At around 10 to 20 Hz the filter opens and closes too fast to follow each cycle: it growls. Reid uses it for brass." />
+
+Raise the card's rate to 20 Hz: the growl starts to colour the tone itself. That is the doorway to AM and FM, next on the path.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Vibrato, tremolo, wah-wah">
+  <div slot="messenger">
+
+1. LFO 2 to `PITCH`, then raise the `MOD` wheel: vibrato, dosed by the wheel. `LFO 2 RATE` sets its speed (about 0.05 to 12 Hz).
+2. LFO 2 to `AMP`: tremolo.
+3. LFO 2 to `CUTOFF`, `RESONANCE` around noon: sweep `LFO 2 RATE` from slow to fast to go from sweep to wah-wah to growl.
+4. LFO 1 has its own depth, `LFO 1 DEPTH` (bipolar: left of noon, the modulation is inverted) and four shapes. `KB RESET` restarts it on every note.
+
+  </div>
+  <div slot="xd">
+
+1. LFO `TARGET` to `PITCH`, `WAVE` to `TRI`, raise `INT`: vibrato. `RATE` sets the speed (0.05 to 28 Hz in `NORMAL` mode).
+2. `TARGET` to `CUTOFF`: from sweep to growl depending on `RATE`. The manual calls it wah-wah.
+3. Moving the joystick up or down drives the cutoff and the vibrato depth by default: that is your mod wheel. `Y+ Assign` can also hand it `LFO INT`.
+4. No loudness target for the LFO: the minilogue xd does no tremolo that way.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- An **LFO** moves a setting: pitch (vibrato), loudness (tremolo) or cutoff (sweep, wah-wah, growl).
+- A **VCA** doses the modulation, driven by the mod wheel, aftertouch or a pedal.
+- The **rate** changes the effect; beyond what we hear as motion, modulation makes new timbres.
+
+</Takeaway>

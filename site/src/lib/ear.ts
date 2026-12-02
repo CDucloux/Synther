@@ -6,6 +6,7 @@ import { playBeforeAfter } from './phase';
 import { playPhrase } from './trigger';
 import { playStages } from './stages';
 import { startVca } from './vca';
+import { startLfo } from './lfo';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -129,6 +130,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       window.clearTimeout(release);
       stop?.();
     };
+  }
+  if (question.lfo) {
+    const voice = startLfo(question.lfo, freq, seconds - 0.1);
+    return timed(voice && (() => voice.stop()));
   }
   if (question.tremolo) {
     const voice = playTremolo(freq, question.tremolo, seconds);

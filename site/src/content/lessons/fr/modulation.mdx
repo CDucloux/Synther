@@ -1,0 +1,126 @@
+---
+lesson: modulation
+lang: fr
+sections: [wave, loop, envelope, filter, knob, pulse, sharp, keys]
+description: "Un LFO dosé par la molette fait bouger la hauteur, le volume ou le filtre : vibrato, trémolo, balayage, wah-wah et grognement."
+sources:
+  - title: "Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 10, Sound On Sound, février 2000"
+    kind: article
+    note: "Fil de la leçon (son statique, vibrato du violoniste, LFO dosé par un VCA et la molette, trémolo, filtre modulé : balayage vers 0,1 Hz, wah-wah vers 1 à 2 Hz, grognement vers 10 à 20 Hz, sources et destinations au choix, molette, aftertouch, pédale, PWM et chorus, modulation à fréquence audio)"
+    url: "https://www.soundonsound.com/techniques/modulation"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2 : triangle de 0,05 à 12 Hz environ, dosé par la molette MOD, vers PITCH, CUTOFF ou AMP), p. 21 (LFO 1 : 0,05 à 12 Hz environ, quatre formes, DEPTH bipolaire, destinations CUTOFF, OSC 2 FREQ, WAVE de l'oscillateur 1 ou du SUB ; KB RESET)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 9 (joystick : vers le haut ou le bas, coupure et profondeur du vibrato), p. 23 (LFO : SQR, TRI, SAW ; 0,05 à 28 Hz ; INT de 0 à 511 ; TARGET CUTOFF, SHAPE, PITCH : wah-wah, changement de timbre, vibrato), p. 32 (Y+ Assign : LFO INT parmi les réglages pilotés par le joystick)"
+---
+
+import LfoLab from '../../../islands/LfoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Oscillateur, filtre, enveloppes, VCA : tu as tout pour faire un son. Pourtant, une note tenue reste figée, comme un « bip ». Ce qui manque, c'est le mouvement à l'intérieur de la note : la **modulation**.
+
+## Un son qui ne bouge pas
+
+Les enveloppes donnent un début et une fin à la note. Entre les deux, rien ne vit. Reid commence par la forme de modulation la plus simple, celle qui se répète en boucle.
+
+<Term lang="fr" term="LFO">
+  Oscillateur basse fréquence (low frequency oscillator) : un oscillateur trop lent pour s'entendre comme une note, souvent sous 20 Hz. Il ne fait pas de son, il fait bouger un réglage.
+</Term>
+
+Un LFO a une forme d'onde, une vitesse et une destination. Sa forme dit comment le réglage bouge, sa vitesse combien de fois par seconde.
+
+## Vibrato : moduler la hauteur
+
+Regarde un violoniste : il fait rouler son doigt sur la corde. La longueur qui vibre change un peu, la note monte et descend autour de sa hauteur. C'est le **vibrato**.
+
+Sur un synthé, un LFO envoie sa tension à l'oscillateur. Mais un vibrato permanent serait vite pénible. Reid place donc un VCA entre le LFO et l'oscillateur, et la **molette de modulation** règle ce VCA : à zéro, pas de vibrato ; montée, le vibrato s'installe.
+
+<LfoLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Un LFO et ses destinations" />
+
+Écoute le vibrato, puis monte la molette, puis la vitesse. La carte suit en direct, comme une vraie façade.
+
+## Trémolo : moduler le volume
+
+On confond souvent les deux, la différence est pourtant simple. Le **vibrato** fait bouger la hauteur ; le **trémolo** fait bouger le volume. Pour un trémolo, le LFO commande le VCA de sortie, celui de la leçon précédente.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le LFO commande le VCA de sortie. Tu entends…" options={['un vibrato', 'un trémolo', 'un wah-wah']} answer={1} explain="Le VCA fixe le volume : le LFO le fait monter et descendre, la hauteur ne bouge pas. C'est un trémolo." />
+
+## Le filtre : trois effets selon la vitesse
+
+Envoie maintenant le LFO vers la coupure du filtre. La forme de l'onde change à peine à l'écran, mais l'oreille l'entend tout de suite. Et selon la vitesse, Reid distingue trois effets.
+
+<Table title="Un LFO sur la coupure (repères de Reid)">
+
+| Vitesse | Effet | Usage |
+|---|---|---|
+| vers 0,1 Hz | balayage lent du filtre | ambiances |
+| vers 1 à 2 Hz | wah-wah | le filtre « parle » |
+| vers 10 à 20 Hz | grognement (growl) | cuivres |
+
+</Table>
+
+Essaie les trois préréglages de la carte, puis tourne la vitesse lentement de l'un à l'autre : le même circuit change de caractère. Une résonance moyenne rend l'effet plus net.
+
+## La molette est un VCA
+
+Rien n'oblige à choisir un seul effet. Un bon synthé donne un LFO à chaque destination, et un VCA à chacun pour doser sa profondeur. Ce dosage peut venir de la molette, de l'**aftertouch** (la pression du doigt sur une touche déjà enfoncée) ou d'une pédale.
+
+<Callout lang="fr" kind="tip">
+  Personne ne branche tout en même temps. Les sélecteurs de source et de destination de ton synthé décident qui commande quoi : c'est là que se joue l'expression de ton jeu.
+</Callout>
+
+## Moduler la largeur d'impulsion
+
+Une dernière modulation classique : le LFO fait varier la largeur d'une onde à impulsion. C'est la **PWM**, vue à la leçon 4, qui donne les nappes et les cordes riches des synthés analogiques.
+
+<Callout lang="fr" kind="warning">
+  Ne confonds pas PWM et chorus. Un chorus dédouble le son déjà fait, puis retarde et module la copie. La PWM fait bouger les harmoniques à la source, dans l'oscillateur.
+</Callout>
+
+## Plus vite que l'oreille
+
+Toutes ces modulations viennent d'un LFO, sous la vingtaine de hertz. Et si la source de modulation passait dans les fréquences qu'on entend ? On n'obtiendrait pas un vibrato très rapide, mais de nouveaux timbres.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un LFO sur le filtre tourne vers 15 Hz. Tu entends plutôt…" options={['un balayage lent', 'un wah-wah', 'un grognement']} answer={2} explain="Vers 10 à 20 Hz, le filtre s'ouvre et se ferme trop vite pour qu'on suive chaque cycle : il gronde. Reid s'en sert pour les cuivres." />
+
+Monte la vitesse de la carte jusqu'à 20 Hz : le grognement commence à colorer le timbre lui-même. C'est la porte d'entrée de l'AM et de la FM, la suite du parcours.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Vibrato, trémolo, wah-wah">
+  <div slot="messenger">
+
+1. LFO 2 vers `PITCH`, puis monte la roue `MOD` : un vibrato, dosé par la roue. `LFO 2 RATE` règle sa vitesse (0,05 à 12 Hz environ).
+2. LFO 2 vers `AMP` : un trémolo.
+3. LFO 2 vers `CUTOFF`, `RESONANCE` vers midi : balaie `LFO 2 RATE` du lent au rapide pour passer du balayage au wah-wah puis au grognement.
+4. LFO 1 a sa propre profondeur, `LFO 1 DEPTH` (bipolaire : à gauche de midi, la modulation s'inverse) et quatre formes. `KB RESET` le fait repartir à chaque note.
+
+  </div>
+  <div slot="xd">
+
+1. LFO `TARGET` sur `PITCH`, `WAVE` sur `TRI`, monte `INT` : un vibrato. `RATE` règle la vitesse (0,05 à 28 Hz en mode `NORMAL`).
+2. `TARGET` sur `CUTOFF` : du balayage au grognement selon `RATE`. Le manuel parle de wah-wah.
+3. Le joystick vers le haut ou le bas pilote par défaut la coupure et la profondeur du vibrato : c'est ta molette. `Y+ Assign` lui confie aussi `LFO INT`.
+4. Pas de cible volume pour le LFO : le minilogue xd ne fait pas de trémolo par ce chemin.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un **LFO** fait bouger un réglage : la hauteur (vibrato), le volume (trémolo) ou la coupure (balayage, wah-wah, grognement).
+- Un **VCA** dose la modulation, piloté par la molette, l'aftertouch ou une pédale.
+- La **vitesse** change l'effet ; au-delà de l'audible, la modulation crée de nouveaux timbres.
+
+</Takeaway>

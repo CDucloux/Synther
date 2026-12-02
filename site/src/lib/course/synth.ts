@@ -603,7 +603,67 @@ export const synth: CourseModule = {
         },
       ],
     },
-    soon('modulation', 'Le LFO et la modulation', 'The LFO and modulation', { requires: ['vca'] }),
+    {
+      slug: 'modulation',
+      title: { fr: 'Le LFO et la modulation', en: 'The LFO and modulation' },
+      subtitle: { fr: 'Vibrato, trémolo, wah-wah et grognement', en: 'Vibrato, tremolo, wah-wah and growl' },
+      minutes: 8,
+      available: true,
+      requires: ['vca'],
+      test: [
+        {
+          wave: 'sawtooth',
+          freq: 220,
+          lfo: { target: 'pitch', rate: 5, depth: 0.5 },
+          seconds: 2.5,
+          prompt: { fr: 'Qu’est-ce qui oscille ?', en: 'What is wobbling?' },
+          options: [
+            { fr: 'La hauteur (vibrato)', en: 'The pitch (vibrato)' },
+            { fr: 'Le volume (trémolo)', en: 'The loudness (tremolo)' },
+            { fr: 'Le timbre (filtre)', en: 'The tone (filter)' },
+          ],
+          answer: 0,
+          explain: {
+            fr: 'La note monte et descend autour de sa hauteur, le volume reste égal : le LFO module l’oscillateur.',
+            en: 'The note rises and falls around its pitch while the loudness stays even: the LFO modulates the oscillator.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 220,
+          lfo: { target: 'amp', rate: 5, depth: 0.7 },
+          seconds: 2.5,
+          prompt: { fr: 'Qu’est-ce qui oscille ?', en: 'What is wobbling?' },
+          options: [
+            { fr: 'La hauteur (vibrato)', en: 'The pitch (vibrato)' },
+            { fr: 'Le volume (trémolo)', en: 'The loudness (tremolo)' },
+            { fr: 'Le timbre (filtre)', en: 'The tone (filter)' },
+          ],
+          answer: 1,
+          explain: {
+            fr: 'La hauteur ne bouge pas, seul le volume pulse : le LFO module le VCA de sortie.',
+            en: 'The pitch does not move, only the loudness pulses: the LFO modulates the output VCA.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 220,
+          lfo: { target: 'cutoff', rate: 1.5, depth: 0.7 },
+          seconds: 3,
+          prompt: { fr: 'Qu’est-ce qui oscille ?', en: 'What is wobbling?' },
+          options: [
+            { fr: 'La hauteur (vibrato)', en: 'The pitch (vibrato)' },
+            { fr: 'Le volume (trémolo)', en: 'The loudness (tremolo)' },
+            { fr: 'Le timbre (filtre)', en: 'The tone (filter)' },
+          ],
+          answer: 2,
+          explain: {
+            fr: 'Ni la hauteur ni vraiment le volume : le son s’ouvre et se ferme une fois et demie par seconde, un wah-wah de filtre.',
+            en: 'Neither the pitch nor really the loudness: the sound opens and closes one and a half times a second, a filter wah-wah.',
+          },
+        },
+      ],
+    },
     soon('am-ring', 'AM et modulateur en anneau', 'AM and ring modulation', {
       part: part('Au-delà du soustractif', 'Beyond subtractive'),
       requires: ['modulation'],
