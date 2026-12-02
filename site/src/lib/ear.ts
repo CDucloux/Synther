@@ -3,6 +3,7 @@
 import { strike } from './percussion';
 import { startPwm } from './pwm';
 import { playBeforeAfter } from './phase';
+import { playPhrase } from './trigger';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -102,6 +103,12 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
     return timed(() => {
       for (const voice of voices) voice?.stop();
     });
+  }
+  if (question.phrase) {
+    const ctx = audioContext();
+    if (!ctx) return null;
+    const phrase = playPhrase(ctx, question.phrase);
+    return timed(() => phrase.stop());
   }
   if (question.tremolo) {
     const voice = playTremolo(freq, question.tremolo, seconds);

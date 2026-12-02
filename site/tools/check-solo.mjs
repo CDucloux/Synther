@@ -20,6 +20,7 @@ const STARTERS = [
   'playTremolo',
   'holdPiano',
   'startPwm',
+  'playPhrase',
   'startMix',
   'playBeforeAfter',
   'strike',

@@ -1,32 +1,33 @@
 ---
 lesson: envelope
 lang: fr
-sections: [mixer, envelope, keys, filter, knob]
-description: "L'amplificateur commandé en tension et l'enveloppe ADSR : attaque, déclin, maintien, relâchement ; gate et redéclenchement ; la même courbe appliquée au filtre, sur le Messenger et le minilogue XD."
+sections: [envelope, stairs, keys, loop, bulb, knob]
+description: "Ce qui se passe quand tu appuies sur une touche : enveloppes AD, trapèze et ADSR, trigger et gate, et pourquoi le même solo sonne vif sur un synthé et mou sur un autre."
 sources:
-  - title: "The Theory and Technique of Electronic Music"
-    author: "Miller Puckette"
-    venue: "World Scientific, 2007"
-    kind: book
-    note: "Section 1.5 et chapitre 4.1-4.2 (amplitude réglée par multiplication, générateur ADSR, réponse à un relâchement précoce et à un nouvel appui, courbes linéaires et courbes perçues)"
-    url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
   - title: "Envelopes, Gates & Triggers"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 7, Sound On Sound, novembre 1999"
     kind: article
-    note: "Enveloppe = évolution d'un paramètre dans le temps ; même courbe vers le VCA ou le VCF ; trigger et gate ; enveloppes AD ; redéclenchement"
+    note: "Fil de la leçon (enveloppe = évolution d'un paramètre dans le temps, somme de plusieurs commandes, générateur de transitoire ; AD, trapèze de l'EMS VCS3, ADSR ; somme de deux AD ; CV de hauteur, trigger et gate ; Minimoog à déclenchement simple contre ARP Odyssey à déclenchement multiple ; remise à zéro ; flûte et premières millisecondes)"
     url: "https://www.soundonsound.com/techniques/envelopes-gates-triggers"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007"
+    kind: book
+    note: "Chapitre 4.1-4.2 (générateur ADSR, réponse à un relâchement précoce et à un nouvel appui, courbes linéaires et courbes perçues)"
+    url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 11 (prise en main des deux enveloppes, réglages de départ), p. 18-19 (ENVELOPES : ADSR, MULTI-TRIG, comportement legato comme le Minimoog Model D, LOOP)"
+    note: "P. 18-19 (ENVELOPES : ADSR ; MULTI-TRIG : par défaut, en jeu lié, les enveloppes ne repartent pas, comme sur le Minimoog Model D ; avec MULTI-TRIG, chaque appui les relance)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 22 (AMP EG : ADSR qui commande le VCA ; EG : attaque et déclin, EG INT, TARGET PITCH ou CUTOFF)"
+    note: "P. 15 (VOICE MODE : UNISON, les quatre voix en une, comme un synthé mono), p. 22 (AMP EG en ADSR, EG en attaque et déclin), p. 35 (EG Legato : en UNISON ou CHORD, Off = l'enveloppe repart, On = elle ne repart pas)"
 ---
 
 import EnvLab from '../../../islands/EnvLab.svelte';
+import TriggerLab from '../../../islands/TriggerLab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
@@ -35,84 +36,107 @@ import Callout from '../../../components/lesson/Callout.astro';
 import Formula from '../../../components/lesson/Formula.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-Oscillateur et filtre donnent un timbre, mais pas une note : sans rien d'autre, le son ne commencerait ni ne finirait jamais. L'amplificateur et son enveloppe lui donnent une forme dans le temps.
+Tu appuies sur une touche, une note sonne. Derrière ce geste, le clavier envoie trois signaux, et des générateurs dessinent la forme de la note dans le temps. Leur façon de réagir change le jeu lui-même.
 
-## Le volume d'une note
+## Une forme dans le temps
 
-<Term lang="fr" term="VCA">
-  *Voltage-Controlled Amplifier*, amplificateur commandé en tension. Il multiplie le son par un signal de commande : à 0, silence ; à 1, plein volume.
+Une sinusoïde ou une scie se répètent, et c'est ce qui donne une hauteur. Une **enveloppe**, au contraire, ne se répète pas : une montée, une descente, et c'est tout.
+
+<Term lang="fr" term="Enveloppe">
+  La courbe d'un réglage au fil du temps. Envoyée au VCA (l'amplificateur commandé en tension), elle dessine le volume de la note ; envoyée au filtre, sa brillance.
 </Term>
 
-Une **enveloppe**, c'est la courbe d'un réglage au fil du temps. Le générateur d'enveloppe la produit à chaque note ; branché sur le VCA, il dessine le volume.
+Premier secret de Reid : plusieurs modules peuvent agir en même temps sur un même réglage. L'enveloppe réelle du volume est leur somme, et le générateur d'enveloppe n'en est qu'une part. D'où le nom que lui donnaient certains premiers constructeurs : **générateur de transitoire**.
 
-## Les quatre étapes
+## AD, trapèze, ADSR
 
-L'enveloppe la plus courante est l'**ADSR**. Trois de ses réglages sont des durées, un seul est un niveau.
+Les générateurs les plus simples n'ont que deux étapes, attaque et déclin : on les appelle **AD**. D'autres tiennent compte de la durée d'appui.
 
-<Table title="ADSR" icon="envelope">
+<Table title="Trois générateurs de transitoire">
 
-| Étape | Réglage | Ce qui se passe |
+| Générateur | Étapes | Touche tenue |
 |---|---|---|
-| Attaque (*Attack*) | durée | de 0 au sommet, dès l'appui |
-| Déclin (*Decay*) | durée | du sommet au niveau de maintien |
-| Maintien (*Sustain*) | **niveau** | tenu tant que la touche est enfoncée |
-| Relâchement (*Release*) | durée | du niveau atteint à 0, quand on lâche |
+| AD | attaque, déclin | ignorée : le son retombe à zéro |
+| Trapèze | attaque, sommet, relâchement | le sommet est tenu |
+| ADSR | attaque, déclin, maintien, relâchement | le niveau de maintien est tenu |
 
 </Table>
 
-Maintiens le bouton pour jouer, lâche-le pour lancer le relâchement. Essaie les trois préréglages, puis règle chaque étape.
+Le trapèze équipait l'EMS VCS3, un des rares synthés à en avoir un. L'ADSR est devenu si courant dans les années 70 que beaucoup appelaient « ADSR » n'importe quel générateur. Maintiens le bouton pour jouer, lâche-le pour lancer le relâchement.
 
 <EnvLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une note, quatre étapes" />
 
 <Callout lang="fr" kind="tip">
-  Les étapes sont des courbes, pas des droites. Une montée de volume en ligne droite ne sonne pas régulière : presque tout le changement s'entend au début, puis plus grand-chose.
+  Ne sous-estime pas l'AD. Envoie deux AD différents au même VCA : un court et fort, un lent et doux. Leur somme donne un contour à quatre étapes qu'aucun ADSR ne sait faire.
 </Callout>
 
-## Appui, gate et relâchement
+## Trigger et gate
 
-Le clavier envoie deux informations : un **déclenchement** (*trigger*) au moment de l'appui, et une **porte** (*gate*) ouverte tant que la touche reste enfoncée. Sans la gate, l'enveloppe ne saurait pas quand lâcher.
+À chaque appui, beaucoup de claviers analogiques envoient trois signaux.
 
-Lâche la touche pendant l'attaque ou le déclin : l'enveloppe abandonne ce qui reste et passe directement au relâchement, depuis le niveau atteint.
+<Table title="Ce que le clavier envoie">
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Maintien à 0 %, déclin de 0,5 s. Tu tiens la touche 3 s : qu'entends-tu à 2 s ?" options={['Le son au maximum', 'Le son à mi-volume', 'Plus rien']} answer={2} explain="Le déclin descend vers le niveau de maintien, ici 0 : au bout d'une demi-seconde environ, la note s'est éteinte, même touche tenue." />
+| Signal | Forme | Rôle |
+|---|---|---|
+| CV de hauteur | une tension par touche | fixe la note jouée |
+| Trigger (déclenchement) | impulsion brève à l'appui | lance les enveloppes |
+| Gate (porte) | ouverte tant que la touche est enfoncée | dit quand la touche est lâchée |
+
+</Table>
+
+Second secret de Reid : le trigger lance l'enveloppe, mais c'est la gate qui la fait continuer jusqu'au relâchement. Sans gate, tu n'entendrais qu'un petit « blip » au début de chaque note. Lâche la touche pendant l'attaque ou le déclin : l'enveloppe passe directement au relâchement, depuis le niveau atteint (Puckette).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un ADSR reçoit un trigger mais pas de gate. Qu'entends-tu ?" options={['La note tenue normalement', 'Un blip bref au début', 'Rien du tout']} answer={1} explain="Le trigger lance l'attaque, mais sans gate l'enveloppe croit la touche déjà lâchée : elle passe aussitôt au relâchement." />
+
+## Jouer lié : simple ou multiple
+
+Pourquoi un trigger, si la gate s'ouvre déjà à l'appui ? Reid l'a compris en jouant des solos rapides sur un Minimoog et un ARP Odyssey côte à côte. Ses doigts se chevauchaient : il enfonçait la note suivante avant de lâcher la précédente, et la gate ne se fermait jamais.
+
+<Term lang="fr" term="Déclenchement multiple">
+  Chaque nouvel appui relance les enveloppes, même porte ouverte (ARP Odyssey). En **déclenchement simple**, elles ne repartent que si toutes les touches ont été lâchées (Minimoog, dont le signal appelé S-Trigger est en fait une gate).
+</Term>
+
+Sur l'Odyssey, chaque note du solo garde son attaque. Sur le Minimoog, seules la première et celles jouées détachées l'ont : les autres restent au niveau de maintien, et le solo perd son mordant. Écoute la phrase en lié, puis en détaché, avec chaque contour.
+
+<TriggerLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une phrase rapide, jouée liée" />
 
 <Callout lang="fr" kind="warning">
-  Jeu lié sur le Messenger : par défaut, comme le Minimoog, les enveloppes ne repartent pas si tu enchaînes les notes sans lever les doigts. `MULTI-TRIG` les fait repartir à chaque appui.
+  Certains générateurs repartent de zéro à chaque déclenchement au lieu du niveau atteint. Avec des attaques et des relâchements lents, comme sur certains ensembles de cordes et premiers polyphoniques, la phrase se hache : Reid compare ce son à un instrument qui avale sa langue. Essaie « Remise à zéro » dans la carte.
 </Callout>
 
-## Même courbe, autre cible
+## La flûte et les premières millisecondes
 
-L'enveloppe n'est qu'une tension qui varie : on peut l'envoyer ailleurs. Vers la coupure du filtre, elle dessine la **brillance** au lieu du volume. Passe le labo sur « Filtre » pour l'entendre.
+Ton cerveau reconnaît un instrument sur les premières millisecondes du son. Roland en a tiré une astuce : dans sa synthèse « LA » (*Linear Arithmetic*), un court échantillon fait le début de la note, et un son synthétisé fait la suite.
 
-<Formula caption="ce que fait EG AMOUNT (Messenger) ou EG INT (minilogue XD)">coupure = <b>CUTOFF</b> + dosage × enveloppe</Formula>
+<Formula caption="une flûte, selon Reid">scie filtrée + un peu de bruit + <b>bons contours</b> de volume et de brillance</Formula>
 
-Le Messenger a deux enveloppes ADSR, une pour le filtre et une pour l'amplificateur. Le minilogue XD a un AMP EG en ADSR, et un second EG plus simple, attaque et déclin seulement, qu'on envoie vers la coupure ou la hauteur.
+Dernier secret de Reid : pour recréer un son, il faut savoir analyser et reproduire ses contours de brillance et de volume. Mais pour jouer une phrase de flûte, le déclenchement multiple devient un défaut : un flûtiste ne marque pas chaque note. Le déclenchement simple permet de lier certaines notes et d'en détacher d'autres, comme lui.
 
 ## Sur ton synthé
 
-<OnYourSynth lang="fr" title="La basse serrée du manuel Moog">
+<OnYourSynth lang="fr" title="Simple ou multiple">
   <div slot="messenger">
 
-1. `FILTER ENVELOPE` : `ATTACK` à 7 h, `DECAY` à midi, `SUSTAIN` à 9 h, `RELEASE` à midi.
-2. `AMPLITUDE ENVELOPE` : `ATTACK` à 7 h, `DECAY` à 9 h, `SUSTAIN` à 17 h, `RELEASE` à midi.
-3. `MODE` sur `4P LOW PASS`, `CUTOFF` à 9 h, `EG AMOUNT` vers 15 h : chaque note s'ouvre puis retombe, une basse serrée.
-4. Monte l'`ATTACK` de l'amplitude jusqu'à 13 h : la note naît lentement, comme une nappe.
+1. Maintiens `PANEL` une seconde. `MIXER` `OSC 1` à 17 h, `CUTOFF` à 9 h, `EG AMOUNT` vers 15 h.
+2. Les deux enveloppes : `ATTACK` à 7 h, `DECAY` à 10 h, `SUSTAIN` à 10 h, `RELEASE` à 10 h.
+3. Joue une phrase rapide en liant les notes : par défaut, comme le Minimoog, seule la première a son attaque.
+4. Enclenche `MULTI-TRIG` et rejoue la même phrase : chaque note repart.
 
   </div>
   <div slot="xd">
 
-1. `AMP EG` : `ATTACK` à 0, `DECAY` vers 500, `SUSTAIN` à 1023, `RELEASE` vers 300.
-2. `EG` : `TARGET` sur `CUTOFF`, `EG INT` vers +50 %, `ATTACK` à 0, `DECAY` vers 400.
-3. Baisse `CUTOFF` : chaque note s'ouvre puis se referme.
-4. Mets le `SUSTAIN` de l'`AMP EG` à 0 : le son devient pincé.
+1. `VOICE MODE` sur `UNISON` : les quatre voix jouent ensemble, comme un synthé mono.
+2. `AMP EG` : `ATTACK` à 0, `DECAY` vers 400, `SUSTAIN` vers 300. `EG` vers `CUTOFF`, `EG INT` vers +50 %.
+3. `EDIT MODE`, choisis `PROGRAM EDIT`, puis appuie trois fois sur le bouton 10 : `EG Legato`.
+4. Sur `Off`, l'enveloppe repart à chaque note liée ; sur `On`, elle ne repart pas. Joue la même phrase avec les deux.
 
   </div>
 </OnYourSynth>
 
 <Takeaway lang="fr">
 
-- Le **VCA** règle le volume ; l'**enveloppe** lui dit comment, note après note.
-- **A, D et R** sont des durées ; **S** est un niveau, tenu tant que la touche est enfoncée.
-- La même enveloppe envoyée au **filtre** dessine la brillance au lieu du volume.
+- Une **enveloppe** est la courbe d'un réglage dans le temps ; AD, trapèze et ADSR en sont trois formes.
+- Le **trigger** lance l'enveloppe, la **gate** la fait durer jusqu'au relâchement.
+- En jeu lié, le **déclenchement multiple** relance chaque note, le simple les enchaîne : vif ou lié, à choisir selon le son.
 
 </Takeaway>

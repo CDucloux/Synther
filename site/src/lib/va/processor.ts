@@ -1,6 +1,7 @@
 // Processeur audio (AudioWorklet) d'une voix du moteur analogique virtuel (`dsp.ts`).
 // Ce qui doit tomber pile à l'échantillon (note, porte, coupure, écart du second oscillateur) passe
-// par des paramètres audio programmables ; le reste du patch arrive par message.
+// par des paramètres audio programmables ; le reste du patch arrive par message. La porte porte aussi les
+// déclenchements : touche enfoncée alors que la porte est déjà ouverte = valeur ouverte différente (1 ↔ 0,9).
 import { VaVoice, type VaSettings } from './dsp';
 
 declare const sampleRate: number;
@@ -24,6 +25,8 @@ class VaProcessor extends AudioWorkletProcessor {
 
   private readonly voice = new VaVoice(sampleRate);
   private ended = false;
+  /** Dernière valeur de la porte : passer d'une valeur ouverte à une autre (1 et 0,9) = déclenchement. */
+  private lastGate = 0;
 
   constructor() {
     super();
@@ -44,7 +47,10 @@ class VaProcessor extends AudioWorkletProcessor {
     voice.settings.interval = interval[0];
     for (let index = 0; index < out.length; index += 1) {
       voice.target = frequency.length > 1 ? frequency[index] : frequency[0];
-      voice.gate((gate.length > 1 ? gate[index] : gate[0]) > 0.5);
+      const level = gate.length > 1 ? gate[index] : gate[0];
+      if (level > 0.5 && this.lastGate > 0.5 && level !== this.lastGate) voice.retrigger();
+      this.lastGate = level;
+      voice.gate(level > 0.5);
       voice.settings.cutoff = cutoff.length > 1 ? cutoff[index] : cutoff[0];
       out[index] = voice.next();
     }

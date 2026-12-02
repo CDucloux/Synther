@@ -4,6 +4,7 @@
 import type { Hit, Mode } from './percussion';
 import { t, type Lang, type Localized } from './i18n';
 import type { WaveType } from './waves';
+import type { PhraseOptions } from './trigger';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -37,6 +38,8 @@ export interface EarQuestion {
   slopes?: [0 | 1 | 2 | 3 | 4, 0 | 1 | 2 | 3 | 4];
   /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
+  /** Phrase rapide au clavier mono (`trigger.ts`) : contour, déclenchement simple ou multiple, jeu lié ou non. */
+  phrase?: PhraseOptions;
   /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
   tremolo?: number;
   /** Impulsion dont un LFO triangle module la largeur (PWM, `pwm.ts`) : vitesse (Hz), profondeur (0 à 0,45). */
@@ -874,59 +877,58 @@ export const course: CourseModule[] = [
       },
       {
         slug: 'envelope',
-        title: { fr: 'Amplificateur et enveloppe', en: 'Amplifier and envelope' },
-        subtitle: { fr: 'ADSR, gate, enveloppe de filtre', en: 'ADSR, gate, filter envelope' },
+        title: { fr: 'Enveloppes, gates et triggers', en: 'Envelopes, gates and triggers' },
+        subtitle: { fr: 'AD, trapèze, ADSR, déclenchement simple ou multiple', en: 'AD, trapezoid, ADSR, single or multiple triggering' },
         minutes: 10,
         available: true,
+        requires: ['filter'],
         test: [
           {
             wave: 'sawtooth',
-            freq: 110,
-            envelope: { attack: 0.005, decay: 0.5, sustain: 0, release: 0.3, target: 'amp' },
-            seconds: 3,
-            prompt: { fr: 'Quelle forme a cette note ?', en: 'What shape does this note have?' },
+            freq: 220,
+            phrase: { contour: 'adsr', multi: true, legato: true },
+            seconds: 2.5,
+            prompt: { fr: 'Phrase jouée liée. Le clavier est en…', en: 'Phrase played legato. The keyboard uses…' },
             options: [
-              { fr: 'Attaque lente, son tenu', en: 'Slow attack, held sound' },
-              { fr: 'Attaque nette, son qui s’éteint seul', en: 'Sharp attack, sound dies on its own' },
-              { fr: 'Attaque nette, son tenu', en: 'Sharp attack, held sound' },
+              { fr: 'Déclenchement simple (Minimoog)', en: 'Single triggering (Minimoog)' },
+              { fr: 'Déclenchement multiple (Odyssey)', en: 'Multiple triggering (Odyssey)' },
             ],
             answer: 1,
             explain: {
-              fr: 'Maintien à 0 : après le déclin, la note s’éteint alors que la touche est encore tenue.',
-              en: 'Sustain at 0: after the decay, the note dies while the key is still held.',
+              fr: 'Chaque note a son attaque alors que les touches se chevauchent : chaque appui relance l’enveloppe.',
+              en: 'Every note has its attack although the keys overlap: each press restarts the envelope.',
             },
           },
           {
             wave: 'sawtooth',
-            freq: 110,
-            envelope: { attack: 1.2, decay: 0.5, sustain: 0.8, release: 0.6, target: 'amp' },
-            seconds: 3,
-            prompt: { fr: 'Quelle forme a cette note ?', en: 'What shape does this note have?' },
+            freq: 220,
+            phrase: { contour: 'ad', multi: false, legato: true },
+            seconds: 2.5,
+            prompt: { fr: 'Enveloppe AD, déclenchement simple, jeu lié. La phrase…', en: 'AD envelope, single triggering, legato. The phrase…' },
             options: [
-              { fr: 'Attaque lente, son tenu', en: 'Slow attack, held sound' },
-              { fr: 'Attaque nette, son qui s’éteint seul', en: 'Sharp attack, sound dies on its own' },
-              { fr: 'Attaque nette, son tenu', en: 'Sharp attack, held sound' },
+              { fr: 'S’éteint après la première note', en: 'Dies after the first note' },
+              { fr: 'Garde une attaque sur chaque note', en: 'Keeps an attack on every note' },
             ],
             answer: 0,
             explain: {
-              fr: 'Attaque de 1,2 s : le son met plus d’une seconde à atteindre son sommet, comme une nappe.',
-              en: 'A 1.2 s attack: the sound takes over a second to peak, like a pad.',
+              fr: 'L’AD retombe à zéro touche tenue, et rien ne la relance tant que la gate reste ouverte.',
+              en: 'The AD falls to zero with the key held, and nothing restarts it while the gate stays open.',
             },
           },
           {
             wave: 'sawtooth',
-            freq: 110,
-            envelope: { attack: 0.005, decay: 0.4, sustain: 0.1, release: 0.3, target: 'cutoff' },
-            seconds: 3,
-            prompt: { fr: 'Qu’est-ce que l’enveloppe fait bouger ?', en: 'What is the envelope moving?' },
+            freq: 220,
+            phrase: { contour: 'adsr', multi: false, legato: true },
+            seconds: 2.5,
+            prompt: { fr: 'Phrase jouée liée. Le clavier est en…', en: 'Phrase played legato. The keyboard uses…' },
             options: [
-              { fr: 'Le volume', en: 'The loudness' },
-              { fr: 'La brillance (le filtre)', en: 'The brightness (the filter)' },
+              { fr: 'Déclenchement simple (Minimoog)', en: 'Single triggering (Minimoog)' },
+              { fr: 'Déclenchement multiple (Odyssey)', en: 'Multiple triggering (Odyssey)' },
             ],
-            answer: 1,
+            answer: 0,
             explain: {
-              fr: 'Le volume reste plein, mais le son s’ouvre puis s’assombrit : l’enveloppe pilote la coupure.',
-              en: 'Loudness stays full, but the sound opens then darkens: the envelope drives the cutoff.',
+              fr: 'Seule la première note a son attaque ; les suivantes restent au niveau de maintien, la phrase est plus lisse.',
+              en: 'Only the first note has its attack; the next ones stay at the sustain level, the phrase is smoother.',
             },
           },
         ],

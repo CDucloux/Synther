@@ -351,6 +351,8 @@ export interface VaSettings {
   filter: [number, number, number, number];
   /** Attaques en ligne droite (enveloppes dessinées dans les leçons). */
   linearAttack: boolean;
+  /** Un redéclenchement remet les enveloppes à zéro avant l'attaque (au lieu de repartir du niveau atteint). */
+  resetOnTrigger: boolean;
   /** LFO sinusoïdal : vitesse (Hz) et profondeurs vers le volume (0 à 1), la coupure (octaves), la hauteur (demi-tons). */
   lfoRate: number;
   lfoAmp: number;
@@ -381,6 +383,7 @@ export const DEFAULTS: VaSettings = {
   amp: [0.003, 0.2, 1, 0.08],
   filter: [0.003, 0.3, 0, 0.1],
   linearAttack: false,
+  resetOnTrigger: false,
   lfoRate: 0,
   lfoAmp: 0,
   lfoCutoff: 0,
@@ -437,6 +440,18 @@ export class VaVoice {
     }
     this.ampEnv.gate(on);
     this.filterEnv.gate(on);
+  }
+
+  /**
+   * Déclenchement (trigger) sans que la porte se ferme : les enveloppes repartent en attaque, du niveau
+   * atteint ou de zéro (`resetOnTrigger`). Porte fermée : sans effet (l'ouverture déclenche déjà).
+   */
+  retrigger(): void {
+    if (!this.gated) return;
+    for (const envelope of [this.ampEnv, this.filterEnv]) {
+      if (this.settings.resetOnTrigger) envelope.level = 0;
+      envelope.gate(true);
+    }
   }
 
   get silent(): boolean {

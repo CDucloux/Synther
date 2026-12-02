@@ -1,32 +1,33 @@
 ---
 lesson: envelope
 lang: en
-sections: [mixer, envelope, keys, filter, knob]
-description: "The voltage-controlled amplifier and the ADSR envelope: attack, decay, sustain, release; gate and retriggering; the same curve applied to the filter, on the Messenger and the minilogue XD."
+sections: [envelope, stairs, keys, loop, bulb, knob]
+description: "What happens when you press a key: AD, trapezoid and ADSR envelopes, trigger and gate, and why the same solo sounds punchy on one synth and limp on another."
 sources:
-  - title: "The Theory and Technique of Electronic Music"
-    author: "Miller Puckette"
-    venue: "World Scientific, 2007"
-    kind: book
-    note: "Section 1.5 and chapter 4.1-4.2 (amplitude set by multiplication, ADSR generator, response to an early release and to a new key press, linear versus perceived curves)"
-    url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
   - title: "Envelopes, Gates & Triggers"
     author: "Gordon Reid"
     venue: "Synth Secrets, part 7, Sound On Sound, November 1999"
     kind: article
-    note: "Envelope = how a parameter changes over time; same curve to the VCA or VCF; trigger and gate; AD envelopes; retriggering"
+    note: "Thread of the lesson (envelope = how a parameter changes over time, sum of several controls, transient generator; AD, the EMS VCS3 trapezoid, ADSR; sum of two ADs; pitch CV, trigger and gate; single-triggering Minimoog versus multi-triggering ARP Odyssey; reset to zero; flute and the first milliseconds)"
     url: "https://www.soundonsound.com/techniques/envelopes-gates-triggers"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007"
+    kind: book
+    note: "Chapter 4.1-4.2 (ADSR generator, response to an early release and to a new key press, linear versus perceived curves)"
+    url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 11 (walkthrough of both envelopes, starting settings), pp. 18-19 (ENVELOPES: ADSR, MULTI-TRIG, legato behaviour like the Minimoog Model D, LOOP)"
+    note: "Pp. 18-19 (ENVELOPES: ADSR; MULTI-TRIG: by default, played legato, the envelopes do not restart, like the Minimoog Model D; with MULTI-TRIG each key press restarts them)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 22 (AMP EG: ADSR driving the VCA; EG: attack and decay, EG INT, TARGET PITCH or CUTOFF)"
+    note: "P. 15 (VOICE MODE: UNISON, four voices as one, like a mono synth), p. 22 (AMP EG as ADSR, EG as attack and decay), p. 35 (EG Legato: in UNISON or CHORD, Off = the envelope restarts, On = it does not)"
 ---
 
 import EnvLab from '../../../islands/EnvLab.svelte';
+import TriggerLab from '../../../islands/TriggerLab.svelte';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
@@ -35,84 +36,107 @@ import Callout from '../../../components/lesson/Callout.astro';
 import Formula from '../../../components/lesson/Formula.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-Oscillator and filter give a timbre, but not a note: with nothing else, the sound would never start or stop. The amplifier and its envelope give it a shape in time.
+You press a key, a note sounds. Behind that gesture, the keyboard sends three signals, and generators draw the shape of the note in time. The way they respond changes the playing itself.
 
-## The loudness of a note
+## A shape in time
 
-<Term lang="en" term="VCA">
-  *Voltage-Controlled Amplifier*. It multiplies the sound by a control signal: at 0, silence; at 1, full volume.
+A sine or a saw repeats, and that is what gives it a pitch. An **envelope**, on the contrary, does not repeat: a rise, a fall, and that is it.
+
+<Term lang="en" term="Envelope">
+  The curve of a setting over time. Sent to the VCA (voltage-controlled amplifier), it draws the loudness of the note; sent to the filter, its brightness.
 </Term>
 
-An **envelope** is the curve of a setting over time. The envelope generator produces it for each note; patched to the VCA, it draws the loudness.
+Reid's first secret: several modules can act on the same setting at once. The real loudness envelope is their sum, and the envelope generator is only part of it. Hence the name some early makers gave it: **transient generator**.
 
-## The four stages
+## AD, trapezoid, ADSR
 
-The most common envelope is the **ADSR**. Three of its settings are durations, only one is a level.
+The simplest generators have only two stages, attack and decay: they are called **AD**. Others take into account how long the key is held.
 
-<Table title="ADSR" icon="envelope">
+<Table title="Three transient generators">
 
-| Stage | Setting | What happens |
+| Generator | Stages | Key held |
 |---|---|---|
-| Attack | duration | from 0 to the peak, as soon as the key goes down |
-| Decay | duration | from the peak to the sustain level |
-| Sustain | **level** | held as long as the key stays down |
-| Release | duration | from the level reached to 0, when you let go |
+| AD | attack, decay | ignored: the sound falls back to zero |
+| Trapezoid | attack, top, release | the top is held |
+| ADSR | attack, decay, sustain, release | the sustain level is held |
 
 </Table>
 
-Hold the button to play, let go to start the release. Try the three presets, then set each stage.
+The trapezoid was on the EMS VCS3, one of the few synths to have one. The ADSR became so common in the 70s that many players called any generator an “ADSR”. Hold the button to play, let go to start the release.
 
 <EnvLab client:visible={{ rootMargin: '600px' }} lang="en" title="One note, four stages" />
 
 <Callout lang="en" kind="tip">
-  The stages are curves, not straight lines. A straight-line rise in volume does not sound even: almost all the change is heard at the start, then hardly anything.
+  Do not underestimate the AD. Send two different ADs to the same VCA: a short, strong one and a slow, soft one. Their sum gives a four-stage contour that no ADSR can make.
 </Callout>
 
-## Key down, gate and release
+## Trigger and gate
 
-The keyboard sends two signals: a **trigger** when the key goes down, and a **gate** that stays open as long as the key is held. Without the gate, the envelope would not know when to let go.
+On each key press, many analogue keyboards send three signals.
 
-Let go during the attack or decay: the envelope drops what is left and goes straight to the release, from the level reached.
+<Table title="What the keyboard sends">
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Sustain at 0 %, decay of 0.5 s. You hold the key for 3 s: what do you hear at 2 s?" options={['Full volume', 'Half volume', 'Nothing']} answer={2} explain="The decay falls towards the sustain level, here 0: after about half a second the note has died, even with the key held." />
+| Signal | Shape | Role |
+|---|---|---|
+| Pitch CV | one voltage per key | sets the note played |
+| Trigger | short pulse on key press | starts the envelopes |
+| Gate | open while the key is down | tells when the key is released |
+
+</Table>
+
+Reid's second secret: the trigger starts the envelope, but the gate keeps it going until release. Without a gate, you would only hear a little “blip” at the start of each note. Let go during the attack or decay: the envelope jumps straight to the release, from the level reached (Puckette).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="An ADSR gets a trigger but no gate. What do you hear?" options={['The note held normally', 'A short blip at the start', 'Nothing at all']} answer={1} explain="The trigger starts the attack, but with no gate the envelope believes the key is already up: it goes straight to the release." />
+
+## Playing legato: single or multiple
+
+Why a trigger, if the gate already opens on the key press? Reid understood it playing fast solos on a Minimoog and an ARP Odyssey side by side. His fingers overlapped: he pressed the next note before letting go of the previous one, and the gate never closed.
+
+<Term lang="en" term="Multiple triggering">
+  Each new key press restarts the envelopes, even with the gate open (ARP Odyssey). With **single triggering**, they only restart once every key has been released (Minimoog, whose signal called S-Trigger is in fact a gate).
+</Term>
+
+On the Odyssey, every note of the solo keeps its attack. On the Minimoog, only the first one and those played detached do: the others stay at the sustain level, and the solo loses its punch. Listen to the phrase legato, then detached, with each contour.
+
+<TriggerLab client:visible={{ rootMargin: '600px' }} lang="en" title="A fast phrase, played legato" />
 
 <Callout lang="en" kind="warning">
-  Legato on the Messenger: by default, like the Minimoog, the envelopes do not restart if you chain notes without lifting your fingers. `MULTI-TRIG` restarts them on every key press.
+  Some generators restart from zero on each trigger instead of from the level reached. With slow attacks and releases, as on some string ensembles and early polysynths, the phrase gets chopped: Reid compares the sound to an instrument swallowing its tongue. Try “Reset to zero” in the card.
 </Callout>
 
-## Same curve, another target
+## The flute and the first milliseconds
 
-The envelope is just a changing voltage: you can send it elsewhere. To the filter cutoff it draws **brightness** instead of loudness. Switch the lab to “Filter” to hear it.
+Your brain recognises an instrument from the first milliseconds of the sound. Roland turned that into a trick: in its “LA” (Linear Arithmetic) synthesis, a short sample makes the start of the note and a synthesised tone makes the rest.
 
-<Formula caption="what EG AMOUNT (Messenger) or EG INT (minilogue XD) does">cutoff = <b>CUTOFF</b> + amount × envelope</Formula>
+<Formula caption="a flute, according to Reid">filtered saw + a little noise + <b>the right contours</b> of loudness and brightness</Formula>
 
-The Messenger has two ADSR envelopes, one for the filter and one for the amplifier. The minilogue XD has an ADSR AMP EG, and a simpler second EG, attack and decay only, sent to the cutoff or the pitch.
+Reid's last secret: to recreate a sound, you must be able to analyse and reproduce its brightness and loudness contours. But to play a flute phrase, multiple triggering becomes a flaw: a flautist does not accent every note. Single triggering lets you slur some notes and detach others, as they do.
 
 ## On your synth
 
-<OnYourSynth lang="en" title="The Moog manual's tight bass">
+<OnYourSynth lang="en" title="Single or multiple">
   <div slot="messenger">
 
-1. `FILTER ENVELOPE`: `ATTACK` at 7 o'clock, `DECAY` at noon, `SUSTAIN` at 9, `RELEASE` at noon.
-2. `AMPLITUDE ENVELOPE`: `ATTACK` at 7, `DECAY` at 9, `SUSTAIN` at 5 o'clock, `RELEASE` at noon.
-3. `MODE` on `4P LOW PASS`, `CUTOFF` at 9, `EG AMOUNT` around 3 o'clock: each note opens then falls back, a tight bass.
-4. Raise the amplitude `ATTACK` to 1 o'clock: the note fades in slowly, like a pad.
+1. Hold `PANEL` for a second. `MIXER` `OSC 1` at 5 o'clock, `CUTOFF` at 9, `EG AMOUNT` around 3 o'clock.
+2. Both envelopes: `ATTACK` at 7, `DECAY` at 10, `SUSTAIN` at 10, `RELEASE` at 10.
+3. Play a fast phrase, overlapping the notes: by default, like the Minimoog, only the first note has its attack.
+4. Engage `MULTI-TRIG` and play the same phrase again: every note restarts.
 
   </div>
   <div slot="xd">
 
-1. `AMP EG`: `ATTACK` at 0, `DECAY` around 500, `SUSTAIN` at 1023, `RELEASE` around 300.
-2. `EG`: `TARGET` on `CUTOFF`, `EG INT` around +50 %, `ATTACK` at 0, `DECAY` around 400.
-3. Lower `CUTOFF`: each note opens then closes.
-4. Set the `AMP EG` `SUSTAIN` to 0: the sound becomes plucked.
+1. `VOICE MODE` on `UNISON`: the four voices play together, like a mono synth.
+2. `AMP EG`: `ATTACK` at 0, `DECAY` around 400, `SUSTAIN` around 300. `EG` to `CUTOFF`, `EG INT` around +50%.
+3. `EDIT MODE`, pick `PROGRAM EDIT`, then press button 10 three times: `EG Legato`.
+4. On `Off` the envelope restarts on every legato note; on `On` it does not. Play the same phrase with both.
 
   </div>
 </OnYourSynth>
 
 <Takeaway lang="en">
 
-- The **VCA** sets the volume; the **envelope** tells it how, note after note.
-- **A, D and R** are durations; **S** is a level, held as long as the key is down.
-- The same envelope sent to the **filter** draws brightness instead of loudness.
+- An **envelope** is the curve of a setting over time; AD, trapezoid and ADSR are three shapes of it.
+- The **trigger** starts the envelope, the **gate** keeps it going until release.
+- Played legato, **multiple triggering** restarts every note, single triggering joins them: punchy or smooth, pick by sound.
 
 </Takeaway>
