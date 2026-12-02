@@ -1,41 +1,35 @@
 ---
 lesson: filter
 lang: en
-sections: [filter, table, knob, wave, mixer]
-description: "A synth's lowpass filter: cutoff at −3 dB, slope in poles (12 or 24 dB per octave), resonance and self-oscillation, sweeping and keyboard tracking, on the Messenger and the minilogue XD."
+sections: [knob, filter, wave, harmonics, bulb, keys]
+description: "What brings a filter to life: a cutoff you can move, four filter types, resonance that boosts instead of removing, and the filter that ends up singing on its own."
 sources:
-  - title: "Further With Filters"
-    author: "Gordon Reid"
-    venue: "Synth Secrets, part 5, Sound On Sound, September 1999"
-    kind: article
-    note: "Cutoff already at −3 dB, 6 dB per octave per stage, a 4-pole passes through 6, 12 and 18 dB regions, every filter sounds different"
-    url: "https://www.soundonsound.com/techniques/further-filters"
   - title: "Of Responses & Resonance"
     author: "Gordon Reid"
     venue: "Synth Secrets, part 6, Sound On Sound, October 1999"
     kind: article
-    note: "Highpass, bandpass, voltage control, resonance and Q, slight bass loss, self-oscillation"
+    note: "Thread of the lesson (cutoff set by a variable resistor, high-pass, band-pass in series, band-reject in parallel at 1 and 5 kHz, voltage control, resonance of objects, peak and Q, slightly reduced bass, self-oscillation, uses by resonance amount)"
     url: "https://www.soundonsound.com/techniques/responses-resonance"
   - title: "Introduction to Digital Filters with Audio Applications"
     author: "Julius O. Smith III"
-    venue: "CCRMA, Stanford"
+    venue: "W3K Publishing, 2007"
     kind: book
-    note: "Order-N Butterworth filter, |H|² = 1/(1 + ω^2N), cutoff = −3 dB frequency"
-    url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
+    note: "RC filter, H(s) = 1 / (RCs + 1): the cutoff is 1/RC (in radians per second)"
+    url: "https://ccrma.stanford.edu/~jos/filters/"
   - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
     author: "Antti Huovilainen"
     venue: "DAFx 2004"
     kind: paper
-    note: "Moog ladder: four stages, each −3 dB at cutoff (−12 dB in total), resonance by inverted output feedback. Model of the lab's filter"
+    note: "Moog ladder: resonance made by feeding the output back, inverted, to the input; model of the card's filter"
     url: "https://dafx.de/paper-archive/2004/P_061.PDF"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "Pp. 11-12 (filter walkthrough), pp. 16-17 (FILTER: CUTOFF, RESONANCE up to self-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)"
+    note: "Pp. 11-12 (resonance thins the bass, RES BASS brings it back), pp. 16-17 (FILTER: 4P and 2P LOW PASS, 4-pole BAND PASS, 2-pole HIGH PASS, made by mixing the pole outputs; RESONANCE up to self-oscillation as a sine; KB TRACKING)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "Pp. 20-21 (FILTER: CUTOFF and RESONANCE 0 to 1023, DRIVE, KEYTRACK 0, 50 or 100 %)"
+    note: "P. 21 (FILTER: low-pass only, CUTOFF and RESONANCE from 0 to 1023, KEYTRACK 0, 50 or 100%; self-oscillation is not mentioned)"
 ---
 
 import FilterLab from '../../../islands/FilterLab.svelte';
@@ -43,96 +37,118 @@ import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
-import Stats from '../../../components/lesson/Stats.astro';
 import Formula from '../../../components/lesson/Formula.astro';
 import Callout from '../../../components/lesson/Callout.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-The oscillator gives a wave rich in harmonics. The filter removes some of them: that is the central gesture of **subtractive** synthesis, the one that takes a sound from bright to dull.
+The last two lessons described filters that stand still: tone controls, powerful ones, but still tone controls. Three ideas bring them to life: moving the cutoff, choosing what to keep, and making the filter **resonate**.
 
-## Removing harmonics
+## A knob that changes a resistor
 
-<Term lang="en" term="VCF" unit="Hz">
-  *Voltage-Controlled Filter*. The **lowpass** lets the lows through and attenuates everything past its **cutoff** frequency.
-</Term>
+Take the simplest filter again: a resistor and a capacitor. Its cutoff depends on these two parts, and nothing else.
 
-The sawtooth contains every harmonic: perfect raw material. Listen to it, then lower the cutoff: the harmonics above fade away, the sound darkens.
+<Formula caption="RC filter: R in ohms, C in farads">cutoff = 1 / (2π × <b>R</b> × C)</Formula>
 
-<FilterLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sawtooth at 110 Hz, filtered" />
+Swap the resistor for a variable one (a potentiometer): the larger it gets, the lower the cutoff. That potentiometer is the `CUTOFF` knob. Synth filters are active, but the principle holds: changing a part's value moves the cutoff.
 
-There is also the highpass (it removes the lows) and the bandpass (it keeps only a zone around the cutoff). The Messenger offers all three; the minilogue XD only has a lowpass.
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You double the resistance of an RC filter. The cutoff…" options={['doubles', 'stays put', 'is halved']} answer={2} explain="The cutoff goes as 1/R: twice the resistance, half the cutoff, one octave below where it was." />
 
-## Cutoff and slope
+## Four filter types
 
-The cutoff is not where the filter starts working. At that frequency the sound is already 3 dB down, a difference the ear can hear.
+Swap the two parts and you get a **high-pass**: it keeps the treble and cuts the bass. From there, Reid builds every filter a synth has.
 
-<Stats items={[{ value: '−3 dB', label: 'at the cutoff, by definition' }, { value: '×2', label: 'one octave up, in frequency' }]} />
+<Table title="The filters of an analogue synth">
 
-Beyond it, attenuation speeds up. Each **pole** (one filter stage) adds 6 dB per octave to the slope.
-
-<Table title="Slopes and poles" icon="table">
-
-| Poles | Slope | Far from the cutoff, each octave divides amplitude by… |
+| Filter | What it keeps | How to build it |
 |---|---|---|
-| 1 | 6 dB/octave | 2 |
-| 2 | 12 dB/octave | 4 |
-| 4 | 24 dB/octave | 16 |
+| Low-pass | the bass | resistor then capacitor |
+| High-pass | the treble | capacitor then resistor |
+| Band-pass | a zone around the cutoff | low-pass and high-pass in series |
+| Band-reject | everything but a zone | low-pass and high-pass side by side, mixed |
 
 </Table>
 
+The naive band-pass has a flaw: with the same cutoff for both halves, it is −6 dB at its loudest point. So you move the two cutoffs apart and steepen the slopes. For the band-reject, Reid takes a low-pass at 1 kHz and a high-pass at 5 kHz: everything in between drops.
+
+<FilterLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sawtooth at 110 Hz, filtered" />
+
 <Callout lang="en" kind="tip">
-  A real 4-pole is not a straight line: it passes through 6, 12 and 18 dB regions before reaching 24. That is one reason two “24 dB” filters never sound the same.
+  The card follows the Messenger: 4-pole low-pass, 2-pole high-pass, 4-pole band-pass, all taken from the same Moog ladder by mixing its stage outputs. Neither synth has a band-reject, and Reid warns that the phase shifts of its two halves clash when mixed.
 </Callout>
+
+## Control by voltage
+
+A filter that stands still gets dull. Replace the potentiometer with a part that responds to a voltage: the cutoff then follows an envelope or an LFO (low-frequency oscillator), just as loudness followed the VCA in lesson 3.
+
+<Term lang="en" term="VCF">
+  *Voltage-Controlled Filter*. The cutoff is set by the knob, and moves further with the voltage sent to it.
+</Term>
+
+With no resonance, press “Sweep” in the card: the cutoff goes up and down on its own. The sound opens and closes, but something is still missing.
 
 ## Resonance
 
-**Resonance** feeds part of the output back to the input: it creates a peak around the cutoff. Harmonics that land there are boosted instead of attenuated.
+Almost every object vibrates on its own at certain frequencies. Put a string in front of a loudspeaker: it sits still, then starts to vibrate when the music contains its frequency. That is **resonance**.
 
-<Formula caption="the higher the Q, the narrower and taller the peak">resonance ↑ → <b>Q</b> ↑ → peak ↑</Formula>
+A passive RC filter never resonates: it passes or attenuates, nothing more. Add an inductor, or move to an active circuit with at least two poles, and a peak appears around the cutoff. An active filter can then **boost** harmonics, making them louder than at the input.
 
-As resonance rises, the lows drop a little. On the Moog ladder this dip is strong: the Messenger corrects it with `RES BASS`. At the very end of its travel the filter starts oscillating on its own, at its cutoff frequency: it becomes a sine source.
-
-<Callout lang="en" kind="tip">
-  The lab's filter is a Moog ladder computed stage by stage: push resonance to the end and it starts whistling on its own. On a ladder, the knob's cutoff is each stage's: at that frequency a 4-pole is already at −12 dB (−3 dB per stage).
-</Callout>
-
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Cutoff at 440 Hz, 24 dB/octave slope: at 880 Hz, amplitude is…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="One octave up, 24 dB less: four times 6 dB, amplitude halved four times, so divided by 16." />
-
-## Moving the cutoff
-
-A fixed filter acts like a tone control. What brings a sound to life is the cutoff's **movement**: an envelope or an LFO (low-frequency oscillator) drives it with a voltage. That is the topic of the next two lessons.
-
-<Term lang="en" term="Keyboard tracking">
-  The cutoff follows the note played: the higher the note, the more the filter opens. At 100 %, one octave up the keyboard opens the cutoff by one octave.
+<Term lang="en" term="Q (quality factor)">
+  How sharp the resonant peak is. Low Q: a broad, gentle peak. High Q: a narrow, tall peak that clearly changes the timbre.
 </Term>
 
-Without tracking, high notes lose their harmonics and sound darker than low ones.
+On the Moog ladder, resonance comes from feedback: the output is sent back, inverted, to the input (Huovilainen). Raise the resonance in the card, then sweep: the peak travels across the harmonics. That is the analogue filter sweep.
+
+<Callout lang="en" kind="warning">
+  Reid points out that resonance also slightly reduces the bass, which diagrams rarely show. On the Moog ladder the loss is clear, and the card puts a figure on it. The Messenger keeps that original behaviour, or corrects it with `RES BASS`.
+</Callout>
+
+## When the filter sings on its own
+
+Keep raising the resonance: the peak grows until the filter oscillates by itself, at its cutoff frequency. It becomes a **sine** source, even with nothing at its input.
+
+<Table title="What to do at each resonance amount (after Reid)">
+
+| Resonance | Use |
+|---|---|
+| Moderate, fixed cutoff | bring out a zone, help a sound cut through the mix |
+| Moderate, key tracking | an emphasised timbre that stays the same across the keyboard |
+| On the edge of oscillation | the filter rings with some frequencies: a strange distortion |
+| Maximum, key tracking | one more oscillator, a sine, played from the keyboard |
+
+</Table>
+
+In the card, raise the resonance past 100% and pick “Nothing” as input: only the filter sounds, and the cutoff sets its pitch. Reid adds that few filters remove all the input at this point: the mix gives a tortured sound, widely used.
+
+<Callout lang="en" kind="tip">
+  According to Reid, a Moog saw through a Korg filter sounds like a Korg, and the reverse like a Moog. The filter defines the character of an analogue synth.
+</Callout>
 
 ## On your synth
 
-<OnYourSynth lang="en" title="Sweep, then resonate">
+<OnYourSynth lang="en" title="Make it resonate, then make it sing">
   <div slot="messenger">
 
-1. `MODE` on `4P LOW PASS`; in the `MIXER`, `OSC 1` only, `WAVESHAPE` at noon (sawtooth).
-2. Hold a low note and turn `CUTOFF` from 5 o'clock towards 9: the sound closes.
-3. Raise `RESONANCE` to noon and sweep `CUTOFF` again: the peak travels across the harmonics.
-4. Lows gone? Engage `RES BASS`. Fully clockwise, `RESONANCE` makes the filter whistle on its own.
+1. Hold `PANEL` for a second. Oscillator 1 `WAVESHAPE` at noon (saw), `MIXER` `OSC 1` at 5 o'clock, the rest at 7, `MODE` on `4P LOW PASS`.
+2. `RESONANCE` at noon, hold a low note and sweep `CUTOFF` from 9 to 3 o'clock: the peak moves from one harmonic to the next.
+3. Has the bass melted away? Engage `RES BASS`: it comes back.
+4. Try `HIGH PASS` then `BAND PASS`: in band-pass, resonance narrows the zone that gets through.
+5. `MIXER` `OSC 1` at 7, `RESONANCE` fully clockwise, `KB TRACKING` on: the filter whistles a sine, and the keyboard plays it.
 
   </div>
   <div slot="xd">
 
-1. A single VCO on `SAW` in the `MIXER`.
-2. Hold a note and lower `CUTOFF` (the display shows 0 to 1023): the sound closes.
-3. Raise `RESONANCE` to about 600 and sweep `CUTOFF` again.
-4. Set `KEYTRACK` to 100 % then 0 %, and play low then high: compare the brightness.
+1. `VCO 1` on `SAW`, `MIXER` `VCO 1` at 1023, `VCO 2` and `MULTI` at 0.
+2. `RESONANCE` around 600, hold a low note and sweep `CUTOFF`: the peak moves from one harmonic to the next.
+3. The minilogue XD only has a low-pass, and its manual does not mention self-oscillation. Push `RESONANCE` to 1023 and hear what it does.
+4. `KEYTRACK` at 100%, then 0%: with some resonance, play low then high and compare the timbre.
 
   </div>
 </OnYourSynth>
 
 <Takeaway lang="en">
 
-- The **lowpass** attenuates what lies past the cutoff, already by 3 dB at the cutoff itself.
-- Each **pole** adds 6 dB per octave: 2 poles = 12 dB, 4 poles = 24 dB.
-- **Resonance** makes a peak at the cutoff; at maximum the filter oscillates on its own.
+- The **cutoff** moves: a knob, then a voltage (envelope, LFO), change a part's value.
+- **Resonance** makes a peak at the cutoff: the filter boosts instead of removing, and the bass drops a little.
+- At maximum, the filter **oscillates on its own**: a sine at the cutoff, playable from the keyboard.
 
 </Takeaway>

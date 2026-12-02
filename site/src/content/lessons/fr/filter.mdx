@@ -1,41 +1,35 @@
 ---
 lesson: filter
 lang: fr
-sections: [filter, table, knob, wave, mixer]
-description: "Le filtre passe-bas d'un synthé : coupure à −3 dB, pente en pôles (12 ou 24 dB par octave), résonance et auto-oscillation, balayage et suivi du clavier, sur le Messenger et le minilogue XD."
+sections: [knob, filter, wave, harmonics, bulb, keys]
+description: "Ce qui rend un filtre vivant : une coupure qu'on déplace, quatre types de filtre, la résonance qui renforce au lieu d'enlever, et le filtre qui finit par chanter seul."
 sources:
-  - title: "Further With Filters"
-    author: "Gordon Reid"
-    venue: "Synth Secrets, partie 5, Sound On Sound, septembre 1999"
-    kind: article
-    note: "Coupure déjà à −3 dB, 6 dB par octave par étage, un 4 pôles passe par des zones à 6, 12 et 18 dB, chaque filtre sonne différemment"
-    url: "https://www.soundonsound.com/techniques/further-filters"
   - title: "Of Responses & Resonance"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 6, Sound On Sound, octobre 1999"
     kind: article
-    note: "Passe-haut, passe-bande, commande en tension, résonance et Q, léger creux du grave, auto-oscillation"
+    note: "Fil de la leçon (coupure réglée par une résistance variable, passe-haut, passe-bande en série, coupe-bande en parallèle à 1 et 5 kHz, commande en tension, résonance des objets, pic et Q, grave un peu atténué, auto-oscillation, usages selon la résonance)"
     url: "https://www.soundonsound.com/techniques/responses-resonance"
   - title: "Introduction to Digital Filters with Audio Applications"
     author: "Julius O. Smith III"
-    venue: "CCRMA, Stanford"
+    venue: "W3K Publishing, 2007"
     kind: book
-    note: "Filtre de Butterworth d'ordre N, |H|² = 1/(1 + ω^2N), coupure = fréquence à −3 dB"
-    url: "https://ccrma.stanford.edu/~jos/filters/Butterworth_Lowpass_Poles_Zeros.html"
+    note: "Filtre RC, H(s) = 1 / (RCs + 1) : la coupure vaut 1/RC (en radians par seconde)"
+    url: "https://ccrma.stanford.edu/~jos/filters/"
   - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
     author: "Antti Huovilainen"
     venue: "DAFx 2004"
     kind: paper
-    note: "Échelle de Moog : quatre étages, chacun −3 dB à la coupure (−12 dB en tout), résonance par retour inversé de la sortie. Modèle du filtre du labo"
+    note: "Échelle de Moog : résonance obtenue en renvoyant la sortie, inversée, à l'entrée ; modèle du filtre de la carte"
     url: "https://dafx.de/paper-archive/2004/P_061.PDF"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 11-12 (prise en main du filtre), p. 16-17 (FILTER : CUTOFF, RESONANCE jusqu'à l'auto-oscillation, RES BASS, KB TRACKING, MODE 4P / 2P / BP / HP)"
+    note: "P. 11-12 (la résonance creuse le grave, RES BASS le rend), p. 16-17 (FILTER : modes 4P et 2P LOW PASS, BAND PASS 4 pôles, HIGH PASS 2 pôles, obtenus en mêlant les sorties des pôles ; RESONANCE jusqu'à l'auto-oscillation en sinus ; KB TRACKING)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 20-21 (FILTER : CUTOFF et RESONANCE de 0 à 1023, DRIVE, KEYTRACK 0, 50 ou 100 %)"
+    note: "P. 21 (FILTER : passe-bas seul, CUTOFF et RESONANCE de 0 à 1023, KEYTRACK 0, 50 ou 100 % ; l'auto-oscillation n'est pas mentionnée)"
 ---
 
 import FilterLab from '../../../islands/FilterLab.svelte';
@@ -43,96 +37,118 @@ import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Term from '../../../components/lesson/Term.astro';
-import Stats from '../../../components/lesson/Stats.astro';
 import Formula from '../../../components/lesson/Formula.astro';
 import Callout from '../../../components/lesson/Callout.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-L'oscillateur donne une onde riche en harmoniques. Le filtre en retire une partie : c'est le geste central de la synthèse **soustractive**, celui qui fait passer un son de brillant à sourd.
+Les deux leçons précédentes ont décrit des filtres immobiles : de simples réglages de tonalité, même puissants. Trois idées les rendent vivants : déplacer la coupure, choisir ce qu'on garde, et faire **résonner** le filtre.
 
-## Enlever des harmoniques
+## Un bouton qui change une résistance
 
-<Term lang="fr" term="VCF" unit="Hz">
-  *Voltage-Controlled Filter*, filtre commandé en tension. Le **passe-bas** laisse passer le grave et atténue tout ce qui dépasse sa fréquence de **coupure**.
-</Term>
+Reprends le filtre le plus simple : une résistance et un condensateur. Sa coupure dépend de ces deux composants, et de rien d'autre.
 
-La dent de scie contient toutes les harmoniques : c'est la matière idéale. Écoute-la, puis descends la coupure : les harmoniques au-dessus s'effacent, le son s'assombrit.
+<Formula caption="filtre RC : R en ohms, C en farads">coupure = 1 / (2π × <b>R</b> × C)</Formula>
 
-<FilterLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Dent de scie à 110 Hz, filtrée" />
+Remplace la résistance par une résistance variable (un potentiomètre) : plus elle est grande, plus la coupure descend. Ce potentiomètre, c'est le bouton `CUTOFF`. Les filtres de synthé sont actifs, mais le principe reste : changer la valeur d'un composant déplace la coupure.
 
-Il existe aussi le passe-haut (il retire le grave) et le passe-bande (il ne garde qu'une zone autour de la coupure). Le Messenger propose les trois ; le minilogue XD n'a qu'un passe-bas.
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="On double la résistance d'un filtre RC. La coupure…" options={['double', 'ne bouge pas', 'est divisée par deux']} answer={2} explain="La coupure est en 1/R : deux fois plus de résistance, coupure deux fois plus basse, soit une octave sous la précédente." />
 
-## La coupure et la pente
+## Quatre types de filtre
 
-La coupure n'est pas l'endroit où le filtre commence à agir. À cette fréquence, le son est déjà baissé de 3 dB, une différence que l'oreille perçoit.
+Inverse les deux composants et tu obtiens un **passe-haut** : il garde l'aigu et atténue le grave. À partir de là, Reid construit tous les filtres d'un synthé.
 
-<Stats items={[{ value: '−3 dB', label: 'à la coupure, par définition' }, { value: '×2', label: 'une octave plus haut, en fréquence' }]} />
+<Table title="Les filtres d'un synthé analogique">
 
-Au-delà, l'atténuation s'accélère. Chaque **pôle** (un étage du filtre) ajoute 6 dB par octave à la pente.
-
-<Table title="Pentes et pôles" icon="table">
-
-| Pôles | Pente | Loin de la coupure, chaque octave divise l'amplitude par… |
+| Filtre | Ce qu'il garde | Comment le construire |
 |---|---|---|
-| 1 | 6 dB/octave | 2 |
-| 2 | 12 dB/octave | 4 |
-| 4 | 24 dB/octave | 16 |
+| Passe-bas | le grave | résistance puis condensateur |
+| Passe-haut | l'aigu | condensateur puis résistance |
+| Passe-bande | une zone autour de la coupure | passe-bas et passe-haut à la suite |
+| Coupe-bande | tout sauf une zone | passe-bas et passe-haut côte à côte, mélangés |
 
 </Table>
 
+Le passe-bande naïf a un défaut : avec la même coupure pour ses deux moitiés, il est à −6 dB à son point le plus fort. On écarte donc les deux coupures et on raidit les pentes. Pour le coupe-bande, Reid prend un passe-bas à 1 kHz et un passe-haut à 5 kHz : entre les deux, tout baisse.
+
+<FilterLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Dent de scie à 110 Hz, filtrée" />
+
 <Callout lang="fr" kind="tip">
-  Un vrai 4 pôles n'est pas une ligne droite : il passe par des zones à 6, 12 et 18 dB avant d'atteindre 24. C'est une des raisons pour lesquelles deux filtres « 24 dB » ne sonnent jamais pareil.
+  La carte suit le Messenger : passe-bas 4 pôles, passe-haut 2 pôles, passe-bande 4 pôles, tous pris sur la même échelle de Moog en mêlant les sorties de ses étages. Le coupe-bande n'est sur aucun des deux synthés, et Reid prévient : les déphasages des deux moitiés se gênent au mélange.
 </Callout>
+
+## Commander par une tension
+
+Un filtre immobile finit par lasser. Remplace le potentiomètre par un composant qui réagit à une tension : la coupure obéit alors à une enveloppe ou à un LFO (oscillateur basse fréquence), comme le volume obéissait au VCA dans la leçon 3.
+
+<Term lang="fr" term="VCF">
+  *Voltage-Controlled Filter*, filtre commandé en tension. La coupure se règle au bouton, et se déplace en plus selon la tension qu'on lui envoie.
+</Term>
+
+Sans résonance, appuie sur « Balayer » dans la carte : la coupure monte et descend seule. Le son s'ouvre et se ferme, mais il manque encore quelque chose.
 
 ## La résonance
 
-La **résonance** renvoie une partie de la sortie vers l'entrée : elle crée un pic autour de la coupure. Les harmoniques qui y tombent sont renforcées au lieu d'être atténuées.
+Presque tout objet vibre de lui-même à certaines fréquences. Pose une corde devant un haut-parleur : elle reste immobile, puis se met à vibrer quand la musique contient sa fréquence. C'est la **résonance**.
 
-<Formula caption="plus le Q est grand, plus le pic est étroit et haut">résonance ↑ → <b>Q</b> ↑ → pic ↑</Formula>
+Un filtre RC passif, lui, ne résonne jamais : il laisse passer ou atténue, rien de plus. Ajoute une bobine, ou passe à un circuit actif d'au moins deux pôles, et un pic apparaît autour de la coupure. Un filtre actif peut alors **renforcer** des harmoniques, les rendre plus fortes qu'à l'entrée.
 
-En montant la résonance, le grave baisse un peu. Sur l'échelle de Moog (*ladder*), ce creux est marqué : le Messenger le corrige avec `RES BASS`. Tout au bout de sa course, le filtre se met à osciller seul, à sa fréquence de coupure : il devient une source de sinus.
-
-<Callout lang="fr" kind="tip">
-  Le filtre du labo est une échelle de Moog calculée étage par étage : pousse la résonance au bout, il se met à siffler seul. Sur une échelle, la coupure du bouton est celle de chaque étage : à cette fréquence, un 4 pôles est déjà à −12 dB (−3 dB par étage).
-</Callout>
-
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Coupure à 440 Hz, pente 24 dB/octave : à 880 Hz, l'amplitude est…" options={['÷ 2', '÷ 4', '÷ 16']} answer={2} explain="Une octave au-dessus, 24 dB de moins : quatre fois 6 dB, l'amplitude divisée par 2 quatre fois, soit par 16." />
-
-## Faire bouger la coupure
-
-Un filtre fixe agit comme un réglage de tonalité. Ce qui donne vie au son, c'est le **mouvement** de la coupure : une enveloppe ou un LFO (oscillateur basse fréquence) la pilote par une tension. Ce sera l'objet des deux prochaines leçons.
-
-<Term lang="fr" term="Suivi de clavier">
-  La coupure suit la note jouée : plus la note est aiguë, plus le filtre s'ouvre. À 100 %, une octave plus haut sur le clavier ouvre la coupure d'une octave.
+<Term lang="fr" term="Q (facteur de qualité)">
+  La finesse du pic de résonance. Q faible : pic large et doux. Q élevé : pic étroit et haut, qui change franchement le timbre.
 </Term>
 
-Sans suivi, les notes aiguës perdent leurs harmoniques et sonnent plus sombres que les graves.
+Sur l'échelle de Moog, la résonance vient d'un retour : la sortie est renvoyée, inversée, vers l'entrée (Huovilainen). Monte la résonance dans la carte, puis balaie : le pic se promène sur les harmoniques. C'est le balayage de filtre analogique.
+
+<Callout lang="fr" kind="warning">
+  Reid le note : la résonance atténue aussi un peu le grave, ce que les schémas montrent rarement. Sur l'échelle de Moog, la perte est nette, et la carte la chiffre. Le Messenger garde ce comportement d'origine, ou le corrige avec `RES BASS`.
+</Callout>
+
+## Quand le filtre chante seul
+
+Continue de monter la résonance : le pic grandit tant que le filtre finit par osciller seul, à sa fréquence de coupure. Il devient une source de **sinus**, même sans rien à l'entrée.
+
+<Table title="Que faire selon la résonance (d'après Reid)">
+
+| Résonance | Usage |
+|---|---|
+| Moyenne, coupure fixe | faire ressortir une zone, aider le son à percer dans le mixage |
+| Moyenne, suivi du clavier | un timbre appuyé qui reste le même sur tout le clavier |
+| Au bord de l'oscillation | le filtre sonne avec certaines fréquences : distorsion étrange |
+| Au maximum, suivi du clavier | un oscillateur de plus, en sinus, qui se joue au clavier |
+
+</Table>
+
+Dans la carte, monte la résonance au-delà de 100 % et choisis « Rien » en entrée : seul le filtre sonne, et la coupure règle sa hauteur. Reid ajoute que peu de filtres retirent toute l'entrée à ce stade : le mélange donne un son torturé, très utilisé.
+
+<Callout lang="fr" kind="tip">
+  Selon Reid, une scie de Moog passée dans un filtre Korg sonne comme un Korg, et l'inverse comme un Moog. Le filtre définit le caractère d'un synthé analogique.
+</Callout>
 
 ## Sur ton synthé
 
-<OnYourSynth lang="fr" title="Balaie, puis fais résonner">
+<OnYourSynth lang="fr" title="Fais résonner, puis fais chanter">
   <div slot="messenger">
 
-1. `MODE` sur `4P LOW PASS` ; dans le `MIXER`, `OSC 1` seul, `WAVESHAPE` à midi (dent de scie).
-2. Tiens une note grave et tourne `CUTOFF` de 17 h vers 9 h : le son se ferme.
-3. Monte `RESONANCE` à midi et rebalaie `CUTOFF` : le pic se promène sur les harmoniques.
-4. Le grave a fondu ? Enclenche `RES BASS`. Tout à droite, `RESONANCE` fait siffler le filtre seul.
+1. Maintiens `PANEL` une seconde. `WAVESHAPE` de l'oscillateur 1 à midi (scie), `MIXER` `OSC 1` à 17 h, le reste à 7 h, `MODE` sur `4P LOW PASS`.
+2. `RESONANCE` à midi, tiens une note grave et balaie `CUTOFF` de 9 h à 15 h : le pic passe d'une harmonique à l'autre.
+3. Le grave a fondu ? Enclenche `RES BASS` : il revient.
+4. Essaie `HIGH PASS` puis `BAND PASS` : en passe-bande, la résonance resserre la zone gardée.
+5. `MIXER` `OSC 1` à 7 h, `RESONANCE` tout à droite, `KB TRACKING` allumé : le filtre siffle un sinus, et le clavier le joue.
 
   </div>
   <div slot="xd">
 
-1. Un seul VCO en `SAW` dans le `MIXER`.
-2. Tiens une note et descends `CUTOFF` (l'écran affiche 0 à 1023) : le son se ferme.
-3. Monte `RESONANCE` vers 600 et rebalaie `CUTOFF`.
-4. Mets `KEYTRACK` à 100 % puis à 0 %, et joue grave puis aigu : compare la brillance.
+1. `VCO 1` sur `SAW`, `MIXER` `VCO 1` à 1023, `VCO 2` et `MULTI` à 0.
+2. `RESONANCE` vers 600, tiens une note grave et balaie `CUTOFF` : le pic passe d'une harmonique à l'autre.
+3. Le minilogue XD n'a qu'un passe-bas, et son manuel ne parle pas d'auto-oscillation. Pousse `RESONANCE` à 1023 et écoute ce qu'il en fait.
+4. `KEYTRACK` à 100 %, puis à 0 % : avec de la résonance, joue grave puis aigu et compare le timbre.
 
   </div>
 </OnYourSynth>
 
 <Takeaway lang="fr">
 
-- Le **passe-bas** atténue ce qui dépasse la coupure, déjà de 3 dB à la coupure même.
-- Chaque **pôle** ajoute 6 dB par octave : 2 pôles = 12 dB, 4 pôles = 24 dB.
-- La **résonance** crée un pic à la coupure ; au maximum, le filtre oscille seul.
+- La **coupure** se déplace : un bouton, puis une tension (enveloppe, LFO), changent la valeur d'un composant.
+- La **résonance** crée un pic à la coupure : le filtre renforce au lieu d'enlever, et le grave baisse un peu.
+- Au maximum, le filtre **oscille seul** : un sinus à la coupure, jouable au clavier.
 
 </Takeaway>

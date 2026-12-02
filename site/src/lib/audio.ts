@@ -6,6 +6,7 @@ import type { Adsr } from './envelope';
 import type { WaveType } from './waves';
 import { loadPiano, PIANO, PianoNote, preloadPianoSamples, type PianoSound } from './piano';
 import { roomOutput } from './room';
+import type { FilterMode } from './va/dsp';
 import { OPEN, VaNode, loadVa, waveTable, type OscWave, type VaSettings } from './va';
 import { bassLoaded, bassMidi, loadBass, loadBassMain, sampledBass, SampledVoice, type Link } from './bass-samples';
 
@@ -65,6 +66,10 @@ export interface VoiceOptions {
   poles?: 1 | 2 | 3 | 4;
   /** Écart entre les coupures des quatre étages du filtre (0 = étages identiques). */
   spread?: number;
+  /** Type de filtre : passe-bas (par défaut, pente `poles`), passe-haut 2 pôles, passe-bande 4 pôles. */
+  mode?: FilterMode;
+  /** Coupure balancée par un LFO sinusoïdal : vitesse (Hz) et profondeur (octaves de part et d'autre). */
+  sweep?: { rate: number; octaves: number };
   /** Volume de sortie, de 0 à 1. */
   level?: number;
   /** Impulsion de ce rapport cyclique (0,01 à 0,5) au lieu de `wave`. */
@@ -116,6 +121,9 @@ export class Voice {
         resonance: options.resonance ?? 0,
         poles: options.poles ?? 2,
         spread: options.spread ?? 0,
+        mode: options.mode ?? 'lowpass',
+        lfoRate: options.sweep?.rate ?? 0,
+        lfoCutoff: options.sweep?.octaves ?? 0,
         level: options.level ?? 0.12,
         amp: [ATTACK, options.decay ?? 0.2, options.decay ? 0 : 1, RELEASE],
         linearAttack: true,
@@ -197,6 +205,16 @@ export class Voice {
   /** Écart entre les coupures des étages du filtre (0 = étages identiques). */
   setSpread(spread: number): void {
     this.va.set({ spread });
+  }
+
+  /** Passe-bas, passe-haut ou passe-bande. */
+  setMode(mode: FilterMode): void {
+    this.va.set({ mode });
+  }
+
+  /** Niveau de l'oscillateur à l'entrée du filtre (0 = filtre seul, qui ne sonne que s'il oscille). */
+  setInput(level: number): void {
+    this.va.set({ osc1: level });
   }
 
   /** Arrête la voix avec une courte descente de volume (y compris une voix programmée plus tard). */

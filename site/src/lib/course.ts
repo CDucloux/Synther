@@ -26,6 +26,10 @@ export interface EarQuestion {
   resonance?: number;
   /** Pente du filtre (nombre de pôles, 6 dB/octave chacun) ; 4 par défaut quand `cutoff` est donné. */
   poles?: 1 | 2 | 3 | 4;
+  /** Type de filtre (passe-bas par défaut). */
+  mode?: 'lowpass' | 'highpass' | 'bandpass';
+  /** Coupure balayée par un LFO : vitesse (Hz) et profondeur (octaves de part et d'autre). */
+  sweep?: { rate: number; octaves: number };
   /**
    * Avant / après : la même note deux fois de suite, filtrée par `[premier, second]` nombre de pôles
    * (0 = sans filtre), à la coupure `cutoff`.
@@ -808,43 +812,12 @@ export const course: CourseModule[] = [
       },
       {
         slug: 'filter',
-        title: { fr: 'Le filtre', en: 'The filter' },
-        subtitle: { fr: 'Coupure, pente, résonance', en: 'Cutoff, slope, resonance' },
+        title: { fr: 'Coupure et résonance', en: 'Cutoff and resonance' },
+        subtitle: { fr: 'Types de filtre, résonance, auto-oscillation', en: 'Filter types, resonance, self-oscillation' },
         minutes: 10,
         available: true,
+        requires: ['slopes'],
         test: [
-          {
-            wave: 'sawtooth',
-            freq: 110,
-            cutoff: 300,
-            seconds: 2,
-            prompt: { fr: 'Le filtre est…', en: 'The filter is…' },
-            options: [
-              { fr: 'Ouvert (coupure haute)', en: 'Open (high cutoff)' },
-              { fr: 'Fermé (coupure basse)', en: 'Closed (low cutoff)' },
-            ],
-            answer: 1,
-            explain: {
-              fr: 'Coupure à 300 Hz : seules deux harmoniques sont sous la coupure, le son est sourd.',
-              en: 'Cutoff at 300 Hz: only two harmonics lie below the cutoff, the sound is dull.',
-            },
-          },
-          {
-            wave: 'sawtooth',
-            freq: 110,
-            cutoff: 6000,
-            seconds: 2,
-            prompt: { fr: 'Le filtre est…', en: 'The filter is…' },
-            options: [
-              { fr: 'Ouvert (coupure haute)', en: 'Open (high cutoff)' },
-              { fr: 'Fermé (coupure basse)', en: 'Closed (low cutoff)' },
-            ],
-            answer: 0,
-            explain: {
-              fr: 'Coupure à 6 kHz : plus de 50 harmoniques passent, le son reste brillant.',
-              en: 'Cutoff at 6 kHz: over 50 harmonics get through, the sound stays bright.',
-            },
-          },
           {
             wave: 'sawtooth',
             freq: 110,
@@ -858,8 +831,43 @@ export const course: CourseModule[] = [
             ],
             answer: 1,
             explain: {
-              fr: 'Un pic à 900 Hz fait ressortir l’harmonique 8 : on entend une note aiguë dans le son.',
-              en: 'A peak at 900 Hz brings out harmonic 8: you hear a high pitch inside the sound.',
+              fr: 'Un pic à 900 Hz renforce l’harmonique 8 : on entend une note aiguë qui chante dans le son.',
+              en: 'A peak at 900 Hz boosts harmonic 8: you hear a high pitch singing inside the sound.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            cutoff: 1500,
+            mode: 'highpass',
+            seconds: 2,
+            prompt: { fr: 'Quel filtre ?', en: 'Which filter?' },
+            options: [
+              { fr: 'Passe-bas', en: 'Low-pass' },
+              { fr: 'Passe-haut', en: 'High-pass' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Le grave a disparu et il ne reste que l’aigu, fin et nasillard : un passe-haut à 1,5 kHz.',
+              en: 'The bass is gone and only thin, nasal treble remains: a high-pass at 1.5 kHz.',
+            },
+          },
+          {
+            wave: 'sawtooth',
+            freq: 110,
+            cutoff: 700,
+            resonance: 0.8,
+            sweep: { rate: 0.6, octaves: 1.5 },
+            seconds: 3,
+            prompt: { fr: 'La coupure…', en: 'The cutoff…' },
+            options: [
+              { fr: 'Reste fixe', en: 'Stays put' },
+              { fr: 'Est balayée', en: 'Is swept' },
+            ],
+            answer: 1,
+            explain: {
+              fr: 'Un LFO déplace la coupure : le pic de résonance passe d’une harmonique à l’autre, le son « miaule ».',
+              en: 'An LFO moves the cutoff: the resonant peak travels from harmonic to harmonic, the sound “meows”.',
             },
           },
         ],

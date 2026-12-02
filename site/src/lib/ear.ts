@@ -138,7 +138,7 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       : instrument === 'piano'
         ? playNote({ ...PIANO, freq }, seconds, onEnd)
         : playNote(
-            { wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? (question.poles ?? 4) : undefined },
+            { wave, freq, pulse, detuneHz, cutoff: question.cutoff, resonance: question.resonance, poles: question.cutoff ? (question.poles ?? 4) : undefined, mode: question.mode, sweep: question.sweep },
             seconds,
             onEnd,
           );

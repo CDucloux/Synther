@@ -170,11 +170,20 @@ export class Oscillator {
  * grain quand on pousse le niveau. Le grave baisse quand la résonance monte, comme sur l'original.
  * Calcul à fréquence double contre le repliement de la saturation.
  */
+/**
+ * Réponse prise sur l'échelle en mélangeant les sorties des étages (comme le Messenger, manuel p. 16) :
+ * passe-bas (sortie de l'étage `poles`), passe-haut 2 pôles (u − 2y1 + y2, soit (1 − G)²), passe-bande
+ * 4 pôles (4 (y2 − 2y3 + y4), soit 4 G²(1 − G)², gain 1 au sommet sans résonance).
+ */
+export type FilterMode = 'lowpass' | 'highpass' | 'bandpass';
+
 export class Ladder {
   private readonly rate: number;
   private readonly state = [0, 0, 0, 0];
   private readonly gains = [0, 0, 0, 0];
   private readonly keeps = [0, 0, 0, 0];
+  /** Entrée saturée de l'échelle puis sortie de chaque étage. */
+  private readonly taps = [0, 0, 0, 0, 0];
   private input = 0;
 
   constructor(rate: number) {
@@ -187,7 +196,7 @@ export class Ladder {
    * coupures des quatre étages autour de `cutoff` (étages qui ne sont pas tous au même endroit, comme
    * dans un filtre passif en cascade ou des composants imparfaits, Synth Secrets n° 5) ; 0 = identiques.
    */
-  process(sample: number, cutoff: number, resonance: number, poles: Poles, spread = 0): number {
+  process(sample: number, cutoff: number, resonance: number, poles: Poles, spread = 0, mode: FilterMode = 'lowpass'): number {
     const fast = 2 * this.rate;
     const top = 0.45 * this.rate;
     const gains = this.gains;
@@ -213,15 +222,18 @@ export class Ladder {
       }
       const predicted = (through * x + free) / (1 + feedback * through);
       let stage = softTanh(x - feedback * predicted);
-      let tap = 0;
+      const taps = this.taps;
+      taps[0] = stage;
       for (let index = 0; index < 4; index += 1) {
         const v = (stage - state[index]) * gains[index];
         const y = v + state[index];
         state[index] = y + v;
         stage = y;
-        if (index === poles - 1) tap = y;
+        taps[index + 1] = y;
       }
-      out += tap;
+      if (mode === 'highpass') out += taps[0] - 2 * taps[1] + taps[2];
+      else if (mode === 'bandpass') out += 4 * (taps[2] - 2 * taps[3] + taps[4]);
+      else out += taps[poles];
     }
     this.input = sample;
     return out / 2;
@@ -324,6 +336,8 @@ export interface VaSettings {
   poles: Poles;
   /** Écart entre les coupures des étages (0 = étages identiques). */
   spread: number;
+  /** Passe-bas (pente `poles`), passe-haut 2 pôles ou passe-bande 4 pôles. */
+  mode: FilterMode;
   /** Profondeur de l'enveloppe de filtre, en octaves. */
   envAmount: number;
   /** Suivi du clavier par la coupure, 0 à 1. */
@@ -358,6 +372,7 @@ export const DEFAULTS: VaSettings = {
   resonance: 0,
   poles: 4,
   spread: 0,
+  mode: 'lowpass',
   envAmount: 0,
   keyTrack: 0,
   drive: 1,
@@ -453,11 +468,13 @@ export class VaVoice {
     const [fa, fd, fs, fr] = set.filter;
     const sweep = this.filterEnv.next(fa, fd, fs, fr);
     let out = mix;
-    if (set.cutoff < OPEN || set.resonance > 0 || set.envAmount !== 0) {
+    if (set.cutoff < OPEN || set.resonance > 0 || set.envAmount !== 0 || set.mode !== 'lowpass') {
       const track = set.keyTrack * Math.log2(this.freq / 261.63);
       const octaves = set.envAmount * sweep + track + set.lfoCutoff * lfo;
       const cutoff = Math.min(0.45 * this.rate, Math.max(20, set.cutoff * Math.pow(2, octaves)));
-      out = this.ladder.process(mix * 0.5 * set.drive, cutoff, set.resonance, set.poles, set.spread) / Math.max(0.25, 0.5 * set.drive);
+      // Un souffle infime (−130 dB) : sans entrée, le filtre poussé au bout peut quand même partir seul.
+      const input = mix * 0.5 * set.drive + (Math.random() - 0.5) * 6e-7;
+      out = this.ladder.process(input, cutoff, set.resonance, set.poles, set.spread, set.mode) / Math.max(0.25, 0.5 * set.drive);
     }
     const [aa, ad, as, ar] = set.amp;
     let gain = this.ampEnv.next(aa, ad, as, ar) * set.level;
