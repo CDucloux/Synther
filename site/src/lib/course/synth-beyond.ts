@@ -248,7 +248,74 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('guitar', 'Cordes pincées et guitare', 'Plucked strings and guitar', { requires: ['brass'] }),
+  {
+    slug: 'guitar',
+    title: { fr: 'Cordes pincées et guitare', en: 'Plucked strings and guitar' },
+    subtitle: { fr: 'Où l’on pince, ce que la caisse ajoute', en: 'Where you pluck, what the body adds' },
+    part: part('Imiter des instruments', 'Imitating instruments'),
+    minutes: 10,
+    available: true,
+    requires: ['brass'],
+    test: [
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'acoustic', position: 0.5, hardness: 0.6 },
+          { model: 'acoustic', position: 0.1, hardness: 0.6 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Quelle note a été pincée au milieu de la corde ?', en: 'Which note was plucked in the middle of the string?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Au milieu, toutes les harmoniques paires manquent : le son est rond et creux. Près du chevalet, presque toute la série est là : plus brillant, plus nasal.',
+          en: 'In the middle, all even harmonics are missing: the sound is round and hollow. Near the bridge, almost the whole series is there: brighter, more nasal.',
+        },
+      },
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'acoustic', position: 0.2, hardness: 1 },
+          { model: 'acoustic', position: 0.2, hardness: 0.1 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Quelle note a été pincée avec le doigt plutôt qu’un médiator dur ?', en: 'Which note was plucked with a finger rather than a hard pick?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un doigt large et mou arrondit la corde au point pincé : c’est un passe-bas, les aigus disparaissent.',
+          en: 'A wide, soft finger rounds the string at the plucking point: it acts as a low-pass, the highs vanish.',
+        },
+      },
+      {
+        wave: 'triangle',
+        freq: 196,
+        pluck: [
+          { model: 'synth', position: 0.25, hardness: 0.6 },
+          { model: 'acoustic', position: 0.25, hardness: 0.6 },
+        ],
+        seconds: 2.6,
+        prompt: { fr: 'Laquelle est le patch de synthé ?', en: 'Which one is the synth patch?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Une impulsion à 25 % a les mêmes trous qu’une corde pincée au quart, mais un filtre éteint toutes ses harmoniques d’un bloc. Sur la corde, chacune meurt à son rythme.',
+          en: 'A 25 % pulse has the same gaps as a string plucked at a quarter, but a filter dims all its harmonics as one block. On the string, each one dies at its own pace.',
+        },
+      },
+    ],
+  },
   soon('drums', 'Timbales, grosse caisse, caisse claire', 'Timpani, kick and snare', { requires: ['modes-noise'] }),
   soon('metals', 'Cymbales, cloches, cowbell', 'Cymbals, bells, cowbell', { requires: ['drums', 'am-ring'] }),
   soon('piano', 'Le piano', 'The piano', { requires: ['brass'] }),

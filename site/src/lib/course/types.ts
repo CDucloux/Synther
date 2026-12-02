@@ -11,6 +11,7 @@ import type { AmSettings } from '../am';
 import type { FmSettings } from '../fm';
 import type { AdditiveSettings } from '../additive';
 import type { BrassSettings } from '../brass';
+import type { PluckSettings } from '../guitar';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -54,6 +55,8 @@ export interface EarQuestion {
   additive?: AdditiveSettings;
   /** Cuivre (`brass.ts`) : la phrase de la carte, ou les notes `notes` (Hz, détachées), avec ces réglages. */
   brass?: BrassSettings & { notes?: number[] };
+  /** Corde pincée (`guitar.ts`) : un coup par réglage, l'un après l'autre, sur la corde de sol. */
+  pluck?: PluckSettings[];
   /** Porteuse sinus modulée en fréquence (`fm.ts`) : fréquence, rapport C:M, indice β. */
   fm?: FmSettings;
   /**

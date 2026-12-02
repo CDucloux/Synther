@@ -1,0 +1,167 @@
+---
+lesson: guitar
+lang: en
+sections: [harmonics, filter, envelope, note, alert, pulse, keys]
+description: "A plucked string does not give its whole harmonic series: the plucking point, the pick, the body and the pickup decide. Why Reid finds the guitar beyond a subtractive synth, and what you can still take from it."
+sources:
+  - title: "Synthesizing Plucked Strings"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 28, Sound On Sound, August 2001"
+    kind: article
+    note: "String plucked in the middle: a triangle, odd harmonics in 1/n²; plucked at a third or a quarter, every third or fourth harmonic is missing; moving the plucking point = a swept comb; finger or pick = low-pass; modes of a plate (100, 171, 277 Hz); coupled string and soundboard; the body; parallel pluck (softer, longer) or perpendicular; sympathetic strings; stretched harmonics; up to 20 dB depending on where you listen; the eight obstacles"
+    url: "https://www.soundonsound.com/techniques/synthesizing-plucked-strings"
+  - title: "The Theoretical Acoustic Guitar Patch"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 29, Sound On Sound, September 2001"
+    kind: article
+    note: "Six voices, saw, low-pass tracking the keyboard, unconditional AD contour for filter and loudness; voice assignment (the same string cuts the previous note); treble EQ for the pick; attack level and decay time from direction and velocity; twelve parametric EQs for the body; feedback loop; vibrato, bends, slides; “only digital technology will do”"
+    url: "https://www.soundonsound.com/techniques/theoretical-acoustic-guitar-patch"
+  - title: "A Final Attempt To Synthesize Guitars"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 30, Sound On Sound, October 2001"
+    kind: article
+    note: "Electric guitar: same mechanism; ARP Axxe Jazz Guitar (25 % pulse, instant attack, decay 6 or 7, sustain around 4, disputed by Reid); SH-101 Fuzz Guitar (80 % pulse, width following the envelope, some saw); Tom Rhea's Electric Guitar on a Minimoog (pulse at 7, ramp at 5, both sustains at zero, filter shorter than loudness); the pickup, a comb that depends on the note, a flatter spectrum; pitch that drops as the note dies"
+    url: "https://www.soundonsound.com/techniques/final-attempt-synthesize-guitars"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE: saw at noon, square around 1 o'clock, pulse down to 2 % fully clockwise; F ENV->OSC 2 WAVE), p. 16 (MIXER), p. 19 (DECAY, SUSTAIN, RELEASE, MULTI-TRIG, F ENV VEL)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY, four voices), p. 16 (WAVE, SHAPE: square duty cycle), p. 22 (AMP EG, EG with attack and decay, TARGET CUTOFF), p. 35 (EG Velocity, Amp Velocity)"
+---
+
+
+import GuitarLab from '../../../islands/GuitarLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+After brass, Reid applies the same method to the guitar, over three articles. His conclusion is surprising: a subtractive synth cannot imitate it. But each reason he gives teaches something about sound.
+
+## Where you pluck
+
+A string can vibrate on its whole harmonic series, but it does not always do so. Plucked in the middle, it starts from a triangle shape, and a triangle only has **odd** harmonics, weaker and weaker.
+
+The reason lies in the **nodes**. All even harmonics have a node in the middle of the string; but the plucked point has to move. So they cannot sound.
+
+<Term lang="en" term="Node">
+  A point of a string that stays still for a given harmonic. A harmonic that would have a node where you pluck is absent.
+</Term>
+
+The rule generalises: plucked at a third, every third harmonic is missing; at a quarter, every fourth. Move the plucking point on the card and watch the gaps move.
+
+<GuitarLab client:visible={{ rootMargin: '600px' }} lang="en" title="Plucked string" />
+
+A guitarist who moves their hand while playing the same note slides these gaps through the spectrum. Reid hears a swept comb filter in it, like a flanger.
+
+The pick matters too. A wide, soft finger rounds the triangle at the plucking point, and a rounded corner has fewer highs: it is a low-pass. A thin, hard pick keeps the corner sharp.
+
+## The soundboard and the body
+
+The string alone makes little noise: the soundboard radiates. A plate vibrates in two dimensions, and its modes do not fall on a harmonic series.
+
+<Stats items={[{ value: '100 Hz', label: 'first mode of a rectangular plate (Reid’s example)' }, { value: '171 Hz', label: 'next mode one way' }, { value: '277 Hz', label: 'next mode the other way' }]} />
+
+Hence the “boing” of a struck plate. On a guitar, the braces glued under the top complicate these modes further.
+
+String and soundboard are **coupled**: the top takes energy from the string, vibrates at its own frequencies, then gives some back to the string, which changes shape within a cycle or two. The even harmonics missing at the start end up appearing. The body and the back add their own resonances.
+
+<Callout lang="en" kind="tip">
+  In synth terms: an oscillator goes through a resonator whose response changes the oscillator itself. Reid reckons it would take at least twelve very narrow parametric EQs to approach the response of a body; a graphic EQ has far too wide bands.
+</Callout>
+
+## The loudness of a plucked note
+
+Reid reduces the loudness of a guitar to two cases. The direction of the stroke decides the peak and the length.
+
+<Table title="Stroke direction (after Reid)">
+
+| String plucked… | Starting peak | Decay |
+|---|---|---|
+| parallel to the top | lower | slower |
+| perpendicular to the top | higher | faster |
+
+</Table>
+
+In practice, a stroke always mixes both. On a synth, that means an attack-decay envelope with no sustain, which runs **to the end** even if you release the key: the string does not know the finger has lifted.
+
+The same envelope drives loudness and filter: the louder the note, the brighter. As it dies, the string tends towards a sine, the highs go first.
+
+## One string, one note
+
+A polyphonic synth gives a free voice to each key. A guitar does not: on the same string, each new note cuts the previous one.
+
+Play a short scale on a single string: each note mutes the one before. Play an arpeggio across four strings: all the notes ring together and die slowly.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="On a monophonic synth, which guitar playing do you imitate best?" options={['An arpeggio across several strings', 'Notes on a single string', 'A strummed chord']} answer={1} explain="A mono synth cuts the previous note at each key, like a string that only plays one note at a time." />
+
+Reid mentions two devices that work out this assignment “string by string”; an ordinary keyboard knows nothing of it.
+
+## Why Reid gives up
+
+He lists what a subtractive synth cannot do. Here is the gist, in our words.
+
+<Callout lang="en" kind="warning">
+  The starting tone depends on the plucking point and the pick. The harmonics run a little sharp when the note is loud or high (the string is not perfect). The six strings influence each other. The body has resonances too dense for a filter. And the sound changes with where the listener sits, up to 20 dB on some frequencies.
+</Callout>
+
+His theoretical patch runs to over a hundred modules, and he never heard it. His conclusion: for the acoustic guitar, only digital will do.
+
+## The electric guitar
+
+Old patch books all imitate the electric guitar, thought to be simpler: no hollow body. Reid shows it is not, and tests three vintage patches.
+
+<Table title="Three synth guitars (after Reid)">
+
+| Patch | Oscillator | Envelope |
+|---|---|---|
+| Jazz Guitar, ARP Axxe | 25 % pulse | instant attack, sustain around 4 (Reid disputes it) |
+| Fuzz Guitar, Roland SH-101 | 80 % pulse, width following the envelope, some saw | not detailed by Reid |
+| Electric Guitar, Minimoog (Tom Rhea) | pulse at 7, ramp at 5 in the mixer | both sustains at zero, filter shorter than loudness |
+
+</Table>
+
+The pulse is a clever choice. A 25 % pulse lacks every fourth harmonic, like a string plucked at a quarter: it imitates the gaps in the spectrum. But its gaps follow the keyboard, and all its harmonics die together under the filter. Compare the “Acoustic” and “Synth” models on the card.
+
+The pickup adds its own comb: it only hears the bit of string above it, so nothing of the harmonics that have a node there. These gaps depend on the note played. And the string, a little sharp at the stroke, drops as it dies.
+
+Reid's verdict: all three patches are pleasant, none sounds like a guitar. Only heavy distortion fools the ear, because you hear nothing but the distortion.
+
+## On your synth
+
+No real guitar, then, but a good plucked sound, in the spirit of Tom Rhea's patch.
+
+<OnYourSynth lang="en" title="A plucked string">
+  <div slot="messenger">
+
+1. `OSC 1` `WAVESHAPE` at noon (saw). `OSC 2` `WAVESHAPE` between the square (around 1 o'clock) and maximum: a narrow pulse, set by ear.
+2. `MIXER`: `OSC 2` a little louder than `OSC 1`, like Tom Rhea's 7 and 5.
+3. Filter `CUTOFF` fairly low, `KB TRACKING` on, `EG AMOUNT` positive. Filter envelope: `ATTACK` at minimum, `DECAY` shorter than the loudness one, `SUSTAIN` at minimum.
+4. Loudness envelope: `ATTACK` at minimum, long `DECAY`, `SUSTAIN` at minimum, `RELEASE` close to `DECAY`: the note dies on its own, key released or not.
+5. Like the SH-101: `MOD DESTINATION` on `F ENV->OSC 2 WAVE`, a little `MOD AMOUNT`, the width moves with the note. `F ENV VEL` for a louder, brighter stroke, `MULTI-TRIG` so each note re-plucks the string.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`. `VCO 2` on `SQR`, `SHAPE` raised to narrow the pulse. In the `MIXER`, `VCO 2` a little above `VCO 1`.
+2. `CUTOFF` fairly low, `KEYTRACK` at 100 %. `EG` on `TARGET` `CUTOFF`, `ATTACK` at 0, short `DECAY`, positive `EG INT`.
+3. `AMP EG`: `ATTACK` at 0, long `DECAY`, `SUSTAIN` at 0, `RELEASE` close to `DECAY`.
+4. `EG Velocity` and `Amp Velocity` (PROGRAM EDIT): playing hard gives a louder, brighter stroke.
+5. In `POLY`, the four voices let the notes of an arpeggio ring, as on several strings. For a line on a single string, play detached.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **plucking point** removes the harmonics that would have a node there; the pick acts as a low-pass.
+- A plucked note: **attack and decay** with no sustain, the same envelope on filter and loudness.
+- Body, pickup and coupled strings are beyond a subtractive synth: Reid speaks of an **imitation**, never a guitar.
+
+</Takeaway>

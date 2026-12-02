@@ -22,6 +22,8 @@ const STARTERS = [
   'startPwm',
   'startVca',
   'playBrass',
+  'playPluck',
+  'playPlucks',
   'startLfo',
   'startAm',
   'playAm',

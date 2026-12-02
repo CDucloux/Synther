@@ -1,0 +1,166 @@
+---
+lesson: guitar
+lang: fr
+sections: [harmonics, filter, envelope, note, alert, pulse, keys]
+description: "Une corde pincée ne donne pas toute sa série harmonique : le point pincé, le médiator, la caisse et le micro décident. Pourquoi Reid juge la guitare hors de portée d'un synthé soustractif, et ce qu'on peut en tirer."
+sources:
+  - title: "Synthesizing Plucked Strings"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 28, Sound On Sound, août 2001"
+    kind: article
+    note: "Corde pincée au milieu : un triangle, harmoniques impaires en 1/n² ; pincée au tiers ou au quart, une harmonique sur trois ou sur quatre manque ; déplacer le point pincé = peigne balayé ; doigt ou médiator = passe-bas ; modes d'une plaque (100, 171, 277 Hz) ; corde et table couplées ; caisse ; pincé parallèle (moins fort, plus long) ou perpendiculaire ; cordes sympathiques ; harmoniques étirées ; jusqu'à 20 dB selon l'écoute ; les huit obstacles"
+    url: "https://www.soundonsound.com/techniques/synthesizing-plucked-strings"
+  - title: "The Theoretical Acoustic Guitar Patch"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 29, Sound On Sound, septembre 2001"
+    kind: article
+    note: "Six voix, scie, passe-bas qui suit le clavier, contour AD inconditionnel pour le filtre et le volume ; attribution des voix (une même corde coupe la note précédente) ; égaliseur aigu pour le médiator ; niveau d'attaque et durée selon la direction et la vélocité ; douze égaliseurs paramétriques pour la caisse ; boucle de réaction ; vibrato, bends, glissés ; « seul le numérique »"
+    url: "https://www.soundonsound.com/techniques/theoretical-acoustic-guitar-patch"
+  - title: "A Final Attempt To Synthesize Guitars"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 30, Sound On Sound, octobre 2001"
+    kind: article
+    note: "Guitare électrique : même mécanisme ; Jazz Guitar de l'ARP Axxe (impulsion à 25 %, attaque instantanée, decay 6 ou 7, sustain vers 4, contesté par Reid) ; Fuzz Guitar du SH-101 (impulsion à 80 %, largeur qui suit l'enveloppe, un peu de scie) ; Electric Guitar de Tom Rhea sur Minimoog (impulsion à 7, rampe à 5, sustains à zéro, filtre plus court que le volume) ; le micro, peigne qui dépend de la note, spectre plus plat ; hauteur qui baisse en s'éteignant"
+    url: "https://www.soundonsound.com/techniques/final-attempt-synthesize-guitars"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE : scie à midi, carré vers 13 h, impulsion jusqu'à 2 % au maximum ; F ENV->OSC 2 WAVE), p. 16 (MIXER), p. 19 (DECAY, SUSTAIN, RELEASE, MULTI-TRIG, F ENV VEL)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY, quatre voix), p. 16 (WAVE, SHAPE : largeur du carré), p. 22 (AMP EG, EG en attaque et chute, TARGET CUTOFF), p. 35 (EG Velocity, Amp Velocity)"
+---
+
+import GuitarLab from '../../../islands/GuitarLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Après les cuivres, Reid applique la même méthode à la guitare, sur trois articles. Sa conclusion surprend : un synthé soustractif ne peut pas l'imiter. Mais chaque raison qu'il donne apprend quelque chose sur le son.
+
+## Où l'on pince
+
+Une corde peut vibrer sur toute la série harmonique, mais elle ne le fait pas toujours. Pincée en son milieu, elle part d'une forme en triangle, et un triangle n'a que des harmoniques **impaires**, de plus en plus faibles.
+
+La raison tient aux **nœuds**. Toutes les harmoniques paires ont un nœud au milieu de la corde ; or le point pincé bouge forcément. Elles ne peuvent donc pas sonner.
+
+<Term lang="fr" term="Nœud">
+  Point d'une corde qui ne bouge pas pour une harmonique donnée. Une harmonique qui aurait un nœud là où l'on pince est absente.
+</Term>
+
+La règle se généralise : pincée au tiers, une harmonique sur trois manque ; au quart, une sur quatre. Déplace le point pincé sur la carte et regarde les trous bouger.
+
+<GuitarLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Corde pincée" />
+
+Un guitariste qui déplace sa main en jouant la même note fait glisser ces trous dans le spectre. Reid y entend un filtre en peigne balayé, comme un flanger.
+
+Le médiator compte aussi. Un doigt large et mou arrondit le triangle au point pincé, et un angle arrondi a moins d'aigus : c'est un passe-bas. Un médiator fin et dur garde l'angle vif.
+
+## La table et la caisse
+
+La corde seule fait peu de bruit : c'est la table d'harmonie qui rayonne. Une plaque vibre en deux dimensions, et ses modes ne tombent pas sur une série harmonique.
+
+<Stats items={[{ value: '100 Hz', label: 'premier mode d’une plaque rectangulaire (exemple de Reid)' }, { value: '171 Hz', label: 'mode suivant dans un sens' }, { value: '277 Hz', label: 'mode suivant dans l’autre sens' }]} />
+
+D'où le « boing » d'une plaque frappée. Sur une guitare, les barrages collés sous la table compliquent encore ces modes.
+
+Corde et table sont **couplées** : la table prend de l'énergie à la corde, vibre à ses propres fréquences, puis en rend une partie à la corde, qui change de forme en un cycle ou deux. Les harmoniques paires absentes au départ finissent par apparaître. La caisse et le fond ajoutent leurs propres résonances.
+
+<Callout lang="fr" kind="tip">
+  En termes de synthé : un oscillateur passe dans un résonateur dont la réponse modifie l'oscillateur lui-même. Reid estime qu'il faudrait au moins douze égaliseurs paramétriques très étroits pour approcher la réponse d'une caisse ; un égaliseur graphique a des bandes bien trop larges.
+</Callout>
+
+## Le volume d'une note pincée
+
+Reid ramène le volume d'une guitare à deux cas. La direction du coup décide du pic et de la durée.
+
+<Table title="Direction du coup (d'après Reid)">
+
+| Corde pincée… | Pic de départ | Extinction |
+|---|---|---|
+| parallèle à la table | plus bas | plus lente |
+| perpendiculaire à la table | plus haut | plus rapide |
+
+</Table>
+
+En vrai, un coup mêle toujours les deux. Sur un synthé, cela donne une enveloppe en attaque et chute, sans maintien, qui va **jusqu'au bout** même si l'on relâche la touche : la corde ne sait pas que le doigt s'est levé.
+
+La même enveloppe sert au volume et au filtre : plus la note est forte, plus elle est brillante. En s'éteignant, la corde tend vers un sinus, les aigus partent d'abord.
+
+## Une corde, une note
+
+Un synthé polyphonique attribue une voix libre à chaque touche. Une guitare ne fait pas ça : sur une même corde, chaque nouvelle note coupe la précédente.
+
+Joue une petite gamme sur une seule corde : chaque note étouffe celle d'avant. Joue un arpège sur quatre cordes : toutes les notes sonnent ensemble et s'éteignent lentement.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sur un synthé monophonique, quel jeu de guitare imite-t-on le mieux ?" options={['Un arpège sur plusieurs cordes', 'Des notes sur une seule corde', 'Un accord gratté']} answer={1} explain="Un synthé mono coupe la note précédente à chaque touche, comme une corde qui ne joue qu’une note à la fois." />
+
+Reid cite deux appareils qui calculent cette attribution « corde par corde » ; un clavier ordinaire n'en sait rien.
+
+## Pourquoi Reid abandonne
+
+Il dresse la liste de ce qu'un synthé soustractif ne sait pas faire. En voici l'essentiel, reformulé.
+
+<Callout lang="fr" kind="warning">
+  Le timbre de départ dépend du point pincé et du médiator. Les harmoniques montent un peu trop haut quand la note est forte ou aiguë (la corde n'est pas parfaite). Les six cordes s'influencent. La caisse a des résonances trop serrées pour un filtre. Et le son change selon la place de l'auditeur, jusqu'à 20 dB sur certaines fréquences.
+</Callout>
+
+Son patch théorique dépasse la centaine de modules, et il ne l'a jamais entendu. Sa conclusion : pour la guitare acoustique, seul le numérique convient.
+
+## La guitare électrique
+
+Les vieux carnets de patchs imitent tous la guitare électrique, jugée plus simple : pas de caisse creuse. Reid montre qu'elle ne l'est pas, et teste trois patchs d'époque.
+
+<Table title="Trois guitares de synthé (d'après Reid)">
+
+| Patch | Oscillateur | Enveloppe |
+|---|---|---|
+| Jazz Guitar, ARP Axxe | impulsion à 25 % | attaque instantanée, sustain vers 4 (Reid le conteste) |
+| Fuzz Guitar, Roland SH-101 | impulsion à 80 %, largeur qui suit l'enveloppe, un peu de scie | non détaillée par Reid |
+| Electric Guitar, Minimoog (Tom Rhea) | impulsion à 7, rampe à 5 au mixeur | sustains à zéro, filtre plus court que le volume |
+
+</Table>
+
+L'impulsion est un choix malin. Une impulsion à 25 % n'a pas une harmonique sur quatre, comme une corde pincée au quart : elle imite les trous du spectre. Mais ses trous suivent le clavier, et toutes ses harmoniques s'éteignent ensemble sous le filtre. Compare les modèles « Acoustique » et « Synthé » sur la carte.
+
+Le micro ajoute son propre peigne : il ne capte que le bout de corde au-dessus de lui, donc rien des harmoniques qui y ont un nœud. Ces trous dépendent de la note jouée. Et la corde, un peu haute au moment du coup, baisse en s'éteignant.
+
+Le verdict de Reid : les trois patchs sont agréables, aucun ne sonne comme une guitare. Seule une forte distorsion fait illusion, parce qu'on n'entend plus qu'elle.
+
+## Sur ton synthé
+
+Pas de vraie guitare, donc, mais un bon son pincé, dans l'esprit du patch de Tom Rhea.
+
+<OnYourSynth lang="fr" title="Une corde pincée">
+  <div slot="messenger">
+
+1. `OSC 1` `WAVESHAPE` à midi (scie). `OSC 2` `WAVESHAPE` entre le carré (vers 13 h) et le maximum : une impulsion étroite, à régler à l'oreille.
+2. `MIXER` : `OSC 2` un peu plus fort que `OSC 1`, comme les 7 et 5 de Tom Rhea.
+3. Filtre `CUTOFF` assez bas, `KB TRACKING` en marche, `EG AMOUNT` positif. Enveloppe de filtre : `ATTACK` au minimum, `DECAY` plus court que celui du volume, `SUSTAIN` au minimum.
+4. Enveloppe de volume : `ATTACK` au minimum, `DECAY` long, `SUSTAIN` au minimum, `RELEASE` proche du `DECAY` : la note s'éteint seule, touche relâchée ou non.
+5. Comme le SH-101 : `MOD DESTINATION` sur `F ENV->OSC 2 WAVE`, un peu de `MOD AMOUNT`, la largeur bouge avec la note. `F ENV VEL` pour un coup plus fort et plus brillant, `MULTI-TRIG` pour que chaque note reprenne la corde.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW`. `VCO 2` sur `SQR`, `SHAPE` monté pour rétrécir l'impulsion. Au `MIXER`, `VCO 2` un peu au-dessus de `VCO 1`.
+2. `CUTOFF` assez bas, `KEYTRACK` à 100 %. `EG` sur `TARGET` `CUTOFF`, `ATTACK` à 0, `DECAY` court, `EG INT` positif.
+3. `AMP EG` : `ATTACK` à 0, `DECAY` long, `SUSTAIN` à 0, `RELEASE` proche du `DECAY`.
+4. `EG Velocity` et `Amp Velocity` (PROGRAM EDIT) : jouer fort donne un coup plus fort et plus brillant.
+5. En `POLY`, les quatre voix laissent sonner les notes d'un arpège, comme sur plusieurs cordes. Pour une ligne sur une seule corde, joue détaché.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le **point pincé** retire les harmoniques qui y auraient un nœud ; le médiator agit comme un passe-bas.
+- Une note pincée : **attaque et chute** sans maintien, la même enveloppe sur le filtre et le volume.
+- Caisse, micro et cordes couplées sont hors de portée d'un synthé soustractif : Reid parle d'une **imitation**, jamais d'une guitare.
+
+</Takeaway>
