@@ -7,6 +7,7 @@ import type { PhraseOptions } from '../trigger';
 import type { Stages } from '../stages';
 import type { VcaSettings } from '../vca';
 import type { LfoSettings } from '../lfo';
+import type { AmSettings } from '../am';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -46,6 +47,11 @@ export interface EarQuestion {
   stages?: Stages;
   /** Scie passée dans un VCA (`vca.ts`) : gain initial (V) et quantité d'enveloppe ; touche lâchée à mi-extrait. */
   vca?: VcaSettings;
+  /**
+   * Porteuse sinus modulée en amplitude (ou en anneau) par une modulante audio (`am.ts`) ; `notes` = porteuses
+   * jouées l'une après l'autre, modulante fixe ou qui suit dans le même rapport (`tracking`).
+   */
+  am?: AmSettings & { notes?: number[]; tracking?: boolean };
   /** Scie modulée par un LFO (`lfo.ts`) : destination, vitesse (Hz), profondeur (0 à 1). */
   lfo?: LfoSettings;
   /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */

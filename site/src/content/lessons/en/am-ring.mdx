@@ -1,0 +1,144 @@
+---
+lesson: am-ring
+lang: en
+sections: [loop, harmonics, table, stairs, saw, mixer, filter, keys]
+description: "A tremolo at audio rate creates new frequencies, the sum and the difference: harmonious or metallic sounds, and the ring modulator."
+sources:
+  - title: "Amplitude Modulation"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 11, Sound On Sound, March 2000"
+    kind: article
+    note: "Backbone of the lesson (carrier and modulator, sum and difference at half amplitude, the modulator absent from the output, three cases with a modulator fixed at 100 Hz, DC offset, a modulator that tracks the keyboard, the number of sidebands with rich waves, 100 and 75 Hz saws, leakage in real VCAs, AC- or DC-coupled ring modulators, ARP 2600, audio-rate filter modulation)"
+    url: "https://www.soundonsound.com/techniques/amplitude-modulation"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 5.2"
+    kind: book
+    note: "Product of two cosines: two components, at the sum and at the difference of the frequencies, each at half the amplitude; a negative difference is heard as the positive frequency; ring modulation = multiplying two signals"
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node77.html"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 17 (OSC 2 → CUTOFF: oscillator 2 modulates the cutoff, audio-rate filter modulation)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 17 (RING: oscillator 1 ring-modulates oscillator 2; adjust oscillator 2's pitch for metallic, non-tonal sounds)"
+---
+
+import AmLab from '../../../islands/AmLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A tremolo is an LFO varying the gain of a VCA. Speed that LFO up into the frequencies we hear: you do not get a very fast tremolo, but **new frequencies**, absent from both starting signals. This is amplitude modulation, or AM.
+
+## A tremolo too fast for the ear
+
+Most synths only modulate with LFOs and envelopes. The more open ones accept a modulation source fast enough to be heard as a sound. Two roles then appear.
+
+<Term lang="en" term="Carrier and modulator">
+  The **carrier** is the signal running through the VCA, the one you hear. The **modulator** varies the VCA's gain, like the tremolo's LFO, but at audio rate.
+</Term>
+
+Mixing two sines simply gives two sines. Running one through the other's gain gives something else entirely.
+
+## Sum and difference
+
+The maths comes down to one trigonometric identity: multiplying two cosines gives two cosines, one at the sum of the frequencies, the other at their difference.
+
+<Formula caption="Puckette, section 5.2: each new component has half the amplitude">cos(a) × cos(b) = ½ [cos(a + b) + cos(a − b)]</Formula>
+
+So the output of a modulated VCA keeps the carrier and gains two **sidebands**, at the sum and at the difference. The modulator itself disappears. With a 300 Hz carrier and a 200 Hz modulator, Reid finds:
+
+<Stats items={[{ value: '100 Hz', label: 'difference (300 − 200)' }, { value: '300 Hz', label: 'carrier, untouched' }, { value: '500 Hz', label: 'sum (300 + 200)' }]} />
+
+Listen to the card, then turn the modulator: the two green bars move away from the carrier, while the dotted bar (the modulator) never comes out.
+
+<AmLab client:visible={{ rootMargin: '600px' }} lang="en" title="Carrier, modulator, sidebands" />
+
+## Harmonic or metallic
+
+Fix the modulator at 100 Hz and play the carrier from the keyboard. Reid looks at three notes, and the result changes completely.
+
+<Table title="Modulator fixed at 100 Hz (Reid's cases)">
+
+| Carrier | Difference, carrier, sum | What you hear |
+|---|---|---|
+| 100 Hz | 0, 100, 200 Hz | harmonious, with a DC offset |
+| 200 Hz | 100, 200, 300 Hz | still musical: everything is a multiple of 100 Hz |
+| 371 Hz | 271, 371, 471 Hz | metallic, no simple relationship |
+
+</Table>
+
+The harmonious cases are exceptions: almost every note gives an **inharmonic**, harsh, metallic sound. The modulator's depth sets how much of it you hear.
+
+<Callout lang="en" kind="warning">
+  At 0 Hz the difference does not vanish: it becomes a **DC offset**, and the wave is no longer centred on zero. That offset can upset the modules that follow, filters and amplifiers.
+</Callout>
+
+## A modulator that tracks the keyboard
+
+Now patch the same keyboard voltage to both the carrier and the modulator. An octave higher, both frequencies double, and so do the sum and the difference. The ratios stop moving: 50 %, 100 % and 150 % of the carrier, whatever the note.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Carrier and modulator both track the keyboard. From one note to the next, the timbre…" options={['stays the same', 'gets more and more metallic', 'changes at random']} answer={0} explain="Sum and difference keep the same ratio to the carrier: the timbre transposes with the note, like an instrument's." />
+
+That is Reid's secret for this lesson: AM makes sounds no ordinary oscillator can give, and they play normally from the keyboard. On the card, switch on “Tracks the carrier”, then turn the carrier.
+
+## With rich waves
+
+Everything so far holds for sines. A rich wave has many harmonics, and each harmonic of the carrier is modulated by each harmonic of the modulator.
+
+<Stats items={[{ value: '8', label: 'sidebands: 2 components on each side' }, { value: '18', label: 'with 3 components' }, { value: '32', label: 'with 4 components' }]} />
+
+With a 100 Hz saw and a 75 Hz saw, the fundamentals alone already give 25 and 175 Hz. The modulator's second harmonic adds 50 and 250 Hz, its third 125 and 325 Hz, and so on. The far components are weak, but the result stays very complex: a fine starting point for a filter.
+
+## The ring modulator
+
+A real VCA always lets a little of the modulator leak through, which makes the sound even more inharmonic. The **ring modulator** does better: it multiplies the two signals and removes the carrier as well.
+
+<Term lang="en" term="Ring modulator">
+  An amplitude modulator whose output contains only the sum and the difference, neither the carrier nor the modulator. It only works this way if both signals are properly centred on zero volts.
+</Term>
+
+To make sure of that centring, many are AC-coupled: they remove any DC offset before multiplying. Others, DC-coupled, let some of both inputs through. The ARP 2600 offers a switch between the two. On the card, switch to “Ring”: the carrier bar fades away.
+
+## And the filter?
+
+Modulate a low-pass cutoff at audio rate. A harmonic just above the cutoff is sometimes cut more, sometimes less: it is being amplitude modulated. Each harmonic is modulated in its own way, depending on its distance from the cutoff.
+
+<Callout lang="en" kind="tip">
+  Reid sums it up: AM is tremolo at audio rate, filter modulation is growl at audio rate. That leaves vibrato at audio rate: FM, the next lesson.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Sums and differences">
+  <div slot="messenger">
+
+1. `OSC 2 → CUTOFF` sends oscillator 2 to the cutoff: audio-rate filter modulation.
+2. Raise it with oscillator 2 tuned to a different pitch from oscillator 1: the tone turns rough and metallic.
+3. Tune oscillator 2 an octave or a fifth from oscillator 1: the sound becomes more harmonious again.
+
+  </div>
+  <div slot="xd">
+
+1. `RING` switch up: oscillator 1 ring-modulates oscillator 2.
+2. In the `MIXER`, raise `VCO 2` and lower `VCO 1` to hear only the result.
+3. Turn oscillator 2's `PITCH`: the manual promises metallic, non-tonal sounds. Look for simple ratios (octave, fifth), where the sound becomes more harmonious again.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Modulating a VCA at audio rate creates two **sidebands**: the sum and the difference of the frequencies.
+- A **fixed** modulator makes most notes metallic; a modulator that **tracks** the keyboard keeps the same timbre.
+- The **ring** modulator removes the carrier too: only sum and difference remain.
+
+</Takeaway>
