@@ -198,5 +198,21 @@ export const synthBeyond: Lesson[] = [
   soon('bowed-strings', 'Cordes frottées et articulation', 'Bowed strings and articulation', { requires: ['string-ensembles'] }),
   soon('flutes', 'Flûtes', 'Flutes', { requires: ['brass'] }),
   soon('hammond', 'Orgue Hammond et Leslie', 'Hammond organ and Leslie', { requires: ['additive', 'effects'] }),
+  // Les grands sons du synthé : des sons qui n'imitent rien, d'après knowledge/synthesis/08 à 12.
+  soon('bass-sounds', 'Basses de synthé : ronde, pincée, sub', 'Synth basses: round, plucked, sub', {
+    part: part('Les grands sons du synthé', 'Classic synth sounds'),
+    requires: ['filter', 'envelope'],
+  }),
+  soon('acid', 'La basse acid', 'Acid bass', { requires: ['bass-sounds', 'mono-keyboards'] }),
+  soon('leads', 'Leads qui chantent : glide, vibrato, saturation', 'Singing leads: glide, vibrato, drive', { requires: ['mono-keyboards'] }),
+  soon('sync', 'Synchro d’oscillateurs et lead sync', 'Oscillator sync and sync leads', { requires: ['leads'] }),
+  soon('sequences', 'Séquences et arpèges', 'Sequences and arpeggios', { requires: ['sample-hold'] }),
+  soon('sweeps', 'Balayages de filtre', 'Filter sweeps', { requires: ['filter', 'modulation'] }),
+  soon('risers', 'Risers, chutes et transitions', 'Risers, drops and transitions', { requires: ['sweeps'] }),
+  soon('wobble', 'Wobble, sirènes et lasers', 'Wobble, sirens and lasers', { requires: ['sweeps'] }),
+  soon('pads', 'Nappes', 'Pads', { requires: ['polyphony', 'effects'] }),
+  soon('synth-brass', 'Cuivres de synthé', 'Synth brass', { requires: ['brass', 'polyphony'] }),
+  soon('plucks-stabs', 'Plucks et stabs', 'Plucks and stabs', { requires: ['polyphony'] }),
+  soon('supersaw', 'Supersaw et unisson', 'Supersaw and unison', { requires: ['pads'] }),
   soon('patch', 'Penser un patch', 'Thinking a patch', { part: part('Conclure', 'Wrapping up'), requires: ['sources-modifiers'] }),
 ];
