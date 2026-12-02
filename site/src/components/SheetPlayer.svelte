@@ -4,7 +4,7 @@
   import { onDestroy, type Snippet } from 'svelte';
   import Icon from './Icon.svelte';
   import PlayIcon from './PlayIcon.svelte';
-  import StepStrip from './StepStrip.svelte';
+  import PianoRoll from './PianoRoll.svelte';
   import { exclusive } from '../lib/audio';
   import { playSheet, type SheetPlayback } from '../lib/sheet-player';
   import type { SheetSound } from '../lib/sheet-sound';
@@ -23,19 +23,14 @@
   let voice: SheetPlayback | null = null;
   let frame = 0;
 
-  const cells = $derived.by(() => {
-    const all = sound.steps.flatMap((step) => step.notes);
-    const low = Math.min(...all);
-    const high = Math.max(...all);
-    return sound.steps.map((step) => ({
-      pitch: step.notes.length ? (high > low ? (Math.max(...step.notes) - low) / (high - low) : 0.5) : null,
-      length: step.length,
-    }));
-  });
-
   const ui = {
-    grid: { fr: 'La grille de la fiche', en: 'The sheet’s step grid' },
+    grid: { fr: 'Les notes de la fiche, clavier à gauche', en: 'The sheet’s notes, keyboard on the left' },
+    step: {
+      fr: { 1: 'un pas = une ronde', 2: 'un pas = une blanche', 4: 'un pas = une noire', 8: 'un pas = une croche', 16: 'un pas = une double croche', 32: 'un pas = une triple croche' },
+      en: { 1: 'one step = a whole note', 2: 'one step = a half note', 4: 'one step = a quarter note', 8: 'one step = an eighth note', 16: 'one step = a sixteenth note', 32: 'one step = a 32nd note' },
+    } as Record<Lang, Record<number, string>>,
   };
+  const meta = $derived(`${sound.tempo} BPM · ${ui.step[lang][sound.stepsPerBeat * 4] ?? ''}`);
 
   function animate(): void {
     current = voice?.step ?? -1;
@@ -75,6 +70,15 @@
       <PlayIcon {playing} size={15} />
     </button>
   </header>
-  <StepStrip {cells} {current} label={ui.grid[lang]} />
+  {#if !sound.demo}<p class="sheet-player__meta">{meta}</p>{/if}
+  <PianoRoll steps={sound.steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} />
   {@render children?.()}
 </section>
+
+<style>
+  .sheet-player__meta {
+    margin: var(--space-2) 0 0;
+    font: 500 12px var(--font-mono);
+    color: var(--muted);
+  }
+</style>

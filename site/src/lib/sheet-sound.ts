@@ -23,6 +23,8 @@ export interface SheetFx {
 export interface SheetStep {
   /** Notes MIDI jouées (une pour le Messenger, jusqu'à quatre pour le XD), vide = silence. */
   notes: number[];
+  /** Les mêmes notes écrites comme dans la fiche (« Bb4 »), pour l'affichage. */
+  names: string[];
   /** Durée en pas (liaisons `_` comprises). */
   length: number;
 }
@@ -34,6 +36,9 @@ export interface SheetSound {
   shift: number;
   fx: SheetFx;
   steps: SheetStep[];
+  /** Tempo de la fiche (noires par minute) et pas par noire (4 = doubles croches, 2 = croches). */
+  tempo: number;
+  stepsPerBeat: number;
   /** Durée d'un pas, en secondes, et part tenue (0 à 1). */
   stepSeconds: number;
   gate: number;
@@ -187,36 +192,68 @@ export function parseSteps(text: string): SheetStep[] {
   const steps: SheetStep[] = [];
   for (const token of text.split(/\s+/).filter((item) => item && item !== '|')) {
     if (token === '_' && steps.length) steps[steps.length - 1].length += 1;
-    else if (token === '.' || token === '_') steps.push({ notes: [], length: 1 });
-    else steps.push({ notes: token.split('+').map(noteMidi), length: 1 });
+    else if (token === '.' || token === '_') steps.push({ notes: [], names: [], length: 1 });
+    else steps.push({ notes: token.split('+').map(noteMidi), names: token.split('+'), length: 1 });
   }
   return steps;
 }
 
-/** Pas par temps selon la résolution du XD (« 1/8 » = 2 pas par noire). */
-const perBeat = (resolution: unknown): number => {
-  const match = /^1\/(\d+)$/.exec(String(resolution ?? '1/16'));
+/** Pas par noire d'après une division « 1/8 » (2 pas par noire) ; doubles croches par défaut. */
+const perBeat = (division: unknown): number => {
+  const match = /1\/(\d+)/.exec(String(division ?? '1/16'));
   return match ? Number(match[1]) / 4 : 4;
 };
 
+/** Réglage annexe d'une fiche (bloc `settings` : « Clock Div (SETTINGS 9) », « PGM 7 *1/8* »). */
+export interface SheetSetting {
+  name: string;
+  value: string;
+}
+
+/** Division d'horloge du séquenceur : `resolution` sur le XD, réglage CLOCK DIV sur le Messenger. */
+function division(machine: Machine, sequence?: Record<string, unknown>, settings: SheetSetting[] = []): number {
+  if (machine === 'minilogue-xd') return perBeat(sequence?.resolution);
+  const clock = settings.find((setting) => /clock div/i.test(setting.name));
+  return perBeat(clock?.value);
+}
+
 /** Une fiche entière → ce que joue la carte. */
-export function sheetSound(machine: Machine, params: Params, sequence?: Record<string, unknown>): SheetSound {
+export function sheetSound(
+  machine: Machine,
+  params: Params,
+  sequence?: Record<string, unknown>,
+  settings?: SheetSetting[],
+): SheetSound {
   const missing: string[] = [];
   const { voice, shift, fx } = machine === 'messenger' ? messenger(params, missing) : minilogue(params, missing);
   const tempo = Number(sequence?.tempo ?? params.voice?.tempo ?? 120);
   const steps = sequence?.steps ? parseSteps(String(sequence.steps)) : [];
   // Sans grille : une note répétée (Do), juste pour entendre le son de la fiche.
   const demo = steps.length === 0;
-  const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], length: 2 }));
+  const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], names: ['C3'], length: 2 }));
+  const stepsPerBeat = demo ? 4 : division(machine, sequence, settings);
   return {
     machine,
     voice,
     shift,
     fx,
     steps: demo ? demoSteps : steps,
-    stepSeconds: 60 / tempo / (machine === 'messenger' ? 4 : perBeat(sequence?.resolution)),
+    tempo,
+    stepsPerBeat,
+    stepSeconds: 60 / tempo / stepsPerBeat,
     gate: clamp(Number(sequence?.gate ?? 50) / 100, 0.05, 1),
     demo,
     missing,
   };
+}
+
+const SOLFEGE: Record<string, string> = { C: 'Do', D: 'Ré', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
+
+/** Note de la grille telle qu'à afficher : « Bb4 » → « Si♭4 » (fr) ou « B♭4 » (en), octave de la fiche. */
+export function sheetNoteName(token: string, lang: 'fr' | 'en'): string {
+  const match = /^([A-G])(#|b)?(-?\d)$/.exec(token);
+  if (!match) return token;
+  const [, letter, accidental, octave] = match;
+  const sign = accidental === '#' ? '♯' : accidental === 'b' ? '♭' : '';
+  return `${lang === 'fr' ? SOLFEGE[letter] : letter}${sign}${octave}`;
 }

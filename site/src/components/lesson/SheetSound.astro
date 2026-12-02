@@ -11,7 +11,7 @@ import SongRef from './SongRef.astro';
 import Icon from '../Icon.svelte';
 import SheetPlayer from '../SheetPlayer.svelte';
 import { panelSections, type MachineSchema } from '../../lib/sheet-panel';
-import { sheetSound, type Machine, type Params } from '../../lib/sheet-sound';
+import { sheetSound, type Machine, type Params, type SheetSetting } from '../../lib/sheet-sound';
 import { langHref } from '../../lib/paths';
 import type { Lang } from '../../lib/i18n';
 
@@ -32,6 +32,7 @@ const data = entry.data as unknown as {
   reference: { artist: string; song: string; year?: number };
   params: Params;
   sequence?: Record<string, unknown>;
+  settings?: SheetSetting[];
 };
 const schemaEntry = await getEntry('machines', data.synth);
 if (!schemaEntry) throw new Error(`Schéma introuvable : template/schema/${data.synth}.yaml`);
@@ -48,7 +49,7 @@ const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 const href = langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`);
-const sound = sheetSound(data.synth, data.params, data.sequence);
+const sound = sheetSound(data.synth, data.params, data.sequence, data.settings);
 const sections = panelSections(data.synth, schema, data.params);
 const machineName = schema.name.replace(/^(Moog|Korg) /, '');
 
