@@ -159,7 +159,7 @@
   </div>
   <div class="presets" role="group">
     {#each presets as item, index (index)}
-      <button class="chip" data-ripple onclick={() => choosePreset(index)}>{item.name[lang]}</button>
+      <button class="preset-chip" data-ripple onclick={() => choosePreset(index)}>{item.name[lang]}</button>
     {/each}
   </div>
   <div class="control">
@@ -199,20 +199,6 @@
 </section>
 
 <style>
-  .presets {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .chip {
-    min-height: var(--tap-min);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
-    color: var(--ink-2);
-    font-size: 14px;
-    cursor: pointer;
-  }
   /* Noms de réglage plus longs (« Relâchement »), valeurs plus courtes. */
   .data-card {
     --control-label: 96px;

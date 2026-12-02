@@ -1,0 +1,136 @@
+---
+lesson: beyond-adsr
+lang: fr
+sections: [envelope, list, table, sharp, stairs, knob]
+description: "Les neuf limites de l'ADSR, les enveloppes des synthés classiques, et les cinq étapes qui permettent enfin un cuivre qui crache puis enfle."
+sources:
+  - title: "More About Envelopes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 8, Sound On Sound, décembre 1999"
+    kind: article
+    note: "Fil de la leçon (contour du cuivre qui crache, neuf limites de l'ADSR, DAR et ADSHR du Korg MS20, ADSD du Minimoog, ADSR et AR de l'ARP Odyssey, enveloppe de filtre des Yamaha GX1 et CS80, paramètres sur 5 ou 7 bits, accès numérique aux paramètres, DEG du Korg Poly 800, enveloppe à quatre durées et trois niveaux du Roland Alpha Juno)"
+    url: "https://www.soundonsound.com/techniques/more-about-envelopes"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (HOLD tient les deux enveloppes au maintien), p. 17 (EG AMOUNT bipolaire, positif ou négatif), p. 18-19 (deux enveloppes ADSR, F ENV LOOP et A ENV LOOP : l'enveloppe repart en attaque à la fin du relâchement)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 22 (AMP EG en ADSR de 0 à 1023 ; EG en attaque et déclin seulement, EG INT de −100 à +100 %, négatif = enveloppe inversée, TARGET PITCH, PITCH 2 ou CUTOFF)"
+---
+
+import StagesLab from '../../../islands/StagesLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+L'ADSR équipe presque tous les synthés analogiques classiques. Il fait beaucoup, mais pas tout : des sons très courants lui échappent. Reid le montre avec un seul exemple, un cuivre.
+
+## Un cuivre qui crache
+
+Pense à un cuivre attaqué avec un souffle sec. La note part d'un petit éclat, retombe plus bas et plus terne, puis enfle lentement jusqu'à son plein volume et sa pleine brillance. Quand le musicien arrête de souffler, elle s'éteint vite.
+
+<Term lang="fr" term="Contour">
+  La courbe d'un réglage dans le temps, ici le volume et la brillance de la note. Le cuivre qui crache a un contour en quatre temps : éclat, retombée, montée lente, extinction.
+</Term>
+
+Écoute-le dans la carte plus bas (préréglage « Cuivre »). Puis cherche comment le faire avec un ADSR : tu n'y arriveras pas.
+
+## Les neuf limites de l'ADSR
+
+Reid fait le compte de tout ce qu'un ADSR impose. Chaque ligne est une contrainte, pas un réglage.
+
+<Table title="Ce qu'un ADSR impose toujours (d'après Reid)">
+
+| | Limite |
+|---|---|
+| 1 | le contour part de zéro |
+| 2 | l'attaque monte |
+| 3 | **le maximum arrive à la fin de l'attaque** |
+| 4 | le déclin descend |
+| 5 | **le maintien est le niveau atteint à la fin du déclin** |
+| 6 | le maintien est constant |
+| 7 | le relâchement part du maintien |
+| 8 | le relâchement descend |
+| 9 | le relâchement finit à zéro |
+
+</Table>
+
+Pour le cuivre qui crache, la 3e et la 5e sont rédhibitoires. Le sommet n'est pas l'éclat du début, mais la fin de la montée lente. Et le niveau tenu n'est pas celui où la retombée s'arrête.
+
+## Ce que proposaient les classiques
+
+Sur un synthé modulaire, on additionne plusieurs enveloppes simples avec un mélangeur de tensions, comme à la leçon précédente. Mais difficile d'en faire un son polyphonique. Les synthés tout faits, eux, proposent chacun leur forme.
+
+<Table title="Quelques générateurs d'enveloppe (d'après Reid)">
+
+| Synthé | Enveloppes |
+|---|---|
+| Minimoog | deux ADSD : le relâchement vaut le déclin, ou zéro |
+| ARP Odyssey | un ADSR et un AR |
+| Korg MS20 | une DAR (retard, attaque, relâchement) et une ADSHR (maintien prolongé un temps après le relâchement) |
+| Yamaha GX1 et CS80 | volume en ADSR ; filtre avec niveau de départ, niveau d'attaque, attaque, déclin vers zéro, relâchement |
+
+</Table>
+
+Le retard de la DAR sert par exemple à un vibrato qui n'arrive qu'après le début de la note. Aucune de ces formes ne fait pourtant le cuivre qui crache.
+
+## Le numérique change la donne
+
+Dans les années 80, beaucoup de synthés analogiques sont pilotés par un microprocesseur : les réglages sont mémorisés sous forme de nombres. Le nombre de **bits** fixe combien de valeurs chaque réglage peut prendre.
+
+<Stats items={[{ value: '32', label: 'valeurs sur 5 bits (2⁵), Korg Poly 800' }, { value: '128', label: 'valeurs sur 7 bits (2⁷), les meilleurs hybrides' }]} />
+
+Ces synthés remplacent aussi les rangées de boutons par un seul bouton et un numéro par réglage : c'est l'**accès numérique aux paramètres**. Libérés de la façade, les constructeurs ajoutent des étapes. Le Korg Poly 800 offre trois enveloppes à cinq étapes, avec un **point de rupture** au-dessus ou au-dessous du maintien.
+
+<Callout lang="fr" kind="warning">
+  La contrepartie : sur 5 bits, chaque réglage n'a que 32 positions. Si l'attaque qu'il te faut tombe entre la 18 et la 19, tu ne peux pas l'avoir.
+</Callout>
+
+## Cinq étapes, et le cuivre
+
+Le Roland Alpha Juno va plus loin : quatre durées et trois niveaux, au lieu de trois durées et un niveau pour l'ADSR. Et surtout, le niveau de fin d'attaque (L1) n'est plus forcément le maximum.
+
+<StagesLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une enveloppe à cinq étapes" />
+
+Passe d'un préréglage à l'autre : la même enveloppe refait un ADSR, un trapèze, une AD, un retard. Premier secret de Reid : plus d'étapes ouvrent des sons nouveaux sans interdire les plus simples. Puis baisse L1 sous L3, et tu obtiens le cuivre.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Avec un ADSR, comment obtenir un trapèze ?" options={['Maintien à zéro', 'Maintien au maximum', 'Relâchement égal au déclin']} answer={1} explain="Maintien au maximum : le déclin n'a plus rien à descendre, le sommet est tenu jusqu'au relâchement, quels que soient A, D et R." />
+
+<Callout lang="fr" kind="tip">
+  Second secret de Reid : ne te laisse pas emporter par la mode des synthés anciens. Beaucoup d'« analogiques » vénérés calculent déjà leurs enveloppes avec un processeur. Pense d'abord au son que tu veux, puis choisis l'instrument qui sait le faire.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Repousser les limites">
+  <div slot="messenger">
+
+1. Les deux enveloppes sont des ADSR : le cuivre qui crache est hors de portée, mais d'autres limites tombent.
+2. `EG AMOUNT` est bipolaire : à gauche de midi, l'enveloppe du filtre agit à l'envers. L'attaque fait alors baisser la coupure (limites 2, 4 et 8).
+3. `F ENV LOOP` : à la fin du relâchement, l'enveloppe du filtre repart en attaque, comme un LFO. Le contour ne finit plus.
+4. `HOLD` tient les deux enveloppes au maintien même touche lâchée, un peu comme l'ADSHR du MS20.
+
+  </div>
+  <div slot="xd">
+
+1. L'`AMP EG` est un ADSR ; l'`EG` n'a qu'une attaque et un déclin.
+2. `EG` vers `CUTOFF`, `EG INT` vers −50 % : l'enveloppe agit à l'envers, l'attaque ferme le filtre au lieu de l'ouvrir.
+3. Combine les deux : `AMP EG` avec une attaque lente (le volume enfle) et `EG` vers `CUTOFF` avec `EG INT` positif et un déclin court (un éclat de brillance au début).
+4. Écoute ce qui manque au cuivre qui crache : l'éclat se perd, puisque le volume part de zéro. C'est la limite 3, à l'oreille.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- L'**ADSR** impose neuf limites ; son maximum à la fin de l'attaque et son maintien figé empêchent beaucoup de sons.
+- Plus d'**étapes** (quatre durées, trois niveaux) font tout ce que fait l'ADSR, et le cuivre qui crache en plus.
+- Choisis l'**instrument** selon le son voulu, pas selon la mode.
+
+</Takeaway>

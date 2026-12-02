@@ -21,6 +21,7 @@ const STARTERS = [
   'holdPiano',
   'startPwm',
   'playPhrase',
+  'playStages',
   'startMix',
   'playBeforeAfter',
   'strike',

@@ -1,0 +1,136 @@
+---
+lesson: beyond-adsr
+lang: en
+sections: [envelope, list, table, sharp, stairs, knob]
+description: "The nine limits of the ADSR, the envelopes of classic synths, and the five stages that finally allow brass that spits, then swells."
+sources:
+  - title: "More About Envelopes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 8, Sound On Sound, December 1999"
+    kind: article
+    note: "Thread of the lesson (spit brass contour, nine limits of the ADSR, Korg MS20 DAR and ADSHR, Minimoog ADSD, ARP Odyssey ADSR and AR, Yamaha GX1 and CS80 filter envelope, 5- or 7-bit parameters, digital parameter access, Korg Poly 800 DEG, Roland Alpha Juno envelope with four times and three levels)"
+    url: "https://www.soundonsound.com/techniques/more-about-envelopes"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (HOLD keeps both envelopes at sustain), p. 17 (bipolar EG AMOUNT, positive or negative), pp. 18-19 (two ADSR envelopes, F ENV LOOP and A ENV LOOP: the envelope restarts its attack at the end of the release)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 22 (AMP EG as ADSR from 0 to 1023; EG with attack and decay only, EG INT from −100 to +100%, negative = inverted envelope, TARGET PITCH, PITCH 2 or CUTOFF)"
+---
+
+import StagesLab from '../../../islands/StagesLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The ADSR is on almost every classic analogue synth. It does a lot, but not everything: very common sounds escape it. Reid shows it with a single example, a brass note.
+
+## Brass that spits
+
+Think of a brass note attacked with a sharp breath. It starts with a small burst, drops lower and duller, then swells slowly to full loudness and brightness. When the player stops blowing, it dies quickly.
+
+<Term lang="en" term="Contour">
+  The curve of a setting over time, here the loudness and brightness of the note. Spitting brass has a four-part contour: burst, drop, slow swell, fade.
+</Term>
+
+Listen to it in the card below (“Brass” preset). Then try to make it with an ADSR: you will not manage.
+
+## The nine limits of the ADSR
+
+Reid lists everything an ADSR imposes. Each row is a constraint, not a setting.
+
+<Table title="What an ADSR always imposes (after Reid)">
+
+| | Limit |
+|---|---|
+| 1 | the contour starts at zero |
+| 2 | the attack goes up |
+| 3 | **the maximum comes at the end of the attack** |
+| 4 | the decay goes down |
+| 5 | **the sustain is the level reached at the end of the decay** |
+| 6 | the sustain is constant |
+| 7 | the release starts from the sustain |
+| 8 | the release goes down |
+| 9 | the release ends at zero |
+
+</Table>
+
+For spitting brass, the 3rd and 5th are deal-breakers. The top is not the early burst but the end of the slow swell. And the held level is not where the drop stops.
+
+## What the classics offered
+
+On a modular synth you add several simple envelopes with a voltage mixer, as in the previous lesson. But that is hard to make polyphonic. Ready-made synths each offer their own shape.
+
+<Table title="Some envelope generators (after Reid)">
+
+| Synth | Envelopes |
+|---|---|
+| Minimoog | two ADSDs: the release equals the decay, or zero |
+| ARP Odyssey | one ADSR and one AR |
+| Korg MS20 | a DAR (delay, attack, release) and an ADSHR (sustain held for a while after release) |
+| Yamaha GX1 and CS80 | loudness as ADSR; filter with initial level, attack level, attack, decay to zero, release |
+
+</Table>
+
+The DAR's delay is useful, for instance, for vibrato that only comes in after the start of the note. Yet none of these shapes makes spitting brass.
+
+## Digital changes everything
+
+In the 80s, many analogue synths are run by a microprocessor: settings are stored as numbers. The number of **bits** sets how many values each setting can take.
+
+<Stats items={[{ value: '32', label: 'values on 5 bits (2⁵), Korg Poly 800' }, { value: '128', label: 'values on 7 bits (2⁷), the best hybrids' }]} />
+
+These synths also replace rows of knobs with a single knob and a number per setting: this is **digital parameter access**. Freed from the panel, makers add stages. The Korg Poly 800 has three five-stage envelopes, with a **break point** above or below the sustain.
+
+<Callout lang="en" kind="warning">
+  The trade-off: on 5 bits, each setting only has 32 positions. If the attack you need falls between 18 and 19, you cannot have it.
+</Callout>
+
+## Five stages, and the brass
+
+The Roland Alpha Juno goes further: four times and three levels, instead of three times and one level for the ADSR. Above all, the level at the end of the attack (L1) is no longer necessarily the maximum.
+
+<StagesLab client:visible={{ rootMargin: '600px' }} lang="en" title="A five-stage envelope" />
+
+Step through the presets: the same envelope remakes an ADSR, a trapezoid, an AD, a delay. Reid's first secret: more stages open up new sounds without ruling out the simpler ones. Then lower L1 below L3, and you get the brass.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="With an ADSR, how do you get a trapezoid?" options={['Sustain at zero', 'Sustain at maximum', 'Release equal to decay']} answer={1} explain="Sustain at maximum: the decay has nothing left to fall, the top is held until release, whatever A, D and R are." />
+
+<Callout lang="en" kind="tip">
+  Reid's second secret: do not get carried away by the vintage craze. Many revered “analogues” already compute their envelopes with a processor. Think first of the sound you want, then pick the instrument that can make it.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Pushing the limits">
+  <div slot="messenger">
+
+1. Both envelopes are ADSRs: spitting brass is out of reach, but other limits fall.
+2. `EG AMOUNT` is bipolar: left of noon, the filter envelope works upside down. The attack then lowers the cutoff (limits 2, 4 and 8).
+3. `F ENV LOOP`: at the end of the release, the filter envelope restarts its attack, like an LFO. The contour never ends.
+4. `HOLD` keeps both envelopes at sustain even with the key up, a bit like the MS20's ADSHR.
+
+  </div>
+  <div slot="xd">
+
+1. The `AMP EG` is an ADSR; the `EG` only has an attack and a decay.
+2. `EG` to `CUTOFF`, `EG INT` around −50%: the envelope works upside down, the attack closes the filter instead of opening it.
+3. Combine both: `AMP EG` with a slow attack (the loudness swells) and `EG` to `CUTOFF` with positive `EG INT` and a short decay (a burst of brightness at the start).
+4. Hear what spitting brass is missing: the burst gets lost, since the loudness starts from zero. That is limit 3, by ear.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **ADSR** imposes nine limits; its maximum at the end of the attack and its fixed sustain rule out many sounds.
+- More **stages** (four times, three levels) do everything the ADSR does, and spitting brass too.
+- Pick the **instrument** for the sound you want, not for fashion.
+
+</Takeaway>

@@ -6,7 +6,8 @@
 // 2. Points d'entrée : hors de lib/, on passe par lib/audio.ts et lib/course.ts, jamais par leurs
 //    dossiers internes (lib/audio/, lib/course/) ni par le moteur lib/va/.
 // 3. Modules internes : lib/audio/* n'importe pas son point d'entrée ; seuls course.ts et les
-//    fichiers de lib/course/ importent les données des modules ; va/dsp.ts reste pur (aucun import).
+//    fichiers de lib/course/ importent les données des modules ; le calcul de lib/va/ reste pur
+//    (il n'importe que ses voisins purs, jamais index.ts ni processor.ts).
 // 4. Pas d'import circulaire dans lib/ (imports de valeurs).
 // 5. Taille : 500 lignes au plus par fichier de code, 800 pour les données d'un module du parcours.
 // 6. Briques communes : graphiques par lib/plot.ts, styles communs dans global.css (pas de copie).
@@ -43,6 +44,9 @@ const LAYERS = {
 /** Îlots réutilisés par d'autres îlots (vues clavier et manche) : les seuls qu'un îlot peut importer. */
 const SHARED_ISLANDS = ['Keyboard.svelte', 'Fretboard.svelte'];
 
+/** Fichiers de lib/va/ qui touchent au navigateur ; tous les autres sont du calcul pur (testable sous Node). */
+const BROWSER_VA = ['lib/va/index.ts', 'lib/va/processor.ts'];
+
 /** Fichiers hors de src/ qu'une page peut lire (liste des fiches PDF). */
 const OUTSIDE = ['integrations/sheets-list.mjs'];
 
@@ -70,7 +74,7 @@ const LEGACY = {
 };
 
 /** Classes définies dans global.css (bloc « Cartes interactives ») qu'aucun îlot ne doit redéfinir. */
-const SHARED_CLASSES = ['.plot', '.plot__label', '.control', '.control__value', '.row-controls', '.toggle-pill'];
+const SHARED_CLASSES = ['.plot', '.plot__label', '.control', '.control__value', '.row-controls', '.toggle-pill', '.presets', '.preset-chip'];
 
 async function files(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -139,7 +143,9 @@ for (const file of all) {
       if (to === 'lib/course/' && /^lib\/course\/(?!types|helpers)/.test(toName) && name !== 'lib/course.ts') {
         problems.push(`${name} : les données des modules (${toName}) ne s'importent que dans lib/course.ts ; importer lib/course.ts.`);
       }
-      if (name === 'lib/va/dsp.ts') problems.push(`${name} : le calcul du son reste pur, sans aucun import (${toName}).`);
+      if (layer === 'lib/va/' && !BROWSER_VA.includes(name) && (to !== 'lib/va/' || BROWSER_VA.includes(toName))) {
+        problems.push(`${name} : le calcul du son (lib/va/ hors index.ts et processor.ts) reste pur ; il n'importe que ses voisins purs (${toName}).`);
+      }
       if (name === 'lib/course/types.ts' && !item.typeOnly) problems.push(`${name} : n'importe que des types (\`import type\`).`);
     }
   }

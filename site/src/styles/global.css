@@ -1112,6 +1112,28 @@ html {
   align-items: center;
 }
 
+/* Préréglages d'une carte : grille de pastilles (trois par ligne), celle choisie en violet. */
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.preset-chip {
+  min-height: var(--tap-min);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.preset-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
 /* Bascule en pilule (balayage, remise à zéro…), avec ou sans icône ; violette quand elle est active. */
 .toggle-pill {
   display: inline-flex;

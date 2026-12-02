@@ -484,7 +484,64 @@ export const synth: CourseModule = {
         },
       ],
     },
-    soon('beyond-adsr', 'Au-delà de l’ADSR', 'Beyond the ADSR', { requires: ['envelope'] }),
+    {
+      slug: 'beyond-adsr',
+      title: { fr: 'Au-delà de l’ADSR', en: 'Beyond the ADSR' },
+      subtitle: { fr: 'Neuf limites, enveloppes à cinq étapes, cuivre qui crache', en: 'Nine limits, five-stage envelopes, spitting brass' },
+      minutes: 9,
+      available: true,
+      requires: ['envelope'],
+      test: [
+        {
+          wave: 'sawtooth',
+          freq: 196,
+          stages: [0.02, 0.6, 0.1, 0.2, 0.8, 1, 0.12],
+          seconds: 2.3,
+          prompt: { fr: 'Cette note de cuivre…', en: 'This brass note…' },
+          options: [
+            { fr: 'Attaque nette, puis son tenu', en: 'Sharp attack, then held' },
+            { fr: 'Éclat, retombée, puis le son enfle', en: 'Burst, drop, then the sound swells' },
+          ],
+          answer: 1,
+          explain: {
+            fr: 'Le maximum arrive à la fin de la montée lente, pas après l’attaque : un contour qu’aucun ADSR ne sait faire.',
+            en: 'The maximum comes at the end of the slow swell, not after the attack: a contour no ADSR can make.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 196,
+          stages: [0.4, 0, 0.2, 1, 0, 1, 0.3],
+          seconds: 2.3,
+          prompt: { fr: 'Le son démarre…', en: 'The sound starts…' },
+          options: [
+            { fr: 'Dès l’appui', en: 'Right on the key press' },
+            { fr: 'Avec un retard', en: 'After a delay' },
+          ],
+          answer: 1,
+          explain: {
+            fr: 'Près d’une demi-seconde de silence avant l’attaque : un retard, comme l’enveloppe DAR du Korg MS20.',
+            en: 'Nearly half a second of silence before the attack: a delay, like the Korg MS20 DAR envelope.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 196,
+          stages: [0.01, 1, 0, 1, 0, 1, 0.3],
+          seconds: 2.3,
+          prompt: { fr: 'Après l’attaque, le son…', en: 'After the attack, the sound…' },
+          options: [
+            { fr: 'Reste au maximum (trapèze)', en: 'Stays at maximum (trapezoid)' },
+            { fr: 'Redescend vers un maintien plus bas (ADSR)', en: 'Falls to a lower sustain (ADSR)' },
+          ],
+          answer: 0,
+          explain: {
+            fr: 'Volume et brillance restent au sommet jusqu’au relâchement : un ADSR dont le maintien est au maximum, soit un trapèze.',
+            en: 'Loudness and brightness stay at the top until release: an ADSR with sustain at maximum, that is a trapezoid.',
+          },
+        },
+      ],
+    },
     soon('vca', 'Le VCA', 'The VCA', { requires: ['envelope'] }),
     soon('modulation', 'Le LFO et la modulation', 'The LFO and modulation', { requires: ['vca'] }),
     soon('am-ring', 'AM et modulateur en anneau', 'AM and ring modulation', {
