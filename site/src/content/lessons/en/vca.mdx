@@ -1,0 +1,156 @@
+---
+lesson: vca
+lang: en
+sections: [knob, stack, envelope, plus, alert, filter, keys]
+description: "A VCA multiplies the signal by a gain set by a voltage: initial gain, clipping, and the VCA hidden behind every “amount” knob."
+sources:
+  - title: "An Introduction To VCAs"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 9, Sound On Sound, January 2000"
+    kind: article
+    note: "Backbone of the lesson (gain = output over input, attenuator, gains in series multiply, the pot taken out of the audio path, a VCA driven by an envelope with the worked example ±2 V, 0 to 5 V, ±10 V, initial gain on the ARP Odyssey and ARP 2600, clipping, VCAs in the control-voltage path, filter envelope amount, a two-input VCA module)"
+    url: "https://www.soundonsound.com/techniques/introduction-vcas"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 1.3"
+    kind: book
+    note: "Decibels: 20 times the base-10 logarithm of the amplitude ratio"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2 to AMP, HOLD), p. 16 (mixer: unity gain, no saturation, knob fully clockwise), p. 17 (EG AMOUNT), p. 19-20 (F ENV VEL and A ENV VEL: velocity sets the envelopes' amplitude; VOLUME)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 22 (AMP EG: the envelope sets the VCA volume; EG INT from −100 to +100 %), p. 35 (Amp Velocity: velocity sets the volume, 0 to 127)"
+---
+
+import VcaLab from '../../../islands/VcaLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The VCA (voltage-controlled amplifier) seems too simple to deserve a lesson: it makes the sound louder or quieter. But what it really does is **multiply** a signal by a number that a voltage chooses. And it hides in far more places than you think, right down to the knob that sets an envelope's depth.
+
+## Gain is a ratio
+
+To an engineer, an ideal amplifier keeps the shape of the signal and only changes its size. That change is measured by a single number.
+
+<Term lang="en" term="Gain">
+  Output amplitude divided by input amplitude. Above 1 the signal grows; between 0 and 1 it shrinks; at 0 it disappears.
+</Term>
+
+<Formula caption="in decibels: 20 × log₁₀(gain)">gain = output amplitude / input amplitude</Formula>
+
+A gain of 2 is about +6 dB, a gain of 10 is +20 dB. Careful: a gain of 2 does not sound twice as loud, the ear does not count that way. A volume pot can only reduce: its gain runs from 0 to 1. It is called an **attenuator**.
+
+## Gains multiply
+
+Reid takes an old radio: a preamplifier, a volume pot, a power amplifier. The total gain does not add up.
+
+<Table title="A chain of amplifiers (example)">
+
+| Stage | Gain |
+|---|---|
+| Preamplifier | × 10 |
+| Volume pot halfway | × 0.5 |
+| Power amplifier | × 20 |
+| **Whole chain** | **× 100** (10 × 0.5 × 20) |
+
+</Table>
+
+That is the lesson's first secret: amplifiers and attenuators in series give the **product** of their gains. One stage at zero and the whole chain falls silent.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Two attenuators in series, each set to 0.5. The total gain is…" options={['1', '0.5', '0.25']} answer={2} explain="Gains multiply: 0.5 × 0.5 = 0.25. Each stage takes half of what reaches it." />
+
+## The envelope holds the volume
+
+In the radio, the sound runs through the pot, which crackles as it ages. The better circuit takes the pot out of the path: it sets a **voltage**, and that voltage fixes the preamplifier's gain. That is a VCA.
+
+Replace the hand on the pot with an envelope: every key press redraws the same loudness contour. Reid works through a simple example where the gain equals the control voltage.
+
+<Stats items={[{ value: '±2 V', label: 'saw at the VCA input' }, { value: '0 to 5 V', label: 'ADSR envelope voltage' }, { value: '±10 V', label: 'output at the peak: a gain of 5' }]} />
+
+At every moment, the loudness you hear follows the envelope voltage. Hold the card's button and watch the purple dot travel along the control: the saw below grows and then settles with it.
+
+<VcaLab client:visible={{ rootMargin: '600px' }} lang="en" title="A saw through a VCA" />
+
+## Initial gain
+
+The ARP Odyssey and ARP 2600 have an “Initial Gain” slider. It adds a fixed voltage to the envelope's voltage, before the VCA.
+
+<Term lang="en" term="Initial gain">
+  A permanent control voltage added to the contour. The VCA is therefore never closed: as long as the filter lets sound through, the synth plays without stopping.
+</Term>
+
+Pick “Initial gain” on the card, then play and let go: the note no longer dies, it only falls back to the floor. Handy for a drone, or for setting up a sound without holding a key.
+
+<Callout lang="en" kind="warning">
+  Your synth sounds while you play nothing? Before hunting for a fault, look for an initial gain or a control that keeps the VCA open.
+</Callout>
+
+## Too much gain: clipping
+
+So far the VCA could deliver anything. A real circuit has a limit: in Reid's example it never puts out more than ±10 V, reached at 5 V of control. Push the envelope to 8 V and it would have to put out ±16 V.
+
+<Term lang="en" term="Clipping">
+  The signal asked for exceeds what the circuit can deliver: the top and bottom of the wave are shaved flat. You hear a harsh distortion.
+</Term>
+
+Pick “Too much gain”: the control crosses the 5 V line at the start of the note. Below, the saw asked for (dotted) overshoots, the real saw is shaved. At sustain the control drops back under the line and the saw is clean again.
+
+<Callout lang="en" kind="tip">
+  Some players seek out this distortion. It is gentler when the amplifier rounds off the top of the wave instead of cutting it flat. Reid links it to tape saturation, one of the reasons an analogue recording sounds different.
+</Callout>
+
+## The VCA that sets a voltage
+
+Most VCAs in a synth never touch the sound. They sit in the path of the **control voltages**. An envelope always rises to its maximum, often 5 V: to make it act less strongly, a VCA scales it down before it reaches its destination.
+
+<Table title="Where the VCAs hide">
+
+| Knob | What the hidden VCA does |
+|---|---|
+| Filter amount | scales the envelope before the cutoff (`EG AMOUNT`, `EG INT`) |
+| Loudness amount | scales the envelope before the audio VCA |
+| LFO depth | scales the wobble before its destination |
+| Velocity | how hard you strike sets the envelope's size |
+
+</Table>
+
+The card's “Amount” knob is one of them: it sets the contour's size, not its shape. On its own it would act like the amp's volume. With an initial gain, it changes what the envelope adds on top of the floor. Hence Reid's last secret: a VCA cannot tell a sound from a control voltage. It multiplies one by the other, and that is what makes modular synths so flexible.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Find the VCAs">
+  <div slot="messenger">
+
+1. Mixer: each oscillator knob is an attenuator; fully up, the gain is 1 and the mixer does not saturate (manual, p. 16).
+2. `EG AMOUNT`: the hidden VCA that sets how much of the filter envelope reaches the cutoff.
+3. `A ENV VEL`: how hard you strike sets the amplitude of the loudness envelope. Play hard, then softly.
+4. LFO 2 to `AMP`, mod wheel up: an LFO drives the VCA, which is a tremolo.
+5. `HOLD` keeps the envelopes at sustain: lacking an initial gain, a way to keep the sound open.
+
+  </div>
+  <div slot="xd">
+
+1. `AMP EG`: the envelope that drives the voice's VCA. Set `ATTACK` and `RELEASE` to 0, `SUSTAIN` to 1023: the VCA opens and closes with the key.
+2. `EG INT`: the hidden VCA of the second envelope, from −100 to +100 %. Negative, the contour works upside down.
+3. Edit mode, `Amp Velocity`: from 0 (striking changes nothing) to 127 (striking sets the volume a lot).
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A VCA **multiplies**: output = input × gain, and gains in series multiply.
+- **Initial gain** keeps the VCA open; too much control and the signal is **clipped**.
+- Behind every **amount** (envelope, LFO, velocity) hides a VCA that sets a voltage.
+
+</Takeaway>

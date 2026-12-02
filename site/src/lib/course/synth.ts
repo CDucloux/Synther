@@ -542,7 +542,67 @@ export const synth: CourseModule = {
         },
       ],
     },
-    soon('vca', 'Le VCA', 'The VCA', { requires: ['envelope'] }),
+    {
+      slug: 'vca',
+      title: { fr: 'Le VCA', en: 'The VCA' },
+      subtitle: { fr: 'Gain, gain initial, écrêtage, quantité d’enveloppe', en: 'Gain, initial gain, clipping, envelope amount' },
+      minutes: 8,
+      available: true,
+      requires: ['beyond-adsr'],
+      test: [
+        {
+          wave: 'sawtooth',
+          freq: 110,
+          vca: { initial: 0, amount: 1.6 },
+          seconds: 2.4,
+          prompt: { fr: 'Pendant que la touche est tenue, le son…', en: 'While the key is held, the sound…' },
+          options: [
+            { fr: 'Reste propre du début à la fin', en: 'Stays clean from start to finish' },
+            { fr: 'Est dur au début, puis s’adoucit', en: 'Is harsh at first, then softens' },
+            { fr: 'Est dur du début à la fin', en: 'Is harsh from start to finish' },
+          ],
+          answer: 1,
+          explain: {
+            fr: 'L’enveloppe pousse la commande à 8 V : le VCA voudrait sortir ±16 V et rase la scie à ±10 V. Au maintien, la commande repasse sous 5 V et la scie redevient propre.',
+            en: 'The envelope pushes the control to 8 V: the VCA would need ±16 V and shaves the saw at ±10 V. At sustain the control drops below 5 V and the saw is clean again.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 110,
+          vca: { initial: 1.5, amount: 0.6 },
+          seconds: 3,
+          prompt: { fr: 'Touche lâchée à mi-extrait, le son…', en: 'Key released halfway, the sound…' },
+          options: [
+            { fr: 'S’éteint peu à peu', en: 'Fades away' },
+            { fr: 'Continue de sonner', en: 'Keeps sounding' },
+            { fr: 'Devient dur', en: 'Turns harsh' },
+          ],
+          answer: 1,
+          explain: {
+            fr: 'Un gain initial de 1,5 V reste sur la commande quand l’enveloppe retombe : le VCA ne se ferme jamais.',
+            en: 'An initial gain of 1.5 V stays on the control when the envelope falls back: the VCA never closes.',
+          },
+        },
+        {
+          wave: 'sawtooth',
+          freq: 110,
+          vca: { initial: 0, amount: 1 },
+          seconds: 3,
+          prompt: { fr: 'Touche lâchée à mi-extrait, le son…', en: 'Key released halfway, the sound…' },
+          options: [
+            { fr: 'S’éteint peu à peu', en: 'Fades away' },
+            { fr: 'Continue de sonner', en: 'Keeps sounding' },
+            { fr: 'Devient dur', en: 'Turns harsh' },
+          ],
+          answer: 0,
+          explain: {
+            fr: 'Sans gain initial, seule l’enveloppe ouvre le VCA : au relâchement, la commande retombe à 0 V et le volume avec elle.',
+            en: 'With no initial gain only the envelope opens the VCA: on release the control falls to 0 V and the loudness with it.',
+          },
+        },
+      ],
+    },
     soon('modulation', 'Le LFO et la modulation', 'The LFO and modulation', { requires: ['vca'] }),
     soon('am-ring', 'AM et modulateur en anneau', 'AM and ring modulation', {
       part: part('Au-delà du soustractif', 'Beyond subtractive'),

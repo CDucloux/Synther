@@ -5,6 +5,7 @@ import { startPwm } from './pwm';
 import { playBeforeAfter } from './phase';
 import { playPhrase } from './trigger';
 import { playStages } from './stages';
+import { startVca } from './vca';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -116,6 +117,18 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
     if (!ctx) return null;
     const note = playStages(ctx, question.stages, freq);
     return timed(() => note.stop());
+  }
+  if (question.vca) {
+    // Touche tenue la première moitié de l'extrait, puis lâchée : on entend aussi ce qui reste.
+    const voice = startVca(question.vca, freq);
+    if (!voice) return null;
+    voice.press();
+    const release = window.setTimeout(() => voice.release(), seconds * 0.5 * 1000);
+    const stop = timed(() => voice.stop());
+    return () => {
+      window.clearTimeout(release);
+      stop?.();
+    };
   }
   if (question.tremolo) {
     const voice = playTremolo(freq, question.tremolo, seconds);

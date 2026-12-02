@@ -5,6 +5,7 @@ import type { Localized } from '../i18n';
 import type { WaveType } from '../waves';
 import type { PhraseOptions } from '../trigger';
 import type { Stages } from '../stages';
+import type { VcaSettings } from '../vca';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -42,6 +43,8 @@ export interface EarQuestion {
   phrase?: PhraseOptions;
   /** Note de cuivre façonnée par une enveloppe à cinq étapes `[T1, L1, T2, L2, T3, L3, T4]` (`stages.ts`). */
   stages?: Stages;
+  /** Scie passée dans un VCA (`vca.ts`) : gain initial (V) et quantité d'enveloppe ; touche lâchée à mi-extrait. */
+  vca?: VcaSettings;
   /** Volume balancé par un LFO à cette vitesse (Hz) : un trémolo. */
   tremolo?: number;
   /** Impulsion dont un LFO triangle module la largeur (PWM, `pwm.ts`) : vitesse (Hz), profondeur (0 à 0,45). */

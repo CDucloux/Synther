@@ -1,0 +1,156 @@
+---
+lesson: vca
+lang: fr
+sections: [knob, stack, envelope, plus, alert, filter, keys]
+description: "Le VCA multiplie le signal par un gain que règle une tension : gain initial, écrêtage, et le VCA caché derrière chaque bouton « quantité »."
+sources:
+  - title: "An Introduction To VCAs"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 9, Sound On Sound, janvier 2000"
+    kind: article
+    note: "Fil de la leçon (gain = sortie sur entrée, atténuateur, gains en série qui se multiplient, potentiomètre sorti du chemin du son, VCA commandé par une enveloppe avec l'exemple chiffré ±2 V, 0 à 5 V, ±10 V, gain initial de l'ARP Odyssey et de l'ARP 2600, écrêtage, VCA dans le chemin des tensions, quantité d'enveloppe du filtre, module VCA à deux entrées)"
+    url: "https://www.soundonsound.com/techniques/introduction-vcas"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 1.3"
+    kind: book
+    note: "Décibels : 20 fois le logarithme décimal du rapport des amplitudes"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (LFO 2 vers AMP, HOLD), p. 16 (mixeur : gain unité, sans saturation, potard au maximum), p. 17 (EG AMOUNT), p. 19-20 (F ENV VEL et A ENV VEL : la vélocité règle l'amplitude des enveloppes ; VOLUME)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 22 (AMP EG : l'enveloppe règle le volume du VCA ; EG INT de −100 à +100 %), p. 35 (Amp Velocity : la vélocité règle le volume, de 0 à 127)"
+---
+
+import VcaLab from '../../../islands/VcaLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Le VCA (amplificateur commandé en tension) semble trop simple pour mériter une leçon : il rend le son plus fort ou plus faible. Mais sa vraie nature est de **multiplier** un signal par un nombre qu'une tension choisit. Et il se cache bien plus souvent qu'on ne croit, jusque dans le bouton qui règle la profondeur d'une enveloppe.
+
+## Le gain, un rapport
+
+Pour un ingénieur, un amplificateur idéal garde la forme du signal et change seulement sa taille. On mesure ce changement par un seul nombre.
+
+<Term lang="fr" term="Gain">
+  L'amplitude en sortie divisée par l'amplitude en entrée. Au-dessus de 1, le signal grandit ; entre 0 et 1, il rapetisse ; à 0, il disparaît.
+</Term>
+
+<Formula caption="en décibels : 20 × log₁₀(gain)">gain = amplitude de sortie / amplitude d'entrée</Formula>
+
+Un gain de 2 vaut environ +6 dB, un gain de 10 vaut +20 dB. Attention : un gain de 2 ne sonne pas deux fois plus fort, l'oreille ne compte pas ainsi. Un potentiomètre de volume ne fait que réduire : son gain va de 0 à 1. On l'appelle un **atténuateur**.
+
+## Des gains qui se multiplient
+
+Reid prend une vieille radio : un préamplificateur, un potard de volume, un amplificateur de puissance. Le gain total ne s'additionne pas.
+
+<Table title="Une chaîne d'amplificateurs (exemple)">
+
+| Étage | Gain |
+|---|---|
+| Préamplificateur | × 10 |
+| Potard de volume à mi-course | × 0,5 |
+| Amplificateur de puissance | × 20 |
+| **Toute la chaîne** | **× 100** (10 × 0,5 × 20) |
+
+</Table>
+
+C'est le premier secret de la leçon : des amplificateurs et atténuateurs à la suite donnent le **produit** de leurs gains. Un seul étage à zéro, et toute la chaîne se tait.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Deux atténuateurs à la suite, chacun réglé à 0,5. Le gain total vaut…" options={['1', '0,5', '0,25']} answer={2} explain="Les gains se multiplient : 0,5 × 0,5 = 0,25. Chaque étage prend la moitié de ce qui lui arrive." />
+
+## L'enveloppe tient le volume
+
+Dans la radio, le son traverse le potard, qui crache en vieillissant. Le meilleur montage sort le potard du chemin : il règle une **tension**, et c'est elle qui fixe le gain du préamplificateur. Voilà un VCA.
+
+Remplace la main sur le potard par une enveloppe : chaque appui redessine le même contour de volume. Reid chiffre un exemple simple, où le gain vaut la tension de commande.
+
+<Stats items={[{ value: '±2 V', label: 'scie à l’entrée du VCA' }, { value: '0 à 5 V', label: 'tension de l’enveloppe ADSR' }, { value: '±10 V', label: 'sortie au sommet : gain de 5' }]} />
+
+À chaque instant, le volume entendu suit la tension de l'enveloppe. Tiens le bouton de la carte et regarde le point violet parcourir la commande : la scie du bas grandit puis se tasse avec elle.
+
+<VcaLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une scie dans un VCA" />
+
+## Le gain initial
+
+L'ARP Odyssey et l'ARP 2600 ont un curseur « Initial Gain » (gain initial). Il ajoute une tension fixe à celle de l'enveloppe, avant le VCA.
+
+<Term lang="fr" term="Gain initial">
+  Une tension de commande permanente, ajoutée au contour. Le VCA n'est donc jamais fermé : tant que le filtre laisse passer, le synthé sonne sans arrêt.
+</Term>
+
+Choisis « Gain initial » dans la carte, puis joue et relâche : la note ne s'éteint plus, elle redescend seulement jusqu'au plancher. Pratique pour un bourdon, ou pour régler un son sans tenir de touche.
+
+<Callout lang="fr" kind="warning">
+  Ton synthé sonne alors que tu ne joues rien ? Avant de chercher une panne, cherche un gain initial ou une commande qui maintient le VCA ouvert.
+</Callout>
+
+## Trop de gain : l'écrêtage
+
+Jusqu'ici, le VCA pouvait tout donner. Un vrai circuit a une limite : dans l'exemple de Reid, il ne sort jamais plus de ±10 V, atteints dès 5 V de commande. Pousse l'enveloppe jusqu'à 8 V et il devrait sortir ±16 V.
+
+<Term lang="fr" term="Écrêtage">
+  Le signal demandé dépasse ce que le circuit peut sortir : le haut et le bas de l'onde sont rasés à plat. On entend une distorsion dure.
+</Term>
+
+Choisis « Trop de gain » : la commande passe la ligne de 5 V au début de la note. En bas, la scie demandée (en pointillé) dépasse, la scie réelle est rasée. Au maintien, la commande repasse sous la ligne et la scie redevient propre.
+
+<Callout lang="fr" kind="tip">
+  Certains musiciens recherchent cette distorsion. Elle est plus douce quand l'amplificateur arrondit le haut de l'onde au lieu de le couper net. Reid y rattache la saturation de la bande magnétique, l'une des raisons pour lesquelles un enregistrement analogique sonne autrement.
+</Callout>
+
+## Le VCA qui règle une tension
+
+La plupart des VCA d'un synthé ne touchent pas au son. Ils sont sur le chemin des **tensions de commande**. Une enveloppe monte toujours à son maximum, souvent 5 V : pour qu'elle agisse moins fort, un VCA la réduit avant qu'elle n'arrive à destination.
+
+<Table title="Où se cachent les VCA">
+
+| Bouton | Ce que fait le VCA caché |
+|---|---|
+| Quantité du filtre | réduit l'enveloppe avant la coupure (`EG AMOUNT`, `EG INT`) |
+| Quantité du volume | réduit l'enveloppe avant le VCA du son |
+| Profondeur de LFO | réduit l'oscillation avant sa destination |
+| Vélocité | la frappe règle la taille de l'enveloppe |
+
+</Table>
+
+Le bouton « Quantité » de la carte est l'un d'eux : il règle la taille du contour, pas sa forme. Seul, il ferait comme le volume de l'ampli. Avec un gain initial, il change ce que l'enveloppe ajoute au plancher. D'où le dernier secret de Reid : un VCA ne distingue pas le son d'une tension de commande. Il multiplie l'un par l'autre, et c'est ce qui rend les synthés modulaires si souples.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Trouver les VCA">
+  <div slot="messenger">
+
+1. Mixeur : chaque potard d'oscillateur est un atténuateur ; au maximum, le gain vaut 1 et le mixeur ne sature pas (manuel, p. 16).
+2. `EG AMOUNT` : le VCA caché qui règle la part de l'enveloppe du filtre sur la coupure.
+3. `A ENV VEL` : la frappe règle l'amplitude de l'enveloppe de volume. Frappe fort puis doucement.
+4. LFO 2 vers `AMP`, roue de modulation montée : un LFO commande le VCA, c'est un trémolo.
+5. `HOLD` tient les enveloppes au maintien : à défaut de gain initial, un moyen de garder le son ouvert.
+
+  </div>
+  <div slot="xd">
+
+1. `AMP EG` : l'enveloppe qui commande le VCA de la voix. Mets `ATTACK` et `RELEASE` à 0, `SUSTAIN` à 1023 : le VCA s'ouvre et se ferme avec la touche.
+2. `EG INT` : le VCA caché de la seconde enveloppe, de −100 à +100 %. Négatif, le contour agit à l'envers.
+3. Mode édition, `Amp Velocity` : de 0 (la frappe ne change rien) à 127 (la frappe règle beaucoup le volume).
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un VCA **multiplie** : sortie = entrée × gain, et des gains à la suite se multiplient.
+- Le **gain initial** garde le VCA ouvert ; trop de commande et le signal est **écrêté**.
+- Derrière chaque **quantité** (enveloppe, LFO, vélocité) se cache un VCA qui règle une tension.
+
+</Takeaway>
