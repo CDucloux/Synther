@@ -12,7 +12,7 @@ reference:
   original_synth_short: non documenté
 summary: >-
   La basse qui fait rouler le morceau : des croches régulières, épaisses et
-  pincées, sur Do, Fa, Ré et Si bémol. Une scie et un carré à peine désaccordés,
+  pincées, sur Fa, Ré, Do et Si bémol. Une scie et un carré à peine désaccordés,
   un filtre assez fermé qui s'ouvre d'un coup à chaque note : un son mono et
   vintage, plus rond que tranchant.
 
@@ -32,33 +32,33 @@ params:
     eg_amount: 13.25
     resonance: 9.5
     res_bass: true
-  fenv: {a: 7, d: 10, s: 7, r: 9.5}
-  aenv: {a: 7, d: 11, s: 12, r: 11}
+  fenv: {a: 7, d: 9, s: 7, r: 9.5}
+  aenv: {a: 7, d: 10, s: 7, r: 9.5}
   env: {multi_trig: true}
 
 sequence:
   tempo: 112
   gate: 90
   steps: >-
-    C4 C4 C4 C4 C4 C4 C4 C4 | F4 F4 F4 F4 F4 F4 D4 D4 |
-    D4 D4 D4 D4 D4 C4 C4 C4 | Bb3 Bb3 Bb3 Bb3 Bb3 Bb3 C4 C4
+    F4 F4 F4 F4 F4 F4 D4 D4 | D4 D4 D4 D4 D4 C4 C4 C4 |
+    Bb3 Bb3 Bb3 Bb3 Bb3 Bb3 C4 C4 | C4 C4 C4 C4 C4 C4 C4 C4
 
 settings:
   - {name: "Clock Div (SETTINGS 9)", value: "PGM 7 *1/8* : un pas = une croche"}
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 32' (la ligne sonne en Do2, 65 Hz). *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
+  - "*OCTAVE 1* et *2* sur 32' (la ligne part de Fa2, 87 Hz). *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
   - "*OSC 2 FREQ* à peine à droite de midi (quelques cents : l'épaisseur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:00, *RESONANCE* ≈ 9:30, *RES BASS* ON, *EG AMOUNT* ≈ 1:15 (+25 %)."
-  - "Enveloppe filtre : *DECAY* 10:00 (court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 11:00, *SUSTAIN* 12:00, *RELEASE* 11:00."
+  - "Enveloppe filtre : *DECAY* 9:00 (très court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 10:00, *SUSTAIN* à 0, *RELEASE* 9:30 : chaque croche s'éteint vite."
   - "*MULTI-TRIG* ON. *SETTINGS* 9 (CLOCK DIV) sur 1/8 : le séquenceur avance en croches à 112 BPM."
 tweaks:
-  - "Pas assez pincé : *DECAY* du filtre vers 9:30, *EG AMOUNT* vers 1:45 (+35 %)."
-  - "Trop fin, pas assez « chunky » : *OSC 2* à fond, *OSC 2 FREQ* un peu plus loin de midi."
+  - "Pas assez pincé : *EG AMOUNT* vers 1:45 (+35 %)."
+  - "Trop sec, les croches se détachent trop : *DECAY* de l'ampli vers 10:30."
   - "Pour jouer sur le disque : *TUNE* un peu à gauche de midi (le morceau est 35 cents sous le La 440)."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 32 croches, *RECORD*, *PLAY*. Gate 90 % : les croches se touchent presque, comme sur le disque."
+  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 32 croches, *RECORD*, *PLAY*. La boucle part de Fa (Fa, Ré mineur, Do, Si bémol, Do)."
 
 analysis:
   - title: "Les oscillateurs : scie, carré et un soupçon de désaccord"
@@ -73,27 +73,28 @@ analysis:
       La recette met la coupure vers 170 Hz [1], mais l'enregistrement montre
       un repos plus ouvert (environ 5 fois la fondamentale) et un vrai coup de
       filtre : près de 4 octaves d'ouverture à chaque croche, refermée en
-      une centaine de ms [4]. C'est ce pincement qui fait avancer le morceau. *RES BASS* ON : sur le
+      une centaine de ms [3]. C'est ce pincement qui fait avancer le morceau. *RES BASS* ON : sur le
       Messenger, la résonance creuse le grave, ce bouton le rend.
-  - title: "Les enveloppes : le filtre court, le volume un peu plus"
+  - title: "Les enveloppes : tout dans le decay"
     text: >-
-      Filtre : ni attaque ni sustain, et un *DECAY* plus court que la recette
-      (0,5 s [1]) : mesuré, le filtre se referme en un tiers de croche [4].
-      Ampli : le volume ne tombe qu'à 75 % environ au milieu de la note [4],
-      d'où un *SUSTAIN* moyen. À 112 BPM, une croche dure 268 ms.
+      Ni attaque ni sustain, filtre comme volume. Le filtre se referme en un
+      tiers de croche [3], le volume le suit de près : chaque note pince puis
+      s'éteint avant la suivante. La recette garde un peu de sustain [1],
+      mais à l'écoute les notes tombent bien plus vite. À 112 BPM, une croche
+      dure 268 ms.
   - title: "Le jeu : un tapis de croches"
     text: >-
-      Toujours des croches presque liées, sur une boucle de 4 mesures : Fa et
-      Si bémol tombent sur le temps, Ré et le retour du Do arrivent un temps
-      en avance [4]. Au mix, Reverb Machine ajoute saturation,
+      Des croches continues sur une boucle de 4 mesures qui suit les accords
+      Fa, Ré mineur et Do, Si bémol, Do [2] : Fa et Si bémol tombent sur le
+      temps, Ré et le retour du Do arrivent un temps en avance [3]. Au mix, Reverb Machine ajoute saturation,
       bosse vers 420 Hz et compression [1] : sur le Messenger, monter un peu le
       volume de sortie et compter sur le grain du filtre.
 
 traceability:
   - "Recette [1] : scie et carré désaccordés d'environ 9 cents, coupure vers 170 Hz, enveloppe filtre sans sustain d'environ 0,5 s, ampli plus long (Prophet-5 V en unisson, pas l'instrument d'origine)."
-  - "Mesuré sur l'enregistrement [4] (basse isolée par Demucs, 0:10 à 0:30) : notes et rythme de la boucle (Do 8, Fa 6, Ré 7, Do 3, Si bémol 6, Do 2 croches), 112 BPM, croches presque liées, pas de glide, mono, filtre ouvert d'environ 4 octaves et refermé en environ 90 ms, volume à 75 % en milieu de note. Les tablatures IA [2][3] avaient les bonnes notes, pas les bons changements."
-  - "Non mesurable : place de la barre de mesure (choisie pour que Fa et Si bémol tombent sur le temps), désaccord entre oscillateurs (notes trop courtes), conversion des mesures en positions (Messenger pas encore calibré)."
-  - "Reconstitué : positions Messenger à l'oreille ; synthé d'origine non documenté ; notes saisies deux octaves plus haut (étendue du clavier) ; morceau environ 35 cents sous le diapason [1] (mesuré : 31 cents [4])."
+  - "Mesuré sur l'enregistrement [3] (basse isolée par Demucs, 0:10 à 0:30) : notes et rythme de la boucle (Fa 6, Ré 7, Do 3, Si bémol 6, Do 10 croches), 112 BPM, pas de glide, mono, filtre ouvert d'environ 4 octaves et refermé en environ 90 ms."
+  - "Grille d'accords [2] : la boucle commence sur Fa (Fa, Ré mineur et Do, Si bémol, Do). Corrigé le 3 décembre 2026 (retour d'écoute) : départ sur Fa (la grille partait du Do), decay de l'ampli bien plus court, sans sustain."
+  - "Reconstitué : positions Messenger à l'oreille ; synthé d'origine non documenté ; notes saisies deux octaves plus haut (étendue du clavier) ; morceau environ 35 cents sous le diapason [1] (mesuré : 31 cents [3])."
 
 sources:
   - title: "Drive Synth Sounds"
@@ -101,16 +102,10 @@ sources:
     date: janvier 2025, mis à jour mai 2026
     url: https://reverbmachine.com/blog/drive-synth-sounds/
     note: recette chiffrée de la basse (Prophet-5 V)
-  - title: "A Real Hero, piste basse"
-    site: Songsterr, tablature générée par IA
-    date: mars 2025
-    url: https://www.songsterr.com/a/wsa/college-a-real-hero-tab-s175703
-    note: mesures 5 à 8, 112 BPM
-  - title: "A Real Hero, piste basse"
-    site: Songsterr, tablature générée par IA
-    date: avril 2025
-    url: https://www.songsterr.com/a/wsa/electric-youth-college-a-real-hero-tab-s1245879
-    note: mêmes notes, recoupement
+  - title: "College, A Real Hero, Chords & Tabs"
+    site: guitartabs.cc
+    url: https://guitartabs.cc/tabs/c/college/a_real_hero_crd.html
+    note: grille de l'intro et du couplet, départ sur Fa
   - title: "A Real Hero, enregistrement original"
     site: analyse audio Synther (scripts/analyze.py)
     date: novembre 2026

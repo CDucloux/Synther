@@ -65,3 +65,8 @@ Format :
 - Retour : le son doit être plus « FM » : basse FM du DX7, percussive, sèche et claquante, régulière, légèrement métallique sans agressivité, compacte (peu de place dans le grave)
 - Correction : FM « à la DX7 » : OSC 1 triangle en 32' comme modulateur muet (MIXER OSC 1 à 0), OSC 2 scie en 16' comme porteuse, MOD AMOUNT 1:30 → 3:00, SUB OSC retiré ; CUTOFF 1:30, EG AMOUNT +40 % ; ampli plus sec (DECAY 10:30, SUSTAIN 9:00)
 - Leçon : sur le moteur, une FM 1:1 entre triangles reste presque sinusoïdale (index de 2 au plus) ; une porteuse une octave au-dessus du modulateur groupe le spectre autour de la 2e harmonique : fondamental à 8-35 % de l'énergie au lieu de 70 % (basse compacte), aigus à 30 % à l'attaque. Pour une basse FM sur le Messenger : modulateur muet, porteuse une octave plus haut.
+
+## 2026-12-03 : College & Electric Youth, A Real Hero (Bass)
+- Retour : « la basse commence au Fa et pas à Do » ; les notes ont un decay beaucoup plus rapide
+- Correction : boucle décalée pour partir de Fa (Fa 6, Ré 7, Do 3, Si bémol 6, Do 10 croches), confirmée par la grille d'accords de guitartabs.cc (Fa | Ré m, Do | Si bémol | Do) ; DECAY filtre 10:00 → 9:00, ampli DECAY 11:00 → 10:00, SUSTAIN 12:00 → 0, RELEASE 11:00 → 9:30 ; sources Songsterr retirées
+- Leçon : une boucle mesurée sur l'audio a les bonnes notes mais pas forcément le bon départ : le caler sur la grille d'accords publiée (premier accord). Le « volume à 75 % en milieu de note » mesuré sur la basse isolée par Demucs ne correspondait pas à l'écoute : méfiance sur l'enveloppe d'ampli mesurée après séparation.
