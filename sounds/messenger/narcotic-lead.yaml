@@ -31,8 +31,8 @@ params:
     eg_amount: 13.5
     resonance: 8.5
     kb_tracking: true
-  fenv: {a: 7, d: 11, s: 7, r: 11}
-  aenv: {a: 7, d: 12.5, s: 12, r: 11.5}
+  fenv: {a: 7, d: 11, s: 7, r: 10.5}
+  aenv: {a: 7, d: 12.5, s: 12, r: 10.5}
   env: {multi_trig: true}
 
 sequence:
@@ -42,13 +42,13 @@ sequence:
     F4 _ Eb4 . F4 . Eb4 . F4 . Eb4 . F4 . Eb4 Gb4 |
     _ _ F4 . Gb4 . F4 . Gb4 . F4 . Gb4 . Ab4 Bb4 |
     _ _ Ab4 . Bb4 . Ab4 . Bb4 . Ab4 . Bb4 . Ab4 F4 |
-    _ _ Eb4 . F4 . Eb4 . F4 . Gb4 . F4 _ _ _
+    _ _ Eb4 . F4 . Eb4 . F4 . . Gb4 . . F4 _
 
 steps:
   - "*PANEL* 1 s (init). *OCTAVE* 8' (Mi bémol 4 à Si bémol 4). *WAVESHAPE 1* et *2* à midi : deux scies."
   - "*OSC 2 FREQ* un peu à droite de midi (battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 4:00."
   - "*FILTER* : 2P LOW PASS (pente douce), *CUTOFF* ≈ 2:30 (ouvert), *RESONANCE* ≈ 8:30, *KB TRACKING* ON, *EG AMOUNT* ≈ 1:30 (+30 %)."
-  - "Enveloppe filtre : *DECAY* 11:00, *SUSTAIN* à 0, *RELEASE* 11:00. Ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 11:30 (les notes résonnent)."
+  - "Enveloppe filtre : *DECAY* 11:00, *SUSTAIN* à 0, *RELEASE* 10:30. Ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
   - "*MULTI-TRIG* ON. Séquenceur en doubles croches (usine), 103 BPM."
 tweaks:
   - "Trop fermé : *CUTOFF* vers 3:30 ; trop agressif : vers 1:30."
@@ -86,16 +86,16 @@ analysis:
       disque, le son est plus large : chorus et reverb manquent au Messenger.
 
 traceability:
-  - "Documenté [1] : la mélodie vient de sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, chanteur et auteur du morceau. Documenté [2] : D-70 « Super LA » (LA / PCM)."
-  - "Transcrit [5] : notes et rythme d'après la tablature fournie par l'utilisateur (mesures 13 à 16). La tablature [3], en croches régulières, avait les notes mais un rythme simplifié (corrigé le 3 décembre 2026). Recoupé [4] : Ré bémol majeur, 103 BPM."
-  - "Reconstitué : tout le patch (aucun réglage d'origine connu) ; deux scies ouvertes d'après l'écoute de l'utilisateur (la première version, carré et filtre fermé, sonnait trop fermée), puis 2P LOW PASS, DECAY et RELEASE plus longs (retour d'écoute) ; chorus et reverb du disque absents. Version minilogue XD (avec chorus) dans une fiche à part, sans la grille (16 pas seulement)."
+  - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
+  - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
+  - "Reconstitué : tout le patch, à l'écoute de l'utilisateur (deux scies, 2 pôles, filtre ouvert) ; chorus et reverb absents. Fiche minilogue XD à part, sans grille."
 
 sources:
   - title: "Classic hits: wie maakte Narcotic en waarom?"
     site: Hit100
     date: 30 mars 2023
     url: https://www.hit100.nl/2023/03/classic-hits-wie-maakte-narcotic-en-waarom/
-    note: sons retouchés sur le D-70 d'occasion de Schrödl (trouvé via Wikipédia)
+    note: le D-70 de Schrödl
   - title: "Roland D-70, Super LA Synthesizer"
     site: Synthmania
     url: https://www.synthmania.com/d-70.htm
@@ -104,13 +104,17 @@ sources:
     site: Ultimate Guitar
     date: octobre 2001
     url: https://tabs.ultimate-guitar.com/tab/liquido/narcotic-tabs-9734
-    note: riff sur la corde de si, « petit piano à main »
-  - title: "Narcotic by Liquido, Chords and Melody"
-    site: Hooktheory (TheoryTab)
+    note: notes de l'intro
+  - title: "Narcotic, Chords and Melody"
+    site: Hooktheory
     date: mars 2017
     url: https://www.hooktheory.com/theorytab/view/liquido/narcotic
-    note: Ré bémol majeur, 103 BPM, étendue de la mélodie
+    note: tonalité, tempo
   - title: "Narcotic, intro (mesures 13 à 16)"
     site: tablature fournie par l'utilisateur
     date: décembre 2026
-    note: doubles croches, silences, notes anticipées et vibrato
+    note: rythme exact
+  - title: "Narcotic, extrait fourni par l'utilisateur"
+    site: analyse audio Synther
+    date: décembre 2026
+    note: attaques mesurées
