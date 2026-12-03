@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Labo AM et modulateur en anneau (Synth Secrets n° 11) : une porteuse sinus dans un VCA, une
+  // Labo AM et ring mod (Synth Secrets n° 11) : une porteuse sinus dans un VCA, une
   // modulante sinus à fréquence audio sur son gain. Le spectre montre ce qui sort : la porteuse (en AM),
   // la somme et la différence ; la modulante, elle, disparaît. La carte dit si le son reste harmonique.
   import { onDestroy } from 'svelte';

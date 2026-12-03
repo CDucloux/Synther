@@ -2,19 +2,19 @@
 lesson: filter
 lang: fr
 sections: [knob, filter, wave, harmonics, bulb, keys]
-description: "Ce qui rend un filtre vivant : une coupure qu'on déplace, quatre types de filtre, la résonance qui renforce au lieu d'enlever, et le filtre qui finit par chanter seul."
+description: "Ce qui rend un filtre vivant : un cutoff qu'on déplace, quatre types de filtre, la résonance qui renforce au lieu d'enlever, et le filtre qui finit par chanter seul."
 sources:
   - title: "Of Responses & Resonance"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 6, Sound On Sound, octobre 1999"
     kind: article
-    note: "Fil de la leçon (coupure réglée par une résistance variable, passe-haut, passe-bande en série, coupe-bande en parallèle à 1 et 5 kHz, commande en tension, résonance des objets, pic et Q, grave un peu atténué, auto-oscillation, usages selon la résonance)"
+    note: "Fil de la leçon (cutoff réglé par une résistance variable, passe-haut, passe-bande en série, coupe-bande en parallèle à 1 et 5 kHz, commande en tension, résonance des objets, pic et Q, grave un peu atténué, auto-oscillation, usages selon la résonance)"
     url: "https://www.soundonsound.com/techniques/responses-resonance"
   - title: "Introduction to Digital Filters with Audio Applications"
     author: "Julius O. Smith III"
     venue: "W3K Publishing, 2007"
     kind: book
-    note: "Filtre RC, H(s) = 1 / (RCs + 1) : la coupure vaut 1/RC (en radians par seconde)"
+    note: "Filtre RC, H(s) = 1 / (RCs + 1) : le cutoff vaut 1/RC (en radians par seconde)"
     url: "https://ccrma.stanford.edu/~jos/filters/"
   - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
     author: "Antti Huovilainen"
@@ -41,17 +41,17 @@ import Formula from '../../../components/lesson/Formula.astro';
 import Callout from '../../../components/lesson/Callout.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-Les deux leçons précédentes ont décrit des filtres immobiles : de simples réglages de tonalité, même puissants. Trois idées les rendent vivants : déplacer la coupure, choisir ce qu'on garde, et faire **résonner** le filtre.
+Les deux leçons précédentes ont décrit des filtres immobiles : de simples réglages de tonalité, même puissants. Trois idées les rendent vivants : déplacer le cutoff, choisir ce qu'on garde, et faire **résonner** le filtre.
 
 ## Un bouton qui change une résistance
 
-Reprends le filtre le plus simple : une résistance et un condensateur. Sa coupure dépend de ces deux composants, et de rien d'autre.
+Reprends le filtre le plus simple : une résistance et un condensateur. Son cutoff dépend de ces deux composants, et de rien d'autre.
 
-<Formula caption="filtre RC : R en ohms, C en farads">coupure = 1 / (2π × <b>R</b> × C)</Formula>
+<Formula caption="filtre RC : R en ohms, C en farads">cutoff = 1 / (2π × <b>R</b> × C)</Formula>
 
-Remplace la résistance par une résistance variable (un potentiomètre) : plus elle est grande, plus la coupure descend. Ce potentiomètre, c'est le bouton `CUTOFF`. Les filtres de synthé sont actifs, mais le principe reste : changer la valeur d'un composant déplace la coupure.
+Remplace la résistance par une résistance variable (un potentiomètre) : plus elle est grande, plus le cutoff descend. Ce potentiomètre, c'est le bouton `CUTOFF`. Les filtres de synthé sont actifs, mais le principe reste : changer la valeur d'un composant déplace le cutoff.
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="On double la résistance d'un filtre RC. La coupure…" options={['double', 'ne bouge pas', 'est divisée par deux']} answer={2} explain="La coupure est en 1/R : deux fois plus de résistance, coupure deux fois plus basse, soit une octave sous la précédente." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="On double la résistance d'un filtre RC. Le cutoff…" options={['double', 'ne bouge pas', 'est divisé par deux']} answer={2} explain="Le cutoff est en 1/R : deux fois plus de résistance, cutoff deux fois plus bas, soit une octave sous la précédente." />
 
 ## Quatre types de filtre
 
@@ -63,12 +63,12 @@ Inverse les deux composants et tu obtiens un **passe-haut** : il garde l'aigu et
 |---|---|---|
 | Passe-bas | le grave | résistance puis condensateur |
 | Passe-haut | l'aigu | condensateur puis résistance |
-| Passe-bande | une zone autour de la coupure | passe-bas et passe-haut à la suite |
+| Passe-bande | une zone autour du cutoff | passe-bas et passe-haut à la suite |
 | Coupe-bande | tout sauf une zone | passe-bas et passe-haut côte à côte, mélangés |
 
 </Table>
 
-Le passe-bande naïf a un défaut : avec la même coupure pour ses deux moitiés, il est à −6 dB à son point le plus fort. On écarte donc les deux coupures et on raidit les pentes. Pour le coupe-bande, Reid prend un passe-bas à 1 kHz et un passe-haut à 5 kHz : entre les deux, tout baisse.
+Le passe-bande naïf a un défaut : avec la même cutoff pour ses deux moitiés, il est à −6 dB à son point le plus fort. On écarte donc les deux cutoffs et on raidit les pentes. Pour le coupe-bande, Reid prend un passe-bas à 1 kHz et un passe-haut à 5 kHz : entre les deux, tout baisse.
 
 <FilterLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Dent de scie à 110 Hz, filtrée" />
 
@@ -78,19 +78,19 @@ Le passe-bande naïf a un défaut : avec la même coupure pour ses deux moitiés
 
 ## Commander par une tension
 
-Un filtre immobile finit par lasser. Remplace le potentiomètre par un composant qui réagit à une tension : la coupure obéit alors à une enveloppe ou à un LFO (oscillateur basse fréquence), comme le volume obéissait au VCA dans la leçon 3.
+Un filtre immobile finit par lasser. Remplace le potentiomètre par un composant qui réagit à une tension : le cutoff obéit alors à une enveloppe ou à un LFO, comme le volume obéissait au VCA dans la leçon 3.
 
 <Term lang="fr" term="VCF">
-  *Voltage-Controlled Filter*, filtre commandé en tension. La coupure se règle au bouton, et se déplace en plus selon la tension qu'on lui envoie.
+  *Voltage-Controlled Filter*, filtre commandé en tension. Le cutoff se règle au bouton, et se déplace en plus selon la tension qu'on lui envoie.
 </Term>
 
-Sans résonance, appuie sur « Balayer » dans la carte : la coupure monte et descend seule. Le son s'ouvre et se ferme, mais il manque encore quelque chose.
+Sans résonance, appuie sur « Balayer » dans la carte : le cutoff monte et descend seule. Le son s'ouvre et se ferme, mais il manque encore quelque chose.
 
 ## La résonance
 
 Presque tout objet vibre de lui-même à certaines fréquences. Pose une corde devant un haut-parleur : elle reste immobile, puis se met à vibrer quand la musique contient sa fréquence. C'est la **résonance**.
 
-Un filtre RC passif, lui, ne résonne jamais : il laisse passer ou atténue, rien de plus. Ajoute une bobine, ou passe à un circuit actif d'au moins deux pôles, et un pic apparaît autour de la coupure. Un filtre actif peut alors **renforcer** des harmoniques, les rendre plus fortes qu'à l'entrée.
+Un filtre RC passif, lui, ne résonne jamais : il laisse passer ou atténue, rien de plus. Ajoute une bobine, ou passe à un circuit actif d'au moins deux pôles, et un pic apparaît autour du cutoff. Un filtre actif peut alors **renforcer** des harmoniques, les rendre plus fortes qu'à l'entrée.
 
 <Term lang="fr" term="Q (facteur de qualité)">
   La finesse du pic de résonance. Q faible : pic large et doux. Q élevé : pic étroit et haut, qui change franchement le timbre.
@@ -104,20 +104,20 @@ Sur l'échelle de Moog, la résonance vient d'un retour : la sortie est renvoyé
 
 ## Quand le filtre chante seul
 
-Continue de monter la résonance : le pic grandit tant que le filtre finit par osciller seul, à sa fréquence de coupure. Il devient une source de **sinus**, même sans rien à l'entrée.
+Continue de monter la résonance : le pic grandit tant que le filtre finit par osciller seul, à son cutoff. Il devient une source de **sinus**, même sans rien à l'entrée.
 
 <Table title="Que faire selon la résonance (d'après Reid)">
 
 | Résonance | Usage |
 |---|---|
-| Moyenne, coupure fixe | faire ressortir une zone, aider le son à percer dans le mixage |
-| Moyenne, suivi du clavier | un timbre appuyé qui reste le même sur tout le clavier |
+| Moyenne, cutoff fixe | faire ressortir une zone, aider le son à percer dans le mixage |
+| Moyenne, keytrack | un timbre appuyé qui reste le même sur tout le clavier |
 | Au bord de l'oscillation | le filtre sonne avec certaines fréquences : distorsion étrange |
-| Au maximum, suivi du clavier | un oscillateur de plus, en sinus, qui se joue au clavier |
+| Au maximum, keytrack | un oscillateur de plus, en sinus, qui se joue au clavier |
 
 </Table>
 
-Dans la carte, monte la résonance au-delà de 100 % et choisis « Rien » en entrée : seul le filtre sonne, et la coupure règle sa hauteur. Reid ajoute que peu de filtres retirent toute l'entrée à ce stade : le mélange donne un son torturé, très utilisé.
+Dans la carte, monte la résonance au-delà de 100 % et choisis « Rien » en entrée : seul le filtre sonne, et le cutoff règle sa hauteur. Reid ajoute que peu de filtres retirent toute l'entrée à ce stade : le mélange donne un son torturé, très utilisé.
 
 <Callout lang="fr" kind="tip">
   Selon Reid, une scie de Moog passée dans un filtre Korg sonne comme un Korg, et l'inverse comme un Moog. Le filtre définit le caractère d'un synthé analogique.
@@ -147,8 +147,8 @@ Dans la carte, monte la résonance au-delà de 100 % et choisis « Rien » en en
 
 <Takeaway lang="fr">
 
-- La **coupure** se déplace : un bouton, puis une tension (enveloppe, LFO), changent la valeur d'un composant.
-- La **résonance** crée un pic à la coupure : le filtre renforce au lieu d'enlever, et le grave baisse un peu.
-- Au maximum, le filtre **oscille seul** : un sinus à la coupure, jouable au clavier.
+- La **cutoff** se déplace : un bouton, puis une tension (enveloppe, LFO), changent la valeur d'un composant.
+- La **résonance** crée un pic au cutoff : le filtre renforce au lieu d'enlever, et le grave baisse un peu.
+- Au maximum, le filtre **oscille seul** : un sinus au cutoff, jouable au clavier.
 
 </Takeaway>

@@ -2,7 +2,7 @@
 lesson: phase
 lang: fr
 sections: [wave, clock, saw, harmonics, filter, knob]
-description: "Avant de parler de coupure : un filtre ne fait pas que baisser des volumes, il décale aussi chaque harmonique dans le temps. La phase, le filtre en peigne et le déphasage d'un simple filtre RC."
+description: "Avant de parler de cutoff : un filtre ne fait pas que baisser des volumes, il décale aussi chaque harmonique dans le temps. La phase, le filtre en peigne et le déphasage d'un simple filtre RC."
 sources:
   - title: "Of Filters & Phase Relationships"
     author: "Gordon Reid"
@@ -106,12 +106,12 @@ Les trous tombent là où le cosinus vaut zéro : à 1 / (2 × retard), puis tou
 Si des décalages de phase créent un filtre, l'inverse est vrai aussi : tout filtre décale les phases. Reid le montre sur le plus simple des filtres, une résistance et un condensateur.
 
 <Term lang="fr" term="Filtre RC">
-  Passe-bas fait d'une résistance (R) et d'un condensateur (C) : les graves passent, les aigus sont atténués au-delà d'une fréquence de coupure fixée par R et C.
+  Passe-bas fait d'une résistance (R) et d'un condensateur (C) : les graves passent, les aigus sont atténués au-delà d'un cutoff fixé par R et C.
 </Term>
 
 Sa **réponse en phase** dit de combien il retarde chaque fréquence. Elle se calcule à partir de sa fonction de transfert, H(s) = 1 / (RCs + 1), donnée par J. O. Smith.
 
-<Stats items={[{ value: '≈ 0°', label: 'bien sous la coupure' }, { value: '−45°', label: 'à la coupure' }, { value: '→ −90°', label: 'bien au-dessus' }]} />
+<Stats items={[{ value: '≈ 0°', label: 'bien sous le cutoff' }, { value: '−45°', label: 'au cutoff' }, { value: '→ −90°', label: 'bien au-dessus' }]} />
 
 <FilterPhase client:visible={{ rootMargin: '600px' }} lang="fr" title="Un carré à 100 Hz dans un filtre RC" />
 

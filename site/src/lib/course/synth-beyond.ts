@@ -8,7 +8,7 @@ import { soon, part } from './helpers';
 export const synthBeyond: Lesson[] = [
   {
     slug: 'am-ring',
-    title: { fr: 'AM et modulateur en anneau', en: 'AM and ring modulation' },
+    title: { fr: 'AM et ring mod', en: 'AM and ring modulation' },
     subtitle: { fr: 'Somme, différence et sons métalliques', en: 'Sum, difference and metallic sounds' },
     minutes: 9,
     available: true,

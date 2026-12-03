@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Labo enveloppe : ADSR réglable, appliquée au volume ou à la coupure du filtre.
-  // On joue en maintenant le bouton (la touche) : le relâcher lance le relâchement, comme un clavier.
+  // Labo enveloppe : ADSR réglable, appliquée au volume ou au cutoff du filtre.
+  // On joue en maintenant le bouton (la touche) : le relâcher lance le release, comme un clavier.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Knob from '../components/Knob.svelte';
@@ -47,7 +47,7 @@
   const env = $derived<Adsr>({ attack: toSeconds(attack), decay: toSeconds(decay), sustain: sustain / 100, release: toSeconds(release) });
   const WIDTH = 320;
   const HEIGHT = 120;
-  /** Note dessinée tenue 1,2 s (ou plus si attaque et déclin sont longs). */
+  /** Note dessinée tenue 1,2 s (ou plus si attaque et decay sont longs). */
   const drawnHold = $derived(playedHold ?? Math.max(1.2, env.attack + env.decay * 0.6));
   const span = $derived(drawnHold + Math.max(env.release, 0.3) * 1.1);
   const path = $derived(envelopePath(env, drawnHold, span, WIDTH, HEIGHT));
@@ -59,9 +59,9 @@
       cutoff: { fr: 'Filtre', en: 'Filter' },
     },
     attack: { fr: 'Attaque', en: 'Attack' },
-    decay: { fr: 'Déclin', en: 'Decay' },
-    sustain: { fr: 'Maintien', en: 'Sustain' },
-    release: { fr: 'Relâchement', en: 'Release' },
+    decay: { fr: 'Decay', en: 'Decay' },
+    sustain: { fr: 'Sustain', en: 'Sustain' },
+    release: { fr: 'Release', en: 'Release' },
     hold: { fr: 'Maintiens pour jouer', en: 'Hold to play' },
     holding: { fr: 'Relâche pour finir', en: 'Let go to end' },
     key: { fr: 'touche tenue', en: 'key held' },
@@ -71,7 +71,7 @@
         en: 'The envelope drives the amplifier: it is the note’s loudness curve.',
       },
       cutoff: {
-        fr: 'La même courbe pilote la coupure du filtre : le son s’ouvre puis se referme, le volume reste plein.',
+        fr: 'La même courbe pilote le cutoff du filtre : le son s’ouvre puis se referme, le volume reste plein.',
         en: 'The same curve drives the filter cutoff: the sound opens then closes, loudness stays full.',
       },
     },

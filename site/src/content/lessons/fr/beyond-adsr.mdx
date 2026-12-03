@@ -13,11 +13,11 @@ sources:
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 7 (HOLD tient les deux enveloppes au maintien), p. 17 (EG AMOUNT bipolaire, positif ou négatif), p. 18-19 (deux enveloppes ADSR, F ENV LOOP et A ENV LOOP : l'enveloppe repart en attaque à la fin du relâchement)"
+    note: "P. 7 (HOLD tient les deux enveloppes au sustain), p. 17 (EG AMOUNT bipolaire, positif ou négatif), p. 18-19 (deux enveloppes ADSR, F ENV LOOP et A ENV LOOP : l'enveloppe repart en attaque à la fin du release)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 22 (AMP EG en ADSR de 0 à 1023 ; EG en attaque et déclin seulement, EG INT de −100 à +100 %, négatif = enveloppe inversée, TARGET PITCH, PITCH 2 ou CUTOFF)"
+    note: "P. 22 (AMP EG en ADSR de 0 à 1023 ; EG en attaque et decay seulement, EG INT de −100 à +100 %, négatif = enveloppe inversée, TARGET PITCH, PITCH 2 ou CUTOFF)"
 ---
 
 import StagesLab from '../../../islands/StagesLab.svelte';
@@ -52,12 +52,12 @@ Reid fait le compte de tout ce qu'un ADSR impose. Chaque ligne est une contraint
 | 1 | le contour part de zéro |
 | 2 | l'attaque monte |
 | 3 | **le maximum arrive à la fin de l'attaque** |
-| 4 | le déclin descend |
-| 5 | **le maintien est le niveau atteint à la fin du déclin** |
-| 6 | le maintien est constant |
-| 7 | le relâchement part du maintien |
-| 8 | le relâchement descend |
-| 9 | le relâchement finit à zéro |
+| 4 | le decay descend |
+| 5 | **le sustain est le niveau atteint à la fin du decay** |
+| 6 | le sustain est constant |
+| 7 | le release part du sustain |
+| 8 | le release descend |
+| 9 | le release finit à zéro |
 
 </Table>
 
@@ -71,10 +71,10 @@ Sur un synthé modulaire, on additionne plusieurs enveloppes simples avec un mé
 
 | Synthé | Enveloppes |
 |---|---|
-| Minimoog | deux ADSD : le relâchement vaut le déclin, ou zéro |
+| Minimoog | deux ADSD : le release vaut le decay, ou zéro |
 | ARP Odyssey | un ADSR et un AR |
-| Korg MS20 | une DAR (retard, attaque, relâchement) et une ADSHR (maintien prolongé un temps après le relâchement) |
-| Yamaha GX1 et CS80 | volume en ADSR ; filtre avec niveau de départ, niveau d'attaque, attaque, déclin vers zéro, relâchement |
+| Korg MS20 | une DAR (retard, attaque, release) et une ADSHR (sustain prolongé un temps après le release) |
+| Yamaha GX1 et CS80 | volume en ADSR ; filtre avec niveau de départ, niveau d'attaque, attaque, decay vers zéro, release |
 
 </Table>
 
@@ -86,7 +86,7 @@ Dans les années 80, beaucoup de synthés analogiques sont pilotés par un micro
 
 <Stats items={[{ value: '32', label: 'valeurs sur 5 bits (2⁵), Korg Poly 800' }, { value: '128', label: 'valeurs sur 7 bits (2⁷), les meilleurs hybrides' }]} />
 
-Ces synthés remplacent aussi les rangées de boutons par un seul bouton et un numéro par réglage : c'est l'**accès numérique aux paramètres**. Libérés de la façade, les constructeurs ajoutent des étapes. Le Korg Poly 800 offre trois enveloppes à cinq étapes, avec un **point de rupture** au-dessus ou au-dessous du maintien.
+Ces synthés remplacent aussi les rangées de boutons par un seul bouton et un numéro par réglage : c'est l'**accès numérique aux paramètres**. Libérés de la façade, les constructeurs ajoutent des étapes. Le Korg Poly 800 offre trois enveloppes à cinq étapes, avec un **point de rupture** au-dessus ou au-dessous du sustain.
 
 <Callout lang="fr" kind="warning">
   La contrepartie : sur 5 bits, chaque réglage n'a que 32 positions. Si l'attaque qu'il te faut tombe entre la 18 et la 19, tu ne peux pas l'avoir.
@@ -100,7 +100,7 @@ Le Roland Alpha Juno va plus loin : quatre durées et trois niveaux, au lieu de 
 
 Passe d'un préréglage à l'autre : la même enveloppe refait un ADSR, un trapèze, une AD, un retard. Premier secret de Reid : plus d'étapes ouvrent des sons nouveaux sans interdire les plus simples. Puis baisse L1 sous L3, et tu obtiens le cuivre.
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Avec un ADSR, comment obtenir un trapèze ?" options={['Maintien à zéro', 'Maintien au maximum', 'Relâchement égal au déclin']} answer={1} explain="Maintien au maximum : le déclin n'a plus rien à descendre, le sommet est tenu jusqu'au relâchement, quels que soient A, D et R." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Avec un ADSR, comment obtenir un trapèze ?" options={['Sustain à zéro', 'Sustain au maximum', 'Release égal au decay']} answer={1} explain="Sustain au maximum : le decay n'a plus rien à descendre, le sommet est tenu jusqu'au release, quels que soient A, D et R." />
 
 <Callout lang="fr" kind="tip">
   Second secret de Reid : ne te laisse pas emporter par la mode des synthés anciens. Beaucoup d'« analogiques » vénérés calculent déjà leurs enveloppes avec un processeur. Pense d'abord au son que tu veux, puis choisis l'instrument qui sait le faire.
@@ -112,16 +112,16 @@ Passe d'un préréglage à l'autre : la même enveloppe refait un ADSR, un trap�
   <div slot="messenger">
 
 1. Les deux enveloppes sont des ADSR : le cuivre qui crache est hors de portée, mais d'autres limites tombent.
-2. `EG AMOUNT` est bipolaire : à gauche de midi, l'enveloppe du filtre agit à l'envers. L'attaque fait alors baisser la coupure (limites 2, 4 et 8).
-3. `F ENV LOOP` : à la fin du relâchement, l'enveloppe du filtre repart en attaque, comme un LFO. Le contour ne finit plus.
-4. `HOLD` tient les deux enveloppes au maintien même touche lâchée, un peu comme l'ADSHR du MS20.
+2. `EG AMOUNT` est bipolaire : à gauche de midi, l'enveloppe du filtre agit à l'envers. L'attaque fait alors baisser le cutoff (limites 2, 4 et 8).
+3. `F ENV LOOP` : à la fin du release, l'enveloppe du filtre repart en attaque, comme un LFO. Le contour ne finit plus.
+4. `HOLD` tient les deux enveloppes au sustain même touche lâchée, un peu comme l'ADSHR du MS20.
 
   </div>
   <div slot="xd">
 
-1. L'`AMP EG` est un ADSR ; l'`EG` n'a qu'une attaque et un déclin.
+1. L'`AMP EG` est un ADSR ; l'`EG` n'a qu'une attaque et un decay.
 2. `EG` vers `CUTOFF`, `EG INT` vers −50 % : l'enveloppe agit à l'envers, l'attaque ferme le filtre au lieu de l'ouvrir.
-3. Combine les deux : `AMP EG` avec une attaque lente (le volume enfle) et `EG` vers `CUTOFF` avec `EG INT` positif et un déclin court (un éclat de brillance au début).
+3. Combine les deux : `AMP EG` avec une attaque lente (le volume enfle) et `EG` vers `CUTOFF` avec `EG INT` positif et un decay court (un éclat de brillance au début).
 4. Écoute ce qui manque au cuivre qui crache : l'éclat se perd, puisque le volume part de zéro. C'est la limite 3, à l'oreille.
 
   </div>
@@ -129,7 +129,7 @@ Passe d'un préréglage à l'autre : la même enveloppe refait un ADSR, un trap�
 
 <Takeaway lang="fr">
 
-- L'**ADSR** impose neuf limites ; son maximum à la fin de l'attaque et son maintien figé empêchent beaucoup de sons.
+- L'**ADSR** impose neuf limites ; son maximum à la fin de l'attaque et son sustain figé empêchent beaucoup de sons.
 - Plus d'**étapes** (quatre durées, trois niveaux) font tout ce que fait l'ADSR, et le cuivre qui crache en plus.
 - Choisis l'**instrument** selon le son voulu, pas selon la mode.
 

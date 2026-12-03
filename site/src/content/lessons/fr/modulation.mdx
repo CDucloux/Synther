@@ -17,7 +17,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 9 (joystick : vers le haut ou le bas, coupure et profondeur du vibrato), p. 23 (LFO : SQR, TRI, SAW ; 0,05 à 28 Hz ; INT de 0 à 511 ; TARGET CUTOFF, SHAPE, PITCH : wah-wah, changement de timbre, vibrato), p. 32 (Y+ Assign : LFO INT parmi les réglages pilotés par le joystick)"
+    note: "P. 9 (joystick : vers le haut ou le bas, cutoff et profondeur du vibrato), p. 23 (LFO : SQR, TRI, SAW ; 0,05 à 28 Hz ; INT de 0 à 511 ; TARGET CUTOFF, SHAPE, PITCH : wah-wah, changement de timbre, vibrato), p. 32 (Y+ Assign : LFO INT parmi les réglages pilotés par le joystick)"
 ---
 
 import LfoLab from '../../../islands/LfoLab.svelte';
@@ -35,7 +35,7 @@ Oscillateur, filtre, enveloppes, VCA : tu as tout pour faire un son. Pourtant, u
 Les enveloppes donnent un début et une fin à la note. Entre les deux, rien ne vit. Reid commence par la forme de modulation la plus simple, celle qui se répète en boucle.
 
 <Term lang="fr" term="LFO">
-  Oscillateur basse fréquence (low frequency oscillator) : un oscillateur trop lent pour s'entendre comme une note, souvent sous 20 Hz. Il ne fait pas de son, il fait bouger un réglage.
+  LFO (low frequency oscillator) : un oscillateur trop lent pour s'entendre comme une note, souvent sous 20 Hz. Il ne fait pas de son, il fait bouger un réglage.
 </Term>
 
 Un LFO a une forme d'onde, une vitesse et une destination. Sa forme dit comment le réglage bouge, sa vitesse combien de fois par seconde.
@@ -58,9 +58,9 @@ On confond souvent les deux, la différence est pourtant simple. Le **vibrato** 
 
 ## Le filtre : trois effets selon la vitesse
 
-Envoie maintenant le LFO vers la coupure du filtre. La forme de l'onde change à peine à l'écran, mais l'oreille l'entend tout de suite. Et selon la vitesse, Reid distingue trois effets.
+Envoie maintenant le LFO vers le cutoff du filtre. La forme de l'onde change à peine à l'écran, mais l'oreille l'entend tout de suite. Et selon la vitesse, Reid distingue trois effets.
 
-<Table title="Un LFO sur la coupure (repères de Reid)">
+<Table title="Un LFO sur le cutoff (repères de Reid)">
 
 | Vitesse | Effet | Usage |
 |---|---|---|
@@ -111,7 +111,7 @@ Monte la vitesse de la carte jusqu'à 20 Hz : le grognement commence à colorer 
 
 1. LFO `TARGET` sur `PITCH`, `WAVE` sur `TRI`, monte `INT` : un vibrato. `RATE` règle la vitesse (0,05 à 28 Hz en mode `NORMAL`).
 2. `TARGET` sur `CUTOFF` : du balayage au grognement selon `RATE`. Le manuel parle de wah-wah.
-3. Le joystick vers le haut ou le bas pilote par défaut la coupure et la profondeur du vibrato : c'est ta molette. `Y+ Assign` lui confie aussi `LFO INT`.
+3. Le joystick vers le haut ou le bas pilote par défaut le cutoff et la profondeur du vibrato : c'est ta molette. `Y+ Assign` lui confie aussi `LFO INT`.
 4. Pas de cible volume pour le LFO : le minilogue xd ne fait pas de trémolo par ce chemin.
 
   </div>
@@ -119,7 +119,7 @@ Monte la vitesse de la carte jusqu'à 20 Hz : le grognement commence à colorer 
 
 <Takeaway lang="fr">
 
-- Un **LFO** fait bouger un réglage : la hauteur (vibrato), le volume (trémolo) ou la coupure (balayage, wah-wah, grognement).
+- Un **LFO** fait bouger un réglage : la hauteur (vibrato), le volume (trémolo) ou le cutoff (balayage, wah-wah, grognement).
 - Un **VCA** dose la modulation, piloté par la molette, l'aftertouch ou une pédale.
 - La **vitesse** change l'effet ; au-delà de l'audible, la modulation crée de nouveaux timbres.
 

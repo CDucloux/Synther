@@ -1,6 +1,6 @@
 <script lang="ts">
   // Labo LFO (Synth Secrets n° 10) : une scie tenue, un LFO sinusoïdal dosé par la molette (un VCA),
-  // envoyé vers la hauteur, le volume ou la coupure. Le tracé montre le réglage modulé sur deux cycles ;
+  // envoyé vers la hauteur, le volume ou le cutoff. Le tracé montre le réglage modulé sur deux cycles ;
   // la carte nomme l'effet entendu (vibrato, trémolo, balayage, wah-wah, grognement).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
@@ -88,7 +88,7 @@
     scale: {
       pitch: { fr: (value: string) => `hauteur, ±${value} demi-ton`, en: (value: string) => `pitch, ±${value} semitone` },
       amp: { fr: () => 'volume', en: () => 'loudness' },
-      cutoff: { fr: (value: string) => `coupure, ±${value} octave`, en: (value: string) => `cutoff, ±${value} octave` },
+      cutoff: { fr: (value: string) => `cutoff, ±${value} octave`, en: (value: string) => `cutoff, ±${value} octave` },
     },
     effect: {
       pitch: { fr: 'Vibrato : la hauteur monte et descend, le volume ne bouge pas.', en: 'Vibrato: the pitch rises and falls, the loudness stays put.' },

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Filtrer, c'est aussi déphaser (Synth Secrets 4, figures 7 à 10) : un carré à 100 Hz passe dans un
-  // passe-bas RC du premier ordre. Courbe de phase (0° en bas, −45° à la coupure, vers −90° en haut),
+  // passe-bas RC du premier ordre. Courbe de phase (0° en bas, −45° au cutoff, vers −90° en haut),
   // harmoniques du carré posées dessus, et onde de sortie avec ou sans les déphasages. On peut écouter
   // les deux versions : elles ont exactement les mêmes amplitudes.
   import { onDestroy } from 'svelte';

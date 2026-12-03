@@ -40,7 +40,7 @@
   const y = (level: number): number => TOP + (1 - level) * (HEIGHT - TOP);
   const levels = $derived(stageCurve(stages, RATE));
   const curvePath = $derived(linePath(levels.map((level, index) => [x(index / RATE), y(level)])));
-  /** Fins des segments : T1, T2, T3 (bornées à la touche tenue), puis relâchement. */
+  /** Fins des segments : T1, T2, T3 (bornées à la touche tenue), puis release. */
   const marks = $derived.by(() => {
     const [t1, l1, t2, l2, t3, l3, t4] = stages;
     const ends = [t1, t1 + t2, t1 + t2 + t3].map((time) => Math.min(time, HOLD));
@@ -74,18 +74,18 @@
       spit: { fr: 'Cuivre', en: 'Brass' },
     },
     about: {
-      adsr: { fr: 'Un ADSR ordinaire : T3 nul, le niveau tenu est celui de la fin du déclin.', en: 'An ordinary ADSR: T3 at zero, the held level is the one at the end of the decay.' },
-      trapezoid: { fr: 'Un ADSR dont le maintien est au maximum : c’est un trapèze.', en: 'An ADSR with sustain at maximum: that is a trapezoid.' },
-      ad: { fr: 'Maintien à zéro : une AD. Plus d’étapes permettent toujours les formes plus simples.', en: 'Sustain at zero: an AD. More stages can always make the simpler shapes.' },
+      adsr: { fr: 'Un ADSR ordinaire : T3 nul, le niveau tenu est celui de la fin du decay.', en: 'An ordinary ADSR: T3 at zero, the held level is the one at the end of the decay.' },
+      trapezoid: { fr: 'Un ADSR dont le sustain est au maximum : c’est un trapèze.', en: 'An ADSR with sustain at maximum: that is a trapezoid.' },
+      ad: { fr: 'Sustain à zéro : une AD. Plus d’étapes permettent toujours les formes plus simples.', en: 'Sustain at zero: an AD. More stages can always make the simpler shapes.' },
       delay: { fr: 'Un retard avant l’attaque, comme l’enveloppe DAR du Korg MS20 : utile pour un vibrato qui arrive après coup.', en: 'A delay before the attack, like the Korg MS20 DAR envelope: useful for vibrato that comes in late.' },
-      breakpoint: { fr: 'Un point de rupture, comme le Korg Poly 800 : le déclin s’arrête sur un point, puis une pente mène au maintien.', en: 'A break point, like the Korg Poly 800: the decay stops at a point, then a slope leads to the sustain.' },
+      breakpoint: { fr: 'Un point de rupture, comme le Korg Poly 800 : le decay s’arrête sur un point, puis une pente mène au sustain.', en: 'A break point, like the Korg Poly 800: the decay stops at a point, then a slope leads to the sustain.' },
       spit: { fr: 'Le cuivre qui crache : un éclat, une retombée, puis le son enfle jusqu’à son plein. L1 est sous L3.', en: 'Spitting brass: a burst, a drop, then the sound swells to full. L1 is below L3.' },
     },
     verdict: {
       ok: { fr: 'Un ADSR sait faire ce contour.', en: 'An ADSR can make this contour.' },
       start: { fr: 'Impossible avec un ADSR : son attaque commence toujours dès l’appui.', en: 'Impossible with an ADSR: its attack always starts on the key press.' },
       top: { fr: 'Impossible avec un ADSR : son maximum arrive toujours à la fin de l’attaque.', en: 'Impossible with an ADSR: its maximum always comes at the end of the attack.' },
-      sustain: { fr: 'Impossible avec un ADSR : son niveau tenu est toujours celui de la fin du déclin.', en: 'Impossible with an ADSR: its held level is always the one at the end of the decay.' },
+      sustain: { fr: 'Impossible avec un ADSR : son niveau tenu est toujours celui de la fin du decay.', en: 'Impossible with an ADSR: its held level is always the one at the end of the decay.' },
     },
     swell: { fr: 'T3', en: 'T3' },
     held: { fr: 'touche tenue', en: 'key held' },

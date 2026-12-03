@@ -7,22 +7,22 @@ import { roomOutput } from './room';
 
 export type { Stages };
 
-/** Touche tenue, puis temps laissé au relâchement, en secondes. */
+/** Touche tenue, puis temps laissé au release, en secondes. */
 export const HOLD = 1.5;
 export const STAGES_SECONDS = HOLD + 0.7;
 
 export type StagePreset = 'adsr' | 'trapezoid' | 'ad' | 'delay' | 'breakpoint' | 'spit';
 
 export const STAGE_PRESETS: Record<StagePreset, Stages> = {
-  // ADSR ordinaire : T3 nul, le niveau tenu est celui de la fin du déclin.
+  // ADSR ordinaire : T3 nul, le niveau tenu est celui de la fin du decay.
   adsr: [0.01, 1, 0.3, 0.45, 0, 0.45, 0.3],
-  // ADSR au maintien maximal : un trapèze.
+  // ADSR au sustain maximal : un trapèze.
   trapezoid: [0.01, 1, 0, 1, 0, 1, 0.3],
-  // Maintien à zéro : une AD.
+  // Sustain à zéro : une AD.
   ad: [0.01, 1, 0.5, 0, 0, 0, 0.5],
   // Retard puis attaque, sommet tenu (DAR du Korg MS20) : premier segment à zéro.
   delay: [0.4, 0, 0.2, 1, 0, 1, 0.3],
-  // Point de rupture (Korg Poly 800) : déclin jusqu'à un point, puis pente vers le maintien.
+  // Point de rupture (Korg Poly 800) : decay jusqu'à un point, puis pente vers le sustain.
   breakpoint: [0.01, 1, 0.12, 0.25, 0.6, 0.7, 0.3],
   // Cuivre qui crache : petit éclat, retombée, puis montée lente jusqu'au maximum (L1 sous L3).
   spit: [0.02, 0.6, 0.1, 0.2, 0.8, 1, 0.12],
@@ -44,7 +44,7 @@ export function stageCurve(stages: Stages, rate = 400): number[] {
 /**
  * Ce qu'un ADSR ne sait pas faire de ce contour (Reid relève neuf limites ; deux comptent ici) :
  * 'start' = rien ne monte à l'appui (retard), 'top' = le maximum n'arrive pas à la fin de l'attaque,
- * 'sustain' = le niveau tenu n'est pas celui de la fin du déclin ; null = un ADSR peut le faire.
+ * 'sustain' = le niveau tenu n'est pas celui de la fin du decay ; null = un ADSR peut le faire.
  */
 export function adsrLimit(stages: Stages): 'start' | 'top' | 'sustain' | null {
   const [t1, l1, , l2, t3, l3] = stages;

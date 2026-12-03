@@ -14,13 +14,13 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 49, Sound On Sound, mai 2003"
     kind: article
-    note: "Korg 700 : scie en 4', passe-bas un peu fermé, passe-haut un peu ouvert ; banc de filtres RS360 à 300 Hz, 700 Hz (résonance 3,5) et 3 kHz (résonance 2), réglés par auto-oscillation ; enveloppe percussive = banjo, attaque lente et maintien plein = archet ; vibrato de 5 à 8 Hz, jusqu'à un quart de ton, introduit après l'attaque ; soupçon de portamento"
+    note: "Korg 700 : scie en 4', passe-bas un peu fermé, passe-haut un peu ouvert ; banc de filtres RS360 à 300 Hz, 700 Hz (résonance 3,5) et 3 kHz (résonance 2), réglés par auto-oscillation ; enveloppe percussive = banjo, attaque lente et sustain plein = archet ; vibrato de 5 à 8 Hz, jusqu'à un quart de ton, introduit après l'attaque ; soupçon de portamento"
     url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis"
   - title: "Practical Bowed-string Synthesis (continued)"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 50, Sound On Sound, juin 2003"
     kind: article
-    note: "MS20 : scie 4', passe-bas sans résonance, vibrato retardé (LFO triangle à travers un VCA commandé par une enveloppe), suivi du clavier sur la coupure ; Sorceror : passe-haut vers 700 Hz, banc de filtres, manette qui règle à la fois la profondeur du vibrato et le volume, sans enveloppe ; « c'est le jeu, pas la complexité »"
+    note: "MS20 : scie 4', passe-bas sans résonance, vibrato retardé (LFO triangle à travers un VCA commandé par une enveloppe), keytrack sur le cutoff ; Sorceror : passe-haut vers 700 Hz, banc de filtres, manette qui règle à la fois la profondeur du vibrato et le volume, sans enveloppe ; « c'est le jeu, pas la complexité »"
     url: "https://www.soundonsound.com/techniques/practical-bowed-string-synthesis-continued"
   - title: "Articulation & Bowed-string Synthesis"
     author: "Gordon Reid"
@@ -63,7 +63,7 @@ Vue du chevalet, la force que la corde transmet monte lentement puis retombe d'u
 Comme pour la corde pincée, l'endroit compte. Frottée au milieu, la corde perd ses harmoniques paires ; au tiers, une harmonique sur trois disparaît. Un violoniste joue près du chevalet, où presque toutes restent.
 
 <Callout lang="fr" kind="tip">
-  Appuyer trop fort fait glisser la corde deux fois par période : un son grinçant, que Reid rapproche de la synchro dure. Et plus on joue fort, plus la note baisse un peu.
+  Appuyer trop fort fait glisser la corde deux fois par période : un son grinçant, que Reid rapproche de la hard sync. Et plus on joue fort, plus la note baisse un peu.
 </Callout>
 
 La scie n'est que la matière première. Seule, elle sonne comme un orgue ou un cuivre.
@@ -86,11 +86,11 @@ Le banc n'a pas de graduations précises : Reid fait auto-osciller chaque filtre
 
 ## Au clavier : l'archet
 
-Le violon est d'abord une enveloppe. Reid remplace l'enveloppe percussive par une attaque lente et un maintien plein : l'archet pose la note, la tient, puis la lâche. Écoute la carte, puis coupe l'archet.
+Le violon est d'abord une enveloppe. Reid remplace l'enveloppe percussive par une attaque lente et un sustain plein : l'archet pose la note, la tient, puis la lâche. Écoute la carte, puis coupe l'archet.
 
 <BowLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Violon de synthé" />
 
-Sans archet, il ne reste qu'une porte d'orgue. Sans la caisse, une scie filtrée qui lorgne vers le cuivre. Le tracé montre une note : le volume monte, puis la hauteur se met à onduler.
+Sans archet, il ne reste qu'une gate d'orgue. Sans la caisse, une scie filtrée qui lorgne vers le cuivre. Le tracé montre une note : le volume monte, puis la hauteur se met à onduler.
 
 ## Le vibrato vient après
 
@@ -108,7 +108,7 @@ Sur le Sorceror (EMS), Reid se passe d'enveloppe. Une manette règle à la fois 
 
 | Synthé | Ce qui fait l'archet | Ce qui fait le vibrato |
 |---|---|---|
-| Korg 700 | attaque lente, maintien plein | vibrato retardé, profondeur variée à la main |
+| Korg 700 | attaque lente, sustain plein | vibrato retardé, profondeur variée à la main |
 | Korg MS20 | enveloppe HADSR, légère bosse | LFO triangle passé dans un VCA ouvert par une enveloppe |
 | EMS Sorceror | la manette (pas d'enveloppe) | la même manette, en même temps |
 

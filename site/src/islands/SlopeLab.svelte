@@ -1,7 +1,7 @@
 <script lang="ts">
   // Pentes et pôles (Synth Secrets n° 5) : dent de scie à 100 Hz (l'exemple de Reid) dans un passe-bas
   // de 1 à 4 pôles. Spectre en échelles logarithmiques : la scie y est une droite, chaque pôle ajoute
-  // 6 dB par octave à la pente au-delà de la coupure. Étages identiques ou décalés (pôles qui ne sont pas
+  // 6 dB par octave à la pente au-delà du cutoff. Étages identiques ou décalés (pôles qui ne sont pas
   // au même endroit, comme dans un filtre passif en cascade). Ce qu'on voit est ce qu'on entend.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
@@ -27,7 +27,7 @@
   const HEIGHT = 170;
   const TOP_DB = 6;
   const BOTTOM_DB = -72;
-  /** Écart des étages en mode « décalés » (coupures de 0,3 à 3,5 fois la coupure). */
+  /** Écart des étages en mode « décalés » (coupures de 0,3 à 3,5 fois le cutoff). */
   const SPREAD = 0.6;
   const uid = $props.id();
   const id = `slope-${uid}`;
@@ -69,7 +69,7 @@
     spread: { fr: 'Décalés', en: 'Spread out' },
     cutoff: { fr: 'Coupure', en: 'Cutoff' },
     readout: {
-      fr: (here: number, up: number) => `À la coupure : ${here} dB · une octave au-dessus : ${up} dB`,
+      fr: (here: number, up: number) => `Au cutoff : ${here} dB · une octave au-dessus : ${up} dB`,
       en: (here: number, up: number) => `At the cutoff: ${here} dB · one octave above: ${up} dB`,
     },
     untouched: {

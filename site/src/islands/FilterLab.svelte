@@ -1,7 +1,7 @@
 <script lang="ts">
   // Labo résonance (Synth Secrets n° 6) : dent de scie à 110 Hz (La1 / A2) dans l'échelle de Moog du
   // moteur, en passe-bas 4 pôles, passe-haut 2 pôles ou passe-bande 4 pôles (sorties des étages mêlées,
-  // comme sur le Messenger). Résonance jusqu'à l'auto-oscillation, balayage de la coupure, entrée coupée
+  // comme sur le Messenger). Résonance jusqu'à l'auto-oscillation, balayage du cutoff, entrée coupée
   // pour entendre le filtre siffler seul. La courbe est celle du circuit qu'on entend (`lib/filter.ts`).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
@@ -38,7 +38,7 @@
   const id = `filter-${uid}`;
 
   const toPosition = (freq: number): number => (Math.log(freq / LOW) / Math.log(HIGH / LOW)) * 100;
-  /** Curseur de coupure, 0 à 100, réparti en octaves égales de 60 Hz à 10 kHz. */
+  /** Curseur de cutoff, 0 à 100, réparti en octaves égales de 60 Hz à 10 kHz. */
   let position = $state(Math.round(toPosition(startCutoff)));
   /** Résonance en % : 100 = début de l'auto-oscillation, jusqu'à 110. */
   let resonance = $state(Math.round(startResonance * 100));
@@ -86,7 +86,7 @@
       en: 'With no resonance the filter only removes: no harmonic comes out louder than it went in.',
     },
     peak: {
-      fr: (db: string) => `Pic de +${db} dB à la coupure : les harmoniques qui y tombent ressortent.`,
+      fr: (db: string) => `Pic de +${db} dB au cutoff : les harmoniques qui y tombent ressortent.`,
       en: (db: string) => `A +${db} dB peak at the cutoff: the harmonics that land there stand out.`,
     },
     bass: {
@@ -98,7 +98,7 @@
       en: (freq: number) => `Self-oscillation: the filter makes a sine of its own at ${freq} Hz. Cut the input to hear it alone.`,
     },
     alone: {
-      fr: (freq: number) => `Le filtre chante seul : un sinus à ${freq} Hz, sans rien à l’entrée. La coupure règle sa hauteur.`,
+      fr: (freq: number) => `Le filtre chante seul : un sinus à ${freq} Hz, sans rien à l’entrée. Le cutoff règle sa hauteur.`,
       en: (freq: number) => `The filter sings on its own: a sine at ${freq} Hz, with nothing at its input. The cutoff sets its pitch.`,
     },
     silent: {

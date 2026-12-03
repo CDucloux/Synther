@@ -2,13 +2,13 @@
 lesson: modes-noise
 lang: fr
 sections: [drum, harmonics, table, alert, noise, filter, stack, knob]
-description: "Pourquoi une peau de tambour ne donne pas d'harmoniques mais des modes en désordre, et comment un synthé imite ces sons sans hauteur nette : bruit filtré, et modulateur en anneau pour le métal."
+description: "Pourquoi une peau de tambour ne donne pas d'harmoniques mais des modes en désordre, et comment un synthé imite ces sons sans hauteur nette : bruit filtré, et ring mod pour le métal."
 sources:
   - title: "The Physics Of Percussion"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 2, Sound On Sound, juin 1999"
     kind: article
-    note: "Fil de la leçon (une ou deux dimensions, modes de la membrane, bruit, boîtes à rythmes, modulateur en anneau)"
+    note: "Fil de la leçon (une ou deux dimensions, modes de la membrane, bruit, boîtes à rythmes, ring mod)"
     url: "https://www.soundonsound.com/techniques/physics-percussion"
   - title: "Vibrational Modes of a Circular Membrane"
     author: "Daniel A. Russell"
@@ -116,10 +116,10 @@ Ce ne sont que des esquisses : les leçons « Timbales, grosse caisse, caisse cl
 
 Cymbales, gongs et cloches obéissent aux mêmes mathématiques que la peau, mais ils sont rigides et libres sur les bords. Le bruit ne suffit plus à les imiter.
 
-Il faut alors un **modulateur en anneau** (ring modulator), qui fabrique un amas serré de fréquences non harmoniques, comme une plaque de métal. Reid note que c'est pour cela que les synthés qui en ont un (ARP Odyssey, ARP 2600) offrent beaucoup de sons « métalliques ».
+Il faut alors un **ring mod** (modulateur en anneau), qui fabrique un amas serré de fréquences non harmoniques, comme une plaque de métal. Reid note que c'est pour cela que les synthés qui en ont un (ARP Odyssey, ARP 2600) offrent beaucoup de sons « métalliques ».
 
 <Callout lang="fr" kind="tip">
-  Bilan de Reid : des oscillateurs à formes d'onde classiques pour les cordes et les vents, un générateur de bruit pour les peaux, un modulateur en anneau pour le métal. Avec ces trois sources, on couvre la base de presque tous les sons acoustiques. Le modulateur en anneau a sa propre leçon.
+  Bilan de Reid : des oscillateurs à formes d'onde classiques pour les cordes et les vents, un générateur de bruit pour les peaux, un ring mod pour le métal. Avec ces trois sources, on couvre la base de presque tous les sons acoustiques. Le ring mod a sa propre leçon.
 </Callout>
 
 ## Sur ton synthé
@@ -131,13 +131,13 @@ Il faut alors un **modulateur en anneau** (ring modulator), qui fabrique un amas
 2. Dans le `MIXER` : `OSC 1`, `OSC 2` et `SUB OSC` à 7 h, `NOISE` à 17 h. Il ne reste que le bruit blanc.
 3. `AMPLITUDE ENVELOPE` : `ATTACK` à 7 h, `DECAY` vers 10 h, `SUSTAIN` à 7 h, `RELEASE` vers 10 h. Chaque touche donne un coup bref.
 4. `MODE` sur `BAND PASS`, `RESONANCE` à 7 h. Promène le `CUTOFF` : grave, un coup sourd ; aigu, un chuintement.
-5. Le Messenger n'a pas de modulateur en anneau : pour le métal, ce sera le minilogue XD.
+5. Le Messenger n'a pas de ring mod : pour le métal, ce sera le minilogue XD.
 
 </div>
 <div slot="xd">
 
 1. Dans le `MIXER` : `VCO 1` et `VCO 2` à 0, `MULTI` à 1023.
-2. `MULTI ENGINE` sur `NOISE`, `TYPE` sur `High` : `SHAPE` règle la coupure de ce passe-haut (10 Hz à 21 kHz).
+2. `MULTI ENGINE` sur `NOISE`, `TYPE` sur `High` : `SHAPE` règle le cutoff de ce passe-haut (10 Hz à 21 kHz).
 3. `AMP EG` : `ATTACK` à 0, `DECAY` vers 300, `SUSTAIN` à 0, `RELEASE` vers 300. Chaque touche donne un coup bref.
 4. Monte `SHAPE` : le grave part, il ne reste qu'un chuintement de cymbale. Essaie aussi le `TYPE` `Low`.
 5. Pour le métal : `MULTI` à 0, `VCO 2` à 1023, `RING` sur `ON`, puis tourne le `PITCH` du `VCO 2` (le manuel parle de sons « non tonals et métalliques »).
@@ -149,6 +149,6 @@ Il faut alors un **modulateur en anneau** (ring modulator), qui fabrique un amas
 
 - Une peau de tambour a deux dimensions : ses **modes** ne sont pas des harmoniques (1 ; 1,593 ; 2,135…).
 - Modes en désordre, chacun avec son extinction : **pas de note nette**, et le son change selon l'endroit frappé.
-- Sur un synthé, le **bruit filtré** imite les peaux, le **modulateur en anneau** le métal.
+- Sur un synthé, le **bruit filtré** imite les peaux, le **ring mod** le métal.
 
 </Takeaway>

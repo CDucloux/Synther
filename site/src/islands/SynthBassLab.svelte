@@ -1,7 +1,7 @@
 <script lang="ts">
   // Labo basses de synthé : une même ligne en croches jouée en boucle par trois familles (ronde, pincée,
   // sub). Le tracé montre le volume (violet) et l'ouverture du filtre (pointillé) d'une note ; la bande
-  // de pas suit la ligne. Famille, coupure, enveloppe, sub-octave et résonance agissent en direct.
+  // de pas suit la ligne. Famille, cutoff, enveloppe, sub-octave et résonance agissent en direct.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Knob from '../components/Knob.svelte';
@@ -39,7 +39,7 @@
   const settings = $derived<SynthBassSettings>({ kind, cutoff: cutoff / 100, envelope: envelope / 100, sub, resonance });
   const x = (time: number): number => (time / SPAN) * WIDTH;
 
-  /** Volume et filtre d'une note : attaque, chute vers le maintien, relâchement à la fermeture de la porte. */
+  /** Volume et filtre d'une note : attaque, chute vers le sustain, release à la fermeture de la gate. */
   function shape([attack, decay, sustain, release]: [number, number, number, number], gate: number) {
     return (time: number): number => {
       const held = (at: number): number => (at < attack ? at / attack : sustain + (1 - sustain) * Math.exp(-(at - attack) / (decay / 3)));
@@ -85,7 +85,7 @@
       : kind === 'round'
         ? { fr: 'Ronde : le volume tient toute la note, le filtre s’ouvre un peu puis se referme. Un tapis sous le morceau.', en: 'Round: the level holds for the whole note, the filter opens a little then closes. A carpet under the track.' }
         : kind === 'plucked'
-          ? { fr: 'Pincée : volume et filtre retombent tout de suite, sans maintien. Chaque note claque comme une corde.', en: 'Plucked: level and filter fall at once, no sustain. Each note snaps like a string.' }
+          ? { fr: 'Pincée : volume et filtre retombent tout de suite, sans sustain. Chaque note claque comme une corde.', en: 'Plucked: level and filter fall at once, no sustain. Each note snaps like a string.' }
           : { fr: 'Sub : un triangle presque nu. On le sent plus qu’on ne l’entend ; sur de petits haut-parleurs, il disparaît.', en: 'Sub: an almost bare triangle. You feel it more than hear it; on small speakers it vanishes.' },
   );
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Labo cuivre (Synth Secrets n° 24 à 27) : le patch de Reid sur une scie. Le tracé montre, pour une note,
   // le volume (monte vite, sans être instantané) et la brillance (le filtre s'ouvre plus lentement, pic
-  // puis maintien) ; growl au début, vibrato retardé ensuite. La carte joue une petite phrase détachée.
+  // puis sustain) ; growl au début, vibrato retardé ensuite. La carte joue une petite phrase détachée.
   // Trois réglages qui cassent le cuivre, d'après Reid. Souffle, growl et vibrato agissent en direct.
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
@@ -45,20 +45,20 @@
   const x = (time: number): number => (time / SPAN) * WIDTH;
   const y = (level: number): number => HEIGHT - level * (HEIGHT - TOP);
 
-  /** Volume : montée en `attack`, puis maintien. */
+  /** Volume : montée en `attack`, puis sustain. */
   const volume = $derived(
     linePath(Array.from({ length: 81 }, (_, step) => {
       const time = (step / 80) * SPAN;
       return [x(time), y(Math.min(1, time / shape.attack) * 0.92)] as [number, number];
     })),
   );
-  /** Brillance : l'enveloppe de filtre (attaque, chute vers le maintien), à l'échelle du souffle le plus fort. */
+  /** Brillance : l'enveloppe de filtre (attaque, chute vers le sustain), à l'échelle du souffle le plus fort. */
   const brightness = $derived(
     linePath(Array.from({ length: 161 }, (_, step) => {
       const time = (step / 160) * SPAN;
       const [attack, decay, sustain] = shape.filter;
       const level = time < attack ? time / attack : sustain + (1 - sustain) * Math.exp(-(time - attack) / (decay / 3));
-      // Le growl secoue la coupure au début : dessiné en zigzag (symbole, pas la vraie fréquence).
+      // Le growl secoue le cutoff au début : dessiné en zigzag (symbole, pas la vraie fréquence).
       const shake = growl && time < GROWL.length ? 0.09 * (1 - time / GROWL.length) * (step % 2 ? 1 : -1) : 0;
       return [x(time), y(Math.max(0, (level * shape.amount) / MAX_AMOUNT + shake) * 0.92)] as [number, number];
     })),

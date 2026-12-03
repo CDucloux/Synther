@@ -97,7 +97,7 @@
     output: { fr: 'sortie', en: 'output' },
     clip: { fr: 'écrêtée', en: 'clipped' },
     note: {
-      plain: { fr: 'L’enveloppe seule ouvre le VCA : au relâchement, la commande retombe à 0 V et le son s’éteint.', en: 'The envelope alone opens the VCA: on release the control falls to 0 V and the sound dies away.' },
+      plain: { fr: 'L’enveloppe seule ouvre le VCA : au release, la commande retombe à 0 V et le son s’éteint.', en: 'The envelope alone opens the VCA: on release the control falls to 0 V and the sound dies away.' },
       drone: { fr: 'Le gain initial s’ajoute à l’enveloppe : la commande ne retombe jamais à zéro, le son ne s’arrête plus.', en: 'The initial gain adds to the envelope: the control never falls back to zero, the sound never stops.' },
       clip: { fr: 'Au-dessus de 5 V, le VCA voudrait sortir plus de ±10 V : le haut de la scie est rasé, le son devient dur.', en: 'Above 5 V the VCA would need more than ±10 V: the top of the saw is shaved off and the sound turns harsh.' },
     },
@@ -126,7 +126,7 @@
     const time = voice.elapsed();
     const drawn = held ? Math.min(time, HELD) : HELD + (time - liftedFor);
     cursor = drawn <= SPAN ? drawn : -1;
-    // Rien ne tient le VCA ouvert : on arrête la voix une fois le relâchement fini.
+    // Rien ne tient le VCA ouvert : on arrête la voix une fois le release fini.
     if (!held && settings.initial === 0 && time - liftedFor > VCA_ENVELOPE.release * 1.2 + 0.1) {
       halt();
       return;

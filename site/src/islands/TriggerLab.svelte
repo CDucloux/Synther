@@ -1,7 +1,7 @@
 <script lang="ts">
   // Triggers et gates (Synth Secrets n° 7) : une phrase rapide jouée liée ou détachée, sur un clavier
-  // monophonique à déclenchement simple (Minimoog) ou multiple (ARP Odyssey), avec une enveloppe AD,
-  // trapèze ou ADSR. On voit les touches, la porte, les déclenchements et le contour calculé par la
+  // monophonique à single trigger (Minimoog) ou multiple (ARP Odyssey), avec une enveloppe AD,
+  // trapèze ou ADSR. On voit les touches, la gate, les triggers et le contour calculé par la
   // même enveloppe que le moteur ; on entend la même chose (`lib/trigger.ts`).
   import { onDestroy } from 'svelte';
   import Icon from '../components/Icon.svelte';
@@ -56,7 +56,7 @@
       trapezoid: { fr: 'Trapèze', en: 'Trapezoid' },
       adsr: { fr: 'ADSR', en: 'ADSR' },
     },
-    trigger: { fr: 'Déclenchement', en: 'Triggering' },
+    trigger: { fr: 'Trigger', en: 'Triggering' },
     single: { fr: 'Simple', en: 'Single' },
     multi: { fr: 'Multiple', en: 'Multiple' },
     play: { fr: 'Jeu', en: 'Playing' },
@@ -66,7 +66,7 @@
     lanes: { keys: { fr: 'touches', en: 'keys' }, gate: { fr: 'gate', en: 'gate' }, contour: { fr: 'contour', en: 'contour' } },
     notes: {
       detached: {
-        fr: 'Jeu détaché : la porte se ferme entre deux notes, chaque appui relance l’enveloppe, quel que soit le mode.',
+        fr: 'Jeu détaché : la gate se ferme entre deux notes, chaque appui relance l’enveloppe, quel que soit le mode.',
         en: 'Detached playing: the gate closes between notes, each press restarts the envelope, whatever the mode.',
       },
       reset: {
@@ -78,11 +78,11 @@
         en: 'Trapezoid: the top is held while any key is down. Single or multiple, the phrase sounds the same.',
       },
       adSingle: {
-        fr: 'Une seule attaque, puis l’AD retombe à zéro : sans nouveau déclenchement, la suite de la phrase disparaît.',
+        fr: 'Une seule attaque, puis l’AD retombe à zéro : sans nouveau trigger, la suite de la phrase disparaît.',
         en: 'One attack, then the AD falls to zero: with no new trigger, the rest of the phrase disappears.',
       },
       adsrSingle: {
-        fr: 'Une seule attaque : les notes suivantes restent au niveau de maintien. La phrase perd son mordant.',
+        fr: 'Une seule attaque : les notes suivantes restent au niveau de sustain. La phrase perd son mordant.',
         en: 'One attack only: the following notes stay at the sustain level. The phrase loses its punch.',
       },
       multi: {

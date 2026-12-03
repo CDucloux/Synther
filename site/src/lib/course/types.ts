@@ -47,12 +47,12 @@ export interface EarQuestion {
   sweep?: { rate: number; octaves: number };
   /**
    * Avant / après : la même note deux fois de suite, filtrée par `[premier, second]` nombre de pôles
-   * (0 = sans filtre), à la coupure `cutoff`.
+   * (0 = sans filtre), au cutoff `cutoff`.
    */
   slopes?: [0 | 1 | 2 | 3 | 4, 0 | 1 | 2 | 3 | 4];
   /** Note façonnée par cette enveloppe ADSR, touche lâchée aux deux tiers de l'extrait. */
   envelope?: { attack: number; decay: number; sustain: number; release: number; target: 'amp' | 'cutoff' };
-  /** Phrase rapide au clavier mono (`trigger.ts`) : contour, déclenchement simple ou multiple, jeu lié ou non. */
+  /** Phrase rapide au clavier mono (`trigger.ts`) : contour, single ou multi-trigger, jeu lié ou non. */
   phrase?: PhraseOptions;
   /** Note de cuivre façonnée par une enveloppe à cinq étapes `[T1, L1, T2, L2, T3, L3, T4]` (`stages.ts`). */
   stages?: Stages;

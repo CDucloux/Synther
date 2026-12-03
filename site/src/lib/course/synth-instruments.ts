@@ -290,7 +290,7 @@ export const synthInstruments: Lesson[] = [
         ],
         answer: 1,
         explain: {
-          fr: 'L’archet pose la note en douceur et la tient : attaque lente, maintien plein. Sans lui, la note part d’un coup, comme un orgue.',
+          fr: 'L’archet pose la note en douceur et la tient : attaque lente, sustain plein. Sans lui, la note part d’un coup, comme un orgue.',
           en: 'The bow sets the note down gently and holds it: slow attack, full sustain. Without it, the note starts at once, like an organ.',
         },
       },

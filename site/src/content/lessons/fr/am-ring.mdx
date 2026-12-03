@@ -2,28 +2,28 @@
 lesson: am-ring
 lang: fr
 sections: [loop, harmonics, table, stairs, saw, mixer, filter, keys]
-description: "Un trémolo à fréquence audio crée de nouvelles fréquences, la somme et la différence : sons harmonieux ou métalliques, et modulateur en anneau."
+description: "Un trémolo à fréquence audio crée de nouvelles fréquences, la somme et la différence : sons harmonieux ou métalliques, et ring mod."
 sources:
   - title: "Amplitude Modulation"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 11, Sound On Sound, mars 2000"
     kind: article
-    note: "Fil de la leçon (porteuse et modulante, somme et différence à demi-amplitude, modulante absente de la sortie, trois cas avec une modulante fixe à 100 Hz, décalage continu, modulante qui suit le clavier, nombre de bandes latérales avec des ondes riches, scies de 100 et 75 Hz, fuite des VCA réels, modulateur en anneau couplé en alternatif ou en continu, ARP 2600, modulation du filtre à fréquence audio)"
+    note: "Fil de la leçon (porteuse et modulante, somme et différence à demi-amplitude, modulante absente de la sortie, trois cas avec une modulante fixe à 100 Hz, décalage continu, modulante qui suit le clavier, nombre de bandes latérales avec des ondes riches, scies de 100 et 75 Hz, fuite des VCA réels, ring mod couplé en alternatif ou en continu, ARP 2600, modulation du filtre à fréquence audio)"
     url: "https://www.soundonsound.com/techniques/amplitude-modulation"
   - title: "The Theory and Technique of Electronic Music"
     author: "Miller Puckette"
     venue: "World Scientific, 2007, section 5.2"
     kind: book
-    note: "Produit de deux cosinus : deux composantes, à la somme et à la différence des fréquences, chacune à la moitié de l'amplitude ; une différence négative s'entend comme la fréquence positive ; modulation en anneau = multiplier deux signaux"
+    note: "Produit de deux cosinus : deux composantes, à la somme et à la différence des fréquences, chacune à la moitié de l'amplitude ; une différence négative s'entend comme la fréquence positive ; ring mod = multiplier deux signaux"
     url: "http://msp.ucsd.edu/techniques/latest/book-html/node77.html"
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 17 (OSC 2 → CUTOFF : l'oscillateur 2 module la coupure, modulation du filtre à fréquence audio)"
+    note: "P. 17 (OSC 2 → CUTOFF : l'oscillateur 2 module le cutoff, modulation du filtre à fréquence audio)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 17 (RING : l'oscillateur 1 module en anneau l'oscillateur 2 ; régler la hauteur de l'oscillateur 2 pour des sons métalliques, sans hauteur nette)"
+    note: "P. 17 (RING : l’oscillateur 1 module l’oscillateur 2 en ring mod ; régler la hauteur de l'oscillateur 2 pour des sons métalliques, sans hauteur nette)"
 ---
 
 import AmLab from '../../../islands/AmLab.svelte';
@@ -98,19 +98,19 @@ Tout ce qui précède vaut pour des sinus. Une onde riche a beaucoup d'harmoniqu
 
 Avec une scie de 100 Hz et une scie de 75 Hz, les fondamentales seules donnent déjà 25 et 175 Hz. L'harmonique 2 de la modulante ajoute 50 et 250 Hz, la troisième 125 et 325 Hz, et ainsi de suite. Les composantes lointaines sont faibles, mais le résultat reste très complexe : un bon point de départ pour un filtre.
 
-## Le modulateur en anneau
+## Le ring mod
 
-Un VCA réel laisse toujours un peu fuir la modulante, ce qui rend le son plus inharmonique encore. Le **modulateur en anneau** fait mieux : il multiplie les deux signaux et supprime aussi la porteuse.
+Un VCA réel laisse toujours un peu fuir la modulante, ce qui rend le son plus inharmonique encore. Le **ring mod** fait mieux : il multiplie les deux signaux et supprime aussi la porteuse.
 
-<Term lang="fr" term="Modulateur en anneau">
-  Un modulateur d'amplitude dont la sortie ne contient que la somme et la différence, ni la porteuse ni la modulante. Il ne fonctionne ainsi que si les deux signaux sont bien centrés sur zéro volt.
+<Term lang="fr" term="Ring mod">
+  Modulateur en anneau : un modulateur d’amplitude dont la sortie ne contient que la somme et la différence, ni la porteuse ni la modulante. Il ne fonctionne ainsi que si les deux signaux sont bien centrés sur zéro volt.
 </Term>
 
 Pour garantir ce centrage, beaucoup sont couplés en alternatif : ils retirent tout décalage continu avant de multiplier. D'autres, couplés en continu, laissent passer un peu des deux entrées. L'ARP 2600 offre un sélecteur entre les deux. Dans la carte, passe sur « Anneau » : la barre de la porteuse s'efface.
 
 ## Et le filtre ?
 
-Module la coupure d'un passe-bas à fréquence audio. Une harmonique juste au-dessus de la coupure est tantôt plus atténuée, tantôt moins : elle est modulée en amplitude. Chaque harmonique l'est à sa façon, selon sa distance à la coupure.
+Module le cutoff d'un passe-bas à fréquence audio. Une harmonique juste au-dessus du cutoff est tantôt plus atténuée, tantôt moins : elle est modulée en amplitude. Chaque harmonique l'est à sa façon, selon sa distance au cutoff.
 
 <Callout lang="fr" kind="tip">
   Reid résume : l'AM est un trémolo à fréquence audio, la modulation du filtre un grognement à fréquence audio. Reste le vibrato à fréquence audio : la FM, prochaine leçon.
@@ -121,14 +121,14 @@ Module la coupure d'un passe-bas à fréquence audio. Une harmonique juste au-de
 <OnYourSynth lang="fr" title="Sommes et différences">
   <div slot="messenger">
 
-1. `OSC 2 → CUTOFF` envoie l'oscillateur 2 sur la coupure : une modulation du filtre à fréquence audio.
+1. `OSC 2 → CUTOFF` envoie l'oscillateur 2 sur le cutoff : une modulation du filtre à fréquence audio.
 2. Monte-le avec l'oscillateur 2 réglé sur une autre hauteur que l'oscillateur 1 : le timbre devient rugueux, métallique.
 3. Accorde l'oscillateur 2 à l'octave ou à la quinte de l'oscillateur 1 : le son redevient plus harmonieux.
 
   </div>
   <div slot="xd">
 
-1. Interrupteur `RING` vers le haut : l'oscillateur 1 module en anneau l'oscillateur 2.
+1. Interrupteur `RING` vers le haut : l’oscillateur 1 module l’oscillateur 2 en ring mod.
 2. Dans `MIXER`, monte `VCO 2` et baisse `VCO 1` pour n'entendre que le résultat.
 3. Tourne `PITCH` de l'oscillateur 2 : le manuel annonce des sons métalliques, sans hauteur nette. Cherche les rapports simples (octave, quinte), où le son redevient plus harmonieux.
 
@@ -139,6 +139,6 @@ Module la coupure d'un passe-bas à fréquence audio. Une harmonique juste au-de
 
 - Moduler un VCA à fréquence audio crée deux **bandes latérales** : la somme et la différence des fréquences.
 - Une modulante **fixe** rend la plupart des notes métalliques ; une modulante qui **suit** le clavier garde le même timbre.
-- Le modulateur en **anneau** retire aussi la porteuse : il ne reste que somme et différence.
+- Le **ring mod** retire aussi la porteuse : il ne reste que somme et différence.
 
 </Takeaway>

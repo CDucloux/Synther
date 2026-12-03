@@ -30,7 +30,7 @@ export const synthSounds: Lesson[] = [
         options: [FIRST, SECOND],
         answer: 1,
         explain: {
-          fr: 'La basse pincée n’a pas de maintien : volume et filtre retombent dès l’attaque, chaque note claque. La ronde tient sa note jusqu’au bout.',
+          fr: 'La basse pincée n’a pas de sustain : volume et filtre retombent dès l’attaque, chaque note claque. La ronde tient sa note jusqu’au bout.',
           en: 'The plucked bass has no sustain: level and filter fall right after the attack, every note snaps. The round one holds its note to the end.',
         },
       },
@@ -62,7 +62,7 @@ export const synthSounds: Lesson[] = [
         options: [FIRST, SECOND],
         answer: 1,
         explain: {
-          fr: 'Un sifflement suit la coupure et le bas maigrit : sur une échelle de Moog classique, la résonance creuse le grave.',
+          fr: 'Un sifflement suit le cutoff et le bas maigrit : sur une échelle de Moog classique, la résonance creuse le grave.',
           en: 'A whistle follows the cutoff and the bottom thins: on a classic Moog ladder, resonance hollows out the bass.',
         },
       },

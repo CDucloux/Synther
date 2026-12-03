@@ -319,7 +319,7 @@ export const synth: CourseModule = {
           cutoff: 500,
           slopes: [1, 4],
           seconds: 3,
-          prompt: { fr: 'Même coupure, deux pentes. La seconde est…', en: 'Same cutoff, two slopes. The second is…' },
+          prompt: { fr: 'Même cutoff, deux pentes. La seconde est…', en: 'Same cutoff, two slopes. The second is…' },
           options: [
             { fr: 'Plus douce', en: 'Gentler' },
             { fr: 'Plus raide', en: 'Steeper' },
@@ -415,14 +415,14 @@ export const synth: CourseModule = {
           resonance: 0.8,
           sweep: { rate: 0.6, octaves: 1.5 },
           seconds: 3,
-          prompt: { fr: 'La coupure…', en: 'The cutoff…' },
+          prompt: { fr: 'Le cutoff…', en: 'The cutoff…' },
           options: [
             { fr: 'Reste fixe', en: 'Stays put' },
             { fr: 'Est balayée', en: 'Is swept' },
           ],
           answer: 1,
           explain: {
-            fr: 'Un LFO déplace la coupure : le pic de résonance passe d’une harmonique à l’autre, le son « miaule ».',
+            fr: 'Un LFO déplace le cutoff : le pic de résonance passe d’une harmonique à l’autre, le son « miaule ».',
             en: 'An LFO moves the cutoff: the resonant peak travels from harmonic to harmonic, the sound “meows”.',
           },
         },
@@ -431,7 +431,7 @@ export const synth: CourseModule = {
     {
       slug: 'envelope',
       title: { fr: 'Enveloppes, gates et triggers', en: 'Envelopes, gates and triggers' },
-      subtitle: { fr: 'AD, trapèze, ADSR, déclenchement simple ou multiple', en: 'AD, trapezoid, ADSR, single or multiple triggering' },
+      subtitle: { fr: 'AD, trapèze, ADSR, single ou multi-trigger', en: 'AD, trapezoid, ADSR, single or multiple triggering' },
       minutes: 10,
       available: true,
       requires: ['filter'],
@@ -443,8 +443,8 @@ export const synth: CourseModule = {
           seconds: 2.5,
           prompt: { fr: 'Phrase jouée liée. Le clavier est en…', en: 'Phrase played legato. The keyboard uses…' },
           options: [
-            { fr: 'Déclenchement simple (Minimoog)', en: 'Single triggering (Minimoog)' },
-            { fr: 'Déclenchement multiple (Odyssey)', en: 'Multiple triggering (Odyssey)' },
+            { fr: 'Single trigger (Minimoog)', en: 'Single triggering (Minimoog)' },
+            { fr: 'Multi-trigger (Odyssey)', en: 'Multiple triggering (Odyssey)' },
           ],
           answer: 1,
           explain: {
@@ -457,7 +457,7 @@ export const synth: CourseModule = {
           freq: 220,
           phrase: { contour: 'ad', multi: false, legato: true },
           seconds: 2.5,
-          prompt: { fr: 'Enveloppe AD, déclenchement simple, jeu lié. La phrase…', en: 'AD envelope, single triggering, legato. The phrase…' },
+          prompt: { fr: 'Enveloppe AD, single trigger, jeu lié. La phrase…', en: 'AD envelope, single triggering, legato. The phrase…' },
           options: [
             { fr: 'S’éteint après la première note', en: 'Dies after the first note' },
             { fr: 'Garde une attaque sur chaque note', en: 'Keeps an attack on every note' },
@@ -475,12 +475,12 @@ export const synth: CourseModule = {
           seconds: 2.5,
           prompt: { fr: 'Phrase jouée liée. Le clavier est en…', en: 'Phrase played legato. The keyboard uses…' },
           options: [
-            { fr: 'Déclenchement simple (Minimoog)', en: 'Single triggering (Minimoog)' },
-            { fr: 'Déclenchement multiple (Odyssey)', en: 'Multiple triggering (Odyssey)' },
+            { fr: 'Single trigger (Minimoog)', en: 'Single triggering (Minimoog)' },
+            { fr: 'Multi-trigger (Odyssey)', en: 'Multiple triggering (Odyssey)' },
           ],
           answer: 0,
           explain: {
-            fr: 'Seule la première note a son attaque ; les suivantes restent au niveau de maintien, la phrase est plus lisse.',
+            fr: 'Seule la première note a son attaque ; les suivantes restent au niveau de sustain, la phrase est plus lisse.',
             en: 'Only the first note has its attack; the next ones stay at the sustain level, the phrase is smoother.',
           },
         },
@@ -534,11 +534,11 @@ export const synth: CourseModule = {
           prompt: { fr: 'Après l’attaque, le son…', en: 'After the attack, the sound…' },
           options: [
             { fr: 'Reste au maximum (trapèze)', en: 'Stays at maximum (trapezoid)' },
-            { fr: 'Redescend vers un maintien plus bas (ADSR)', en: 'Falls to a lower sustain (ADSR)' },
+            { fr: 'Redescend vers un sustain plus bas (ADSR)', en: 'Falls to a lower sustain (ADSR)' },
           ],
           answer: 0,
           explain: {
-            fr: 'Volume et brillance restent au sommet jusqu’au relâchement : un ADSR dont le maintien est au maximum, soit un trapèze.',
+            fr: 'Volume et brillance restent au sommet jusqu’au release : un ADSR dont le sustain est au maximum, soit un trapèze.',
             en: 'Loudness and brightness stay at the top until release: an ADSR with sustain at maximum, that is a trapezoid.',
           },
         },
@@ -565,7 +565,7 @@ export const synth: CourseModule = {
           ],
           answer: 1,
           explain: {
-            fr: 'L’enveloppe pousse la commande à 8 V : le VCA voudrait sortir ±16 V et rase la scie à ±10 V. Au maintien, la commande repasse sous 5 V et la scie redevient propre.',
+            fr: 'L’enveloppe pousse la commande à 8 V : le VCA voudrait sortir ±16 V et rase la scie à ±10 V. Au sustain, la commande repasse sous 5 V et la scie redevient propre.',
             en: 'The envelope pushes the control to 8 V: the VCA would need ±16 V and shaves the saw at ±10 V. At sustain the control drops below 5 V and the saw is clean again.',
           },
         },
@@ -599,7 +599,7 @@ export const synth: CourseModule = {
           ],
           answer: 0,
           explain: {
-            fr: 'Sans gain initial, seule l’enveloppe ouvre le VCA : au relâchement, la commande retombe à 0 V et le volume avec elle.',
+            fr: 'Sans gain initial, seule l’enveloppe ouvre le VCA : au release, la commande retombe à 0 V et le volume avec elle.',
             en: 'With no initial gain only the envelope opens the VCA: on release the control falls to 0 V and the loudness with it.',
           },
         },

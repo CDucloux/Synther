@@ -8,19 +8,19 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 42, Sound On Sound, octobre 2002"
     kind: article
-    note: "Aucun synthé soustractif, additif ou FM n'a fait un piano convaincant ; 88 touches, près de 250 cordes (simples, paires, triples) ; le marteau fait du point frappé un nœud ; marteaux placés du septième au quinzième de la corde ; cordes triples impossibles à accorder exactement ; impact puis longue chute qui ralentit ; vélocité, suivi du clavier sur le volume et la chute ; trois temps (coup, transition, queue) ; impact par deux oscillateurs accordés plus haut ; accord étiré ; pédale de sustain et résonance sympathique"
+    note: "Aucun synthé soustractif, additif ou FM n'a fait un piano convaincant ; 88 touches, près de 250 cordes (simples, paires, triples) ; le marteau fait du point frappé un nœud ; marteaux placés du septième au quinzième de la corde ; cordes triples impossibles à accorder exactement ; impact puis longue chute qui ralentit ; vélocité, keytrack sur le volume et le decay ; trois temps (coup, transition, queue) ; impact par deux oscillateurs accordés plus haut ; accord étiré ; pédale de sustain et résonance sympathique"
     url: "https://www.soundonsound.com/techniques/synthesizing-pianos"
   - title: "Synthesizing Acoustic Pianos On The Roland JX10"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 43, Sound On Sound, novembre 2002"
     kind: article
-    note: "Synchro dure : la hauteur est celle du maître, la hauteur de l'esclave change le timbre ; Piano 1B : DCO1 carré 8', DCO2 scie 4' synchronisée à 14 demi-tons et 10 cents, Env1 (A 0, D 1, S 6, R 35) balaie l'esclave à fond ; mélangeur DCO1 à 24, DCO2 à 99 plus Env2 ; Env2 (A 0, D 70, S 0, R 40) ; suivi du clavier des enveloppes"
+    note: "Hard sync : la hauteur est celle du maître, la hauteur de l'esclave change le timbre ; Piano 1B : DCO1 carré 8', DCO2 scie 4' synchronisée à 14 demi-tons et 10 cents, Env1 (A 0, D 1, S 6, R 35) balaie l'esclave à fond ; mélangeur DCO1 à 24, DCO2 à 99 plus Env2 ; Env2 (A 0, D 70, S 0, R 40) ; keytrack des enveloppes"
     url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102"
   - title: "Synthesizing Acoustic Pianos On The Roland JX10 (2)"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 44, Sound On Sound, décembre 2002"
     kind: article
-    note: "La magie du piano est son étendue dynamique ; vélocité mesurée par le temps de course de la touche ; quatre courbes de dynamique du JX10 ; filtre du Piano 1B : passe-haut coupé, passe-bas à 53 sur 99, résonance 2, suivi du clavier 24, Env2 à environ 14 % ; VCA à environ 96 %, courbe 2 (presque muet au toucher doux, Reid préférerait la 3) ; chorus coupé ; résultat : un piano électrique, pas un piano acoustique"
+    note: "La magie du piano est son étendue dynamique ; vélocité mesurée par le temps de course de la touche ; quatre courbes de dynamique du JX10 ; filtre du Piano 1B : passe-haut coupé, passe-bas à 53 sur 99, résonance 2, keytrack 24, Env2 à environ 14 % ; VCA à environ 96 %, courbe 2 (presque muet au toucher doux, Reid préférerait la 3) ; chorus coupé ; résultat : un piano électrique, pas un piano acoustique"
     url: "https://www.soundonsound.com/techniques/synthesizing-acoustic-piano-roland-jx10"
   - title: "Synthesizing Acoustic Pianos On The Roland JX10 (3)"
     author: "Gordon Reid"
@@ -72,10 +72,10 @@ Reid découpe une note en trois temps : le coup du marteau, une transition où l
 
 | Ce qu'on entend | Sur le synthé |
 |---|---|
-| Un impact, puis une longue chute qui ralentit | enveloppe sans maintien, longue chute |
+| Un impact, puis une longue chute qui ralentit | enveloppe sans sustain, long decay |
 | Frappée fort : plus forte et plus brillante | vélocité vers le volume et vers le filtre |
-| Grave : la note dure plus longtemps | chute plus courte vers l'aigu (suivi du clavier) |
-| Aigu : plus brillante au départ, mais perd vite ses aigus | coupure qui suit le clavier, enveloppe de filtre plus courte |
+| Grave : la note dure plus longtemps | decay plus court vers l'aigu (keytrack) |
+| Aigu : plus brillante au départ, mais perd vite ses aigus | cutoff qui suit le clavier, enveloppe de filtre plus courte |
 | Le coup du marteau | deux oscillateurs accordés plus haut, très brefs |
 
 </Table>
@@ -86,17 +86,17 @@ La transition, elle, résiste : Reid ne connaît personne qui l'ait reproduite. 
 
 Une corde réelle a des harmoniques un peu trop hautes, et cela compte sur un instrument qui joue sept octaves à la fois. Le La deux octaves au-dessus d'un autre doit être accordé un peu plus haut que le calcul, sinon il paraît faux.
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="D'après Reid, que donne un piano accordé mathématiquement juste ?" options={['Un son plus pur', 'Un son faux et terne', 'Aucune différence audible']} answer={1} explain="L'oreille est habituée aux harmoniques étirées du piano : un accord parfaitement juste sonne faux et terne. Sur un synthé, il faudrait un suivi du clavier un peu supérieur à 100 %." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="D'après Reid, que donne un piano accordé mathématiquement juste ?" options={['Un son plus pur', 'Un son faux et terne', 'Aucune différence audible']} answer={1} explain="L'oreille est habituée aux harmoniques étirées du piano : un accord parfaitement juste sonne faux et terne. Sur un synthé, il faudrait un keytrack un peu supérieur à 100 %." />
 
 ## Le truc du JX10 : la synchro
 
-La **synchro dure** relie deux oscillateurs : à chaque cycle du maître, l'esclave repart de zéro. Deux règles en découlent.
+La **hard sync** relie deux oscillateurs : à chaque cycle du maître, l'esclave repart de zéro. Deux règles en découlent.
 
-<Term lang="fr" term="Synchro dure">
+<Term lang="fr" term="Hard sync">
   L'esclave est remis à zéro à chaque cycle du maître. La note a la hauteur du maître ; la hauteur de l'esclave, elle, change le timbre.
 </Term>
 
-Le patch Piano 1B du JX10 l'utilise ainsi : un carré 8' comme maître, une scie 4' synchronisée, accordée 14 demi-tons et 10 cents plus haut. Une enveloppe éclair (attaque 0, chute 1 sur 99) balaie la hauteur de l'esclave au maximum : le timbre jaillit puis retombe. C'est le « clunk » du marteau.
+Le patch Piano 1B du JX10 l'utilise ainsi : un carré 8' comme maître, une scie 4' synchronisée, accordée 14 demi-tons et 10 cents plus haut. Une enveloppe éclair (attaque 0, decay 1 sur 99) balaie la hauteur de l'esclave au maximum : le timbre jaillit puis retombe. C'est le « clunk » du marteau.
 
 <PianoSynthLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Le piano du JX10" />
 

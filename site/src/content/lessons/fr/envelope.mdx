@@ -8,13 +8,13 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 7, Sound On Sound, novembre 1999"
     kind: article
-    note: "Fil de la leçon (enveloppe = évolution d'un paramètre dans le temps, somme de plusieurs commandes, générateur de transitoire ; AD, trapèze de l'EMS VCS3, ADSR ; somme de deux AD ; CV de hauteur, trigger et gate ; Minimoog à déclenchement simple contre ARP Odyssey à déclenchement multiple ; remise à zéro ; flûte et premières millisecondes)"
+    note: "Fil de la leçon (enveloppe = évolution d'un paramètre dans le temps, somme de plusieurs commandes, générateur de transitoire ; AD, trapèze de l'EMS VCS3, ADSR ; somme de deux AD ; CV de hauteur, trigger et gate ; Minimoog à single trigger contre ARP Odyssey à multi-trigger ; remise à zéro ; flûte et premières millisecondes)"
     url: "https://www.soundonsound.com/techniques/envelopes-gates-triggers"
   - title: "The Theory and Technique of Electronic Music"
     author: "Miller Puckette"
     venue: "World Scientific, 2007"
     kind: book
-    note: "Chapitre 4.1-4.2 (générateur ADSR, réponse à un relâchement précoce et à un nouvel appui, courbes linéaires et courbes perçues)"
+    note: "Chapitre 4.1-4.2 (générateur ADSR, réponse à une touche lâchée tôt et à un nouvel appui, courbes linéaires et courbes perçues)"
     url: "http://msp.ucsd.edu/techniques/v0.11/book-html/node59.html"
   - title: "Messenger User's Manual"
     author: "Moog Music"
@@ -23,7 +23,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 15 (VOICE MODE : UNISON, les quatre voix en une, comme un synthé mono), p. 22 (AMP EG en ADSR, EG en attaque et déclin), p. 35 (EG Legato : en UNISON ou CHORD, Off = l'enveloppe repart, On = elle ne repart pas)"
+    note: "P. 15 (VOICE MODE : UNISON, les quatre voix en une, comme un synthé mono), p. 22 (AMP EG en ADSR, EG en attaque et decay), p. 35 (EG Legato : en UNISON ou CHORD, Off = l'enveloppe repart, On = elle ne repart pas)"
 ---
 
 import EnvLab from '../../../islands/EnvLab.svelte';
@@ -50,19 +50,19 @@ Premier secret de Reid : plusieurs modules peuvent agir en même temps sur un m�
 
 ## AD, trapèze, ADSR
 
-Les générateurs les plus simples n'ont que deux étapes, attaque et déclin : on les appelle **AD**. D'autres tiennent compte de la durée d'appui.
+Les générateurs les plus simples n'ont que deux étapes, attaque et decay : on les appelle **AD**. D'autres tiennent compte de la durée d'appui.
 
 <Table title="Trois générateurs de transitoire">
 
 | Générateur | Étapes | Touche tenue |
 |---|---|---|
-| AD | attaque, déclin | ignorée : le son retombe à zéro |
-| Trapèze | attaque, sommet, relâchement | le sommet est tenu |
-| ADSR | attaque, déclin, maintien, relâchement | le niveau de maintien est tenu |
+| AD | attaque, decay | ignorée : le son retombe à zéro |
+| Trapèze | attaque, sommet, release | le sommet est tenu |
+| ADSR | attaque, decay, sustain, release | le niveau de sustain est tenu |
 
 </Table>
 
-Le trapèze équipait l'EMS VCS3, un des rares synthés à en avoir un. L'ADSR est devenu si courant dans les années 70 que beaucoup appelaient « ADSR » n'importe quel générateur. Maintiens le bouton pour jouer, lâche-le pour lancer le relâchement.
+Le trapèze équipait l'EMS VCS3, un des rares synthés à en avoir un. L'ADSR est devenu si courant dans les années 70 que beaucoup appelaient « ADSR » n'importe quel générateur. Maintiens le bouton pour jouer, lâche-le pour lancer le release.
 
 <EnvLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une note, quatre étapes" />
 
@@ -79,29 +79,29 @@ Le trapèze équipait l'EMS VCS3, un des rares synthés à en avoir un. L'ADSR e
 | Signal | Forme | Rôle |
 |---|---|---|
 | CV de hauteur | une tension par touche | fixe la note jouée |
-| Trigger (déclenchement) | impulsion brève à l'appui | lance les enveloppes |
-| Gate (porte) | ouverte tant que la touche est enfoncée | dit quand la touche est lâchée |
+| Trigger | impulsion brève à l'appui | lance les enveloppes |
+| Gate | ouverte tant que la touche est enfoncée | dit quand la touche est lâchée |
 
 </Table>
 
-Second secret de Reid : le trigger lance l'enveloppe, mais c'est la gate qui la fait continuer jusqu'au relâchement. Sans gate, tu n'entendrais qu'un petit « blip » au début de chaque note. Lâche la touche pendant l'attaque ou le déclin : l'enveloppe passe directement au relâchement, depuis le niveau atteint (Puckette).
+Second secret de Reid : le trigger lance l'enveloppe, mais c'est la gate qui la fait continuer jusqu'au release. Sans gate, tu n'entendrais qu'un petit « blip » au début de chaque note. Lâche la touche pendant l'attaque ou le decay : l'enveloppe passe directement au release, depuis le niveau atteint (Puckette).
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un ADSR reçoit un trigger mais pas de gate. Qu'entends-tu ?" options={['La note tenue normalement', 'Un blip bref au début', 'Rien du tout']} answer={1} explain="Le trigger lance l'attaque, mais sans gate l'enveloppe croit la touche déjà lâchée : elle passe aussitôt au relâchement." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un ADSR reçoit un trigger mais pas de gate. Qu'entends-tu ?" options={['La note tenue normalement', 'Un blip bref au début', 'Rien du tout']} answer={1} explain="Le trigger lance l'attaque, mais sans gate l'enveloppe croit la touche déjà lâchée : elle passe aussitôt au release." />
 
 ## Jouer lié : simple ou multiple
 
 Pourquoi un trigger, si la gate s'ouvre déjà à l'appui ? Reid l'a compris en jouant des solos rapides sur un Minimoog et un ARP Odyssey côte à côte. Ses doigts se chevauchaient : il enfonçait la note suivante avant de lâcher la précédente, et la gate ne se fermait jamais.
 
-<Term lang="fr" term="Déclenchement multiple">
-  Chaque nouvel appui relance les enveloppes, même porte ouverte (ARP Odyssey). En **déclenchement simple**, elles ne repartent que si toutes les touches ont été lâchées (Minimoog, dont le signal appelé S-Trigger est en fait une gate).
+<Term lang="fr" term="Multi-trigger">
+  Chaque nouvel appui relance les enveloppes, même gate ouverte (ARP Odyssey). En **single trigger**, elles ne repartent que si toutes les touches ont été lâchées (Minimoog, dont le signal appelé S-Trigger est en fait une gate).
 </Term>
 
-Sur l'Odyssey, chaque note du solo garde son attaque. Sur le Minimoog, seules la première et celles jouées détachées l'ont : les autres restent au niveau de maintien, et le solo perd son mordant. Écoute la phrase en lié, puis en détaché, avec chaque contour.
+Sur l'Odyssey, chaque note du solo garde son attaque. Sur le Minimoog, seules la première et celles jouées détachées l'ont : les autres restent au niveau de sustain, et le solo perd son mordant. Écoute la phrase en lié, puis en détaché, avec chaque contour.
 
 <TriggerLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une phrase rapide, jouée liée" />
 
 <Callout lang="fr" kind="warning">
-  Certains générateurs repartent de zéro à chaque déclenchement au lieu du niveau atteint. Avec des attaques et des relâchements lents, comme sur certains ensembles de cordes et premiers polyphoniques, la phrase se hache : Reid compare ce son à un instrument qui avale sa langue. Essaie « Remise à zéro » dans la carte.
+  Certains générateurs repartent de zéro à chaque trigger au lieu du niveau atteint. Avec des attaques et des releases lents, comme sur certains ensembles de cordes et premiers polyphoniques, la phrase se hache : Reid compare ce son à un instrument qui avale sa langue. Essaie « Remise à zéro » dans la carte.
 </Callout>
 
 ## La flûte et les premières millisecondes
@@ -110,7 +110,7 @@ Ton cerveau reconnaît un instrument sur les premières millisecondes du son. Ro
 
 <Formula caption="une flûte, selon Reid">scie filtrée + un peu de bruit + <b>bons contours</b> de volume et de brillance</Formula>
 
-Dernier secret de Reid : pour recréer un son, il faut savoir analyser et reproduire ses contours de brillance et de volume. Mais pour jouer une phrase de flûte, le déclenchement multiple devient un défaut : un flûtiste ne marque pas chaque note. Le déclenchement simple permet de lier certaines notes et d'en détacher d'autres, comme lui.
+Dernier secret de Reid : pour recréer un son, il faut savoir analyser et reproduire ses contours de brillance et de volume. Mais pour jouer une phrase de flûte, le multi-trigger devient un défaut : un flûtiste ne marque pas chaque note. Le single trigger permet de lier certaines notes et d'en détacher d'autres, comme lui.
 
 ## Sur ton synthé
 
@@ -136,7 +136,7 @@ Dernier secret de Reid : pour recréer un son, il faut savoir analyser et reprod
 <Takeaway lang="fr">
 
 - Une **enveloppe** est la courbe d'un réglage dans le temps ; AD, trapèze et ADSR en sont trois formes.
-- Le **trigger** lance l'enveloppe, la **gate** la fait durer jusqu'au relâchement.
-- En jeu lié, le **déclenchement multiple** relance chaque note, le simple les enchaîne : vif ou lié, à choisir selon le son.
+- Le **trigger** lance l'enveloppe, la **gate** la fait durer jusqu'au release.
+- En jeu lié, le **multi-trigger** relance chaque note, le single trigger les enchaîne : vif ou lié, à choisir selon le son.
 
 </Takeaway>

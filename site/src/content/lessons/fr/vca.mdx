@@ -103,7 +103,7 @@ Jusqu'ici, le VCA pouvait tout donner. Un vrai circuit a une limite : dans l'exe
   Le signal demandé dépasse ce que le circuit peut sortir : le haut et le bas de l'onde sont rasés à plat. On entend une distorsion dure.
 </Term>
 
-Choisis « Trop de gain » : la commande passe la ligne de 5 V au début de la note. En bas, la scie demandée (en pointillé) dépasse, la scie réelle est rasée. Au maintien, la commande repasse sous la ligne et la scie redevient propre.
+Choisis « Trop de gain » : la commande passe la ligne de 5 V au début de la note. En bas, la scie demandée (en pointillé) dépasse, la scie réelle est rasée. Au sustain, la commande repasse sous la ligne et la scie redevient propre.
 
 <Callout lang="fr" kind="tip">
   Certains musiciens recherchent cette distorsion. Elle est plus douce quand l'amplificateur arrondit le haut de l'onde au lieu de le couper net. Reid y rattache la saturation de la bande magnétique, l'une des raisons pour lesquelles un enregistrement analogique sonne autrement.
@@ -117,7 +117,7 @@ La plupart des VCA d'un synthé ne touchent pas au son. Ils sont sur le chemin d
 
 | Bouton | Ce que fait le VCA caché |
 |---|---|
-| Quantité du filtre | réduit l'enveloppe avant la coupure (`EG AMOUNT`, `EG INT`) |
+| Quantité du filtre | réduit l'enveloppe avant le cutoff (`EG AMOUNT`, `EG INT`) |
 | Quantité du volume | réduit l'enveloppe avant le VCA du son |
 | Profondeur de LFO | réduit l'oscillation avant sa destination |
 | Vélocité | la frappe règle la taille de l'enveloppe |
@@ -132,10 +132,10 @@ Le bouton « Quantité » de la carte est l'un d'eux : il règle la taille du co
   <div slot="messenger">
 
 1. Mixeur : chaque potard d'oscillateur est un atténuateur ; au maximum, le gain vaut 1 et le mixeur ne sature pas (manuel, p. 16).
-2. `EG AMOUNT` : le VCA caché qui règle la part de l'enveloppe du filtre sur la coupure.
+2. `EG AMOUNT` : le VCA caché qui règle la part de l'enveloppe du filtre sur le cutoff.
 3. `A ENV VEL` : la frappe règle l'amplitude de l'enveloppe de volume. Frappe fort puis doucement.
 4. LFO 2 vers `AMP`, roue de modulation montée : un LFO commande le VCA, c'est un trémolo.
-5. `HOLD` tient les enveloppes au maintien : à défaut de gain initial, un moyen de garder le son ouvert.
+5. `HOLD` tient les enveloppes au sustain : à défaut de gain initial, un moyen de garder le son ouvert.
 
   </div>
   <div slot="xd">

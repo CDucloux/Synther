@@ -8,7 +8,7 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 24, Sound On Sound, avril 2001"
     kind: article
-    note: "Tuyau ouvert et tuyau fermé (harmoniques impaires, octave plus bas), flûte à bec, clarinette, cuivres à perce conique ou évasée (série complète), note douce contre note forte, notes graves plus riches, quatre règles de départ : scie, filtre qui s'ouvre avec la force, résonance, suivi du clavier un peu sous 100 %"
+    note: "Tuyau ouvert et tuyau fermé (harmoniques impaires, octave plus bas), flûte à bec, clarinette, cuivres à perce conique ou évasée (série complète), note douce contre note forte, notes graves plus riches, quatre règles de départ : scie, filtre qui s'ouvre avec la force, résonance, keytrack un peu sous 100 %"
     url: "https://www.soundonsound.com/techniques/synthesizing-wind-instruments"
   - title: "Synthesizing Brass Instruments"
     author: "Gordon Reid"
@@ -35,7 +35,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 21 (CUTOFF, RESONANCE, KEYTRACK 0, 50 ou 100 %), p. 22 (AMP EG ADSR ; EG en attaque et chute, TARGET CUTOFF, EG INT), p. 23 (LFO de 0,05 à 28 Hz, TARGET PITCH), p. 32 (joystick Y+ Assign), p. 35 (EG Velocity)"
+    note: "P. 21 (CUTOFF, RESONANCE, KEYTRACK 0, 50 ou 100 %), p. 22 (AMP EG ADSR ; EG en attaque et decay, TARGET CUTOFF, EG INT), p. 23 (LFO de 0,05 à 28 Hz, TARGET PITCH), p. 32 (joystick Y+ Assign), p. 35 (EG Velocity)"
 ---
 
 import BrassLab from '../../../islands/BrassLab.svelte';
@@ -78,7 +78,7 @@ Les mêmes harmoniques ne suffisent pas : la flûte à bec et la trompette en on
 | Toute la série harmonique | une scie |
 | Joué plus fort, plus d'harmoniques | un passe-bas qui s'ouvre avec la force |
 | Joué plus fort, les aigus prennent le dessus | un peu de résonance |
-| Les notes aiguës ont moins d'harmoniques | un suivi du clavier un peu sous 100 % |
+| Les notes aiguës ont moins d'harmoniques | un keytrack un peu sous 100 % |
 
 </Table>
 
@@ -86,13 +86,13 @@ Reid montre une note jouée doucement, presque réduite à quelques harmoniques,
 
 ## Le volume : vite, mais pas d'un coup
 
-Le début de la note, le **transitoire**, dépend du souffle : doux, rapide ou plosif quand la langue claque un « T ». Dans les trois cas, une attaque, une chute et un maintien d'ADSR l'approchent bien.
+Le début de la note, le **transitoire**, dépend du souffle : doux, rapide ou plosif quand la langue claque un « T ». Dans les trois cas, une attaque, un decay et un sustain d'ADSR l'approchent bien.
 
 <Term lang="fr" term="Transitoire">
   Le début d'une note, avant qu'elle se stabilise. Il en dit souvent plus sur l'instrument que la partie tenue.
 </Term>
 
-Souffler plus fort rend l'attaque plus rapide : la vélocité doit raccourcir l'attaque. Et dès que le joueur arrête de souffler, le son s'arrête : relâchement très court.
+Souffler plus fort rend l'attaque plus rapide : la vélocité doit raccourcir l'attaque. Et dès que le joueur arrête de souffler, le son s'arrête : release très court.
 
 <Callout lang="fr" kind="tip">
   Un cuivre qui enfle pendant la note voudrait une enveloppe à cinq étapes. Reid rassure : les grands cuivres de l'Odyssey, du Prophet-5, de l'OB-X et du Memorymoog se contentent d'un ADSR.
@@ -102,7 +102,7 @@ Souffler plus fort rend l'attaque plus rapide : la vélocité doit raccourcir l'
 
 Au début d'une note de cuivre, le grave s'installe d'abord ; les harmoniques aiguës « parlent » plus tard. Pour certains chercheurs cités par Reid, ces vitesses différentes sont le meilleur indice pour reconnaître un instrument.
 
-Un filtre qui s'ouvre plus lentement que le volume monte le reproduit. Avec une petite pointe au début, le « parp » du souffle, avant de redescendre sur un maintien.
+Un filtre qui s'ouvre plus lentement que le volume monte le reproduit. Avec une petite pointe au début, le « parp » du souffle, avant de redescendre sur un sustain.
 
 <BrassLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Le cuivre de Reid" />
 
@@ -114,9 +114,9 @@ Un filtre qui s'ouvre plus lentement que le volume monte le reproduit. Avec une 
 |---|---|
 | Oscillateur | une seule scie, en 4' pour la trompette |
 | Mixer | à 5 sur 10, pour ne pas saturer le filtre |
-| Volume | attaque 100 ms, maintien au maximum, relâchement instantané |
-| Filtre | fermé, contour à 6,5 sur 10, résonance à 2, suivi du clavier à 100 % |
-| Enveloppe du filtre | attaque 600 ms, chute 800 ms, maintien à 5 |
+| Volume | attaque 100 ms, sustain au maximum, release instantané |
+| Filtre | fermé, contour à 6,5 sur 10, résonance à 2, keytrack à 100 % |
+| Enveloppe du filtre | attaque 600 ms, decay 800 ms, sustain à 5 |
 
 </Table>
 
@@ -159,7 +159,7 @@ Reid refait le même patch sur un SH-101 et un ARP Axxe : une fois compris, un c
 
 1. `WAVESHAPE` de l'oscillateur 1 sur la scie, `OCTAVE` en 4' (trompette), 8' (trombone) ou 16' (tuba). Au `MIXER`, `OSC 1` seul ; pour un tuba plus gros, un peu de `SUB`, comme le Tuba du SH-101.
 2. Filtre en `4P LOW PASS`, `CUTOFF` presque fermé, `KB TRACKING` allumé, `RESONANCE` faible, `EG AMOUNT` nettement positif.
-3. Enveloppe du filtre : attaque moyenne, chute plus longue, maintien vers midi. Enveloppe du volume : attaque courte mais pas nulle, `SUSTAIN` au maximum, `RELEASE` court. `F ENV VEL` allumé : frapper fort éclaire le son.
+3. Enveloppe du filtre : attaque moyenne, decay plus long, sustain vers midi. Enveloppe du volume : attaque courte mais pas nulle, `SUSTAIN` au maximum, `RELEASE` court. `F ENV VEL` allumé : frapper fort éclaire le son.
 4. Le growl : `SETTINGS`, `CONFIG` 1.4 sur `PGM 2` (LFO de 0,5 à 120 Hz). `LFO 1` en triangle vers `CUTOFF`, `RATE` vers le haut de la course, un peu de `DEPTH`, et `LFO 1 FADE` au-dessus de midi pour qu'il s'efface après l'attaque.
 5. Le vibrato : `LFO 2` vers `PITCH`, vers 5 Hz, dosé à la molette, très peu. `MULTI-TRIG` éteint pour lier les notes.
 
@@ -168,7 +168,7 @@ Reid refait le même patch sur un SH-101 et un ARP Axxe : une fois compris, un c
 
 1. `VCO 1` en `SAW` ; `VCO 2` et `MULTI` à zéro au `MIXER`.
 2. `CUTOFF` bas, `RESONANCE` faible, `KEYTRACK` à 100 %.
-3. `EG` sur `TARGET` `CUTOFF`, `ATTACK` moyen, `DECAY` plus long, `EG INT` positif. Cet `EG` n'a pas de maintien : le `CUTOFF` règle la brillance de la note tenue. `EG Velocity` (PROGRAM EDIT) pour éclaircir les notes frappées fort.
+3. `EG` sur `TARGET` `CUTOFF`, `ATTACK` moyen, `DECAY` plus long, `EG INT` positif. Cet `EG` n'a pas de sustain : le `CUTOFF` règle la brillance de la note tenue. `EG Velocity` (PROGRAM EDIT) pour éclaircir les notes frappées fort.
 4. `AMP EG` : attaque courte mais pas nulle, `SUSTAIN` au maximum, `RELEASE` court.
 5. Le `LFO` s'arrête à 28 Hz : pas de growl à 80 Hz. Comme Reid sur l'Axxe, garde le vibrato : `TRI`, `TARGET` `PITCH`, vers 5 Hz, `INT` très faible, ou sur le joystick avec `Y+ Assign` en `LFO INT`.
 

@@ -14,7 +14,7 @@ Les règles du `CLAUDE.md` racine s'appliquent aussi ici : **aucun tiret quadrat
 - **Bilingue FR/EN** avec choix de la langue sur chaque page : **liste déroulante à drapeaux** (demande de l'utilisateur, `LangSwitch.astro`), drapeaux dessinés en SVG (`Flag.astro`), **jamais d'emoji drapeau** (Windows ne les affiche pas). Notes : convention française en FR (**La3 = 440 Hz**), anglaise en EN (**A4 = 440 Hz**). Jamais mélanger.
 - **Sources de haute qualité uniquement** (grille ci-dessous). Textes **rédigés avec nos mots**, jamais recopiés.
 - **Style « Console nuit »** (sombre, moderne). L'utilisateur a écarté les directions rétro années 80 et ne veut **pas** de touche rétro ajoutée, **sauf le titre « Synther »** (demande de l'utilisateur, 2026-12-01 : « une police stylée rétro qui claque ») : police **Faster One** (choisie par l'utilisateur parmi 16 polices rétro ; OFL, `@fontsource/faster-one`, servie par le site, jeton `--font-brand`) en dégradé violet avec léger halo, classe `.brand`.
-- Vocabulaire : définir chaque sigle à sa première apparition dans une leçon et vulgariser le jargon.
+- Vocabulaire : définir chaque sigle à sa première apparition dans une leçon et vulgariser le jargon. **Termes techniques anglais usuels gardés en anglais** (demande de l'utilisateur, 2026-12-03 : traduits, « le résultat est bizarre ») : ADSR (attaque, puis **decay**, **sustain**, **release**, au masculin), **gate** (la gate) et **trigger** (single trigger, multi-trigger), **LFO**, **hard sync**, **ring mod**, **cutoff** (le cutoff), **keytrack**, **drive**. Le terme français peut figurer une fois entre parenthèses dans une définition (`Term`), jamais à la place.
 - Nom du site : **Synther** (provisoire, changeable).
 
 ## Grille de qualité des sources
