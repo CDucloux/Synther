@@ -87,6 +87,8 @@ extra:
       tempo: {type: int, min: 30, max: 300, default: 120, label: Tempo, unit: " BPM"}
       gate: {type: number, min: 6.25, max: 100, default: 50, label: Gate, unit: " %"}
       swing: {type: number, min: 0, max: 100, default: 50, label: Swing, unit: " %", hide: true}
+      # Écho externe (pédale ou effet de la console) : retard en pas, son direct à gauche, écho à droite.
+      echo: {type: number, min: 0, max: 16, default: 0, label: Écho externe, unit: " pas", hide: true}
     # Transposition par touche tenue pendant la lecture (manuel p. 24).
     transpose: {key: str, text: str}
     transpose_hint: "touche tenue ; Do5 = 2e Do du clavier"

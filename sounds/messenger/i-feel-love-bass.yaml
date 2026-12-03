@@ -12,8 +12,8 @@ reference:
   original_synth_short: Moog modulaire
 summary: >-
   La basse qui a inventé la dance électronique : un motif Do, Do, Sol, Si bémol
-  en croches qui monte sur Mi bémol, Fa et Sol, doublé par un écho à la double croche qui donne le célèbre
-  « ta-ta-ta-ta ». Deux scies de Moog modulaire, filtre fermé qui claque à chaque
+  en croches qui monte sur Mi bémol, Fa et Sol. Un écho à la double croche, à droite,
+  double chaque note : c'est lui qui donne le célèbre « ta-ta-ta-ta ». Deux scies de Moog modulaire, filtre fermé qui claque à chaque
   note, aucun sustain : un marteau mécanique.
 
 params:
@@ -45,15 +45,16 @@ params:
 sequence:
   tempo: 128
   gate: 50
+  echo: 1
   steps: >-
-    C5 C5 C5 C5 G5 G5 Bb5 Bb5 C5 C5 C5 C5 G5 G5 Bb5 Bb5 |
-    Eb5 Eb5 Eb5 Eb5 Bb5 Bb5 Db6 Db6 Eb5 Eb5 Eb5 Eb5 Bb5 Bb5 Db6 Db6 |
-    F5 F5 F5 F5 C6 C6 Eb6 Eb6 F5 F5 F5 F5 C6 C6 Eb6 Eb6 |
-    G5 G5 G5 G5 D6 D6 F6 F6 G5 G5 G5 G5 D6 D6 F6 F6
+    C4 . C4 . G4 . Bb4 . C4 . C4 . G4 . Bb4 . |
+    Eb4 . Eb4 . Bb4 . Db5 . Eb4 . Eb4 . Bb4 . Db5 . |
+    F4 . F4 . C5 . Eb5 . F4 . F4 . C5 . Eb5 . |
+    G4 . G4 . D5 . F5 . G4 . G4 . D5 . F5 .
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* sur 16', *OCTAVE 2* sur 32', *WAVESHAPE 1* et *2* à midi (deux scies)."
+  - "*OCTAVE 1* sur 16', *OCTAVE 2* sur 32' (Do3 et Do2), *WAVESHAPE 1* et *2* à midi (deux scies)."
   - "*OSC 2 FREQ* à peine à droite de midi (léger battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
   - "*EG AMOUNT* ≈ 1:00 (+20 %). Enveloppe filtre : *DECAY* ≈ 10:15, *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 11:30, *SUSTAIN* à 0."
@@ -63,7 +64,7 @@ tweaks:
   - "Trop brillant, ça sonne acid : *CUTOFF* vers midi, *RESONANCE* vers 10:00."
   - "Les doubles croches se collent : *GATE* plus court (*SETTINGS* 3, PGM 6)."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 notes, *RECORD*, *PLAY*. Pour l'intro (Do seul), une séquence des 16 premiers pas."
+  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY*. Delay externe : 117 ms, un retour, à droite."
 
 analysis:
   - title: "Les oscillateurs : deux scies qui battent"
@@ -89,16 +90,16 @@ analysis:
       sur deux notes identiques.
   - title: "Le mouvement : l'écho devenu motif"
     text: >-
-      Le motif joué est en croches (Do, Do, Sol, Si bémol) [3] ; un écho à la double
-      croche, à droite, double chaque note [2], ce qui donne quatre Do, deux Sol,
-      deux Si bémol [6]. Le motif monte ensuite sur Mi bémol, Fa et Sol, une
-      mesure chacun : les 64 pas du séquenceur tiennent la boucle entière. Le Messenger n'a pas de delay : la grille écrit l'écho
-      comme des notes. Avec une pédale de delay, saisir C5 . C5 . G5 . Bb5 . et
-      régler l'écho à une double croche (≈ 117 ms à 128 BPM).
+      Le séquenceur ne joue que des croches : Do, Do, Sol, Si bémol [3]. Un
+      écho d'une double croche, seul à droite, double chaque note [2] : à
+      l'oreille, quatre Do, deux Sol, deux Si bémol. Le motif monte ensuite sur
+      Mi bémol, Fa et Sol, une mesure chacun. Le Messenger n'a pas de delay :
+      il faut une pédale ou la console (≈ 117 ms à 128 BPM, un seul retour).
 
 traceability:
   - "Documenté [1][2] : basse imaginée et enregistrée par Moroder sur le Moog de Schoener, que Wedel installe et synchronise sur la bande, branché en direct ; chaque note doublée par un écho, direct à gauche, écho à droite."
-  - "Transcrit [3][6] : Do, Do, Sol, Si bémol en croches (130 BPM), en doubles croches avec l'écho (128 BPM) ; boucle Do, Mi bémol, Fa, Sol, une mesure chacun (mesures 41 à 44) ; l'intro reste sur Do."
+  - "Transcrit [3] : Do, Do, Sol, Si bémol en croches ; boucle Do, Mi bémol, Fa, Sol, une mesure chacun ; l'intro reste sur Do."
+  - "Corrigé le 3 décembre 2026 (retour d'écoute) : grille réduite aux notes jouées, l'écho fait le reste ; une octave plus bas (Do3, doublé en Do2)."
   - "Recette [4][5] : deux scies dont une en 32', passe-bas, enveloppes sans sustain. Reconstitué : positions Messenger, écho écrit en notes."
 
 sources:
@@ -124,8 +125,3 @@ sources:
     site: Syntorial
     url: https://syntorial.com/preset-recipe/donna-summer-i-feel-love-bass
     note: réglages chiffrés
-  - title: "I Feel Love, piste Synth Bass 1"
-    site: Songsterr
-    date: juillet 2025
-    url: https://www.songsterr.com/a/wsa/donna-summer-i-feel-love-bass-tab-s1867855
-    note: motif et accords, 128 BPM

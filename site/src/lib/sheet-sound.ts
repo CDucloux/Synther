@@ -18,6 +18,8 @@ export interface SheetFx {
   delayFeedback: number;
   /** Réverbération : part envoyée 0 à 1. */
   reverb: number;
+  /** Écho externe d'une fiche Messenger : son direct à gauche, écho seul à droite, même niveau. */
+  split?: boolean;
 }
 
 export interface SheetStep {
@@ -232,6 +234,10 @@ export function sheetSound(
   const demo = steps.length === 0;
   const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], names: ['C3'], length: 2 }));
   const stepsPerBeat = demo ? 4 : division(machine, sequence, settings);
+  const stepSeconds = 60 / tempo / stepsPerBeat;
+  // Écho externe écrit dans la grille (`sequence.echo`, en pas) : une seule répétition, à droite.
+  const echo = Number(sequence?.echo ?? 0);
+  if (echo > 0) Object.assign(fx, { delayTime: echo * stepSeconds, delayFeedback: 0, split: true });
   return {
     machine,
     voice,
@@ -240,7 +246,7 @@ export function sheetSound(
     steps: demo ? demoSteps : steps,
     tempo,
     stepsPerBeat,
-    stepSeconds: 60 / tempo / stepsPerBeat,
+    stepSeconds,
     gate: clamp(Number(sequence?.gate ?? 50) / 100, 0.05, 1),
     demo,
     missing,

@@ -29,8 +29,13 @@
       fr: { 1: 'un pas = une ronde', 2: 'un pas = une blanche', 4: 'un pas = une noire', 8: 'un pas = une croche', 16: 'un pas = une double croche', 32: 'un pas = une triple croche' },
       en: { 1: 'one step = a whole note', 2: 'one step = a half note', 4: 'one step = a quarter note', 8: 'one step = an eighth note', 16: 'one step = a sixteenth note', 32: 'one step = a 32nd note' },
     } as Record<Lang, Record<number, string>>,
+    echo: { fr: 'écho à droite', en: 'echo on the right' },
   };
-  const meta = $derived(`${sound.tempo} BPM · ${ui.step[lang][sound.stepsPerBeat * 4] ?? ''}`);
+  const meta = $derived(
+    [`${sound.tempo} BPM`, ui.step[lang][sound.stepsPerBeat * 4] ?? '', sound.fx.split ? ui.echo[lang] : '']
+      .filter(Boolean)
+      .join(' · '),
+  );
 
   function animate(): void {
     current = voice?.step ?? -1;

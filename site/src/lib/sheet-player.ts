@@ -12,7 +12,15 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
   const output = roomOutput(ctx);
   const input = ctx.createGain();
   const nodes: AudioNode[] = [input];
-  input.connect(output);
+  // Écho externe (I Feel Love) : direct à gauche, écho à droite ; sinon direct au centre.
+  const side = (pan: number): AudioNode => {
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = pan;
+    panner.connect(output);
+    nodes.push(panner);
+    return panner;
+  };
+  input.connect(fx.split ? side(-0.8) : output);
   if (fx.chorus > 0) {
     // Deux lignes à retard courtes, modulées en sens contraire par un LFO lent : le son s'élargit.
     const lfo = ctx.createOscillator();
@@ -37,9 +45,9 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     const feedback = ctx.createGain();
     feedback.gain.value = fx.delayFeedback;
     const level = ctx.createGain();
-    level.gain.value = 0.35;
+    level.gain.value = fx.split ? 0.9 : 0.35;
     input.connect(delay).connect(feedback).connect(delay);
-    delay.connect(level).connect(output);
+    delay.connect(level).connect(fx.split ? side(0.8) : output);
     nodes.push(delay, feedback, level);
   }
   if (fx.reverb > 0) {
