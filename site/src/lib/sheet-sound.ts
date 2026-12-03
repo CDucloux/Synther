@@ -16,8 +16,9 @@ export interface SheetFx {
   /** Écho : temps en secondes, réinjection 0 à 1 (temps 0 = coupé). */
   delayTime: number;
   delayFeedback: number;
-  /** Réverbération : part envoyée 0 à 1. */
+  /** Réverbération : part envoyée 0 à 1, durée d'extinction (60 dB) en secondes. */
   reverb: number;
+  reverbTime?: number;
   /** Écho externe d'une fiche Messenger : son direct à gauche, écho seul à droite, même niveau. */
   split?: boolean;
 }
@@ -173,7 +174,10 @@ function minilogue(params: Params, missing: string[]): { voice: Partial<VaSettin
     fx.delayTime = 0.02 + 0.98 * screen(delay.time, 512);
     fx.delayFeedback = 0.6 * (Number(delay.depth ?? 50) / 100);
   }
-  if (reverb.on === true) fx.reverb = Number(reverb.depth ?? 50) / 100;
+  if (reverb.on === true) {
+    fx.reverb = Number(reverb.depth ?? 50) / 100;
+    fx.reverbTime = 0.4 + 3 * screen(reverb.time, 512);
+  }
   const shift = feet(vco1.octave) + pitch1 + 12 * Number(mode.octave ?? 0);
   return { voice, shift, fx };
 }

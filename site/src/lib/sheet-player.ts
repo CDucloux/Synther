@@ -7,6 +7,77 @@ import { dryOutput } from './room';
 import { midiHz, StepPlayer, type Step } from './stepper';
 import type { SheetFx, SheetSound } from './sheet-sound';
 
+/**
+ * Passe-tout de Schroeder (diffusion sans coloration) : sortie = -g·entrée + retard, retard réinjecté.
+ *   source, seconds, gain : entrée, retard, coefficient g ; renvoie le nœud de sortie.
+ */
+function allpass(ctx: AudioContext, source: AudioNode, seconds: number, gain: number, nodes: AudioNode[]): AudioNode {
+  const sum = ctx.createGain();
+  const delay = ctx.createDelay(0.1);
+  delay.delayTime.value = seconds;
+  const feedback = ctx.createGain();
+  feedback.gain.value = gain;
+  const direct = ctx.createGain();
+  direct.gain.value = -gain;
+  const out = ctx.createGain();
+  source.connect(sum).connect(delay).connect(feedback).connect(sum);
+  sum.connect(direct).connect(out);
+  delay.connect(out);
+  nodes.push(sum, delay, feedback, direct, out);
+  return out;
+}
+
+/**
+ * Réverbération stéréo claire (type Smooth du XD) : un canal par côté, chacun fait de quatre peignes
+ * amortis aux retards différents (gauche et droite décorrélées, pas de centre mono) puis de deux
+ * passe-tout qui diffusent. Entrée sans grave (pas de boue) ni extrême aigu ; amortissement doux dans
+ * les boucles : les aigus tiennent. Pas de convolution (trop coûteuse en continu).
+ *   input : son sec ; side(pan) : sortie placée ; amount : part envoyée 0 à 1 ; seconds : extinction (60 dB).
+ */
+function reverb(
+  ctx: AudioContext,
+  input: AudioNode,
+  side: (pan: number) => AudioNode,
+  amount: number,
+  seconds: number,
+  nodes: AudioNode[],
+): void {
+  const predelay = ctx.createDelay(0.1);
+  predelay.delayTime.value = 0.012;
+  const lowCut = ctx.createBiquadFilter();
+  lowCut.type = 'highpass';
+  lowCut.frequency.value = 250;
+  const highCut = ctx.createBiquadFilter();
+  highCut.type = 'lowpass';
+  highCut.frequency.value = 9000;
+  input.connect(predelay).connect(lowCut).connect(highCut);
+  nodes.push(predelay, lowCut, highCut);
+  const channels: [number, number[], number[]][] = [
+    [-1, [0.0297, 0.0371, 0.0411, 0.0437], [0.0051, 0.0017]],
+    [1, [0.0313, 0.0359, 0.0427, 0.0453], [0.0057, 0.0019]],
+  ];
+  for (const [pan, combs, passes] of channels) {
+    const sum = ctx.createGain();
+    sum.gain.value = 0.11 * amount;
+    nodes.push(sum);
+    for (const length of combs) {
+      const delay = ctx.createDelay(0.1);
+      delay.delayTime.value = length;
+      const damp = ctx.createBiquadFilter();
+      damp.type = 'lowpass';
+      damp.frequency.value = 7000;
+      const feedback = ctx.createGain();
+      feedback.gain.value = 10 ** ((-3 * length) / seconds);
+      highCut.connect(delay).connect(damp).connect(feedback).connect(delay);
+      damp.connect(sum);
+      nodes.push(delay, damp, feedback);
+    }
+    let out: AudioNode = sum;
+    for (const length of passes) out = allpass(ctx, out, length, 0.6, nodes);
+    out.connect(side(pan));
+  }
+}
+
 /** Chaîne d'effets : entrée → (son direct, chorus, écho, réverbération) → sortie commune. */
 function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: AudioNode[] } {
   // Sans la réverbération commune du site : la fiche sonne comme la machine, effets de la fiche seuls.
@@ -52,28 +123,7 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     delay.connect(level).connect(fx.split ? side(0.8) : output);
     nodes.push(delay, feedback, level);
   }
-  if (fx.reverb > 0) {
-    // Réverbération légère : quelques échos rapprochés et assombris, répartis dans l'espace stéréo
-    // (pas de convolution, trop coûteuse).
-    for (const [seconds, gain, pan] of [
-      [0.043, 0.5, -0.7],
-      [0.071, 0.45, 0.7],
-      [0.097, 0.4, 0],
-    ]) {
-      const delay = ctx.createDelay(0.2);
-      delay.delayTime.value = seconds;
-      const damp = ctx.createBiquadFilter();
-      damp.type = 'lowpass';
-      damp.frequency.value = 3000;
-      const feedback = ctx.createGain();
-      feedback.gain.value = gain;
-      const level = ctx.createGain();
-      level.gain.value = 0.35 * fx.reverb;
-      input.connect(delay).connect(damp).connect(feedback).connect(delay);
-      damp.connect(level).connect(side(pan));
-      nodes.push(delay, damp, feedback, level);
-    }
-  }
+  if (fx.reverb > 0) reverb(ctx, input, side, fx.reverb, fx.reverbTime ?? 1.2, nodes);
   return { input, nodes };
 }
 

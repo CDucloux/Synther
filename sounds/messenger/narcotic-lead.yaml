@@ -35,7 +35,7 @@ params:
   perf:
     lfo2_rate: 15.5
     lfo2_dest: [pitch]
-    mod_wheel: 15
+    mod_wheel: 10
 
 sequence:
   tempo: 103
@@ -51,11 +51,11 @@ steps:
   - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00 (l'octave en retrait)."
   - "*FILTER* : BAND PASS, *CUTOFF* ≈ 1:15, *RESONANCE* ≈ 9:00, *EG AMOUNT* à midi (0 %), *KB TRACKING* OFF : un timbre fixe, sans balayage."
   - "Enveloppe ampli d'orgue : *SUSTAIN* à fond, *RELEASE* 9:30 (coupure presque nette)."
-  - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 15 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
+  - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 10 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
 tweaks:
   - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 1:00."
   - "Plus de grave : 2P LOW PASS, *CUTOFF* 2:30 (la version précédente)."
-  - "Comme le disque : chorus externe (mix 20 %), reverb courte et discrète (1 s, 10 à 15 %). Ou la fiche minilogue XD, stéréo."
+  - "Comme le disque : chorus externe (mix 20 %), reverb stéréo claire (hall léger, 1,5 s, 10 à 15 %). Ou la fiche minilogue XD, stéréo."
 playing:
   - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; *MOD WHEEL* poussée sur les notes tenues, relâchée sur les piquées."
 
