@@ -63,11 +63,12 @@ function reverb(
     for (const length of combs) {
       const delay = ctx.createDelay(0.1);
       delay.delayTime.value = length;
-      const damp = ctx.createBiquadFilter();
-      damp.type = 'lowpass';
-      damp.frequency.value = 7000;
+      // Amortissement à un pôle (gain jamais au-dessus de 1, contrairement au passe-bas du navigateur
+      // qui a une bosse avant sa coupure : la boucle s'emballait vers 5,6 kHz).
+      const pole = Math.exp((-2 * Math.PI * 7000) / ctx.sampleRate);
+      const damp = ctx.createIIRFilter([1 - pole], [1, -pole]);
       const feedback = ctx.createGain();
-      feedback.gain.value = 10 ** ((-3 * length) / seconds);
+      feedback.gain.value = Math.min(0.9, 10 ** ((-3 * length) / seconds));
       highCut.connect(delay).connect(damp).connect(feedback).connect(delay);
       damp.connect(sum);
       nodes.push(delay, damp, feedback);
