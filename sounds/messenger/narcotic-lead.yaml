@@ -1,0 +1,118 @@
+synth: messenger
+title: Narcotic Lead
+category: lead
+tags: [rock, "90s", riff, sequence]
+confidence: 2
+reference:
+  artist: Liquido
+  song: Narcotic
+  year: 1998
+  part: riff de clavier de l'intro, repris sur tout le morceau
+  original_synth: "Roland D-70 d'occasion de Wolfgang Schrödl, sons retouchés"
+  original_synth_short: Roland D-70
+summary: >-
+  Le riff qui ouvre le morceau : des croches qui oscillent entre deux notes
+  voisines, Fa et Mi bémol, puis Sol bémol et Fa, Si bémol et La bémol. Un son
+  numérique années 90, brillant à l'attaque, entre le pincé et le tenu. Version
+  jouable sur le Messenger, mono comme le riff.
+
+params:
+  osc:
+    wave1: 13.5
+    wave2: 12
+    osc2_freq: 12.1
+  mixer:
+    osc1: 17
+    osc2: 14
+  filter:
+    mode: lp4
+    cutoff: 13
+    eg_amount: 14.5
+    resonance: 9
+    kb_tracking: true
+  fenv: {a: 7, d: 10, s: 7, r: 9}
+  aenv: {a: 7, d: 11, s: 10.5, r: 9.5}
+  env: {multi_trig: true}
+
+sequence:
+  tempo: 103
+  gate: 75
+  steps: >-
+    F4 Eb4 F4 Eb4 F4 Eb4 F4 Eb4 | Gb4 F4 Gb4 F4 Gb4 F4 Gb4 F4 |
+    Bb4 Ab4 Bb4 Ab4 Bb4 Ab4 Bb4 Ab4 | F4 Eb4 F4 Eb4 F4 Gb4 _ _
+
+settings:
+  - {name: "Clock Div (SETTINGS 9)", value: "PGM 7 *1/8* : un pas = une croche"}
+
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "*OCTAVE 1* et *2* sur 8' (le riff sonne entre Mi bémol 4 et Si bémol 4). *WAVESHAPE 1* ≈ 1:30 (carré), *WAVESHAPE 2* à midi (scie)."
+  - "*OSC 2 FREQ* à peine à droite de midi (léger battement, un peu de largeur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:00, *RESONANCE* ≈ 9:00, *KB TRACKING* ON, *EG AMOUNT* ≈ 2:30 (+50 %)."
+  - "Enveloppe filtre : *DECAY* ≈ 10:00, *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 11:00, *SUSTAIN* ≈ 10:30, *RELEASE* ≈ 9:30."
+  - "*MULTI-TRIG* ON : chaque croche relance l'éclat. *SETTINGS* 9 (CLOCK DIV) sur 1/8 : croches à 103 BPM."
+tweaks:
+  - "Pas assez « numérique », trop rond : *EG AMOUNT* vers 3:00 (+60 %), *WAVESHAPE 1* vers 2:30 (impulsion plus fine)."
+  - "Trop pincé, le riff hache : *SUSTAIN* de l'ampli vers 12:00, *GATE* vers 90 %."
+  - "Trop sec à côté du disque : une reverb ou un chorus externe (le Messenger n'en a pas)."
+playing:
+  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 32 pas (*HOLD* = liaison), *RECORD*, *PLAY*. Ou au doigt, main droite, régulier et un peu détaché."
+
+analysis:
+  - title: "Les oscillateurs : un carré et une scie"
+    text: >-
+      Le D-70 fait de la synthèse « LA »^[Linear Arithmetic : la méthode Roland
+      de la famille D-50, qui assemble des échantillons PCM et des formes
+      d'onde de synthèse dans un même son.] [2]. Le Messenger n'a pas
+      d'échantillon : un *carré* (son creux, harmoniques impaires) et une *scie*
+      à peine désaccordée donnent le corps un peu nasal du riff.
+  - title: "Le filtre : l'éclat de chaque croche"
+    text: >-
+      *CUTOFF* au milieu et *EG AMOUNT* franc : chaque note s'ouvre d'un coup
+      puis se pose, ce qui imite le transitoire échantillonné d'un son
+      numérique. *KB TRACKING* garde la même couleur quand le riff monte au
+      Si bémol.
+  - title: "Les enveloppes : entre le pincé et le tenu"
+    text: >-
+      Filtre : tout dans le *DECAY*. Ampli : pas d'attaque, un *SUSTAIN* moyen
+      pour que la croche garde du corps. Les tablatures parlent d'un son de
+      « petit piano à main » [3] : une note qui frappe puis tient un peu, sans
+      s'éteindre tout de suite.
+  - title: "Le jeu : deux notes qui se balancent"
+    text: >-
+      Quatre mesures de croches en Ré bémol majeur à 103 BPM [3][4][5] : Fa et
+      Mi bémol, Sol bémol et Fa, Si bémol et La bémol, puis le retour sur Fa
+      qui finit tenu sur Sol bémol. Chaque mesure suit un accord (Do dièse, Ré
+      dièse, Fa dièse, Do dièse dans les tablatures). Au disque, le son est
+      plus large : chorus et reverb manquent au Messenger.
+
+traceability:
+  - "Documenté [1] : la mélodie vient de sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, chanteur et auteur du morceau. Documenté [2] : D-70 « Super LA » (LA / PCM)."
+  - "Transcrit [3][4] : deux tablatures de l'intro (corde de si) qui concordent sur les notes (à l'ordre près au début), en croches ; la fin tenue est déduite. Recoupé [5] : Ré bémol majeur, 103 BPM, mélodie de Mi bémol 4 à Si bémol 4."
+  - "Reconstitué : tout le patch (aucun réglage d'origine connu) ; LA traduit en carré et scie filtrés ; chorus et reverb du disque absents. Version minilogue XD (avec chorus) dans une fiche à part, sans la grille (16 pas seulement)."
+
+sources:
+  - title: "Classic hits: wie maakte Narcotic en waarom?"
+    site: Hit100
+    date: 30 mars 2023
+    url: https://www.hit100.nl/2023/03/classic-hits-wie-maakte-narcotic-en-waarom/
+    note: sons retouchés sur le D-70 d'occasion de Schrödl (trouvé via Wikipédia)
+  - title: "Roland D-70, Super LA Synthesizer"
+    site: Synthmania
+    url: https://www.synthmania.com/d-70.htm
+    note: architecture LA / PCM
+  - title: "Narcotic Tab (intro)"
+    site: Ultimate Guitar
+    date: octobre 2001
+    url: https://tabs.ultimate-guitar.com/tab/liquido/narcotic-tabs-9734
+    note: riff sur la corde de si, « petit piano à main »
+  - title: "Narcotic Tab (intro)"
+    site: Ultimate Guitar
+    date: octobre 2001
+    url: https://tabs.ultimate-guitar.com/tab/liquido/narcotic-tabs-9729
+    note: mêmes notes, accords Do dièse, Ré dièse, Fa dièse
+  - title: "Narcotic by Liquido, Chords and Melody"
+    site: Hooktheory (TheoryTab)
+    date: mars 2017
+    url: https://www.hooktheory.com/theorytab/view/liquido/narcotic
+    note: Ré bémol majeur, 103 BPM, étendue de la mélodie

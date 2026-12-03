@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>34 fiches</b> · 🎤 17 groupes · 🎹 20 pour le Moog Messenger · 14 pour le Korg minilogue XD
+📄 <b>35 fiches</b> · 🎤 17 groupes · 🎹 21 pour le Moog Messenger · 14 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -60,6 +60,7 @@
 | **Donna Summer** | I Feel Love | 1977 | Basse | Moog Messenger | Moog modulaire | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BDonna%20Summer%5D%20I%20Feel%20Love%20%28Bass%29.pdf) |
 | **Gorillaz** | Stylo | 2010 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BGorillaz%5D%20Stylo%20%28Bass%29.pdf) |
 | **Herbie Hancock** | Chameleon | 1973 | Basse | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BHerbie%20Hancock%5D%20Chameleon%20%28Bass%29.pdf) |
+| **Liquido** | Narcotic | 1998 | Lead | Moog Messenger | Roland D-70 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
 | **Liquido** | Narcotic | 1998 | Lead | Korg minilogue XD | Roland D-70 modifié | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Basse | Moog Messenger | Korg Polysix (probable) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMGMT%5D%20Little%20Dark%20Age%20%28Bass%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Lead (intro) | Korg minilogue XD | Non documenté | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BMGMT%5D%20Little%20Dark%20Age%20%28Intro%29.pdf) |

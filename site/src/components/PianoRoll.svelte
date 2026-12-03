@@ -49,18 +49,24 @@
 
   const rowY = (note: number): number => HEAD + (range.high - note) * rowHeight;
 
-  /** Barres : début et durée en pas, nom affiché seulement quand la note change. */
+  /**
+   * Barres : début et durée en pas. Nom affiché quand la note change, sauf si elle revient après un
+   * seul pas (deux notes qui alternent : les noms se chevaucheraient), et toujours en début de mesure.
+   */
   const bars = $derived.by(() => {
     let start = 0;
     let previous: number[] = [];
+    let before: number[] = [];
     const out: { step: number; start: number; length: number; note: number; name: string | null }[] = [];
     steps.forEach((step, index) => {
       step.notes.forEach((note, voice) => {
         const changed = previous.length !== step.notes.length || previous[voice] !== note;
-        out.push({ step: index, start, length: step.length, note, name: changed ? sheetNoteName(step.names[voice] ?? '', lang) : null });
+        const alternating = before.length === step.notes.length && before[voice] === note;
+        const shown = start % perBar === 0 || (changed && !alternating);
+        out.push({ step: index, start, length: step.length, note, name: shown ? sheetNoteName(step.names[voice] ?? '', lang) : null });
       });
-      if (step.notes.length) previous = step.notes;
-      else previous = [];
+      before = previous;
+      previous = step.notes.length ? step.notes : [];
       start += step.length;
     });
     return out;
