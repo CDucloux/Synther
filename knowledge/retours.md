@@ -59,3 +59,4 @@ Format :
 - Retour : « beaucoup mieux », mais il faut un petit peu d'attaque sur l'enveloppe de volume, et pas assez de dynamique sur l'EG AMOUNT ; le son manque de « dynamique »
 - Correction : ATTACK de l'ampli 7:00 → 8:00 (quelques ms), EG AMOUNT 1:00 → 2:00 (+20 → +40 %)
 - Leçon : sur le moteur du site, l'attaque passe de 18 % d'énergie au-dessus de la 6e harmonique à 0 % en 80 ms : un EG AMOUNT de +20 % était trop timide pour un « marteau ».
+- Suite : avec l'EG AMOUNT plus fort, le corps devenait trop clair : CUTOFF 12:30 → midi (sur le moteur : 19 % d'aigus à l'attaque, 1 % dès 60 ms au lieu de 5 %). Monter l'EG AMOUNT d'une basse appelle souvent à baisser le CUTOFF d'autant.

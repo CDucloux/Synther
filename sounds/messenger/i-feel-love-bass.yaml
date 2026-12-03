@@ -33,7 +33,7 @@ params:
     osc2: 14
   filter:
     mode: lp4
-    cutoff: 12.5
+    cutoff: 12
     eg_amount: 14
     resonance: 11
     res_bass: true
@@ -56,12 +56,12 @@ steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* sur 16', *OCTAVE 2* sur 32' (Do3 et Do2), *WAVESHAPE 1* et *2* à midi (deux scies)."
   - "*OSC 2 FREQ* à peine à droite de midi (léger battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* à midi, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
   - "*EG AMOUNT* ≈ 2:00 (+40 %). Enveloppe filtre : *DECAY* ≈ 10:15, *SUSTAIN* à 0. Enveloppe ampli : *ATTACK* ≈ 8:00, *DECAY* ≈ 11:30, *SUSTAIN* à 0."
   - "*MULTI-TRIG* ON. *LFO 1* : TRI vers CUTOFF, *RATE* ≈ 8:00, *DEPTH* ≈ 12:30 (le filtre respire)."
 tweaks:
   - "Pas assez de « marteau » : *DECAY* du filtre vers 10:00, *EG AMOUNT* vers 3:00 (+60 %)."
-  - "Trop brillant, ça sonne acid : *CUTOFF* vers midi, *RESONANCE* vers 10:00."
+  - "Trop brillant, ça sonne acid : *CUTOFF* vers 11:30, *RESONANCE* vers 10:00."
   - "Les doubles croches se collent : *GATE* plus court (*SETTINGS* 3, PGM 6)."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY*. Delay externe : 117 ms, un retour, à droite."
@@ -100,7 +100,7 @@ analysis:
 traceability:
   - "Documenté [1][2] : basse imaginée et enregistrée par Moroder sur le Moog de Schoener, que Wedel installe et synchronise sur la bande, branché en direct ; chaque note doublée par un écho, direct à gauche, écho à droite."
   - "Transcrit [3] : Do, Do, Sol, Si bémol en croches ; boucle Do, Mi bémol, Fa, Sol, une mesure chacun ; l'intro reste sur Do."
-  - "Corrigé le 3 décembre 2026 (retour d'écoute) : grille réduite aux notes jouées, l'écho fait le reste ; une octave plus bas (Do3, doublé en Do2) ; puis un peu d'attaque d'ampli et *EG AMOUNT* +40 %, à l'écoute."
+  - "Corrigé le 3 décembre 2026 (retour d'écoute) : grille réduite aux notes jouées, l'écho fait le reste ; une octave plus bas (Do3, doublé en Do2) ; puis un peu d'attaque d'ampli, *EG AMOUNT* +40 % et *CUTOFF* à midi, à l'écoute."
   - "Recette [4][5] : deux scies dont une en 32', passe-bas, enveloppes sans sustain. Reconstitué : positions Messenger, réglage de l'écho externe."
 
 sources:
