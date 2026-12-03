@@ -26,13 +26,13 @@ params:
     osc1: 17
     osc2: 16
   filter:
-    mode: lp4
+    mode: lp2
     cutoff: 14.5
     eg_amount: 13.5
     resonance: 8.5
     kb_tracking: true
-  fenv: {a: 7, d: 10, s: 7, r: 9}
-  aenv: {a: 7, d: 11, s: 12, r: 9.5}
+  fenv: {a: 7, d: 11, s: 7, r: 11}
+  aenv: {a: 7, d: 12.5, s: 12, r: 11.5}
   env: {multi_trig: true}
 
 sequence:
@@ -47,8 +47,8 @@ sequence:
 steps:
   - "*PANEL* 1 s (init). *OCTAVE* 8' (Mi bémol 4 à Si bémol 4). *WAVESHAPE 1* et *2* à midi : deux scies."
   - "*OSC 2 FREQ* un peu à droite de midi (battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 4:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 2:30 (ouvert), *RESONANCE* ≈ 8:30, *KB TRACKING* ON, *EG AMOUNT* ≈ 1:30 (+30 %)."
-  - "Enveloppe filtre : *DECAY* ≈ 10:00, *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 11:00, *SUSTAIN* à midi, *RELEASE* ≈ 9:30."
+  - "*FILTER* : 2P LOW PASS (pente douce), *CUTOFF* ≈ 2:30 (ouvert), *RESONANCE* ≈ 8:30, *KB TRACKING* ON, *EG AMOUNT* ≈ 1:30 (+30 %)."
+  - "Enveloppe filtre : *DECAY* 11:00, *SUSTAIN* à 0, *RELEASE* 11:00. Ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 11:30 (les notes résonnent)."
   - "*MULTI-TRIG* ON. Séquenceur en doubles croches (usine), 103 BPM."
 tweaks:
   - "Trop fermé : *CUTOFF* vers 3:30 ; trop agressif : vers 1:30."
@@ -67,16 +67,16 @@ analysis:
       battement donne la largeur.
   - title: "Le filtre : ouvert, juste un éclat"
     text: >-
-      Le son du disque est ouvert : *CUTOFF* haut, le filtre laisse passer
-      l'essentiel des harmoniques des scies. Un *EG AMOUNT* modéré ajoute un
-      éclat au début de chaque note. *KB TRACKING* garde la même couleur quand
+      Le son du disque est ouvert : *2P LOW PASS*, pente douce (12 dB par
+      octave au lieu de 24), et *CUTOFF* haut, les aigus des scies passent.
+      Un *EG AMOUNT* modéré ajoute un éclat au début de chaque note. *KB TRACKING* garde la même couleur quand
       le riff monte au Si bémol.
   - title: "Les enveloppes : entre le pincé et le tenu"
     text: >-
-      Filtre : tout dans le *DECAY*. Ampli : pas d'attaque, *SUSTAIN* à midi
-      pour que les notes tenues gardent du corps. Les doubles croches sont
-      piquées (un silence entre chaque note [5]) : c'est le *GATE* du
-      séquenceur qui les coupe, pas l'enveloppe.
+      Pas d'attaque, *SUSTAIN* à midi pour le corps des notes tenues. Les
+      doubles croches sont piquées (un silence entre chaque note [5]), mais un
+      *DECAY* et un *RELEASE* assez longs les laissent résonner dans le
+      silence : le riff sonne détaché sans devenir sec.
   - title: "Le jeu : deux notes qui se balancent"
     text: >-
       Quatre mesures en Ré bémol majeur à 103 BPM [4][5] : Fa et Mi bémol, Sol
@@ -88,7 +88,7 @@ analysis:
 traceability:
   - "Documenté [1] : la mélodie vient de sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, chanteur et auteur du morceau. Documenté [2] : D-70 « Super LA » (LA / PCM)."
   - "Transcrit [5] : notes et rythme d'après la tablature fournie par l'utilisateur (mesures 13 à 16). La tablature [3], en croches régulières, avait les notes mais un rythme simplifié (corrigé le 3 décembre 2026). Recoupé [4] : Ré bémol majeur, 103 BPM."
-  - "Reconstitué : tout le patch (aucun réglage d'origine connu) ; deux scies ouvertes d'après l'écoute de l'utilisateur (la première version, carré et filtre fermé, sonnait trop fermée) ; chorus et reverb du disque absents. Version minilogue XD (avec chorus) dans une fiche à part, sans la grille (16 pas seulement)."
+  - "Reconstitué : tout le patch (aucun réglage d'origine connu) ; deux scies ouvertes d'après l'écoute de l'utilisateur (la première version, carré et filtre fermé, sonnait trop fermée), puis 2P LOW PASS, DECAY et RELEASE plus longs (retour d'écoute) ; chorus et reverb du disque absents. Version minilogue XD (avec chorus) dans une fiche à part, sans la grille (16 pas seulement)."
 
 sources:
   - title: "Classic hits: wie maakte Narcotic en waarom?"
