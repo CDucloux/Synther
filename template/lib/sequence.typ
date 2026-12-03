@@ -31,7 +31,8 @@
 
 /// Encadré « Séquence » : réglages de lecture, grille des pas (une rangée
 /// par 16 pas, petit écart entre les temps), transpositions au clavier,
-/// puis les conseils de jeu.
+/// puis les conseils de jeu. Intitulé « Au clavier » quand la grille,
+/// trop longue pour le séquenceur, se joue à la main (`hand: true`).
 /// - `sequence` : bloc `sequence` du YAML.
 /// - `spec` : `extra.sequence` du schéma de la machine (libellé, unité et
 ///   valeur neutre des réglages, aide à la transposition).
@@ -80,12 +81,15 @@
   let settings = ()
   for (key, field-spec) in spec.fields {
     let value = sequence.at(key, default: field-spec.default)
+    if key == "hand" { continue }  // dit par le titre de l'encadré
     if field-spec.at("hide", default: false) and value == field-spec.default { continue }
     settings.push(setting(field-spec.label, str(value) + field-spec.unit))
     if key == "tempo" { settings.push(setting("Length", str(count))) }
   }
 
-  textbox("Séquence", icon: icon-steps, {
+  // `hand` : grille plus longue que le séquenceur, à jouer au clavier.
+  let by-hand = sequence.at("hand", default: false) == true
+  textbox(if by-hand { "Au clavier" } else { "Séquence" }, icon: icon-steps, {
     set par(leading: 0.45em)
     text(size: font-size.sequence-settings, settings.join(h(1.2mm) + "·" + h(1.2mm)))
     v(0.2mm)

@@ -7,8 +7,15 @@ import pytest
 
 from synther.errors import location
 from synther.validate import InvalidSheetError, load_sheet
+from synther.yamlfile import read_yaml
 
 from .conftest import WriteSheet
+
+
+def load_yaml_data(path: str) -> dict[str, Any]:
+    data = read_yaml(Path(path))[1]
+    assert isinstance(data, dict)
+    return data
 
 
 def errors_of(path: Path) -> list[str]:
@@ -93,6 +100,15 @@ def test_sequence_steps(
     assert "sequence.steps : le pas 1 ne peut pas être une liaison" in errors
     assert any("pas 3 « H2 » invalide" in e for e in errors)
     assert any("pas 4 « C5+E5 » : 2 notes, maximum 1" in e for e in errors)
+
+
+def test_sequence_by_hand(write_sheet: WriteSheet) -> None:
+    """Au-delà des 16 pas du XD, la grille doit être marquée au clavier."""
+    narcotic = load_yaml_data("sounds/minilogue-xd/narcotic-lead.yaml")
+    load_sheet(write_sheet(narcotic, folder="minilogue-xd"))
+    del narcotic["sequence"]["hand"]
+    errors = errors_of(write_sheet(narcotic, folder="minilogue-xd"))
+    assert any("maximum 16 pour le séquenceur" in e for e in errors)
 
 
 @pytest.mark.parametrize(

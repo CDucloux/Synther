@@ -23,7 +23,8 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
   };
   input.connect(fx.split ? side(-0.8) : output);
   if (fx.chorus > 0) {
-    // Deux lignes à retard courtes, modulées en sens contraire par un LFO lent : le son s'élargit.
+    // Deux lignes à retard courtes, modulées en sens contraire par un LFO lent, l'une à gauche, l'autre
+    // à droite : le son s'élargit en stéréo (Chorus Stereo du XD).
     const lfo = ctx.createOscillator();
     lfo.frequency.value = 0.6;
     for (const sign of [1, -1]) {
@@ -32,9 +33,9 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
       const depth = ctx.createGain();
       depth.gain.value = sign * 0.004 * fx.chorus;
       const level = ctx.createGain();
-      level.gain.value = 0.5 * fx.chorus;
+      level.gain.value = fx.chorus;
       lfo.connect(depth).connect(delay.delayTime);
-      input.connect(delay).connect(level).connect(output);
+      input.connect(delay).connect(level).connect(side(-0.9 * sign));
       nodes.push(delay, depth, level);
     }
     lfo.start();
@@ -52,11 +53,12 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     nodes.push(delay, feedback, level);
   }
   if (fx.reverb > 0) {
-    // Réverbération légère : quelques échos rapprochés et assombris (pas de convolution, trop coûteuse).
-    for (const [seconds, gain] of [
-      [0.043, 0.5],
-      [0.071, 0.45],
-      [0.097, 0.4],
+    // Réverbération légère : quelques échos rapprochés et assombris, répartis dans l'espace stéréo
+    // (pas de convolution, trop coûteuse).
+    for (const [seconds, gain, pan] of [
+      [0.043, 0.5, -0.7],
+      [0.071, 0.45, 0.7],
+      [0.097, 0.4, 0],
     ]) {
       const delay = ctx.createDelay(0.2);
       delay.delayTime.value = seconds;
@@ -68,7 +70,7 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
       const level = ctx.createGain();
       level.gain.value = 0.35 * fx.reverb;
       input.connect(delay).connect(damp).connect(feedback).connect(delay);
-      damp.connect(level).connect(output);
+      damp.connect(level).connect(side(pan));
       nodes.push(delay, damp, feedback, level);
     }
   }

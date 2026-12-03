@@ -1,87 +1,115 @@
 synth: minilogue-xd
 title: Narcotic Lead
 category: lead
-tags: [rock, "90s", riff, digital]
+tags: [rock, "90s", riff, stereo]
 confidence: 2
 reference:
   artist: Liquido
   song: Narcotic
   year: 1998
   part: riff de clavier de l'intro, repris sur tout le morceau
-  original_synth: "Roland D-70 modifié, sons créés par son ancien propriétaire"
+  original_synth: "Roland D-70 d'occasion de Wolfgang Schrödl, sons retouchés"
+  original_synth_short: Roland D-70
 summary: >-
-  Le riff de clavier qui ouvre le morceau : un son numérique années 90, brillant
-  et un peu métallique à l'attaque, avec un corps qui tient, élargi par un chorus.
-  Les sons d'origine étaient uniques : la fiche reconstruit le caractère.
+  Le riff qui ouvre le morceau : des doubles croches piquées qui oscillent
+  entre deux notes voisines, chaque mesure annoncée une double croche en
+  avance. Deux scies à l'octave, filtre ouvert, un léger vibrato sur les notes
+  tenues, et la largeur stéréo du disque grâce au chorus du XD.
 
 params:
-  voice: {mode: poly}
+  voice: {mode: poly, tempo: 103}
   vco1: {wave: saw, octave: 8}
-  vco2: {wave: sqr, octave: 8, pitch: 7, shape: 200}
-  multi: {engine: vpm, type: Decay2, shape: 350}
-  mixer: {vco1: 850, vco2: 550, multi: 450}
-  filter: {cutoff: 640, resonance: 120, keytrack: 50}
-  amp_eg: {a: 0, d: 680, s: 620, r: 320}
-  eg: {a: 0, d: 380, int: 35, target: cutoff}
-  mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 450, depth: 45}
-  reverb: {on: true, type: Room, time: 400, depth: 22}
+  vco2: {wave: saw, octave: 4, pitch: 3}
+  mixer: {vco1: 1023, vco2: 650}
+  filter: {cutoff: 900, resonance: 600, keytrack: 0}
+  amp_eg: {a: 0, d: 560, s: 510, r: 360}
+  eg: {int: 0}
+  lfo: {wave: tri, rate: 760, int: 19, target: pitch}
+  mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 450, depth: 30}
+  reverb: {on: true, type: Room, time: 300, depth: 12}
 
-settings:
-  - {name: "Amp Velocity (bouton 8)", value: "≈ 60 : le riff garde du relief"}
+sequence:
+  hand: true
+  tempo: 103
+  gate: 80
+  steps: >-
+    F4 _ Eb4 . F4 . Eb4 . F4 . Eb4 . F4 . Eb4 Gb4 |
+    _ _ F4 . Gb4 . F4 . Gb4 . F4 . Gb4 . Ab4 Bb4 |
+    _ _ Ab4 . Bb4 . Ab4 . Bb4 . Ab4 . Bb4 . Ab4 F4 |
+    _ _ Eb4 . F4 . Eb4 . F4 . . Gb4 . . F4 _
 
 steps:
-  - "Programme init (201 à 500), *VOICE MODE* POLY."
-  - "*VCO 1* : SAW 8'. *VCO 2* : SQR 8', *PITCH* +7 cents, *SHAPE* 200."
-  - "*MULTI ENGINE* : VPM, *TYPE* Decay2, *SHAPE* 350 : le « tic » numérique de l'attaque."
-  - "*MIXER* : *VCO 1* 850, *VCO 2* 550, *MULTI* 450."
-  - "*FILTER* : *CUTOFF* 640, *RESONANCE* 120, *KEYTRACK* 50 %. *EG* sur CUTOFF : *DECAY* 380, *EG INT* +35 %."
-  - "*AMP EG* : *ATTACK* 0, *DECAY* 680, *SUSTAIN* 620, *RELEASE* 320."
-  - "*EFFECTS* : MOD sur CHORUS Stereo (*DEPTH* 45 %), REVERB Room discrète (22 %)."
+  - "Programme init, *VOICE MODE* POLY (les fins de notes se chevauchent)."
+  - "*VCO 1* : SAW 8'. *VCO 2* : SAW 4' (une octave au-dessus), *PITCH* +3 cents."
+  - "*MIXER* : *VCO 1* à fond, *VCO 2* 650 (l'octave en retrait)."
+  - "*FILTER* : *CUTOFF* 900, *RESONANCE* 600, *KEYTRACK* 0 %, *EG INT* 0 : un timbre fixe, sans balayage."
+  - "*AMP EG* : *ATTACK* 0, *DECAY* 560, *SUSTAIN* 510, *RELEASE* 360. *LFO* TRI sur PITCH, *RATE* 760 (environ 5,5 Hz), *INT* 19 : vibrato léger."
+  - "*EFFECTS* : MOD sur CHORUS Stereo, *DEPTH* 30 %. REVERB Room courte, *DEPTH* 12 %."
 tweaks:
-  - "Trop « synthé analogique », pas assez numérique : *MULTI* vers 600 ou *SHAPE* du MULTI vers 500."
-  - "Trop sec, pas assez large : *DEPTH* du chorus vers 60 %."
-  - "Attaque trop douce : *EG INT* vers +50 % ; trop agressive : *CUTOFF* vers 550."
-  - "Notes qui se mélangent : *RELEASE* vers 200."
+  - "Trop large : *DEPTH* du chorus vers 20 % ; trop étroit : vers 40 %."
+  - "Trop creux : *VCO 2* vers 450 ; pas assez nasal : *RESONANCE* vers 750."
+  - "Vibrato trop présent sur les piquées : *INT* à 0 et vibrato au joystick (Y+ sur LFO INT) sur les tenues."
 playing:
-  - "Riff à une note à la fois, main droite, médium-aigu, joué régulier et un peu détaché."
-  - "Le *RELEASE* laisse chaque note déborder légèrement sur la suivante, comme au disque."
+  - "64 doubles croches : trop long pour le séquenceur (16 pas), à jouer au clavier. Main droite, très détaché ; les notes tenues partent une double croche avant le temps."
 
 analysis:
-  - title: "Les oscillateurs : une attaque numérique sur un corps analogique"
+  - title: "Les oscillateurs : deux scies à l'octave"
     text: >-
-      Le D-70 fait de la synthèse « LA »^[Linear Arithmetic : la méthode Roland de la
-      famille D-50, qui assemble des échantillons PCM et des formes d'onde de synthèse
-      dans un même son.] [2]. On imite cette idée par superposition : *scie* et *carré*
-      analogiques pour le corps, et le moteur *VPM* en Decay2 pour un éclat métallique
-      qui ne dure que l'attaque, comme un transitoire échantillonné.
-  - title: "Le filtre : brillant mais tenu"
+      Le D-70 fait de la synthèse « LA »^[Linear Arithmetic : la méthode Roland
+      de la famille D-50, qui assemble des échantillons PCM et des formes
+      d'onde de synthèse dans un même son.] [2]. Sur l'enregistrement, les
+      harmoniques paires dominent [6] : la signature d'une seconde *scie* une
+      octave au-dessus, qui ne renforce que les paires.
+  - title: "Le filtre : ouvert, une bosse dans le médium"
     text: >-
-      *CUTOFF* au milieu avec un coup d'*EG* (+35 %) : chaque note commence brillante
-      puis se pose. *KEYTRACK* à 50 % garde le riff homogène quand il monte. Peu de
-      résonance : le son reste « produit », sans le « wah » des synthés analogiques.
-  - title: "Les enveloppes : un clavier qui chante"
+      Sur le disque, la fondamentale est plus faible que les harmoniques 2 à 8
+      (bosse vers 2 kHz) et le timbre ne bouge pas pendant la note [6]. Le
+      filtre du XD n'a pas de passe-bande : *CUTOFF* ouvert, un peu de
+      *RESONANCE* pour la bosse, ni *EG INT* ni *KEYTRACK*.
+  - title: "Les enveloppes : piqué mais qui résonne"
     text: >-
-      Pas d'attaque, un *DECAY* moyen et un *SUSTAIN* assez haut : un son entre le
-      pincé et le tenu, typique des presets numériques du début des années 90. Le
-      *RELEASE* (320) fait déborder un peu chaque note sur la suivante et lie le riff.
-  - title: "L'espace : le chorus qui fait les 90s"
+      Pas d'attaque, *SUSTAIN* moyen pour le corps des notes tenues. Les
+      doubles croches sont piquées [5], mais *DECAY* et *RELEASE* les laissent
+      résonner dans le silence. Le *LFO* sur PITCH donne le léger vibrato des
+      notes tenues [5].
+  - title: "L'espace : le chorus stéréo"
     text: >-
-      Le *CHORUS* stéréo double le son avec un léger décalage de hauteur et l'élargit :
-      un réflexe de l'époque, les effets intégrés du D-70 étant réputés de grande
-      qualité [2]. Une petite reverb Room le place dans le mix rock sans le noyer.
-      En POLY, les fins de notes peuvent se chevaucher.
+      Le disque est en stéréo [6] : le *CHORUS* Stereo élargit le son, la
+      reverb Room, courte et discrète, le place sans le noyer. Quatre mesures en
+      Ré bémol majeur à 103 BPM [4][5] : Fa et Mi bémol, Sol bémol et Fa, Si
+      bémol et La bémol, puis Fa et Mi bémol.
 
 traceability:
-  - "Documenté [1] : le riff vient d'un Roland D-70 modifié acheté d'occasion ; selon Wolfgang Schrödl, ses sons, créés par l'ancien propriétaire, étaient uniques."
-  - "Documenté [2] : le D-70 est un synthé « Super LA » (synthèse LA / PCM), avec filtres et effets intégrés."
-  - "Reconstitué : tout le patch (aucun réglage d'origine connu, les sons étaient personnels) ; traduction LA → VCO + VPM du XD."
+  - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
+  - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
+  - "Mesuré [6] (mix complet, prudence) : harmoniques 2 à 8 au-dessus de la fondamentale, paires plus fortes, pas de balayage de filtre, stéréo, vibrato léger. Le filtre du XD ne reproduit pas le creux de la fondamentale (version Messenger en passe-bande, mono)."
+  - "Reconstitué : réglages choisis par comparaison des spectres avec le moteur du site, puis à l'écoute de l'utilisateur (octave en retrait, chorus et reverb, vibrato)."
 
 sources:
-  - title: "Narcotic (Liquido song)"
-    site: Wikipédia (en)
-    url: https://en.wikipedia.org/wiki/Narcotic_(Liquido_song)
-    note: D-70 modifié, d'après Hit100 (2023) et NPO Radio 2
+  - title: "Classic hits: wie maakte Narcotic en waarom?"
+    site: Hit100
+    date: 30 mars 2023
+    url: https://www.hit100.nl/2023/03/classic-hits-wie-maakte-narcotic-en-waarom/
+    note: le D-70 de Schrödl
   - title: "Roland D-70, Super LA Synthesizer"
     site: Synthmania
     url: https://www.synthmania.com/d-70.htm
-    note: architecture LA / PCM, filtres et effets
+    note: architecture LA / PCM
+  - title: "Narcotic Tab (intro)"
+    site: Ultimate Guitar
+    date: octobre 2001
+    url: https://tabs.ultimate-guitar.com/tab/liquido/narcotic-tabs-9734
+    note: notes de l'intro
+  - title: "Narcotic, Chords and Melody"
+    site: Hooktheory
+    date: mars 2017
+    url: https://www.hooktheory.com/theorytab/view/liquido/narcotic
+    note: tonalité, tempo
+  - title: "Narcotic, intro (mesures 13 à 16)"
+    site: tablature fournie par l'utilisateur
+    date: décembre 2026
+    note: rythme exact, vibrato
+  - title: "Narcotic, extrait fourni par l'utilisateur"
+    site: analyse audio Synther
+    date: décembre 2026
+    note: attaques et spectre mesurés

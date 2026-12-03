@@ -86,6 +86,8 @@ class SequenceExtra(_SchemaModel):
     type: Literal["sequence"]
     max_steps: Annotated[int, Field(ge=1)]
     max_notes: Annotated[int, Field(ge=1)] = 1
+    # Grille plus longue que le séquenceur, à jouer au clavier (`hand: true`).
+    hand_steps: Annotated[int, Field(ge=1)] | None = None
     fields: dict[str, ParamSpec]
     transpose: dict[str, Literal["str"]] | None = None
     transpose_hint: str | None = None

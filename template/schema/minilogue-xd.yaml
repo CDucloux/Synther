@@ -94,8 +94,10 @@ extra:
     type: sequence
     max_steps: 16
     max_notes: 4
+    hand_steps: 64
     fields:
       tempo: {type: number, min: 10, max: 300, default: 120, label: BPM, unit: ""}
       resolution: {type: str, choices: [1/16, 1/8, 1/4, 1/2, 1/1], default: 1/16, label: Step Resolution, unit: ""}
       gate: {type: number, min: 0, max: 100, default: 50, label: Gate, unit: " %"}
       swing: {type: number, min: -75, max: 75, default: 0, label: Swing, unit: " %", hide: true}
+      hand: {type: bool, default: false, label: Au clavier, unit: "", hide: true}

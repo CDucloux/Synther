@@ -297,6 +297,22 @@ def _steps_validator(max_steps: int, max_notes: int) -> Any:
     return field_validator("steps")(check)
 
 
+def _hand_validator(max_steps: int) -> Any:
+    """Au-delà du séquenceur, la grille se joue au clavier : `hand: true`."""
+
+    def check(sequence: Any) -> Any:
+        tokens = [t for t in str(sequence.steps).split() if t != "|"]
+        if len(tokens) > max_steps and not getattr(sequence, "hand", False):
+            raise ValueError(
+                f"{len(tokens)} pas, maximum {max_steps} pour le "
+                "séquenceur ; au-delà, « hand: true » (grille à jouer "
+                "au clavier)"
+            )
+        return sequence
+
+    return model_validator(mode="after")(check)
+
+
 def _step_problems(
     steps: str, max_steps: int, max_notes: int
 ) -> Iterator[str]:
@@ -335,9 +351,12 @@ def _sequence_model(
     if spec.transpose is not None:
         transpose = _item_model("Transpose", spec.transpose)
         fields["transpose"] = (list[transpose] | None, None)  # type: ignore[valid-type]
-    validators = {
-        "steps_tokens": _steps_validator(spec.max_steps, spec.max_notes)
+    longest = max(spec.max_steps, spec.hand_steps or 0)
+    validators: dict[str, Any] = {
+        "steps_tokens": _steps_validator(longest, spec.max_notes)
     }
+    if longest > spec.max_steps:
+        validators["by_hand"] = _hand_validator(spec.max_steps)
     return create_model(
         "Sequence",
         __base__=StrictModel,

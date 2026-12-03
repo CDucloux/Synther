@@ -35,7 +35,7 @@ params:
   perf:
     lfo2_rate: 15.5
     lfo2_dest: [pitch]
-    mod_wheel: 25
+    mod_wheel: 15
 
 sequence:
   tempo: 103
@@ -51,11 +51,11 @@ steps:
   - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00 (l'octave en retrait)."
   - "*FILTER* : BAND PASS, *CUTOFF* ≈ 1:15, *RESONANCE* ≈ 9:00, *EG AMOUNT* à midi (0 %), *KB TRACKING* OFF : un timbre fixe, sans balayage."
   - "Enveloppe ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
-  - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 25 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
+  - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 15 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
 tweaks:
   - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 1:00."
   - "Plus de grave : 2P LOW PASS, *CUTOFF* 2:30 (la version précédente)."
-  - "Comme le disque : chorus externe marqué (mix 40 %), reverb courte et discrète (1 s, 10 à 15 %)."
+  - "Comme le disque : chorus externe (mix 30 %), reverb courte et discrète (1 s, 10 à 15 %). Ou la fiche minilogue XD, stéréo."
 playing:
   - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; *MOD WHEEL* poussée sur les notes tenues, relâchée sur les piquées."
 
@@ -93,7 +93,7 @@ traceability:
   - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
   - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
   - "Mesuré [6] (mix complet, à prendre avec prudence) : harmoniques 2 à 8 au-dessus de la fondamentale, paires plus fortes, chute au-delà de 3 kHz, pas de balayage de filtre ; stéréo (corrélation 0,84), silences remplis ; vibrato d'environ 10 cents sur les tenues. Patch choisi par comparaison des spectres avec le moteur du site."
-  - "Reconstitué : positions du Messenger (sans calibration) ; chorus et reverb absents. Fiche minilogue XD à part, sans grille."
+  - "Reconstitué : positions du Messenger (sans calibration) ; chorus et reverb absents. Fiche minilogue XD à part, stéréo (chorus), grille au clavier."
 
 sources:
   - title: "Classic hits: wie maakte Narcotic en waarom?"
