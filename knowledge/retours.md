@@ -54,3 +54,8 @@ Format :
 - Correction : I Feel Love : grille réduite aux croches jouées (Do, Do, Sol, Si bémol), nouvel attribut `sequence.echo` (écho externe d'une double croche, direct à gauche, écho à droite, joué par le site), une octave plus bas (Do3 doublé en Do2). Take On Me : grille = intro (Si1 et Si2 en octaves, mesures 9 à 12), deux scies au lieu de deux triangles, CUTOFF à midi, EG AMOUNT +60 %, DECAY filtre 9:30
 - Leçon : un écho fait partie de la ligne entendue mais pas de la grille ; mesurer le timbre sur le moteur (énergie au-dessus de la 6e harmonique : 0 % avec deux triangles, même filtre ouvert ; 12 % à l'attaque avec deux scies, nulle après 60 ms). Règles ajoutées à la skill sound-sheet (séquence, octave réelle, timbre qui claque).
 
+
+## 2026-12-03 : Donna Summer, I Feel Love (Bass), second retour
+- Retour : « beaucoup mieux », mais il faut un petit peu d'attaque sur l'enveloppe de volume, et pas assez de dynamique sur l'EG AMOUNT ; le son manque de « dynamique »
+- Correction : ATTACK de l'ampli 7:00 → 8:00 (quelques ms), EG AMOUNT 1:00 → 2:00 (+20 → +40 %)
+- Leçon : sur le moteur du site, l'attaque passe de 18 % d'énergie au-dessus de la 6e harmonique à 0 % en 80 ms : un EG AMOUNT de +20 % était trop timide pour un « marteau ».

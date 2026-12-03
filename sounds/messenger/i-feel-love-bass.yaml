@@ -34,12 +34,12 @@ params:
   filter:
     mode: lp4
     cutoff: 12.5
-    eg_amount: 13
+    eg_amount: 14
     resonance: 11
     res_bass: true
     kb_tracking: true
   fenv: {a: 7, d: 10.25, s: 7, r: 9.5}
-  aenv: {a: 7, d: 11.5, s: 7, r: 9.5}
+  aenv: {a: 8, d: 11.5, s: 7, r: 9.5}
   env: {multi_trig: true}
 
 sequence:
@@ -57,10 +57,10 @@ steps:
   - "*OCTAVE 1* sur 16', *OCTAVE 2* sur 32' (Do3 et Do2), *WAVESHAPE 1* et *2* à midi (deux scies)."
   - "*OSC 2 FREQ* à peine à droite de midi (léger battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
-  - "*EG AMOUNT* ≈ 1:00 (+20 %). Enveloppe filtre : *DECAY* ≈ 10:15, *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 11:30, *SUSTAIN* à 0."
+  - "*EG AMOUNT* ≈ 2:00 (+40 %). Enveloppe filtre : *DECAY* ≈ 10:15, *SUSTAIN* à 0. Enveloppe ampli : *ATTACK* ≈ 8:00, *DECAY* ≈ 11:30, *SUSTAIN* à 0."
   - "*MULTI-TRIG* ON. *LFO 1* : TRI vers CUTOFF, *RATE* ≈ 8:00, *DEPTH* ≈ 12:30 (le filtre respire)."
 tweaks:
-  - "Pas assez de « marteau » : *DECAY* du filtre vers 10:00, *EG AMOUNT* vers 1:30 (+30 %)."
+  - "Pas assez de « marteau » : *DECAY* du filtre vers 10:00, *EG AMOUNT* vers 3:00 (+60 %)."
   - "Trop brillant, ça sonne acid : *CUTOFF* vers midi, *RESONANCE* vers 10:00."
   - "Les doubles croches se collent : *GATE* plus court (*SETTINGS* 3, PGM 6)."
 playing:
@@ -82,10 +82,11 @@ analysis:
       un mur » décrit par Pete Bellotte [1]. *RESONANCE* modérée pour une
       pointe de voyelle, sans siffler ; *KB TRACKING* garde la même couleur quand
       la séquence monte en Fa ou en Sol.
-  - title: "Les enveloppes : rien que du decay"
+  - title: "Les enveloppes : presque que du decay"
     text: >-
-      Ni attaque ni sustain : les deux courbes tombent tout de suite, le filtre
-      plus vite que le volume [5]. La note commence brillante et finit sourde,
+      Pas de sustain : les deux courbes retombent aussitôt, le filtre plus
+      vite que le volume [5]. Une attaque d'ampli de quelques millisecondes
+      arrondit le choc sans le tuer. La note commence brillante et finit sourde,
       avant la suivante. *MULTI-TRIG* relance les enveloppes à chaque pas, même
       sur deux notes identiques.
   - title: "Le mouvement : l'écho devenu motif"
@@ -99,8 +100,8 @@ analysis:
 traceability:
   - "Documenté [1][2] : basse imaginée et enregistrée par Moroder sur le Moog de Schoener, que Wedel installe et synchronise sur la bande, branché en direct ; chaque note doublée par un écho, direct à gauche, écho à droite."
   - "Transcrit [3] : Do, Do, Sol, Si bémol en croches ; boucle Do, Mi bémol, Fa, Sol, une mesure chacun ; l'intro reste sur Do."
-  - "Corrigé le 3 décembre 2026 (retour d'écoute) : grille réduite aux notes jouées, l'écho fait le reste ; une octave plus bas (Do3, doublé en Do2)."
-  - "Recette [4][5] : deux scies dont une en 32', passe-bas, enveloppes sans sustain. Reconstitué : positions Messenger, écho écrit en notes."
+  - "Corrigé le 3 décembre 2026 (retour d'écoute) : grille réduite aux notes jouées, l'écho fait le reste ; une octave plus bas (Do3, doublé en Do2) ; puis un peu d'attaque d'ampli et *EG AMOUNT* +40 %, à l'écoute."
+  - "Recette [4][5] : deux scies dont une en 32', passe-bas, enveloppes sans sustain. Reconstitué : positions Messenger, réglage de l'écho externe."
 
 sources:
   - title: "Classic Tracks: Donna Summer, I Feel Love"
