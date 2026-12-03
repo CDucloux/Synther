@@ -20,23 +20,22 @@ summary: >-
 params:
   osc:
     oct1: 32
-    oct2: 32
-    wave1: 12
+    oct2: 16
+    wave1: 11
     wave2: 12
-    mod_amount: 13.5
+    mod_amount: 15
     mod_dest: fm
   mixer:
-    osc1: 11
+    osc1: 7
     osc2: 17
-    sub: 11
   filter:
     mode: lp4
-    cutoff: 12.5
-    eg_amount: 15
+    cutoff: 13.5
+    eg_amount: 14
     resonance: 10
     kb_tracking: true
   fenv: {a: 7, d: 9.5, s: 7, r: 8.5}
-  aenv: {a: 7, d: 11, s: 9.5, r: 8.5}
+  aenv: {a: 7, d: 10.5, s: 9, r: 8.5}
   env: {multi_trig: true}
 
 sequence:
@@ -51,16 +50,16 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 32' (Si1, 62 Hz, et Si2), *WAVESHAPE 1* et *2* à midi (scies)."
-  - "*MOD DESTINATION* sur 1+2 FM, *MOD AMOUNT* ≈ 1:30 : le timbre « électrique » de la FM."
-  - "*MIXER* : *OSC 2* à fond, *OSC 1* ≈ 11:00, *SUB OSC* ≈ 11:00 pour le poids."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* à midi, *RESONANCE* ≈ 10:00, *KB TRACKING* ON, *EG AMOUNT* ≈ 3:00 (+60 %)."
-  - "Enveloppe filtre : *DECAY* ≈ 9:00 (très court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 11:00, *SUSTAIN* ≈ 9:30, *RELEASE* court."
+  - "*OCTAVE 1* sur 32' (Si1, 62 Hz), *WAVESHAPE 1* sur 11:00 (triangle) : le modulateur. *OCTAVE 2* sur 16', *WAVESHAPE 2* à midi (scie) : la porteuse."
+  - "*MOD DESTINATION* sur 1+2 FM, *MOD AMOUNT* ≈ 3:00 : le timbre FM, un peu métallique."
+  - "*MIXER* : *OSC 2* à fond, *OSC 1* à 0 (le modulateur ne s'entend pas, comme sur un DX7), pas de *SUB OSC*."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30, *RESONANCE* ≈ 10:00, *KB TRACKING* ON, *EG AMOUNT* ≈ 2:00 (+40 %)."
+  - "Enveloppe filtre : *DECAY* ≈ 9:30, *SUSTAIN* à 0. Enveloppe ampli : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 9:00, *RELEASE* court."
   - "*MULTI-TRIG* ON. *SETTINGS* 9 (CLOCK DIV) sur 1/8 : le séquenceur avance en croches à 169 BPM."
 tweaks:
-  - "Pas assez de « pop » : *EG AMOUNT* vers 4:00, *RESONANCE* vers 11:00, *MOD AMOUNT* vers 2:00."
-  - "Le claquement traîne, ça fait « wow » : *DECAY* du filtre vers 8:30."
-  - "Trop métallique, ça sonne cloche : *MOD AMOUNT* vers 1:00."
+  - "Pas assez FM, trop « analogique » : *MOD AMOUNT* vers 4:00."
+  - "Trop métallique, ça sonne cloche : *MOD AMOUNT* vers 2:00, *CUTOFF* vers 1:00."
+  - "Trop de grave, ça bouche le mix : *RESONANCE* vers 11:00 (*RES BASS* OFF, le grave baisse)."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 32 pas (*ADV* = silence, *HOLD* = liaison), *RECORD*, *PLAY*. Ou au doigt : Si3 et Si4."
 
@@ -70,22 +69,22 @@ analysis:
       Sur le disque, c'est le preset E.Bass 1 du DX7 [2], une basse en synthèse
       FM^[Modulation de fréquence : un oscillateur en module un autre très vite ; le
       résultat n'est plus une onde simple mais un spectre riche, métallique ou
-      boisé selon le rapport et l'intensité.]. Le Messenger sait faire de la FM
-      entre ses oscillateurs : deux *scies*, l'une module l'autre, et le *MOD
-      AMOUNT* règle le « métal ». Pas de triangles : sans harmoniques aiguës,
-      le filtre n'aurait rien à faire claquer.
+      boisé selon le rapport et l'intensité.]. Le Messenger en fait entre ses
+      oscillateurs : un *triangle* muet module une *scie* une octave plus haut.
+      Le spectre se groupe autour de la 2e harmonique : un timbre un peu
+      métallique, avec peu de fondamental, donc une basse compacte.
   - title: "Le filtre : l'éclat qui ne dure pas"
     text: >-
       Sur un DX7, la brillance de l'attaque vient de l'enveloppe du modulateur,
-      qui retombe vite. Ici, c'est le filtre : *CUTOFF* bas, *EG AMOUNT* très
-      fort et *DECAY* très court. Le filtre s'ouvre d'un coup puis se referme
-      en quelques dizaines de millisecondes : le « pop » d'une corde
-      slappée, puis un grave rond, sans aigus agressifs [2].
+      qui retombe vite. Ici, la FM reste fixe et c'est le filtre qui fait
+      retomber l'éclat. *EG AMOUNT* franc,
+      *DECAY* très court : la note claque puis s'arrondit, sans aigus
+      agressifs [2].
   - title: "Les enveloppes : une attaque nette, un corps court"
     text: >-
-      Filtre : tout dans le *DECAY*, aucun sustain. Ampli : attaque nulle, un
-      *SUSTAIN* moyen pour que la croche garde du corps, *RELEASE* court pour
-      que les notes répétées restent détachées. Toutes les notes étaient à
+      Filtre : tout dans le *DECAY*, aucun sustain. Ampli : attaque nulle,
+      *DECAY* court et *SUSTAIN* bas, *RELEASE* court : chaque croche est
+      sèche et bien délimitée. Toutes les notes étaient à
       vélocité maximale [2] : pas de *F ENV VEL*, chaque croche frappe pareil.
   - title: "Le jeu : une machine, pas un bassiste"
     text: >-
@@ -98,7 +97,7 @@ analysis:
 traceability:
   - "Documenté [1] : synthés de la séance Tarney (Juno-60, DX7, PPG Wave), basse construite en séquence. Documenté [2] : preset DX7 E.Bass 1, croches quantifiées, vélocité maximale, d'après les pistes séparées."
   - "Transcrit [4] : intro en octaves Si1 et Si2, rythme en croches à 169 BPM (mesures 9 à 12). Transcrit [3] : ligne du couplet et octave réelle."
-  - "Corrigé le 3 décembre 2026 (retour d'écoute) : la grille joue l'intro ; scies au lieu de triangles, filtre plus bas et plus vif (mesuré sur le moteur du site : aigus au-dessus de la 6e harmonique à 12 % à l'attaque, nuls après 60 ms)."
+  - "Corrigé le 3 décembre 2026 (retour d'écoute) : la grille joue l'intro ; puis timbre plus FM et compact, à l'écoute : porteuse une octave au-dessus du modulateur muet, pas de SUB (moteur du site : fondamental à 13-35 % de l'énergie au lieu de 70 %, aigus à 26 % à l'attaque, retombés en 100 ms)."
   - "Reconstitué : FM du DX7 imitée par la FM du Messenger, filtre et enveloppes à l'oreille ; notes saisies deux octaves au-dessus du son, rattrapées par les 32'."
 
 sources:

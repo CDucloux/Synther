@@ -60,3 +60,8 @@ Format :
 - Correction : ATTACK de l'ampli 7:00 → 8:00 (quelques ms), EG AMOUNT 1:00 → 2:00 (+20 → +40 %)
 - Leçon : sur le moteur du site, l'attaque passe de 18 % d'énergie au-dessus de la 6e harmonique à 0 % en 80 ms : un EG AMOUNT de +20 % était trop timide pour un « marteau ».
 - Suite : avec l'EG AMOUNT plus fort, le corps devenait trop clair : CUTOFF 12:30 → midi (sur le moteur : 19 % d'aigus à l'attaque, 1 % dès 60 ms au lieu de 5 %). Monter l'EG AMOUNT d'une basse appelle souvent à baisser le CUTOFF d'autant.
+
+## 2026-12-03 : a-ha, Take On Me (Bass), timbre FM
+- Retour : le son doit être plus « FM » : basse FM du DX7, percussive, sèche et claquante, régulière, légèrement métallique sans agressivité, compacte (peu de place dans le grave)
+- Correction : FM « à la DX7 » : OSC 1 triangle en 32' comme modulateur muet (MIXER OSC 1 à 0), OSC 2 scie en 16' comme porteuse, MOD AMOUNT 1:30 → 3:00, SUB OSC retiré ; CUTOFF 1:30, EG AMOUNT +40 % ; ampli plus sec (DECAY 10:30, SUSTAIN 9:00)
+- Leçon : sur le moteur, une FM 1:1 entre triangles reste presque sinusoïdale (index de 2 au plus) ; une porteuse une octave au-dessus du modulateur groupe le spectre autour de la 2e harmonique : fondamental à 8-35 % de l'énergie au lieu de 70 % (basse compacte), aigus à 30 % à l'attaque. Pour une basse FM sur le Messenger : modulateur muet, porteuse une octave plus haut.

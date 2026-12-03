@@ -25,6 +25,7 @@ Bipolaires (0 à midi) : TUNE, OSC 2 FREQ, MOD AMOUNT, EG AMOUNT, LFO 1 DEPTH.
 - OSC 2 FREQ (`osc2_freq`) : ±7 demi-tons autour de l'OSC 1.
 - MOD AMOUNT (`mod_amount`) : bipolaire, agit selon MOD DESTINATION.
 - MOD DESTINATION (`mod_dest`) : `fm` (1→2 FM) · `fenv_osc2_freq` · `fenv_osc2_wave` · `fenv_sub_wave`.
+  Basse FM (type DX7, retour du 2026-12-03 sur Take On Me) : OSC 1 triangle en modulateur muet (MIXER OSC 1 à 0), OSC 2 scie une octave plus haut en porteuse, MOD AMOUNT ≈ 3:00 ; le filtre fait retomber l'éclat (la FM reste fixe).
 - SYNC 1→2 (`sync`).
 
 ### Mixer (`mixer`)
