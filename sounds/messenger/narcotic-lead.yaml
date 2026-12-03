@@ -25,13 +25,17 @@ params:
     osc2_freq: 12.05
   mixer:
     osc1: 17
-    osc2: 16
+    osc2: 14
   filter:
     mode: bp
     cutoff: 13.25
     resonance: 9
   aenv: {a: 7, d: 12.5, s: 12, r: 10.5}
   env: {multi_trig: true}
+  perf:
+    lfo2_rate: 15.5
+    lfo2_dest: [pitch]
+    mod_wheel: 25
 
 sequence:
   tempo: 103
@@ -44,16 +48,16 @@ sequence:
 
 steps:
   - "*PANEL* 1 s (init). *OCTAVE 1* 8' (Mi bémol 4 à Si bémol 4), *OCTAVE 2* 4' (une octave au-dessus). *WAVESHAPE 1* et *2* à midi : deux scies."
-  - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 4:00."
+  - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00 (l'octave en retrait)."
   - "*FILTER* : BAND PASS, *CUTOFF* ≈ 1:15, *RESONANCE* ≈ 9:00, *EG AMOUNT* à midi (0 %), *KB TRACKING* OFF : un timbre fixe, sans balayage."
   - "Enveloppe ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
-  - "*MULTI-TRIG* ON. Séquenceur en doubles croches (usine), 103 BPM."
+  - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 25 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
 tweaks:
-  - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 2:00."
+  - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 1:00."
   - "Plus de grave : 2P LOW PASS, *CUTOFF* 2:30 (la version précédente)."
-  - "Trop sec : reverb ou chorus externe."
+  - "Comme le disque : chorus externe marqué (mix 40 %), reverb courte et discrète (1 s, 10 à 15 %)."
 playing:
-  - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; un peu de *MOD WHEEL* sur les notes tenues (vibrato de la tablature)."
+  - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; *MOD WHEEL* poussée sur les notes tenues, relâchée sur les piquées."
 
 analysis:
   - title: "Les oscillateurs : deux scies à l'octave"
