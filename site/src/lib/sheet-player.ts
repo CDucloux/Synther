@@ -3,13 +3,14 @@
 // (chorus, écho, réverbération du minilogue XD) en nœuds du navigateur avant la sortie commune.
 
 import { audioContext, VaNode } from './audio';
-import { roomOutput } from './room';
+import { dryOutput } from './room';
 import { midiHz, StepPlayer, type Step } from './stepper';
 import type { SheetFx, SheetSound } from './sheet-sound';
 
 /** Chaîne d'effets : entrée → (son direct, chorus, écho, réverbération) → sortie commune. */
 function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: AudioNode[] } {
-  const output = roomOutput(ctx);
+  // Sans la réverbération commune du site : la fiche sonne comme la machine, effets de la fiche seuls.
+  const output = dryOutput(ctx);
   const input = ctx.createGain();
   const nodes: AudioNode[] = [input];
   // Écho externe (I Feel Love) : direct à gauche, écho à droite ; sinon direct au centre.

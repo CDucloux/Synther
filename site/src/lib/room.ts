@@ -4,6 +4,8 @@
 interface Room {
   ctx: AudioContext;
   input: GainNode;
+  /** Entrée sans la réverbération (même garde-fou, même niveau). */
+  dry: AudioNode;
 }
 
 let shared: Room | null = null;
@@ -68,6 +70,19 @@ export function roomOutput(ctx: AudioContext): AudioNode {
   const makeup = ctx.createGain();
   makeup.gain.value = 1.3;
   glue.connect(makeup).connect(ctx.destination);
-  shared = { ctx, input };
+  const dry = ctx.createBiquadFilter();
+  dry.type = 'highpass';
+  dry.frequency.value = 22;
+  dry.connect(glue);
+  shared = { ctx, input, dry };
   return input;
+}
+
+/**
+ * Sortie commune sans la petite pièce : pour les fiches son, qui doivent sonner comme la machine
+ * (le Messenger n'a pas de réverbération ; celle du minilogue XD passe par les effets de la fiche).
+ */
+export function dryOutput(ctx: AudioContext): AudioNode {
+  roomOutput(ctx);
+  return (shared as Room).dry;
 }
