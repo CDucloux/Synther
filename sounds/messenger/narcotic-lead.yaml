@@ -12,10 +12,10 @@ reference:
   original_synth_short: Roland D-70
 summary: >-
   Le riff qui ouvre le morceau : des doubles croches piquées qui oscillent
-  entre deux notes voisines, Fa et Mi bémol, puis Sol bémol et Fa, Si bémol et
-  La bémol, chaque mesure annoncée une double croche en avance. Deux scies à
-  l'octave dans un passe-bande : un son médium, nasal et projeté. Version jouable sur le Messenger, mono
-  comme le riff.
+  entre deux notes voisines, Mi bémol et Fa, puis Fa et Sol bémol, La bémol et
+  Si bémol, chaque mesure annoncée une double croche en avance. Un son
+  d'orgue : deux scies à l'octave dans un passe-bande, volume plein tant que la
+  touche est tenue.
 
 params:
   osc:
@@ -30,7 +30,7 @@ params:
     mode: bp
     cutoff: 13.25
     resonance: 9
-  aenv: {a: 7, d: 12.5, s: 12, r: 10.5}
+  aenv: {a: 7, s: 17, r: 9.5}
   env: {multi_trig: true}
   perf:
     lfo2_rate: 15.5
@@ -41,7 +41,7 @@ sequence:
   tempo: 103
   gate: 80
   steps: >-
-    F4 _ Eb4 . F4 . Eb4 . F4 . Eb4 . F4 . Eb4 Gb4 |
+    . . Eb4 . F4 . Eb4 . F4 . Eb4 . F4 . Eb4 Gb4 |
     _ _ F4 . Gb4 . F4 . Gb4 . F4 . Gb4 . Ab4 Bb4 |
     _ _ Ab4 . Bb4 . Ab4 . Bb4 . Ab4 . Bb4 . Ab4 F4 |
     _ _ Eb4 . F4 . Eb4 . F4 . . Gb4 . . F4 _
@@ -50,12 +50,12 @@ steps:
   - "*PANEL* 1 s (init). *OCTAVE 1* 8' (Mi bémol 4 à Si bémol 4), *OCTAVE 2* 4' (une octave au-dessus). *WAVESHAPE 1* et *2* à midi : deux scies."
   - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00 (l'octave en retrait)."
   - "*FILTER* : BAND PASS, *CUTOFF* ≈ 1:15, *RESONANCE* ≈ 9:00, *EG AMOUNT* à midi (0 %), *KB TRACKING* OFF : un timbre fixe, sans balayage."
-  - "Enveloppe ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
+  - "Enveloppe ampli d'orgue : *SUSTAIN* à fond, *RELEASE* 9:30 (coupure presque nette)."
   - "*MULTI-TRIG* ON. Vibrato : *LFO 2 RATE* ≈ 3:30 (environ 5,5 Hz), *LFO 2 DEST* PITCH, molette vers 15 % sur les notes tenues. Séquenceur en doubles croches, 103 BPM."
 tweaks:
   - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 1:00."
   - "Plus de grave : 2P LOW PASS, *CUTOFF* 2:30 (la version précédente)."
-  - "Comme le disque : chorus externe (mix 30 %), reverb courte et discrète (1 s, 10 à 15 %). Ou la fiche minilogue XD, stéréo."
+  - "Comme le disque : chorus externe (mix 20 %), reverb courte et discrète (1 s, 10 à 15 %). Ou la fiche minilogue XD, stéréo."
 playing:
   - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; *MOD WHEEL* poussée sur les notes tenues, relâchée sur les piquées."
 
@@ -74,24 +74,25 @@ analysis:
       bosse dans le médium, son nasal et projeté. C'est un *BAND PASS*. Le
       spectre est le même à l'attaque et pendant la note : ni *EG AMOUNT* ni
       *KB TRACKING*.
-  - title: "Les enveloppes : entre le pincé et le tenu"
+  - title: "Les enveloppes : un volume d'orgue"
     text: >-
-      Pas d'attaque, *SUSTAIN* à midi pour le corps des notes tenues. Les
-      doubles croches sont piquées (un silence entre chaque note [5]), mais un
-      *DECAY* et un *RELEASE* assez longs les laissent résonner dans le
-      silence : le riff sonne détaché sans devenir sec.
+      Comme un orgue : pas d'attaque, *SUSTAIN* à fond, la note sonne pleine
+      tant que la touche est tenue, puis s'arrête presque net. Le piqué vient
+      du doigt (un silence entre chaque note [5]), pas de l'enveloppe ; les
+      deux scies à l'octave font l'effet de deux tirettes d'orgue.
   - title: "Le jeu : deux notes qui se balancent"
     text: >-
-      Quatre mesures en Ré bémol majeur à 103 BPM [4][5] : Fa et Mi bémol, Sol
-      bémol et Fa, Si bémol et La bémol, puis Fa et Mi bémol. Chaque mesure
-      commence par une note tenue, attaquée une double croche avant le temps
-      (syncope), puis des doubles croches séparées par des silences. Au
+      Quatre mesures en Ré bémol majeur à 103 BPM [4][5] : Mi bémol et Fa, Fa et
+      Sol bémol, La bémol et Si bémol, puis Mi bémol et Fa. Le riff part
+      sur Mi bémol ; ensuite chaque mesure s'ouvre sur une note tenue, attaquée
+      une double croche avant le temps (syncope), puis des doubles croches
+      détachées. Au
       disque, le son est plus large (stéréo, ambiance qui remplit les silences
       [6]) : chorus et reverb manquent au Messenger.
 
 traceability:
   - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
-  - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
+  - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : départ sur Mi bémol (3e double croche), mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
   - "Mesuré [6] (mix complet, à prendre avec prudence) : harmoniques 2 à 8 au-dessus de la fondamentale, paires plus fortes, chute au-delà de 3 kHz, pas de balayage de filtre ; stéréo (corrélation 0,84), silences remplis ; vibrato d'environ 10 cents sur les tenues. Patch choisi par comparaison des spectres avec le moteur du site."
   - "Reconstitué : positions du Messenger (sans calibration) ; chorus et reverb absents. Fiche minilogue XD à part, stéréo (chorus), grille au clavier."
 
