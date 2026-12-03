@@ -49,11 +49,12 @@ Le modèle à garder en tête :
 - **4P = 24 dB/oct** : une octave au-dessus de la coupure, un harmonique est réduit d'environ 16 fois en amplitude. **2P = 12 dB/oct**, « un peu plus brillant » (manuel) : plus de corps à réglage égal.
 
 Méthode (départs, à ajuster à l'oreille) :
-1. EG AMOUNT à midi. Tenir une note grave et régler le CUTOFF pour le **corps** : **≈ 1:00 à 2:00** (calé à l'essai par l'utilisateur, 2026-10-17 : les positions 9:00-11:00 sonnaient éteintes). Pas en dessous de midi sauf son volontairement sourd ou « plop ».
-2. EG AMOUNT **+10 à +30 %** (12:30 à 1:30) pour le claquement : avec un CUTOFF déjà ouvert, il en faut peu. Au-delà de +50 % on entre dans le « plop » acid.
-3. DECAY du filtre : 9:30-10:30 pour pincé, 11:00-12:00 pour une note qui « parle ».
-4. SUSTAIN du filtre 7:00-9:00 : un peu d'ouverture tenue si le corps manque encore.
-5. RES BASS selon le critère ci-dessous.
+1. Choisir d'abord le **caractère** : basse ronde et tenue, ou basse **pincée, séquencée, qui claque** (le cas le plus fréquent dans les fiches).
+2. Basse ronde : CUTOFF pour le **corps** ≈ 1:00 à 2:00 (essai du 2026-10-17 : 9:00-11:00 sonnaient éteintes), EG AMOUNT +10 à +30 %.
+3. **Basse pincée ou qui claque : EG AMOUNT +50 à +80 %** (2:30 à 4:00) **et CUTOFF baissé d'autant** (11:30 à 12:30). Retours répétés de l'utilisateur le 2026-12-03 (I Feel Love, A Real Hero, Take On Me) : « pas assez de dynamique avec l'enveloppe de filtre et l'EG AMOUNT, comme souvent ». L'ancienne règle (+10 à +30 % partout) donnait des basses plates : c'était une erreur systématique. Le mouvement du filtre est le son ; mesurer sur le moteur du site que la brillance monte nettement à l'attaque (vers 1 kHz) et retombe (vers 200 Hz) en 30 à 60 ms.
+4. DECAY du filtre : 9:30-10:30 pour pincé, 11:00-12:00 pour une note qui « parle ».
+5. SUSTAIN du filtre 7:00-9:00 : un peu d'ouverture tenue si le corps manque encore.
+6. RES BASS selon le critère ci-dessous.
 6. **KB TRACKING ON** par défaut dès que la ligne couvre plus d'une octave (recherche du 2026-10-18, `synthesis/08-basses.md`).
 7. **Ampli** : basse ronde = SUSTAIN MAX + petite RELEASE (≈ 9:30-10:30) ; basse pincée = DECAY 12:00-1:00, SUSTAIN MIN. Pas d'ampli à SUSTAIN MIN par réflexe.
 8. **FB / EXT IN ≈ 9:30-11:00** pour le gras (équivalent de l'entrée externe réinjectée du Model D) ; MIN pour une basse propre.

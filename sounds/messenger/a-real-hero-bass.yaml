@@ -29,11 +29,11 @@ params:
     sub: 15
   filter:
     mode: lp4
-    cutoff: 12.5
-    eg_amount: 14
+    cutoff: 11.5
+    eg_amount: 16
     resonance: 9.5
     res_bass: true
-  fenv: {a: 7, d: 9, s: 7, r: 9.5}
+  fenv: {a: 7, d: 9.5, s: 7, r: 9.5}
   aenv: {a: 7, d: 10, s: 7, r: 9.5}
   env: {multi_trig: true}
 
@@ -51,11 +51,11 @@ steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* et *2* sur 32' (la ligne part de Fa2, 87 Hz). *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
   - "*OSC 2 FREQ* à peine à droite de midi (quelques cents : l'épaisseur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00, *SUB OSC* ≈ 3:00 (le grave, une octave sous la note)."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 9:30, *RES BASS* ON, *EG AMOUNT* ≈ 2:00 (+40 %)."
-  - "Enveloppe filtre : *DECAY* 9:00 (très court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 10:00, *SUSTAIN* à 0, *RELEASE* 9:30 : chaque croche s'éteint vite."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 11:30, *RESONANCE* ≈ 9:30, *RES BASS* ON, *EG AMOUNT* ≈ 4:00 (+80 %)."
+  - "Enveloppe filtre : *DECAY* 9:30 (court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 10:00, *SUSTAIN* à 0, *RELEASE* 9:30 : chaque croche s'éteint vite."
   - "*MULTI-TRIG* ON. *SETTINGS* 9 (CLOCK DIV) sur 1/8 : le séquenceur avance en croches à 112 BPM."
 tweaks:
-  - "Pas assez pincé : *EG AMOUNT* vers 2:30 (+50 %)."
+  - "Encore pas assez de mouvement : *EG AMOUNT* à fond, *CUTOFF* vers 11:00."
   - "Trop sec, les croches se détachent trop : *DECAY* de l'ampli vers 10:30."
   - "Pour jouer sur le disque : *TUNE* un peu à gauche de midi (le morceau est 35 cents sous le La 440)."
 playing:
@@ -95,7 +95,7 @@ analysis:
 traceability:
   - "Recette [1] : scie et carré désaccordés d'environ 9 cents, coupure vers 170 Hz, enveloppe filtre sans sustain d'environ 0,5 s, ampli plus long (Prophet-5 V en unisson, pas l'instrument d'origine)."
   - "Mesuré sur l'enregistrement [3] (basse isolée par Demucs, 0:10 à 0:30) : notes et rythme de la boucle (Fa 6, Ré 7, Do 3, Si bémol 6, Do 10 croches), 112 BPM, pas de glide, mono, filtre ouvert d'environ 4 octaves et refermé en environ 90 ms."
-  - "Grille d'accords [2] : la boucle commence sur Fa (Fa, Ré mineur et Do, Si bémol, Do). Corrigé le 3 décembre 2026 (retour d'écoute) : départ sur Fa (la grille partait du Do), decay de l'ampli bien plus court, sans sustain ; puis SUB OSC à 3:00 pour le grave, EG AMOUNT +40 %, Si de passage entre Si bémol et Do (entendu par l'utilisateur, absent de la mesure)."
+  - "Grille d'accords [2] : la boucle commence sur Fa (Fa, Ré mineur et Do, Si bémol, Do). Corrigé le 3 décembre 2026 (retour d'écoute) : départ sur Fa (la grille partait du Do), decay de l'ampli bien plus court, sans sustain ; puis SUB OSC à 3:00 pour le grave, filtre bien plus dynamique (CUTOFF 11:30, EG AMOUNT +80 %, DECAY 9:30), Si de passage entre Si bémol et Do (entendu par l'utilisateur, absent de la mesure)."
   - "Reconstitué : positions Messenger à l'oreille ; synthé d'origine non documenté ; notes saisies deux octaves plus haut (étendue du clavier) ; morceau environ 35 cents sous le diapason [1] (mesuré : 31 cents [3])."
 
 sources:

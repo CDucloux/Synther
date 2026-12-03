@@ -32,7 +32,7 @@ Peu de sensibilité à la vélocité sur l'ampli : moins de compression nécessa
 ## 2. Ce que ça change à nos règles (rectifications)
 
 1. **CUTOFF pour le corps, EG pour l'attaque** : confirmé [1][2][3][6][7]. Positions Messenger calées à l'essai : corps à **1:00-2:00**.
-2. **EG AMOUNT +10 à +30 %** : confirmé (Model D 20-30 % [7], Thriller 40 % [6]).
+2. **EG AMOUNT +10 à +30 %** pour une basse ronde (Model D 20-30 % [7], Thriller 40 % [6]). **Corrigé le 2026-12-03 : basse pincée ou qui claque, +50 à +80 % avec un CUTOFF plus bas** (retours répétés de l'utilisateur, voir `machines/messenger.md`).
 3. **Résonance par défaut à MIN-9:30 sur une basse** ; RES BASS selon le critère de `machines/messenger.md` dès qu'on en met plus. Confirmé [7].
 4. **Nouveau : KB TRACKING ON par défaut** dès que la ligne couvre plus d'une octave ou monte en notes de passage [2][5][7]. OFF seulement pour une ligne sur 2-3 notes graves ou un son volontairement plus sombre en haut. Le Messenger ne suit qu'à 1:1 au bouton ; [KB ASSIGN] permet une dose plus faible (2/3 en MIDI, manuel p. 17).
 5. **Nouveau : deux familles d'enveloppe d'ampli** (tenue ou pincée), au lieu d'une enveloppe sans sustain partout [1][5][7]. Beaucoup de nos fiches avaient un ampli à SUSTAIN MIN : bon pour une basse pincée, mais il amincit une basse ronde.
