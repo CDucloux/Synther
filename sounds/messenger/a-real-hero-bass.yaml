@@ -12,7 +12,7 @@ reference:
   original_synth_short: non documenté
 summary: >-
   La basse qui fait rouler le morceau : des croches régulières, épaisses et
-  pincées, sur Fa, Ré, Do et Si bémol. Une scie et un carré à peine désaccordés,
+  pincées, sur Fa, Ré, Do et Si bémol, avec un Si de passage. Une scie et un carré à peine désaccordés,
   un filtre assez fermé qui s'ouvre d'un coup à chaque note : un son mono et
   vintage, plus rond que tranchant.
 
@@ -26,7 +26,7 @@ params:
   mixer:
     osc1: 17
     osc2: 15
-    sub: 13
+    sub: 15
   filter:
     mode: lp4
     cutoff: 12.5
@@ -41,8 +41,8 @@ sequence:
   tempo: 112
   gate: 90
   steps: >-
-    F4 F4 F4 F4 F4 F4 F4 F4 | D4 D4 D4 D4 D4 C4 C4 C4 |
-    Bb3 Bb3 Bb3 Bb3 Bb3 Bb3 C4 C4 | C4 C4 C4 C4 C4 C4 C4 C4
+    F4 F4 F4 F4 F4 F4 D4 D4 | D4 D4 D4 D4 D4 C4 C4 C4 |
+    Bb3 Bb3 Bb3 Bb3 Bb3 B3 C4 C4 | C4 C4 C4 C4 C4 C4 C4 C4
 
 settings:
   - {name: "Clock Div (SETTINGS 9)", value: "PGM 7 *1/8* : un pas = une croche"}
@@ -50,7 +50,7 @@ settings:
 steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* et *2* sur 32' (la ligne part de Fa2, 87 Hz). *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:15 (carré)."
-  - "*OSC 2 FREQ* à peine à droite de midi (quelques cents : l'épaisseur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00, *SUB OSC* ≈ 1:00 (le grave, une octave sous la note)."
+  - "*OSC 2 FREQ* à peine à droite de midi (quelques cents : l'épaisseur). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00, *SUB OSC* ≈ 3:00 (le grave, une octave sous la note)."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 9:30, *RES BASS* ON, *EG AMOUNT* ≈ 2:00 (+40 %)."
   - "Enveloppe filtre : *DECAY* 9:00 (très court), *SUSTAIN* à 0. Enveloppe ampli : *DECAY* 10:00, *SUSTAIN* à 0, *RELEASE* 9:30 : chaque croche s'éteint vite."
   - "*MULTI-TRIG* ON. *SETTINGS* 9 (CLOCK DIV) sur 1/8 : le séquenceur avance en croches à 112 BPM."
@@ -86,15 +86,16 @@ analysis:
   - title: "Le jeu : un tapis de croches"
     text: >-
       Des croches continues sur une boucle de 4 mesures qui suit les accords
-      Fa, Ré mineur et Do, Si bémol, Do [2] : Fa tient toute la
-      première mesure, Si bémol tombe sur le temps, le retour du Do arrive un temps en avance [3]. Au mix, Reverb Machine ajoute saturation,
+      Fa, Ré mineur et Do, Si bémol, Do [2] : Fa et
+      Si bémol tombent sur le temps, Ré et le retour du Do arrivent un temps
+      en avance, le Do précédé d'un Si chromatique [3]. Au mix, Reverb Machine ajoute saturation,
       bosse vers 420 Hz et compression [1] : sur le Messenger, monter un peu le
       volume de sortie et compter sur le grain du filtre.
 
 traceability:
   - "Recette [1] : scie et carré désaccordés d'environ 9 cents, coupure vers 170 Hz, enveloppe filtre sans sustain d'environ 0,5 s, ampli plus long (Prophet-5 V en unisson, pas l'instrument d'origine)."
-  - "Mesuré sur l'enregistrement [3] (basse isolée par Demucs, 0:10 à 0:30) : notes et rythme de la boucle (Ré 5, Do 3, Si bémol 6, Do 10 croches ; Fa compté 6, porté à 8 à l'écoute), 112 BPM, pas de glide, mono, filtre ouvert d'environ 4 octaves et refermé en environ 90 ms."
-  - "Grille d'accords [2] : la boucle commence sur Fa (Fa, Ré mineur et Do, Si bémol, Do). Corrigé le 3 décembre 2026 (retour d'écoute) : départ sur Fa (la grille partait du Do), decay de l'ampli bien plus court, sans sustain ; puis Fa sur toute la première mesure, SUB OSC pour le grave, EG AMOUNT +40 %."
+  - "Mesuré sur l'enregistrement [3] (basse isolée par Demucs, 0:10 à 0:30) : notes et rythme de la boucle (Fa 6, Ré 7, Do 3, Si bémol 6, Do 10 croches), 112 BPM, pas de glide, mono, filtre ouvert d'environ 4 octaves et refermé en environ 90 ms."
+  - "Grille d'accords [2] : la boucle commence sur Fa (Fa, Ré mineur et Do, Si bémol, Do). Corrigé le 3 décembre 2026 (retour d'écoute) : départ sur Fa (la grille partait du Do), decay de l'ampli bien plus court, sans sustain ; puis SUB OSC à 3:00 pour le grave, EG AMOUNT +40 %, Si de passage entre Si bémol et Do (entendu par l'utilisateur, absent de la mesure)."
   - "Reconstitué : positions Messenger à l'oreille ; synthé d'origine non documenté ; notes saisies deux octaves plus haut (étendue du clavier) ; morceau environ 35 cents sous le diapason [1] (mesuré : 31 cents [3])."
 
 sources:
