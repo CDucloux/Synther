@@ -13,25 +13,23 @@ reference:
 summary: >-
   Le riff qui ouvre le morceau : des doubles croches piquées qui oscillent
   entre deux notes voisines, Fa et Mi bémol, puis Sol bémol et Fa, Si bémol et
-  La bémol, chaque mesure annoncée une double croche en avance. Deux scies
-  ouvertes, un son brillant et direct. Version jouable sur le Messenger, mono
+  La bémol, chaque mesure annoncée une double croche en avance. Deux scies à
+  l'octave dans un passe-bande : un son médium, nasal et projeté. Version jouable sur le Messenger, mono
   comme le riff.
 
 params:
   osc:
+    oct2: 4
     wave1: 12
     wave2: 12
-    osc2_freq: 12.15
+    osc2_freq: 12.05
   mixer:
     osc1: 17
     osc2: 16
   filter:
-    mode: lp2
-    cutoff: 14.5
-    eg_amount: 13.5
-    resonance: 8.5
-    kb_tracking: true
-  fenv: {a: 7, d: 11, s: 7, r: 10.5}
+    mode: bp
+    cutoff: 13.25
+    resonance: 9
   aenv: {a: 7, d: 12.5, s: 12, r: 10.5}
   env: {multi_trig: true}
 
@@ -45,32 +43,33 @@ sequence:
     _ _ Eb4 . F4 . Eb4 . F4 . . Gb4 . . F4 _
 
 steps:
-  - "*PANEL* 1 s (init). *OCTAVE* 8' (Mi bémol 4 à Si bémol 4). *WAVESHAPE 1* et *2* à midi : deux scies."
-  - "*OSC 2 FREQ* un peu à droite de midi (battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 4:00."
-  - "*FILTER* : 2P LOW PASS (pente douce), *CUTOFF* ≈ 2:30 (ouvert), *RESONANCE* ≈ 8:30, *KB TRACKING* ON, *EG AMOUNT* ≈ 1:30 (+30 %)."
-  - "Enveloppe filtre : *DECAY* 11:00, *SUSTAIN* à 0, *RELEASE* 10:30. Ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
+  - "*PANEL* 1 s (init). *OCTAVE 1* 8' (Mi bémol 4 à Si bémol 4), *OCTAVE 2* 4' (une octave au-dessus). *WAVESHAPE 1* et *2* à midi : deux scies."
+  - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 4:00."
+  - "*FILTER* : BAND PASS, *CUTOFF* ≈ 1:15, *RESONANCE* ≈ 9:00, *EG AMOUNT* à midi (0 %), *KB TRACKING* OFF : un timbre fixe, sans balayage."
+  - "Enveloppe ampli : *DECAY* 12:30, *SUSTAIN* midi, *RELEASE* 10:30 (les notes résonnent)."
   - "*MULTI-TRIG* ON. Séquenceur en doubles croches (usine), 103 BPM."
 tweaks:
-  - "Trop fermé : *CUTOFF* vers 3:30 ; trop agressif : vers 1:30."
-  - "Pas assez piqué : *EG AMOUNT* vers 2:30 (+50 %)."
+  - "Trop nasal : *CUTOFF* vers 12:30 ; trop creux : *OSC 2* vers 2:00."
+  - "Plus de grave : 2P LOW PASS, *CUTOFF* 2:30 (la version précédente)."
   - "Trop sec : reverb ou chorus externe."
 playing:
   - "*RECORD* : 64 pas (*HOLD* = liaison, *ADV* = silence). Très détaché ; un peu de *MOD WHEEL* sur les notes tenues (vibrato de la tablature)."
 
 analysis:
-  - title: "Les oscillateurs : deux scies"
+  - title: "Les oscillateurs : deux scies à l'octave"
     text: >-
       Le D-70 fait de la synthèse « LA »^[Linear Arithmetic : la méthode Roland
       de la famille D-50, qui assemble des échantillons PCM et des formes
-      d'onde de synthèse dans un même son.] [2]. Le riff sonne comme deux
-      *scies* (toutes les harmoniques, son brillant) un peu désaccordées : leur
-      battement donne la largeur.
-  - title: "Le filtre : ouvert, juste un éclat"
+      d'onde de synthèse dans un même son.] [2]. Sur l'enregistrement, les
+      harmoniques paires dominent les impaires [6] : la signature d'une
+      seconde *scie* une octave au-dessus, qui ne renforce que les paires.
+  - title: "Le filtre : un passe-bande fixe"
     text: >-
-      Le son du disque est ouvert : *2P LOW PASS*, pente douce (12 dB par
-      octave au lieu de 24), et *CUTOFF* haut, les aigus des scies passent.
-      Un *EG AMOUNT* modéré ajoute un éclat au début de chaque note. *KB TRACKING* garde la même couleur quand
-      le riff monte au Si bémol.
+      Sur le disque, la fondamentale est plus faible que les harmoniques 2 à
+      8, qui culminent vers 2 kHz, puis tout chute au-delà de 3 kHz [6] : une
+      bosse dans le médium, son nasal et projeté. C'est un *BAND PASS*. Le
+      spectre est le même à l'attaque et pendant la note : ni *EG AMOUNT* ni
+      *KB TRACKING*.
   - title: "Les enveloppes : entre le pincé et le tenu"
     text: >-
       Pas d'attaque, *SUSTAIN* à midi pour le corps des notes tenues. Les
@@ -83,12 +82,14 @@ analysis:
       bémol et Fa, Si bémol et La bémol, puis Fa et Mi bémol. Chaque mesure
       commence par une note tenue, attaquée une double croche avant le temps
       (syncope), puis des doubles croches séparées par des silences. Au
-      disque, le son est plus large : chorus et reverb manquent au Messenger.
+      disque, le son est plus large (stéréo, ambiance qui remplit les silences
+      [6]) : chorus et reverb manquent au Messenger.
 
 traceability:
   - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
   - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
-  - "Reconstitué : tout le patch, à l'écoute de l'utilisateur (deux scies, 2 pôles, filtre ouvert) ; chorus et reverb absents. Fiche minilogue XD à part, sans grille."
+  - "Mesuré [6] (mix complet, à prendre avec prudence) : harmoniques 2 à 8 au-dessus de la fondamentale, paires plus fortes, chute au-delà de 3 kHz, pas de balayage de filtre ; stéréo (corrélation 0,84), silences remplis ; vibrato d'environ 10 cents sur les tenues. Patch choisi par comparaison des spectres avec le moteur du site."
+  - "Reconstitué : positions du Messenger (sans calibration) ; chorus et reverb absents. Fiche minilogue XD à part, sans grille."
 
 sources:
   - title: "Classic hits: wie maakte Narcotic en waarom?"
@@ -117,4 +118,4 @@ sources:
   - title: "Narcotic, extrait fourni par l'utilisateur"
     site: analyse audio Synther
     date: décembre 2026
-    note: attaques mesurées
+    note: attaques et spectre mesurés
