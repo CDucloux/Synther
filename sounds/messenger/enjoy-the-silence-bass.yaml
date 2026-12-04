@@ -39,13 +39,13 @@ params:
   env: {multi_trig: true}
 
 sequence:
-  tempo: 112
+  tempo: 114
   gate: 62.5
   steps: >-
-    C4 . C5 C4 C4 C4 C5 . C4 C5 . C4 C4 C4 C5 . |
-    Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5 Eb4 Eb5 Eb4 . Eb4 Eb4 . Eb5 |
-    C4 C5 C4 . C4 C4 . C5 C4 . C5 C4 C4 C4 C5 . |
-    Eb5 Eb5 . Eb4 Eb4 Eb4 Eb5 . Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5
+    C4 . C5 C5 C4 C4 C5 . C4 C5 . C5 C4 C4 C5 . |
+    Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5 Eb4 Eb5 Eb5 . Eb4 Eb4 . Eb5 |
+    C4 . C5 C5 C4 C4 . C5 C4 . C5 C5 C4 C4 C5 . |
+    Eb4 Eb5 . Eb4 Eb4 Eb4 Eb5 . Eb4 Eb5 . Eb5 Eb4 . Eb5 Eb5
 
 steps:
   - "*PANEL* 1 s (init). *OCTAVE 1* et *2* sur 32' (Do2 et Do3 réels), deux scies (*WAVESHAPE* à midi)."
@@ -91,15 +91,15 @@ analysis:
       faire une séquence par accord.
 
 traceability:
-  - "Documenté [1] : Wilder ne se souvient pas exactement, « probablement » Minimoog et ARP 2600 de Flood. Hypothèse [2][3] : ligne travaillée sur le grand modulaire de Flood, un Roland System 700 selon Alex Ball. Le tutoriel Reverb [4] utilise Minimoog et ARP 2600."
-  - "Transcrit [5] (relu le 2 décembre 2026) : intro, 112 BPM, doubles croches, Do2/Do3 puis Mi bémol 2/3 ; arrangement de contributeur. Corrigé : ancienne grille au rythme différent, trois octaves trop haut (16'). Saisie deux octaves au-dessus du son, rattrapée par les 32'."
+  - "Documenté [1] : Wilder ne se souvient pas exactement, « probablement » Minimoog et ARP 2600 de Flood. Hypothèse [2][3] : ligne travaillée sur le grand modulaire de Flood, un Roland System 700 selon Alex Ball."
+  - "Transcrit [5] : intro, 114 BPM, doubles croches, boucle de 4 mesures (Do, Mi bémol, deux fois), place exacte des silences et des octaves. Octave gardée de [4] : Do2/Do3, saisie deux octaves au-dessus et rattrapée par les 32'."
   - "Reconstitué : toutes les positions du Messenger (aucun réglage d'origine publié)."
 
 sources:
   - title: "Recoil Q+A : Depeche Mode, Violator"
     site: dmlive.wiki (réponses d'Alan Wilder)
     url: https://dmlive.wiki/wiki/Recoil_Q%2BA_/_DEPECHE_MODE_/_VIOLATOR
-    note: question sur la basse Minimoog d'Enjoy The Silence
+    note: la basse d'Enjoy The Silence
   - title: "The story of the Depeche Mode megahit Martin Gore was dead against"
     site: Louder
     url: https://www.loudersound.com/features/the-story-of-the-depeche-mode-megahit-martin-gore-was-dead-against
@@ -108,11 +108,12 @@ sources:
     site: Alex Ball (YouTube), relayé par Matrixsynth
     date: janvier 2025
     url: https://www.youtube.com/watch?v=5_k4xupBgU4
-    note: description lue, vidéo non visionnée
-  - title: "The Synth Sounds of Depeche Mode's Enjoy the Silence"
-    site: Reverb (Will Kurk), juillet 2018
-    url: https://www.youtube.com/watch?v=GScjMk8sPtM
+    note: description lue seulement
   - title: "Depeche Mode : Enjoy The Silence (1990)"
     site: ilovetabs.com (PDF de contributeur)
     url: https://www.ilovetabs.com/index.php?id=depeche-mode-enjoy-the-silence&lang=en
     note: « part a » (intro), 112 BPM, résolution double croche
+  - title: "Enjoy the Silence, intro (mesures 1 à 5)"
+    site: tablature fournie par l'utilisateur
+    date: décembre 2026
+    note: notes, rythme exact, 114 BPM
