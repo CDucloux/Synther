@@ -124,6 +124,21 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     delay.connect(level).connect(fx.split ? side(0.8) : output);
     nodes.push(delay, feedback, level);
   }
+  if (fx.doubling) {
+    // Doubling : deux copies courtes sans réinjection, retards différents, l'une tout à gauche, l'autre
+    // tout à droite : le son occupe toute la largeur sans onduler (effet de précédence évité, direct au centre).
+    for (const [pan, ratio] of [
+      [-1, 1],
+      [1, 1.6],
+    ]) {
+      const delay = ctx.createDelay(0.1);
+      delay.delayTime.value = (fx.doublingTime ?? 0.012) * ratio;
+      const level = ctx.createGain();
+      level.gain.value = fx.doubling;
+      input.connect(delay).connect(level).connect(side(pan));
+      nodes.push(delay, level);
+    }
+  }
   if (fx.reverb > 0) reverb(ctx, input, side, fx.reverb, fx.reverbTime ?? 1.2, nodes);
   return { input, nodes };
 }

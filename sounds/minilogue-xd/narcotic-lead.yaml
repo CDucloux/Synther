@@ -21,11 +21,12 @@ params:
   vco1: {wave: saw, octave: 8}
   vco2: {wave: saw, octave: 4, pitch: 3}
   mixer: {vco1: 1023, vco2: 650}
-  filter: {cutoff: 900, resonance: 600, keytrack: 0}
+  filter: {cutoff: 900, resonance: 800, keytrack: 0}
   amp_eg: {a: 0, s: 1023, r: 250}
   eg: {int: 0}
   lfo: {wave: tri, rate: 760, int: 13, target: pitch}
   mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 450, depth: 20}
+  delay: {on: true, type: Doubling, time: 300, depth: 40}
   reverb: {on: true, type: Smooth, time: 350, depth: 12}
 
 sequence:
@@ -42,12 +43,12 @@ steps:
   - "Programme init, *VOICE MODE* POLY (les fins de notes se chevauchent)."
   - "*VCO 1* : SAW 8'. *VCO 2* : SAW 4' (une octave au-dessus), *PITCH* +3 cents."
   - "*MIXER* : *VCO 1* à fond, *VCO 2* 650 (l'octave en retrait)."
-  - "*FILTER* : *CUTOFF* 900, *RESONANCE* 600, *KEYTRACK* 0 %, *EG INT* 0 : un timbre fixe, sans balayage."
+  - "*FILTER* : *CUTOFF* 900, *RESONANCE* 800, *KEYTRACK* 0 %, *EG INT* 0 : un timbre fixe, sans balayage."
   - "*AMP EG* : *ATTACK* 0, *SUSTAIN* 1023 (à fond), *RELEASE* 250 : un volume d'orgue, plein puis coupé. *LFO* TRI sur PITCH, *RATE* 760 (environ 5,5 Hz), *INT* 13 : vibrato discret (environ 10 cents)."
-  - "*EFFECTS* : MOD sur CHORUS Stereo, *DEPTH* 20 %. REVERB Smooth (claire, stéréo), *TIME* 350, *DEPTH* 12 %."
+  - "*EFFECTS* : MOD sur CHORUS Stereo, *DEPTH* 20 %. DELAY Doubling 300, 40 %. REVERB Smooth 350, 12 %."
 tweaks:
-  - "Trop large : *DEPTH* du chorus vers 10 % ; trop étroit : vers 30 %."
-  - "Trop creux : *VCO 2* vers 450 ; pas assez nasal : *RESONANCE* vers 750."
+  - "Trop large : *DEPTH* du Doubling vers 30 % ; trop étroit : 50 %."
+  - "Trop sifflant : *RESONANCE* vers 700 ; trop creux : *VCO 2* vers 450."
   - "Vibrato trop présent sur les piquées : *INT* à 0 et vibrato au joystick (Y+ sur LFO INT) sur les tenues."
 playing:
   - "64 doubles croches : trop long pour le séquenceur (16 pas), à jouer au clavier. Main droite, très détaché ; les notes tenues partent une double croche avant le temps."
@@ -64,8 +65,9 @@ analysis:
     text: >-
       Sur le disque, la fondamentale est plus faible que les harmoniques 2 à 8
       (bosse vers 2 kHz) et le timbre ne bouge pas pendant la note [6]. Le
-      filtre du XD n'a pas de passe-bande : *CUTOFF* ouvert, un peu de
-      *RESONANCE* pour la bosse, ni *EG INT* ni *KEYTRACK*.
+      filtre du XD n'a pas de passe-bande : *CUTOFF* haut et une *RESONANCE*
+      franche, dont la bosse vers 9 kHz donne la brillance ; ni *EG INT* ni
+      *KEYTRACK*.
   - title: "Les enveloppes : un volume d'orgue"
     text: >-
       Comme un orgue : pas d'attaque, *SUSTAIN* à fond, la note sonne pleine
@@ -74,8 +76,8 @@ analysis:
       vibrato des notes tenues [5].
   - title: "L'espace : le chorus stéréo"
     text: >-
-      Le disque est en stéréo [6] : le *CHORUS* Stereo élargit le son, la
-      reverb Smooth, claire et discrète, le place sans le noyer. Quatre mesures en
+      Le disque est en stéréo [6] : le *CHORUS* Stereo et le delay
+      Doubling (une copie courte de chaque côté) l'élargissent, la reverb Smooth, claire et discrète, le place sans le noyer. Quatre mesures en
       Ré bémol majeur à 103 BPM [4][5] : Mi bémol et Fa, Fa et Sol bémol, La
       bémol et Si bémol, puis Mi bémol et Fa.
 
@@ -83,7 +85,7 @@ traceability:
   - "Documenté [1] : sons retouchés sur le Roland D-70 d'occasion de Wolfgang Schrödl, auteur du morceau ; [2] : D-70 « Super LA »."
   - "Transcrit [5] : notes et rythme (mesures 13 à 16) ; [3] avait les notes, rythme simplifié. Recoupé [4] : Ré bémol majeur, 103 BPM. Mesuré [6] : départ sur Mi bémol (3e double croche), mesure 4, Sol bémol sur la 12e double croche, dernier Fa sur la 15e."
   - "Mesuré [6] (mix complet, prudence) : harmoniques 2 à 8 au-dessus de la fondamentale, paires plus fortes, pas de balayage de filtre, stéréo, vibrato léger. Le filtre du XD ne reproduit pas le creux de la fondamentale (version Messenger en passe-bande, mono)."
-  - "Reconstitué : réglages choisis par comparaison des spectres avec le moteur du site, puis à l'écoute de l'utilisateur (octave en retrait, chorus et reverb, vibrato, son d'orgue, départ sur Mi bémol, reverb claire)."
+  - "Reconstitué : réglages choisis par comparaison des spectres avec le moteur du site, puis à l'écoute de l'utilisateur (octave en retrait, chorus et reverb, vibrato, son d'orgue, départ sur Mi bémol, reverb claire, plus brillant et plus large)."
 
 sources:
   - title: "Classic hits: wie maakte Narcotic en waarom?"

@@ -19,6 +19,9 @@ export interface SheetFx {
   /** Réverbération : part envoyée 0 à 1, durée d'extinction (60 dB) en secondes. */
   reverb: number;
   reverbTime?: number;
+  /** Delay Doubling du XD : copie courte à gauche et à droite, sans réinjection ; part 0 à 1, retard en s. */
+  doubling?: number;
+  doublingTime?: number;
   /** Écho externe d'une fiche Messenger : son direct à gauche, écho seul à droite, même niveau. */
   split?: boolean;
 }
@@ -170,7 +173,10 @@ function minilogue(params: Params, missing: string[]): { voice: Partial<VaSettin
   const fx: SheetFx = { chorus: 0, delayTime: 0, delayFeedback: 0, reverb: 0 };
   const { mod_fx: mod = {}, delay = {}, reverb = {} } = params;
   if (mod.on === true) fx.chorus = Number(mod.depth ?? 50) / 100;
-  if (delay.on === true) {
+  if (delay.on === true && delay.type === 'Doubling') {
+    fx.doubling = Number(delay.depth ?? 50) / 100;
+    fx.doublingTime = 0.008 + 0.03 * screen(delay.time, 512);
+  } else if (delay.on === true) {
     fx.delayTime = 0.02 + 0.98 * screen(delay.time, 512);
     fx.delayFeedback = 0.6 * (Number(delay.depth ?? 50) / 100);
   }
