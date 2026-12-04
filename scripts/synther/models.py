@@ -351,6 +351,24 @@ def _sequence_model(
     if spec.transpose is not None:
         transpose = _item_model("Transpose", spec.transpose)
         fields["transpose"] = (list[transpose] | None, None)  # type: ignore[valid-type]
+    # Autres parties du morceau (refrain…) : une grille de plus chacune,
+    # dans le même encadré ; la grille principale peut alors porter un titre.
+    part_fields: dict[str, Any] = {
+        "title": (Label, ...),
+        "steps": (Label, ...),
+    }
+    if "transpose" in fields:
+        part_fields["transpose"] = fields["transpose"]
+    part = create_model(
+        "SequencePart",
+        __base__=StrictModel,
+        __validators__={
+            "steps_tokens": _steps_validator(spec.max_steps, spec.max_notes)
+        },
+        **part_fields,
+    )
+    fields["title"] = (Label | None, None)
+    fields["parts"] = (list[part] | None, None)
     longest = max(spec.max_steps, spec.hand_steps or 0)
     validators: dict[str, Any] = {
         "steps_tokens": _steps_validator(longest, spec.max_notes)

@@ -44,6 +44,11 @@ sequence:                         # optionnel : séquenceur du Messenger (manuel
     Bb4 B4 C5 . . C5 . C5 Bb4 . C5 . . . . .
   transpose:                      # optionnel : touche tenue pendant PLAY (référence C5 = non transposé)
     - {key: G4, text: "Sol, quand l'accord change"}
+  title: Intro                    # optionnel : nom de la grille principale, seulement avec `parts`
+  parts:                          # optionnel : autres parties (refrain…), une grille titrée chacune, 64 pas max, transpose possible
+    - {title: Refrain, steps: "F4 . F5 F5 ...", transpose: [{key: Db5, text: "mes. 8 (Si)"}]}
+# Avec `parts`, la grille passe en mode compact (cases basses, titre à gauche) pour tenir en page 1 ; tweaks à 1-2 puces.
+# Sur le site, la carte propose un choix de partie (Intro / Refrain) ; les transpositions ne sont pas jouées.
 # Les notes s'écrivent en notation anglaise dans le YAML (C D E F G A B) et s'affichent en solfège (Do Ré Mi…) sur la fiche.
 # Notes relevées sur la piste qui joue la partie (pas la basse) ; accords réduits à la note du dessus (voir SKILL.md, étape 2).
 # Saisir les notes autour du C5 pour que la transposition au clavier tombe juste. Pas de « # » nu dans les textes (écrire « Fa dièse »).

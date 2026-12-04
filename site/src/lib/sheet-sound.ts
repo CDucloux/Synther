@@ -35,6 +35,12 @@ export interface SheetStep {
   length: number;
 }
 
+/** Partie d'un morceau (intro, refrain…) : sa grille, jouée en boucle quand on la choisit. */
+export interface SheetPart {
+  title: string;
+  steps: SheetStep[];
+}
+
 export interface SheetSound {
   machine: Machine;
   voice: Partial<VaSettings>;
@@ -42,6 +48,8 @@ export interface SheetSound {
   shift: number;
   fx: SheetFx;
   steps: SheetStep[];
+  /** Parties de la grille (`sequence.title` et `sequence.parts`) ; vide s'il n'y en a qu'une. */
+  parts: SheetPart[];
   /** Tempo de la fiche (noires par minute) et pas par noire (4 = doubles croches, 2 = croches). */
   tempo: number;
   stepsPerBeat: number;
@@ -240,6 +248,13 @@ export function sheetSound(
   const { voice, shift, fx } = machine === 'messenger' ? messenger(params, missing) : minilogue(params, missing);
   const tempo = Number(sequence?.tempo ?? params.voice?.tempo ?? 120);
   const steps = sequence?.steps ? parseSteps(String(sequence.steps)) : [];
+  const extra = Array.isArray(sequence?.parts) ? (sequence.parts as { title: string; steps: string }[]) : [];
+  const parts: SheetPart[] = extra.length
+    ? [
+        { title: String(sequence?.title ?? 'Intro'), steps },
+        ...extra.map((part) => ({ title: String(part.title), steps: parseSteps(String(part.steps)) })),
+      ]
+    : [];
   // Sans grille : une note répétée (Do), juste pour entendre le son de la fiche.
   const demo = steps.length === 0;
   const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], names: ['C3'], length: 2 }));
@@ -254,6 +269,7 @@ export function sheetSound(
     shift,
     fx,
     steps: demo ? demoSteps : steps,
+    parts,
     tempo,
     stepsPerBeat,
     stepSeconds,

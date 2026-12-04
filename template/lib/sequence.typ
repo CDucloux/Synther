@@ -33,19 +33,36 @@
 /// par 16 pas, petit écart entre les temps), transpositions au clavier,
 /// puis les conseils de jeu. Intitulé « Au clavier » quand la grille,
 /// trop longue pour le séquenceur, se joue à la main (`hand: true`).
+/// Autres parties du morceau (`parts` : refrain…) : une grille titrée de
+/// plus chacune, avec ses transpositions ; la grille principale prend alors
+/// le titre `title` de la séquence.
 /// - `sequence` : bloc `sequence` du YAML.
 /// - `spec` : `extra.sequence` du schéma de la machine (libellé, unité et
 ///   valeur neutre des réglages, aide à la transposition).
 /// - `playing` : textes de jeu, en puces sous la grille.
 #let sequence-box(sequence, spec, playing: ()) = {
-  let tokens = sequence-tokens(sequence.steps)
-  let count = tokens.len()
+  let parts = sequence.at("parts", default: none)
+  if parts == none { parts = () }
+  let grids = ((
+    title: sequence.at("title", default: none),
+    tokens: sequence-tokens(sequence.steps),
+    transpose: sequence.at("transpose", default: none),
+  ),) + parts.map(part => (
+    title: part.title,
+    tokens: sequence-tokens(part.steps),
+    transpose: part.at("transpose", default: none),
+  ))
+  let all-tokens = grids.map(grid-data => grid-data.tokens).flatten()
+  let count = grids.first().tokens.len()
   // Accord : notes empilées, la plus aiguë en haut ; la case grandit avec
   // le plus gros accord.
   let chord-notes(token) = token.split("+").rev()
-  let max-notes = calc.max(1, ..tokens.map(token => chord-notes(token).len()))
+  let max-notes = calc.max(1, ..all-tokens.map(token => chord-notes(token).len()))
   let note-size = if max-notes == 1 { font-size.step-note } else { font-size.step-chord }
-  let cell-height = if max-notes == 1 { 4.6mm } else { max-notes * 2.3mm + 1mm }
+  // Plusieurs parties : cases plus basses pour tenir en page 1.
+  let compact = grids.len() > 1
+  let cell-height = if max-notes > 1 { max-notes * 2.3mm + 1mm } else if compact { 2.9mm } else { 4.6mm }
+  let row-gap = if compact { 0.35mm } else { 0.7mm }
 
   let cell-content(token) = {
     if token == "." { return [] }
@@ -62,19 +79,40 @@
       inset: (x: if token == "_" { 0mm } else { 0.2mm }),
       if beyond-end { [] } else { cell-content(token) })
   }
-  let step-row(row) = {
+  // Rangée : numéros de pas en tête ; en mode compact, nom de la partie
+  // sur sa première rangée (une rangée = une mesure).
+  let step-row(tokens, row, title: none) = {
     let first = row * _steps-per-row
+    let label = if compact {
+      if row == 0 and title != none { upper(title) } else { "" }
+    } else { str(first + 1) + "\n" + str(first + _steps-per-row) }
     let cells = ()
     for column in range(_steps-per-row) {
       cells.push(step-cell(tokens.at(first + column, default: none)))
       if column in (3, 7, 11) { cells.push([]) }  // écart entre les temps
     }
     grid(
-      columns: (5mm,) + ((1fr,) * 4 + (0.8mm,)) * 3 + (1fr,) * 4, column-gutter: 0.35mm,
-      align(left + horizon, text(size: font-size.step-number, weight: "extrabold", fill: grey.label,
-        str(first + 1) + "\n" + str(first + _steps-per-row))),
+      columns: (if compact { 8.5mm } else { 5mm },) + ((1fr,) * 4 + (0.8mm,)) * 3 + (1fr,) * 4, column-gutter: 0.35mm,
+      align(left + horizon, text(size: font-size.step-number, weight: "extrabold", fill: grey.label, label)),
       ..cells,
     )
+  }
+  let transpose-line(transpose) = {
+    if transpose == none or transpose.len() == 0 { return [] }
+    let hint = spec.at("transpose_hint", default: "touche tenue")
+    block(below: 1.2mm, par(hanging-indent: 3.4mm, bullet-mark
+      + text(weight: "extrabold", "TRANSPOSER") + (if compact { "" } else { " (" + hint + ")" }) + " : "
+      + transpose.map(item => french-note(item.key, size: 1em) + " " + md(item.text)).join(" · ")))
+  }
+  let grid-block(grid-data) = {
+    if grid-data.title != none and not compact {
+      block(above: 0.8mm, below: 0.6mm, text(size: font-size.sequence-settings, weight: "extrabold",
+        upper(grid-data.title) + " · " + str(grid-data.tokens.len()) + " pas"))
+    }
+    stack(spacing: row-gap, ..range(calc.ceil(grid-data.tokens.len() / _steps-per-row))
+      .map(row => step-row(grid-data.tokens, row, title: grid-data.title)))
+    v(if compact { 0.3mm } else { 1mm })
+    transpose-line(grid-data.transpose)
   }
 
   let setting(label, value) = text(weight: "extrabold", upper(label)) + " " + value
@@ -84,7 +122,8 @@
     if key == "hand" { continue }  // dit par le titre de l'encadré
     if field-spec.at("hide", default: false) and value == field-spec.default { continue }
     settings.push(setting(field-spec.label, str(value) + field-spec.unit))
-    if key == "tempo" { settings.push(setting("Length", str(count))) }
+    // Une seule grille : sa longueur avec les réglages ; sinon dans chaque titre.
+    if key == "tempo" and parts.len() == 0 { settings.push(setting("Length", str(count))) }
   }
 
   // `hand` : grille plus longue que le séquenceur, à jouer au clavier.
@@ -93,15 +132,7 @@
     set par(leading: 0.45em)
     text(size: font-size.sequence-settings, settings.join(h(1.2mm) + "·" + h(1.2mm)))
     v(0.2mm)
-    stack(spacing: 0.7mm, ..range(calc.ceil(count / _steps-per-row)).map(step-row))
-    v(1mm)
-    let transpose = sequence.at("transpose", default: none)
-    if transpose != none and transpose.len() > 0 {
-      let hint = spec.at("transpose_hint", default: "touche tenue")
-      block(below: 1.2mm, par(hanging-indent: 3.4mm, bullet-mark
-        + text(weight: "extrabold", "TRANSPOSER") + " (" + hint + ") : "
-        + transpose.map(item => french-note(item.key, size: 1em) + " " + md(item.text)).join(" · ")))
-    }
+    for grid-data in grids { grid-block(grid-data) }
     bullets(playing)
   })
 }

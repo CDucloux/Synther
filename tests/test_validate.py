@@ -111,6 +111,18 @@ def test_sequence_by_hand(write_sheet: WriteSheet) -> None:
     assert any("maximum 16 pour le séquenceur" in e for e in errors)
 
 
+def test_sequence_parts(write_sheet: WriteSheet) -> None:
+    """Partie en plus (refrain) : titre requis, mêmes règles de pas."""
+    silence = load_yaml_data("sounds/messenger/enjoy-the-silence-bass.yaml")
+    load_sheet(write_sheet(silence))
+    refrain = silence["sequence"]["parts"][0]
+    refrain["steps"] = "F4 " * 65
+    del refrain["title"]
+    errors = errors_of(write_sheet(silence))
+    assert any("65 pas, maximum 64" in e for e in errors)
+    assert any("title" in e for e in errors)
+
+
 @pytest.mark.parametrize(
     ("loc", "expected"),
     [

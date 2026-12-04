@@ -7,7 +7,7 @@ reference:
   artist: Depeche Mode
   song: Enjoy the Silence
   year: 1990
-  part: basse en doubles croches, intro et couplets (Do, Mi bémol)
+  part: basse en doubles croches, intro (Do, Mi bémol) et refrain
   original_synth: "Minimoog et ARP 2600 de Flood selon Alan Wilder (« de mémoire ») ; Roland System 700 modulaire selon d'autres récits"
   original_synth_short: Minimoog / ARP 2600 ?
 summary: >-
@@ -41,11 +41,23 @@ params:
 sequence:
   tempo: 114
   gate: 62.5
+  title: Intro
   steps: >-
     C4 . C5 C5 C4 C4 C5 . C4 C5 . C5 C4 C4 C5 . |
     Eb4 Eb5 . Eb4 Eb4 . Eb5 Eb5 Eb4 Eb5 Eb5 . Eb4 Eb4 . Eb5 |
     C4 . C5 C5 C4 C4 . C5 C4 . C5 C5 C4 C4 C5 . |
     Eb4 Eb5 . Eb4 Eb4 Eb4 Eb5 . Eb4 Eb5 . Eb5 Eb4 . Eb5 Eb5
+  parts:
+    - title: Refrain
+      steps: >-
+        F4 . F5 F5 F4 F4 F5 . F4 F5 . F5 F4 F4 F5 . |
+        Ab3 Ab4 . Ab3 Ab3 . Ab4 Ab4 Ab3 Ab4 Ab4 . Ab3 Ab3 . Ab4 |
+        C4 C4 C5 . C4 C4 . C5 C4 . C5 C5 C4 C4 C5 . |
+        Bb3 Bb4 . Bb3 Bb3 Bb3 Bb4 . Bb3 Bb4 . Bb4 Bb3 . Bb4 Bb4
+      transpose:
+        - {key: C5, text: "mes. 1 à 7"}
+        - {key: Db5, text: "mes. 8 (Si)"}
+        - {key: Gb4, text: "mes. 9 (Si)"}
 
 steps:
   - "*PANEL* 1 s (init). *OCTAVE 1* et *2* sur 32' (Do2 et Do3 réels), deux scies (*WAVESHAPE* à midi)."
@@ -55,11 +67,9 @@ steps:
   - "F ENV : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00. A ENV : *DECAY* ≈ 11:30, *SUSTAIN* midi."
   - "*MULTI-TRIG* ON. *GATE LENGTH* (*SETTINGS* 3) sur PGM 10."
 tweaks:
-  - "Trop sourd : *CUTOFF* vers 1:30 ou *EG AMOUNT* vers 1:00 (+20 %)."
-  - "Trop acid : *RESONANCE* vers 9:30, *DECAY* filtre vers 11:00."
-  - "Notes collées : *GATE* PGM 8 ; manque de grave : *SUB* vers midi."
+  - "Trop sourd : *CUTOFF* 1:30 ; trop acid : *RESONANCE* 9:30."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 pas, *RECORD*, *PLAY*."
+  - "Un patch par partie. Transposer : touche tenue, Do5 = 2e Do."
 
 analysis:
   - title: "Les oscillateurs : deux scies et un sub"
@@ -85,14 +95,14 @@ analysis:
     text: >-
       Flood est parti du rythme d'un vieux classique disco [2] : la ligne
       alterne la fondamentale et son octave en doubles croches, avec des trous
-      qui changent d'une mesure à l'autre [5]. La grille contient les 4 mesures
-      de l'intro (Do, Mi bémol, deux fois). Couplet (La bémol) et refrain (Fa,
-      La bémol, Do, Si bémol) suivent le même dessin : les jouer à la main ou
-      faire une séquence par accord.
+      qui changent d'une mesure à l'autre [5]. Deux grilles : l'intro (Do, Mi
+      bémol, deux fois) et le refrain (Fa, La bémol, Do, Si bémol), qui
+      reprend les mêmes dessins ; au second passage, Si au lieu de Si bémol,
+      puis une mesure de Si [5].
 
 traceability:
   - "Documenté [1] : Wilder ne se souvient pas exactement, « probablement » Minimoog et ARP 2600 de Flood. Hypothèse [2][3] : ligne travaillée sur le grand modulaire de Flood, un Roland System 700 selon Alex Ball."
-  - "Transcrit [5] : intro, 114 BPM, doubles croches, boucle de 4 mesures (Do, Mi bémol, deux fois), place exacte des silences et des octaves. Octave gardée de [4] : Do2/Do3, saisie deux octaves au-dessus et rattrapée par les 32'."
+  - "Transcrit [5] : intro (mesures 1 à 4) et refrain (21 à 29), 114 BPM, doubles croches, place exacte des silences et des octaves ; Si naturel aux mesures 28 et 29, tel que noté. Octave gardée de [4] : Do2/Do3, saisie deux octaves au-dessus et rattrapée par les 32'."
   - "Reconstitué : toutes les positions du Messenger (aucun réglage d'origine publié)."
 
 sources:
@@ -113,7 +123,7 @@ sources:
     site: ilovetabs.com (PDF de contributeur)
     url: https://www.ilovetabs.com/index.php?id=depeche-mode-enjoy-the-silence&lang=en
     note: « part a » (intro), 112 BPM, résolution double croche
-  - title: "Enjoy the Silence, intro (mesures 1 à 5)"
+  - title: "Enjoy the Silence, intro et refrain"
     site: tablature fournie par l'utilisateur
     date: décembre 2026
-    note: notes, rythme exact, 114 BPM
+    note: intro et refrain, rythme exact, 114 BPM

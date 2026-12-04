@@ -19,6 +19,9 @@
   let { lang, title, sound, children }: Props = $props();
 
   let playing = $state(false);
+  // Partie jouée (intro, refrain…) quand la fiche en a plusieurs.
+  let part = $state(0);
+  const steps = $derived(sound.parts.length ? sound.parts[part].steps : sound.steps);
   let current = $state(-1);
   let voice: SheetPlayback | null = null;
   let frame = 0;
@@ -30,6 +33,10 @@
       en: { 1: 'one step = a whole note', 2: 'one step = a half note', 4: 'one step = a quarter note', 8: 'one step = an eighth note', 16: 'one step = a sixteenth note', 32: 'one step = a 32nd note' },
     } as Record<Lang, Record<number, string>>,
     echo: { fr: 'écho à droite', en: 'echo on the right' },
+    parts: { fr: 'Partie du morceau', en: 'Part of the song' },
+    // Titres des parties écrits en français dans la fiche.
+    part: (title: string, lang: Lang): string =>
+      lang === 'en' ? ({ Intro: 'Intro', Refrain: 'Chorus', Couplet: 'Verse', Pont: 'Bridge' }[title] ?? title) : title,
   };
   const meta = $derived(
     [`${sound.tempo} BPM`, ui.step[lang][sound.stepsPerBeat * 4] ?? '', sound.fx.split ? ui.echo[lang] : '']
@@ -57,10 +64,18 @@
       return;
     }
     solo.claim();
-    voice = playSheet($state.snapshot(sound) as SheetSound);
+    voice = playSheet({ ...($state.snapshot(sound) as SheetSound), steps: $state.snapshot(steps) });
     if (!voice) return;
     playing = true;
     frame = requestAnimationFrame(animate);
+  }
+
+  /** Changer de partie : la lecture repart sur la nouvelle grille. */
+  function choose(index: number): void {
+    const wasPlaying = playing;
+    halt();
+    part = index;
+    if (wasPlaying) toggle();
   }
 
   const solo = exclusive(halt);
@@ -76,11 +91,22 @@
     </button>
   </header>
   {#if !sound.demo}<p class="sheet-player__meta">{meta}</p>{/if}
-  <PianoRoll steps={sound.steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} />
+  {#if sound.parts.length}
+    <div class="seg sheet-player__parts" role="group" aria-label={ui.parts[lang]} style="--seg-count: {sound.parts.length}; --seg-index: {part}">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      {#each sound.parts as item, index (index)}
+        <button class="seg__item" aria-pressed={part === index} onclick={() => choose(index)}>{ui.part(item.title, lang)}</button>
+      {/each}
+    </div>
+  {/if}
+  <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} />
   {@render children?.()}
 </section>
 
 <style>
+  .sheet-player__parts {
+    margin-top: var(--space-2);
+  }
   .sheet-player__meta {
     margin: var(--space-2) 0 0;
     font: 500 12px var(--font-mono);
