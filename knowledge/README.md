@@ -23,5 +23,6 @@
 | `machines/messenger.md` | tous les contrôles, clés YAML, SETTINGS/CONFIG | toute fiche Messenger |
 | `machines/minilogue-xd.md` | tous les contrôles, clés YAML, PROGRAM EDIT, effets | toute fiche minilogue XD |
 | `analyse-audio.md` | analyser un enregistrement fourni : commande, mesures, précision vérifiée, limites | quand l'utilisateur fournit un extrait audio |
+| `appariement-sonore.md` | retrouver un patch d'après un enregistrement : état de la recherche (distances, recherche automatique, synthés dérivables), sources, écart avec la méthode du dépôt, plan | avant d'outiller la comparaison essai / original ou la calibration |
 | `calibration/` | protocole et mesures position → valeur | quand des mesures existent |
 | `retours.md` | leçons tirées des essais de l'utilisateur | avant chaque nouvelle fiche |
