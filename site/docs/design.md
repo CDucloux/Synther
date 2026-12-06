@@ -24,6 +24,8 @@ Repris du design system « Console nuit » (claude.ai, 2026-11-29). Les valeurs 
 | `--ink-2` | #DCDFE4 | texte courant des leçons |
 | `--muted` | #9097A3 | texte secondaire (6:1 sur le fond) |
 | `--ink-inverse` | #17191E | texte sur surface inversée |
+| `--ink-inverse-2` | #2A2E36 | texte courant sur surface inversée (définitions) |
+| `--muted-inverse` | #4A4F59 | texte secondaire sur surface inversée |
 | `--accent` | #8B7CFF | **ce que l'on touche** : boutons, progression, curseur, état choisi |
 | `--accent-ink` | #0E0F12 | texte sur `--accent` |
 | `--accent-deep` | #5B4BD6 | accent sur surface inversée (libellé « À RETENIR ») |
@@ -66,7 +68,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | Composant | Rôle | Usage |
 |---|---|---|
 | `Takeaway.astro` | **À retenir, piste A** : carte sombre, bandeau violet (icône marque-page), idées en liste cochée, « 3 idées » | liste Markdown `- idée` à l'intérieur, trois idées au plus |
-| `lesson/Term.astro` | Définition : terme, unité, une ou deux phrases | `<Term lang term unit>` |
+| `lesson/Term.astro` | Définition, carte claire (choisie le 2026-12-06) : étiquette, terme en grand, précision entre parenthèses du terme affichée à côté en petit, unité, une ou deux phrases | `<Term lang term unit>` |
 | `lesson/Table.astro` + `lesson/Wave.astro` | Tableau titré (tableau Markdown dedans) ; petit tracé d'onde vert dans une cellule | `<Table title icon>` ligne vide, tableau, ligne vide |
 | `lesson/Stats.astro` | Chiffres clés (2 ou 3) | `items={[{ value, label }]}` |
 | `lesson/SongRef.astro` | Morceau de référence, carte sobre : ligne musicien · moment, une seule phrase sourcée (slot), puis lecteur Spotify intégré si `spotify` (identifiant vérifié par oEmbed ; chargé tout seul quand la carte approche de l'écran, sans bouton, demande de l'utilisateur du 2026-12-06), sinon lien de recherche Spotify ; ni titre « À écouter », ni lien YouTube (choix de l'utilisateur) | `artist`, `title`, `year`, `player`, `at`, `spotify` |
