@@ -42,7 +42,9 @@ const speculation = JSON.stringify({
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Pas de viewport-fit=cover : DuckDuckGo (Android) annonçait une marge basse alors que sa page
+         s'arrête au-dessus de la barre de gestes, d'où un vide sous la barre du bas (2026-12-06). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0E0F12" />
     <title>{fullTitle}</title>
     <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />

@@ -17,7 +17,6 @@
   });
 
   const module = $derived(course.find((item) => item.id === selected) ?? course[0]);
-  const doneCount = $derived(module.lessons.filter((lesson) => done.includes(lesson.slug)).length);
   /** Prochaine leçon conseillée : la première rédigée et pas encore réussie (toutes restent ouvertes). */
   const currentIndex = $derived(module.lessons.findIndex((lesson) => lesson.available && !done.includes(lesson.slug)));
 
@@ -41,20 +40,8 @@
   {/each}
 </div>
 
-<div class="summary">
-  <div class="summary__line">
-    <span class="summary__title">{module.title[lang]}</span>
-    <span class="mono" style="color: var(--muted)">
-      {module.lessons.length ? `${doneCount} / ${module.lessons.length}` : t(lang, 'soon')}
-    </span>
-  </div>
-  <div class="progress">
-    <div
-      class="progress__fill"
-      style="width: {module.lessons.length ? (doneCount / module.lessons.length) * 100 : 0}%"
-    ></div>
-  </div>
-</div>
+<h2 class="module-title">{module.title[lang]}</h2>
+{#if !module.lessons.length}<p class="soon">{t(lang, 'soon')}</p>{/if}
 
 <ol class="timeline">
   {#each module.lessons as lesson, index (lesson.slug)}
@@ -63,7 +50,13 @@
     {#if lesson.part}
       <li class="eyebrow part">{lesson.part[lang]}</li>
     {/if}
-    <li class="step">
+    <li>
+      <svelte:element
+        this={lesson.available ? 'a' : 'div'}
+        class="step"
+        href={lesson.available ? langHref(lang, `lesson/${lesson.slug}`) : undefined}
+        data-ripple={lesson.available ? '' : undefined}
+      >
       <div class="rail">
         <span class="node" class:node--done={isDone} class:node--current={isCurrent && !isDone}>
           {#if isDone}<Icon name="check" size={14} stroke={3} />{:else}{index + 1}{/if}
@@ -86,31 +79,25 @@
           </span>
         </div>
         {#if isCurrent && lesson.available}
-          <a class="resume" href={langHref(lang, `lesson/${lesson.slug}`)}>{t(lang, 'resume')}</a>
+          <span class="resume">{t(lang, 'resume')}</span>
         {:else if lesson.available}
-          <a class="icon-btn" href={langHref(lang, `lesson/${lesson.slug}`)} aria-label={lesson.title[lang]}>
-            <Icon name="chevron" size={18} stroke={2} />
-          </a>
+          <span class="chevron" aria-hidden="true"><Icon name="chevron" size={18} stroke={2} /></span>
         {/if}
       </div>
+      </svelte:element>
     </li>
   {/each}
 </ol>
 
 <style>
-  .summary {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .summary__line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .summary__title {
+  .module-title {
+    margin: 0;
     font-size: 17px;
     font-weight: 600;
+  }
+  .soon {
+    margin: 0;
+    color: var(--muted);
   }
   .timeline {
     list-style: none;
@@ -127,6 +114,19 @@
     display: flex;
     gap: 14px;
     min-height: 60px;
+    margin: 0 calc(-1 * var(--space-2));
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-lg);
+    color: inherit;
+    text-decoration: none;
+  }
+  a.step:hover .box__title {
+    color: var(--accent);
+  }
+  .chevron {
+    flex: none;
+    display: inline-flex;
+    color: var(--muted);
   }
   .rail {
     flex: none;

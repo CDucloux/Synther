@@ -3,8 +3,9 @@
 // Carte sobre (demande de l'utilisateur) : une ligne musicien · moment, une phrase sourcée, puis le lecteur Spotify
 // intégré (extrait de 30 s, ou titre entier si connecté) quand l'identifiant du titre
 // est connu et vérifié (oEmbed Spotify : titre et artiste) ; sinon lien de recherche. Jamais d'identifiant inventé.
-// Lecteur chargé à la demande (audit du 2026-12-01 : deux lecteurs = 64 requêtes, 5 Mo et plus d'une
-// seconde de processeur bloqué à l'arrivée sur la leçon) : une carte légère, le vrai lecteur au toucher.
+// Lecteur chargé tout seul, sans toucher (demande de l'utilisateur, 2026-12-06), mais seulement quand la
+// carte approche de l'écran (audit du 2026-12-01 : deux lecteurs dès l'arrivée = 64 requêtes, 5 Mo et plus
+// d'une seconde de processeur bloqué) : d'ici là, une place de même hauteur que le lecteur, sans bouton.
 // Ce que dit le texte (jeu, matériel) doit venir d'une source citée dans la leçon.
 import Icon from '../Icon.svelte';
 import type { Lang } from '../../lib/i18n';
@@ -34,13 +35,13 @@ const meta = [player, at].filter(Boolean).join(' · ');
   <div class="song__text"><slot /></div>
   {
     spotify ? (
-      <button class="song__load" type="button" data-ripple data-spotify={spotify} data-title={`Spotify : ${artist}, ${title}`}>
-        <span class="song__play" aria-hidden="true"><Icon name="play" size={18} stroke={2.2} /></span>
+      <div class="song__load" data-spotify={spotify} data-title={`Spotify : ${artist}, ${title}`}>
+        <span class="song__cover" aria-hidden="true"></span>
         <span class="song__name">
           <span class="song__title">{quoted}</span>
           <span class="song__sub">{artist} · Spotify</span>
         </span>
-      </button>
+      </div>
     ) : (
       <a class="song__link" data-ripple href={`https://open.spotify.com/search/${query}`} target="_blank" rel="noopener">
         {artist} · {quoted}{year ? `\u00a0(${year})` : ''}
@@ -51,17 +52,31 @@ const meta = [player, at].filter(Boolean).join(' · ');
 </aside>
 
 <script>
-  // Toucher la carte : le vrai lecteur Spotify prend sa place (même hauteur que la carte ouverte).
-  document.addEventListener('click', (event) => {
-    const card = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-spotify]') : null;
-    if (!card) return;
+  // Carte proche de l'écran (une page d'avance) : le vrai lecteur Spotify prend sa place, à la même hauteur.
+  function load(card: HTMLElement): void {
     const frame = document.createElement('iframe');
     frame.className = 'song__embed';
     frame.title = card.dataset.title ?? 'Spotify';
     frame.src = `https://open.spotify.com/embed/track/${card.dataset.spotify}?utm_source=generator&theme=0`;
     frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     card.replaceWith(frame);
-  });
+  }
+  const cards = document.querySelectorAll<HTMLElement>('[data-spotify]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          load(entry.target as HTMLElement);
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    cards.forEach((card) => observer.observe(card));
+  } else {
+    cards.forEach(load);
+  }
 </script>
 
 <style>
@@ -97,33 +112,19 @@ const meta = [player, at].filter(Boolean).join(' · ');
   .song__load {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
-    width: 100%;
-    min-height: 64px;
-    padding: var(--space-3);
-    border: 1px solid var(--border);
+    gap: var(--space-4);
+    height: 152px;
+    padding: var(--space-4);
     border-radius: var(--radius-md);
-    background: var(--surface-1);
-    color: var(--ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: background var(--dur-fast) var(--ease-out);
-  }
-  .song__load:hover {
     background: var(--surface-2);
+    color: var(--ink);
   }
-  .song__play {
-    display: grid;
-    place-items: center;
+  .song__cover {
     flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-1);
   }
   .song__name {
     display: flex;
@@ -138,9 +139,6 @@ const meta = [player, at].filter(Boolean).join(' · ');
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .song__play :global(path) {
-    fill: currentColor;
   }
   .song__sub {
     color: var(--muted);
