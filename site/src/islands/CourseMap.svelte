@@ -1,24 +1,15 @@
 <script lang="ts">
-  // Carte du parcours : choix du module, leçons reliées par une ligne, état de chacune.
-  import { onMount } from 'svelte';
+  // Carte du parcours : choix du module, leçons reliées par une ligne. Pas de leçon « en cours » ni de leçon
+  // cochée (demande de l'utilisateur, 2026-12-07 : l'accès est libre, il n'y a pas de progression à suivre).
   import Icon from '../components/Icon.svelte';
   import { course, prerequisiteLabel, type CourseModule } from '../lib/course';
   import { t, type Lang } from '../lib/i18n';
   import { langHref } from '../lib/paths';
-  import { doneLessons, onProgress } from '../lib/progress';
 
   let { lang, initial = course[0].id }: { lang: Lang; initial?: CourseModule['id'] } = $props();
   let selected = $state<CourseModule['id']>(initial);
-  let done = $state<string[]>([]);
-
-  onMount(() => {
-    done = doneLessons();
-    return onProgress(() => (done = doneLessons()));
-  });
 
   const module = $derived(course.find((item) => item.id === selected) ?? course[0]);
-  /** Prochaine leçon conseillée : la première rédigée et pas encore réussie (toutes restent ouvertes). */
-  const currentIndex = $derived(module.lessons.findIndex((lesson) => lesson.available && !done.includes(lesson.slug)));
 
   function choose(id: CourseModule['id']): void {
     selected = id;
@@ -45,8 +36,6 @@
 
 <ol class="timeline">
   {#each module.lessons as lesson, index (lesson.slug)}
-    {@const isDone = done.includes(lesson.slug)}
-    {@const isCurrent = index === currentIndex}
     {#if lesson.part}
       <li class="eyebrow part">{lesson.part[lang]}</li>
     {/if}
@@ -58,29 +47,24 @@
         data-ripple={lesson.available ? '' : undefined}
       >
       <div class="rail">
-        <span class="node" class:node--done={isDone} class:node--current={isCurrent && !isDone}>
-          {#if isDone}<Icon name="check" size={14} stroke={3} />{:else}{index + 1}{/if}
-        </span>
+        <span class="node">{index + 1}</span>
         {#if index < module.lessons.length - 1}
-          <span class="line" class:line--done={isDone}></span>
+          <span class="line"></span>
         {/if}
       </div>
-      <div class="box" class:box--current={isCurrent}>
+      <div class="box">
         <div class="box__text">
           <span class="box__title" class:box__title--dim={!lesson.available}>{lesson.title[lang]}</span>
           <span class="box__sub">
-            {#if isDone}
-              {t(lang, 'doneSub')}
-            {:else if !lesson.available}
+            {#if !lesson.available}
               {lesson.extension ? `${t(lang, 'extension')} · ` : ''}{t(lang, 'soon')}
             {:else}
-              {isCurrent ? `${t(lang, 'current')} · ` : ''}{prerequisiteLabel(lesson.slug, lang)}
+              {lesson.subtitle?.[lang] ?? prerequisiteLabel(lesson.slug, lang)}
             {/if}
           </span>
         </div>
-        {#if isCurrent && lesson.available}
-          <span class="resume">{t(lang, 'resume')}</span>
-        {:else if lesson.available}
+        {#if lesson.available}
+          {#if lesson.minutes}<span class="minutes mono">{lesson.minutes} min</span>{/if}
           <span class="chevron" aria-hidden="true"><Icon name="chevron" size={18} stroke={2} /></span>
         {/if}
       </div>
@@ -123,6 +107,11 @@
   a.step:hover .box__title {
     color: var(--accent);
   }
+  .minutes {
+    flex: none;
+    font-size: 12px;
+    color: var(--muted);
+  }
   .chevron {
     flex: none;
     display: inline-flex;
@@ -155,23 +144,11 @@
       border-color var(--dur-base) var(--ease-out),
       color var(--dur-base) var(--ease-out);
   }
-  .node--done {
-    border: 0;
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-  .node--current {
-    border: 2px solid var(--accent);
-    color: var(--accent);
-  }
   .line {
     flex: 1;
     width: 2px;
     margin: 4px 0;
     background: var(--border);
-  }
-  .line--done {
-    background: var(--accent);
   }
   .box {
     flex: 1;
@@ -180,11 +157,6 @@
     gap: 10px;
     margin-bottom: 8px;
     padding-top: 2px;
-  }
-  .box--current {
-    padding: 12px 12px 12px 14px;
-    border-radius: var(--radius-lg);
-    background: var(--surface-1);
   }
   .box__text {
     flex: 1;
@@ -204,18 +176,5 @@
     font-size: 13px;
     line-height: 18px;
     color: var(--muted);
-  }
-  .resume {
-    flex: none;
-    min-height: var(--tap-min);
-    padding: 0 14px;
-    border-radius: var(--radius-md);
-    background: var(--accent);
-    color: var(--accent-ink);
-    display: inline-flex;
-    align-items: center;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
   }
 </style>
