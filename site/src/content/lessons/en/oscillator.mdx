@@ -60,7 +60,7 @@ The oscillator is the synth's source: it makes a wave that repeats, and therefor
 
 Robert Moog described this idea in 1964: modules controlled by voltages, produced by the player's gestures. Your Messenger follows today's convention, "1 volt per octave" on its CV (control voltage) input.
 
-<Formula caption="Messenger CV IN jack">+1 V → f × <b>2</b> → +1 octave</Formula>
+<Formula math={`+1 "V" -> f times hl(2) -> +1 "octave"`} caption="Messenger CV IN jack">+1 V → f × <b>2</b> → +1 octave</Formula>
 
 On the panel, the `OCTAVE` switch reads in feet, like organ stops. Halving the length takes you up one octave.
 
@@ -95,7 +95,7 @@ Moog's module went from 10 to 50%; the Messenger goes down to about 2%. Reid not
 
 The bars follow a dotted arch. Reid shows that this arch is a function called **sinc**: wherever it touches zero, a harmonic vanishes. For a width of 1/N, the zeros fall on harmonics N, 2N, 3N…
 
-<Formula caption="harmonic n of a pulse of width d">amplitude ∝ <b>|sin(π n d)|</b> / n</Formula>
+<Formula math={`"amplitude" prop hl(abs(sin(pi n d))) / n`} caption="harmonic n of a pulse of width d">amplitude ∝ <b>|sin(π n d)|</b> / n</Formula>
 
 Where does this formula come from? A pulse is the difference of two sawtooths offset by one width (Puckette, chapter 10). For the harmonic whose period lands exactly on that offset, the two sawtooths cancel out.
 
@@ -129,7 +129,7 @@ Follow the edges of the wave. The **rising edges** stay evenly spaced: they keep
 
 So a single wave holds two components, one pitch-modulated around the other. That is exactly what two oscillators do when one is pitch-modulated: hence the thickness.
 
-<Formula caption="triangle LFO; worked out from Reid's reasoning">gap (Hz) = <b>4 × depth × rate</b></Formula>
+<Formula math={`"gap (Hz)" = hl(4 times "depth" times "rate")`} caption="triangle LFO; worked out from Reid's reasoning">gap (Hz) = <b>4 × depth × rate</b></Formula>
 
 Example: width going from 10 to 90% (depth 0.4), LFO at 1 Hz. The falling edges drift ±1.6 Hz: enough for the two components to beat gently.
 
@@ -137,7 +137,7 @@ Example: width going from 10 to 90% (depth 0.4), LFO at 1 Hz. The falling edges 
 
 Mixing two oscillators thickens the sound. Tuned exactly, they merge into one. Slightly detuned, they start to **beat**: the volume rises and falls.
 
-<Formula caption="Sethares, chapter 3">beats/s = <b>|f1 − f2|</b></Formula>
+<Formula math={`"beats/s" = hl(abs(f_1 - f_2))`} caption="Sethares, chapter 3">beats/s = <b>|f1 − f2|</b></Formula>
 
 With 220 Hz and 221 Hz, the sound swells once per second. The gap is often counted in **cents**: 100 cents make a half step.
 

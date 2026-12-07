@@ -1,12 +1,27 @@
 ---
-// Formule centrée en police à chasse fixe ; <b> dans la formule = valeur mise en avant (violet).
+// Formule centrée. `math` = source Typst (mode mathématique, `hl(…)` = partie mise en avant en violet),
+// compilée en SVG à la compilation du site (lib/typst-math.ts) ; le contenu entre les balises reste la
+// version texte de la formule, lue par les lecteurs d'écran. Sans `math` : formule en police à chasse fixe,
+// <b> = valeur mise en avant.
+import { typstMath } from '../../lib/typst-math';
+
 interface Props {
   caption?: string;
+  /** Formule en Typst (contenu entre les `$`). */
+  math?: string;
 }
-const { caption } = Astro.props;
+const { caption, math } = Astro.props;
+const svg = math ? typstMath(math) : undefined;
+const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
+const spoken = svg
+  ? (await Astro.slots.render('default'))
+      .replace(/<[^>]+>/g, '')
+      .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, name: string) => entities[name] ?? '')
+      .trim()
+  : '';
 ---
 
 <section class="formula">
-  <p class="formula__expr"><slot /></p>
+  {svg ? <div class="formula__math" role="img" aria-label={spoken} set:html={svg} /> : <p class="formula__expr"><slot /></p>}
   {caption && <p class="formula__caption">{caption}</p>}
 </section>

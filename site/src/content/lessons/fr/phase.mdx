@@ -62,7 +62,7 @@ Un sinus seul se décrit par sa fréquence et son amplitude. Dès qu'on en méla
 
 Un décalage de phase n'est qu'un retard vu à une fréquence donnée. Le même retard ne donne pas le même décalage à toutes les fréquences.
 
-<Formula caption="décalage d'une copie retardée">phase (°) = <b>360 × f × retard</b></Formula>
+<Formula math={`"phase (°)" = hl(360 times f times "retard")`} caption="décalage d'une copie retardée">phase (°) = <b>360 × f × retard</b></Formula>
 
 <Table title="Un retard de 5 ms (exemple de Reid)">
 
@@ -93,7 +93,7 @@ Mélange n'importe quel son à sa copie retardée : chaque fréquence reçoit so
 
 <CombLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Un signal et sa copie retardée" />
 
-<Formula caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × retard)|</b></Formula>
+<Formula math={`"gain" = hl(2 abs(cos(pi f times "retard")))`} caption="J. O. Smith, Introduction to Digital Filters">gain = <b>2 |cos(π f × retard)|</b></Formula>
 
 Les trous tombent là où le cosinus vaut zéro : à 1 / (2 × retard), puis tous les 1 / retard. Reid cite des synthés qui offrent ce **filtre en peigne**, comme le modulaire Analogue Systems RS Integrator ou le Waldorf Q.
 

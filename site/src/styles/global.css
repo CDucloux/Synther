@@ -1600,6 +1600,20 @@ html {
   text-align: center;
 }
 
+/* Formule en Typst (SVG calculé à la compilation, lib/typst-math.ts) : rien ne déborde ni n'est rogné,
+   une formule trop large rétrécit plutôt que de sortir de la carte. */
+.formula__math {
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.formula__math svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
 .formula__expr b {
   white-space: nowrap;
   font-weight: 500;

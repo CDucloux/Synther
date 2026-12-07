@@ -75,7 +75,7 @@ Each beat divides: in two (eighth notes), in four (sixteenths), or in three (tri
 
 <Subdivision client:visible={{ rootMargin: '600px' }} lang="en" title="One beat, four ways to split it" />
 
-<Formula caption="notes per second">BPM ÷ 60 × <b>notes per beat</b></Formula>
+<Formula math={`"BPM" div 60 times hl("notes per beat")`} caption="notes per second">BPM ÷ 60 × <b>notes per beat</b></Formula>
 
 <QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" mono question="At 90 BPM, how many sixteenths per second?" options={['3', '4.5', '6']} answer={2} explain="90 ÷ 60 = 1.5 beats per second, × 4 sixteenths = 6 notes per second." />
 

@@ -73,7 +73,7 @@ Surface inversée (fond `--ink`) réservée à deux usages : le bouton « Contin
 | `lesson/Stats.astro` | Chiffres clés (2 ou 3) | `items={[{ value, label }]}` |
 | `lesson/SongRef.astro` | Morceau de référence, carte sobre : ligne musicien · moment, une seule phrase sourcée (slot), puis lecteur Spotify intégré si `spotify` (identifiant vérifié par oEmbed ; chargé tout seul quand la carte approche de l'écran, sans bouton, demande de l'utilisateur du 2026-12-06), sinon lien de recherche Spotify ; ni titre « À écouter », ni lien YouTube (choix de l'utilisateur) | `artist`, `title`, `year`, `player`, `at`, `spotify` |
 | `lesson/Callout.astro` | Astuce (violet, ampoule) ou Piège courant (neutre, filet, triangle) | `kind="tip" \| "warning"` |
-| `lesson/Formula.astro` | Formule à chasse fixe, `<b>` en violet, légende | courte : elle ne doit pas se couper |
+| `lesson/Formula.astro` | Formule écrite en **Typst** (prop `math`, mode mathématique, `hl(…)` = partie en violet ; demande de l'utilisateur, 2026-12-07), compilée en SVG à la compilation (`lib/typst-math.ts`), police mathématique New Computer Modern ; le contenu entre les balises = version texte lue par les lecteurs d'écran ; légende | `\\` pour passer à la ligne : une ligne tient en 318 px (carte à 390 px de large), sinon la formule rétrécit ; vérifier le rendu à 390 px (rien de rogné en haut, en bas ni sur les côtés) |
 | `lesson/OnYourSynth.astro` | Sur ton synthé : onglets Messenger / minilogue XD (pastille qui glisse, sans JS), étapes numérotées, contrôles en `code` | `<div slot="messenger">` et `<div slot="xd">` |
 | `OctaveLadder.svelte` | Échelle d'octaves à écouter | `client:visible`, `freqs`, `badge` |
 | `Spectrum.svelte` | Harmoniques de 2 à 4 ondes, bascule, écoute | `waves={[…]}` |

@@ -60,7 +60,7 @@ L'oscillateur est la source du synthé : il fabrique une onde qui se répète, d
 
 Robert Moog décrit ce principe en 1964 : des modules commandés par des tensions, produites par les gestes du musicien. Ton Messenger suit la convention actuelle, « 1 volt par octave » sur son entrée CV (*control voltage*, tension de commande).
 
-<Formula caption="entrée CV IN du Messenger">+1 V → f × <b>2</b> → +1 octave</Formula>
+<Formula math={`+1 "V" -> f times hl(2) -> +1 "octave"`} caption="entrée CV IN du Messenger">+1 V → f × <b>2</b> → +1 octave</Formula>
 
 Sur la façade, le sélecteur `OCTAVE` se lit en pieds, comme les jeux d'un orgue. Diviser la longueur par deux, c'est monter d'une octave.
 
@@ -95,7 +95,7 @@ Le module de Moog allait de 10 à 50 % ; le Messenger descend jusqu'à environ 2
 
 Les barres suivent une arche en pointillés. Reid montre que cette arche est une fonction appelée **sinc** : là où elle touche zéro, une harmonique disparaît. Pour une largeur de 1/N, les zéros tombent sur les harmoniques N, 2N, 3N…
 
-<Formula caption="harmonique n d'une impulsion de largeur d">amplitude ∝ <b>|sin(π n d)|</b> / n</Formula>
+<Formula math={`"amplitude" prop hl(abs(sin(pi n d))) / n`} caption="harmonique n d'une impulsion de largeur d">amplitude ∝ <b>|sin(π n d)|</b> / n</Formula>
 
 D'où vient cette formule ? Une impulsion est la différence de deux dents de scie décalées d'une largeur (Puckette, chapitre 10). Pour l'harmonique dont la période tombe pile sur ce décalage, les deux dents de scie s'annulent.
 
@@ -129,7 +129,7 @@ Suis les fronts de l'onde. Les **fronts montants** restent régulièrement espac
 
 Une seule onde contient donc deux composantes, l'une modulée en hauteur autour de l'autre. C'est exactement ce que font deux oscillateurs dont l'un est modulé en hauteur : d'où l'épaisseur.
 
-<Formula caption="LFO triangle ; calcul fait d'après le raisonnement de Reid">écart (Hz) = <b>4 × profondeur × vitesse</b></Formula>
+<Formula math={`"écart (Hz)" \\ = hl(4 times "profondeur" times "vitesse")`} caption="LFO triangle ; calcul fait d'après le raisonnement de Reid">écart (Hz) = <b>4 × profondeur × vitesse</b></Formula>
 
 Exemple : largeur qui va de 10 à 90 % (profondeur 0,4), LFO à 1 Hz. Les fronts descendants s'écartent de ±1,6 Hz : de quoi faire battre doucement les deux composantes.
 
@@ -137,7 +137,7 @@ Exemple : largeur qui va de 10 à 90 % (profondeur 0,4), LFO à 1 Hz. Les fronts
 
 Mélanger deux oscillateurs épaissit le son. Accordés exactement, ils se fondent en un seul. Légèrement désaccordés, ils se mettent à **battre** : le volume monte et descend.
 
-<Formula caption="Sethares, chapitre 3">battements/s = <b>|f1 − f2|</b></Formula>
+<Formula math={`"battements/s" = hl(abs(f_1 - f_2))`} caption="Sethares, chapitre 3">battements/s = <b>|f1 − f2|</b></Formula>
 
 Avec 220 Hz et 221 Hz, le son ondule une fois par seconde. L'écart se compte souvent en **cents** : 100 cents font un demi-ton.
 
