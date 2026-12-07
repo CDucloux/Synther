@@ -1,7 +1,8 @@
 <script lang="ts">
   // Accueil (maquette validée le 2026-12-01) : carte de la prochaine leçon avec un petit dessin du
-  // module, parcours en trois étapes (théorie, synthèse, basse) avec anneaux de progression, puis
-  // échauffement d'oreille tiré des leçons terminées. Tout découle de la progression enregistrée.
+  // module, parcours en trois étapes (théorie, synthèse, basse : numéro et parties du module, sans anneau
+  // de progression, demande de l'utilisateur du 2026-12-07), puis échauffement d'oreille tiré des leçons
+  // terminées.
   import { onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import HomeArt from '../components/HomeArt.svelte';
@@ -25,16 +26,11 @@
     begin: { fr: 'Commencer par les bases', en: 'Start with the basics' },
     resume: { fr: 'Reprendre', en: 'Pick up' },
     path: { fr: 'Ton parcours', en: 'Your path' },
-    next: { fr: 'Prochaine', en: 'Next' },
-    first: { fr: 'Commence par', en: 'Start with' },
-    finished: { fr: 'Module terminé', en: 'Module finished' },
-    soon: { fr: 'Prochaine leçon bientôt', en: 'Next lesson coming soon' },
     local: { fr: 'Pas de compte : ta progression reste sur cet appareil.', en: 'No account: your progress stays on this device.' },
   };
 
   interface Step {
     module: CourseModule;
-    count: number;
     /** Première leçon pas encore faite. */
     next?: Lesson;
     nextIndex: number;
@@ -45,7 +41,6 @@
       const nextIndex = module.lessons.findIndex((lesson) => !done.includes(lesson.slug));
       return {
         module,
-        count: module.lessons.filter((lesson) => done.includes(lesson.slug)).length,
         next: nextIndex >= 0 ? module.lessons[nextIndex] : undefined,
         nextIndex,
       };
@@ -55,15 +50,10 @@
   /** Carte du haut : la première étape du parcours dont la prochaine leçon est rédigée. */
   const focus = $derived(steps.find((step) => step.next?.available));
 
-  const separator = lang === 'fr' ? ' : ' : ': ';
-  function stepLine(step: Step): string {
-    if (!step.next) return ui.finished[lang];
-    if (!step.next.available) return ui.soon[lang];
-    return `${step.count > 0 ? ui.next[lang] : ui.first[lang]}${separator}${step.next.title[lang]}`;
+  /** Ce que couvre un module : ses parties, dans l'ordre. */
+  function partsLine(module: CourseModule): string {
+    return module.lessons.flatMap((lesson) => (lesson.part ? [lesson.part[lang]] : [])).join(' · ');
   }
-
-  const RADIUS = 17;
-  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 </script>
 
 <div class="home" class:home--ready={ready}>
@@ -110,29 +100,12 @@
   </div>
   <div class="path">
     {#each steps as step, index (step.module.id)}
-      {@const ratio = step.module.lessons.length ? step.count / step.module.lessons.length : 0}
-      <a class="step" class:step--on={step === focus} data-ripple href={langHref(lang, `course/${step.module.id}`)}>
-        <span class="ring">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r={RADIUS} class="ring__track"></circle>
-            {#if ratio > 0}
-              <circle
-                cx="20"
-                cy="20"
-                r={RADIUS}
-                class="ring__fill"
-                stroke-dasharray="{Math.max(ratio * CIRCUMFERENCE, 3)} {CIRCUMFERENCE}"
-                transform="rotate(-90 20 20)"
-              ></circle>
-            {/if}
-          </svg>
-          <b>{index + 1}</b>
-        </span>
+      <a class="step" data-ripple href={langHref(lang, `course/${step.module.id}`)}>
+        <span class="node">{index + 1}</span>
         <span class="step__body">
           <span class="step__title">{step.module.title[lang]}</span>
-          <span class="step__sub">{stepLine(step)}</span>
+          <span class="step__sub">{partsLine(step.module)}</span>
         </span>
-        <span class="step__count mono">{step.count}/{step.module.lessons.length}</span>
         <span class="step__chevron"><Icon name="chevron" size={18} stroke={2} /></span>
       </a>
     {/each}
@@ -299,44 +272,17 @@
     color: var(--ink);
     text-decoration: none;
   }
-  .ring {
-    position: relative;
+  .node {
     flex: none;
     width: 44px;
     height: 44px;
     border-radius: 50%;
     background: var(--bg-0);
-  }
-  .ring svg {
-    display: block;
-    width: 44px;
-    height: 44px;
-  }
-  .ring__track {
-    fill: var(--surface-1);
-    stroke: var(--surface-2);
-    stroke-width: 3;
-  }
-  .ring__fill {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 3;
-    stroke-linecap: round;
-    transition: stroke-dasharray var(--dur-slow) var(--ease-out);
-  }
-  .ring b {
-    position: absolute;
-    inset: 0;
+    box-shadow: inset 0 0 0 1px var(--warning-line);
     display: grid;
     place-items: center;
     color: var(--muted);
     font: 500 15px var(--font-mono);
-  }
-  .step--on .ring b {
-    color: var(--ink);
-  }
-  .step--on .ring__track {
-    fill: var(--hint-bg);
   }
   .step__body {
     flex: 1;
@@ -355,10 +301,6 @@
     font-size: 13px;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .step__count {
-    color: var(--muted);
-    font-size: 13px;
   }
   .step__chevron {
     display: flex;
