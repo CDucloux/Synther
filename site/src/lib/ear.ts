@@ -22,6 +22,7 @@ import { playSyncs } from './hard-sync';
 import { playSampleHolds } from './sample-hold';
 import { playAliases } from './aliasing';
 import { playPriorities } from './priority';
+import { playPolyphonies } from './polyphony';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -171,6 +172,11 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   if (question.priority) {
     const ctx = audioContext();
     const voice = ctx && playPriorities(ctx, question.priority, seconds / question.priority.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.polyphony) {
+    const ctx = audioContext();
+    const voice = ctx && playPolyphonies(ctx, question.polyphony, seconds / question.polyphony.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.sampleHold) {

@@ -1,0 +1,145 @@
+---
+lesson: polyphony
+lang: en
+sections: [keys, stack, mixer, filter, envelope, note, knob]
+description: "Playing several notes is not enough: to be polyphonic, each note must be born, live and die on its own. Duophony, paraphony, assigned voices."
+sources:
+  - title: "Duophony"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 19, Sound On Sound, November 2000"
+    kind: article
+    note: "Two pitch voltages, highest and lowest note (Dm7 chord), ARP Odyssey (1972): a single note on both oscillators, multiple triggering, retriggered drone; the Octave CAT and its interval memory; Korg 800DV (1975), duo-timbral, AC, AD, BC, BD modes, Repeat, the first “partials” before the D50"
+    url: "https://www.soundonsound.com/techniques/duophony"
+  - title: "Introducing Polyphony"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 20, Sound On Sound, December 2000"
+    kind: article
+    note: "Several oscillators behind a single VCA do not make polyphony; divide-down organ (12 master oscillators); paraphony (Roland RS505 of 1979, RS202, Solina, ARP Omni): only the first note gets its attack; Logan String Melody II (one AR envelope per note); true polyphony: filter, VCA and two envelopes per note, Polymoog and Korg PS3000; cost and reliability"
+    url: "https://www.soundonsound.com/techniques/introducing-polyphony"
+  - title: "From Polyphony To Digital Synths"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 21, Sound On Sound, January 2001"
+    kind: article
+    note: "Crumar Trilogy; digitally scanned keyboard (Rossum and Wedge, E-mu, 1973); Oberheim 4-Voice (four SEMs), voice allocation unit, rotation, note stealing, first-note priority that delays, unison; the only fully analogue polysynths: PS3100 and PS3300; Prophet 600 (Z80, every 200th of a second, up to 5 ms of delay, zipper); voice rotation and “organic” warmth"
+    url: "https://www.soundonsound.com/techniques/polyphony-digital-synths"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Specifications: POLYPHONY Monophonic"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE: four-voice POLY, DUO through VOICE MODE DEPTH which stacks two voices per key, UNISON, CHORD, ARP/LATCH)"
+---
+
+import PolyphonyLab from '../../../islands/PolyphonyLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetLink from '../../../components/lesson/SheetLink.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A piano plays several notes, and each one lives its own life: it attacks and fades without changing the others. A synth that produces several pitches at once cannot necessarily do that. Reid draws from it the condition for true polyphony: each note needs its own filter, its own VCA and its own envelopes.
+
+## Two notes at once
+
+A synth with two oscillators stays monophonic: both follow the same pitch voltage. Give the keyboard a second voltage, and each oscillator can play its own note. Which ones, though?
+
+<Term lang="en" term="Duophonic">
+  Said of a synth whose keyboard provides two pitches at once: usually the highest and the lowest of the keys held down.
+</Term>
+
+Detecting the extremes is the simplest thing to build. Play D, F, A, C: you hear the D and the C. Release the C: the A becomes the highest note. The first commercial synth to play two notes, the 1972 ARP Odyssey, worked this way.
+
+But everything then goes through a single filter and a single VCA. And when you hold just one key, it is both the highest and the lowest: both oscillators play it, and the sound suddenly thickens. The Odyssey also retriggers on every press, so a held drone restarts with each note of the melody.
+
+<Callout lang="en" kind="tip">
+  This flaw has its use, Reid notes: in a run too fast to release each key in time, the Odyssey splits its oscillators and attacks the next note anyway. You only need to place the key presses well.
+</Callout>
+
+## Two synths in one box
+
+The Korg 800DV, in 1975, goes further: two complete paths, each with oscillators, filter, VCA and envelopes. It is called **duo-timbral**: two different sounds, not just two notes. And it sends no triggers, only gates: a held drone does not restart.
+
+Its modes choose what you hear according to the number of keys. In AD, one key plays the lower sound, two keys play both: two parts, almost true two-note polyphony. Its Repeat mode restarts the voices at the pace of a clock, enough to imitate an analogue drum machine.
+
+<Callout lang="en" kind="tip">
+  In Repeat mode E, a short upper sound, noise for example, comes before the lower sound. For Reid, this is already the idea of the “partials” Roland would bring back on the D50 more than ten years later: an attack of one kind, a sustain of another.
+</Callout>
+
+## Oscillators are not enough
+
+Add as many oscillators as keys, each with its own pitch: it is still not polyphonic. The oscillators of an analogue synth run all the time; the VCA is what opens and closes the sound. A single open VCA lets every oscillator through.
+
+The electric organ works differently. Twelve master oscillators, one per note of the scale, then octave dividers for all the octaves. Each key is a switch in the audio path: press, the note goes through; release, it stops. That is true polyphony, but each note is a simple on-off.
+
+## Paraphony
+
+Put a shared filter, VCA and envelope after this organ. Each key still has its gate, but the shape of the sound is shared.
+
+<Term lang="en" term="Paraphonic">
+  Said of a synth where each note has its own gate, but all of them then go through a single filter and a single VCA, driven by a single pair of envelopes.
+</Term>
+
+The first note gets its attack. The next ones arrive while the envelope is already at its sustain: they come in at once, with no attack and no filter sweep. Listen to the broken chord in the card, then switch to “Poly”.
+
+<PolyphonyLab client:visible={{ rootMargin: '600px' }} lang="en" title="Four architectures" />
+
+The word comes from the Roland Paraphonic RS505, in 1979. The RS202, the Korg Polyphonic Ensembles, the ARP Omni and the Solina are built the same way. The Logan String Melody II, Reid's favourite, gives each note its own loudness envelope: the loudness is right, but the tone stays shared.
+
+## True polyphony
+
+For each note to get its own tone too, you need a filter and a second envelope per note. Each note is born, lives and dies on its own: that is Reid's secret for this chapter.
+
+The Polymoog had this architecture, with presets for each note board. But Moog added a shared filter and VCA after them, which almost everyone used: the Polymoog sounded paraphonic. The Korg PS3200 kept everything before the mixer, and each of its 48 keys spoke correctly.
+
+<Callout lang="en" kind="warning">
+  A filter, a VCA and two envelopes under every key: it is expensive, and 48 or 72 note boards multiply the breakdowns. According to Reid, only the Polymoog and the Korg PS3000 series took this road.
+</Callout>
+
+## Assigning voices
+
+Oberheim's idea, in the mid-1970s: fewer complete voices, assigned to the keys as you play them. You then need to know which keys are held down. In 1973, Dave Rossum and Scott Wedge, at E-mu, scan the keyboard digitally: a binary counter polls the keys one by one.
+
+The Oberheim 4-Voice brings together four SEM modules, each a complete monosynth. An allocation unit gives each new key a free voice, in rotation: 1, 2, 3, 4, then 1. With four notes held, a fifth one **steals** a voice. Giving priority to the first notes avoids stealing, but delays the next ones: that can be even worse.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A four-voice polysynth. You hold a four-note chord and play a fifth note. With rotation, what happens?" options={['It stays silent', 'A chord note goes silent', 'A voice is added']} answer={1} explain="All the voices are taken: the new note takes the next voice in the rotation, and the note it was playing stops. Try “4 voices” in the card." />
+
+Unison mode stacks all the voices on a single note: the 4-Voice then became one of the most massive monosynths. In 1976, E-mu hands this job to a microprocessor, the one that would become the basis of the Prophet 5 in 1977. But allocation, presets and memories all need digital circuits: for Reid, only the Korg PS3100 and PS3300 were fully analogue polysynths.
+
+<Stats items={[{ value: '1/200 s', label: 'Z80 processor cycle, Prophet 600 (1983)' }, { value: '5 ms', label: 'possible delay on a note played' }, { value: '6', label: 'analogue voices' }]} />
+
+The processor also reads one knob at a time, in small jumps: that is one source of “zipper” noise, the stepping you hear when turning a knob. Another detail: the voices of an analogue synth differ slightly. If they rotate in a fixed order, a brighter voice always comes back in the same place; a less predictable order sounds more alive.
+
+<SheetLink lang="en" slug="van-halen-jump-brass-minilogue-xd" title="Van Halen, Jump (Brass) · minilogue xd">
+  Chords from an Oberheim OB-Xa, heir to the 4-Voice, played again on the four voices of the minilogue xd.
+</SheetLink>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Voices and polyphony">
+  <div slot="messenger">
+
+1. The Messenger is monophonic: a single voice, chosen by note priority (previous lesson).
+2. Its two oscillators follow the same pitch: no duophony. For a fixed interval, set `OSC 2 FREQ` (up to 7 semitones, a fifth for example): each key then plays both notes.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` on `POLY`: four analogue voices, assigned to the keys. Play a five-note chord: one will not sound or will cut another. The manual does not say which.
+2. In `POLY`, turning `VOICE MODE DEPTH` to the right switches to `DUO`: two voices stacked per key, so two notes at once. This is not Reid's duophony.
+3. `UNISON` stacks the four voices on one note, like the 4-Voice's unison; `VOICE MODE DEPTH` detunes them.
+4. `CHORD` plays a chord from a single key.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **duophonic** synth plays the highest and the lowest note, often through a single filter and VCA.
+- A **paraphonic** synth gives each note a gate, but a shared filter, VCA and envelopes: only the first note gets its attack.
+- A true **polyphonic** synth shapes each note on its own; with few voices, it assigns them, and one note too many steals one.
+
+</Takeaway>

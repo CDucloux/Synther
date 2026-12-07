@@ -1,0 +1,145 @@
+---
+lesson: polyphony
+lang: fr
+sections: [keys, stack, mixer, filter, envelope, note, knob]
+description: "Jouer plusieurs notes ne suffit pas : pour être polyphonique, chaque note doit naître, vivre et mourir seule. Duophonie, paraphonie, voix attribuées."
+sources:
+  - title: "Duophony"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 19, Sound On Sound, novembre 2000"
+    kind: article
+    note: "Deux tensions de hauteur, note la plus haute et la plus basse (accord de Rém7), ARP Odyssey (1972) : une note seule sur les deux oscillateurs, déclenchement multiple, bourdon redéclenché ; Octave CAT et sa mémoire d'intervalle ; Korg 800DV (1975), duo-timbral, modes AC, AD, BC, BD, Repeat, premiers « partiels » avant le D50"
+    url: "https://www.soundonsound.com/techniques/duophony"
+  - title: "Introducing Polyphony"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 20, Sound On Sound, décembre 2000"
+    kind: article
+    note: "Plusieurs oscillateurs derrière un seul VCA ne font pas une polyphonie ; orgue à diviseurs d'octave (12 oscillateurs maîtres) ; paraphonie (Roland RS505 de 1979, RS202, Solina, ARP Omni) : seule la première note a son attaque ; Logan String Melody II (une enveloppe AR par note) ; polyphonie vraie : filtre, VCA et deux enveloppes par note, Polymoog et Korg PS3000 ; coût et fiabilité"
+    url: "https://www.soundonsound.com/techniques/introducing-polyphony"
+  - title: "From Polyphony To Digital Synths"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 21, Sound On Sound, janvier 2001"
+    kind: article
+    note: "Crumar Trilogy ; clavier scanné en numérique (Rossum et Wedge, E-mu, 1973) ; Oberheim 4-Voice (quatre SEM), unité d'attribution des voix, rotation, vol de note, priorité à la première note qui retarde, unisson ; seuls polyphoniques entièrement analogiques : PS3100 et PS3300 ; Prophet 600 (Z80, tous les 200es de seconde, jusqu'à 5 ms de retard, zipper) ; rotation des voix et chaleur « organique »"
+    url: "https://www.soundonsound.com/techniques/polyphony-digital-synths"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Caractéristiques : POLYPHONY Monophonic"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE : POLY à quatre voix, DUO par VOICE MODE DEPTH qui empile deux voix par touche, UNISON, CHORD, ARP/LATCH)"
+---
+
+import PolyphonyLab from '../../../islands/PolyphonyLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetLink from '../../../components/lesson/SheetLink.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un piano joue plusieurs notes, et chacune vit sa vie : elle attaque, s'éteint, sans rien changer aux autres. Un synthé qui produit plusieurs hauteurs à la fois n'est pas forcément capable de ça. Reid en tire la condition de la vraie polyphonie : chaque note doit avoir son propre filtre, son propre VCA et ses propres enveloppes.
+
+## Deux notes à la fois
+
+Un synthé à deux oscillateurs reste monophonique : les deux suivent la même tension de hauteur. Donne au clavier une seconde tension, et chaque oscillateur peut jouer sa note. Reste à choisir lesquelles.
+
+<Term lang="fr" term="Duophonique">
+  Se dit d'un synthé dont le clavier fournit deux hauteurs à la fois : d'ordinaire la note la plus haute et la plus basse parmi les touches enfoncées.
+</Term>
+
+Détecter les extrêmes est le plus simple à construire. Joue Ré, Fa, La, Do : tu entends le Ré et le Do. Lâche le Do : le La devient la note la plus haute. Le premier synthé du commerce à jouer deux notes, l'ARP Odyssey de 1972, marchait ainsi.
+
+Mais tout passe ensuite par un seul filtre et un seul VCA. Et quand tu ne tiens qu'une touche, elle est à la fois la plus haute et la plus basse : les deux oscillateurs la jouent, le son grossit d'un coup. L'Odyssey redéclenche en plus à chaque appui, donc un bourdon tenu repart à chaque note de la mélodie.
+
+<Callout lang="fr" kind="tip">
+  Ce défaut a son usage, note Reid : dans un trait trop rapide pour lâcher chaque touche à temps, l'Odyssey sépare ses oscillateurs et attaque la note suivante quand même. Il suffit de bien placer les appuis.
+</Callout>
+
+## Deux synthés dans une boîte
+
+Le Korg 800DV, en 1975, va plus loin : deux chemins complets, chacun avec oscillateurs, filtre, VCA et enveloppes. On dit qu'il est **duo-timbral** : deux sons différents, pas seulement deux notes. Et il n'envoie pas de déclenchements, seulement des portes : un bourdon tenu ne repart pas.
+
+Ses modes choisissent ce qu'on entend selon le nombre de touches. En AD, une touche joue le son du bas, deux touches les deux : deux parties, presque une vraie polyphonie à deux notes. Son mode Repeat relance les voix au rythme d'une horloge, assez pour imiter une boîte à rythmes analogique.
+
+<Callout lang="fr" kind="tip">
+  En mode E du Repeat, un bref son du haut, du bruit par exemple, précède le son du bas. Pour Reid, c'est déjà l'idée des « partiels » que Roland reprendra sur le D50, plus de dix ans plus tard : une attaque d'un type, une tenue d'un autre.
+</Callout>
+
+## Des oscillateurs ne suffisent pas
+
+Ajoute autant d'oscillateurs que de touches, chacun avec sa hauteur : ce n'est toujours pas un polyphonique. Les oscillateurs d'un analogique tournent sans arrêt ; c'est le VCA qui ouvre et ferme le son. Un seul VCA ouvert laisse passer tous les oscillateurs.
+
+L'orgue électrique fait autrement. Douze oscillateurs maîtres, un par note de la gamme, puis des diviseurs d'octave pour toutes les octaves. Chaque touche est un interrupteur dans le chemin du son : appuie, la note passe ; lâche, elle s'arrête. C'est une vraie polyphonie, mais chaque note est un simple marche-arrêt.
+
+## La paraphonie
+
+Mets derrière cet orgue un filtre, un VCA et une enveloppe communs. Chaque touche a toujours sa porte, mais la forme du son est partagée.
+
+<Term lang="fr" term="Paraphonique">
+  Se dit d'un synthé où chaque note a sa propre porte, mais où toutes passent ensuite par un seul filtre et un seul VCA, pilotés par une seule paire d'enveloppes.
+</Term>
+
+La première note a son attaque. Les suivantes arrivent alors que l'enveloppe est déjà au maintien : elles entrent tout de suite, sans attaque ni coup de filtre. Écoute l'accord égrené dans la carte, puis passe en « Poly ».
+
+<PolyphonyLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Quatre architectures" />
+
+Le mot vient du Roland Paraphonic RS505, en 1979. Le RS202, les Korg Polyphonic Ensemble, l'ARP Omni et la Solina sont construits de la même façon. Le Logan String Melody II, que Reid préfère, donne à chaque note sa propre enveloppe de volume : le volume est juste, mais le timbre reste commun.
+
+## La vraie polyphonie
+
+Pour que chaque note ait aussi son timbre, il faut un filtre et une seconde enveloppe par note. Chaque note naît, vit et meurt seule : c'est le secret de Reid pour ce chapitre.
+
+Le Polymoog avait cette architecture, avec des préréglages pour chaque carte de note. Mais Moog a ajouté après elles un filtre et un VCA communs, que presque tout le monde utilisait : le Polymoog sonnait paraphonique. Le Korg PS3200 gardait tout avant le mélangeur, et chacune de ses 48 touches parlait juste.
+
+<Callout lang="fr" kind="warning">
+  Un filtre, un VCA et deux enveloppes sous chaque touche : c'est cher, et 48 ou 72 cartes de notes multiplient les pannes. Selon Reid, seuls le Polymoog et la série Korg PS3000 ont choisi cette voie.
+</Callout>
+
+## Attribuer des voix
+
+L'idée d'Oberheim, au milieu des années 1970 : moins de voix complètes, attribuées aux touches à mesure qu'on les joue. Il faut alors savoir quelles touches sont enfoncées. En 1973, Dave Rossum et Scott Wedge, chez E-mu, scannent le clavier en numérique : un compteur binaire interroge les touches une à une.
+
+L'Oberheim 4-Voice réunit quatre modules SEM, chacun un monophonique complet. Une unité d'attribution donne à chaque nouvelle touche une voix libre, en rotation : 1, 2, 3, 4, puis 1. Avec quatre notes tenues, une cinquième **vole** une voix. Donner la priorité aux premières notes évite le vol, mais retarde les suivantes : parfois pire encore.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un polyphonique à quatre voix. Tu tiens un accord de quatre notes et tu en joues une cinquième. En rotation, que se passe-t-il ?" options={['Elle reste muette', 'Une note de l’accord se tait', 'Une voix s’ajoute']} answer={1} explain="Toutes les voix sont prises : la nouvelle note prend la voix suivante dans la rotation, et la note qu'elle jouait s'arrête. Essaie « 4 voix » dans la carte." />
+
+Le mode unisson empile toutes les voix sur une seule note : le 4-Voice devenait alors l'un des monophoniques les plus massifs. En 1976, E-mu confie ce travail à un microprocesseur, celui qui servira en 1977 de base au Prophet 5. Mais attribution, préréglages et mémoires demandent du numérique : pour Reid, seuls les Korg PS3100 et PS3300 étaient des polyphoniques entièrement analogiques.
+
+<Stats items={[{ value: '1/200 s', label: 'cycle du processeur Z80, Prophet 600 (1983)' }, { value: '5 ms', label: 'retard possible sur une note jouée' }, { value: '6', label: 'voix analogiques' }]} />
+
+Le processeur lit aussi un potard à la fois, par petits sauts : c'est une source du « zipper », le crantage qu'on entend en tournant un bouton. Autre détail : les voix d'un analogique diffèrent un peu. Si elles tournent dans un ordre fixe, une voix plus brillante revient toujours au même rang ; un ordre moins prévisible sonne plus vivant.
+
+<SheetLink lang="fr" slug="van-halen-jump-brass-minilogue-xd" title="Van Halen, Jump (Brass) · minilogue xd">
+  Des accords d'Oberheim OB-Xa, héritier du 4-Voice, rejoués sur les quatre voix du minilogue xd.
+</SheetLink>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Voix et polyphonie">
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : une seule voix, choisie par la priorité de note (leçon précédente).
+2. Ses deux oscillateurs suivent la même hauteur : pas de duophonie. Pour un intervalle fixe, règle `OSC 2 FREQ` (jusqu'à 7 demi-tons, une quinte par exemple) : chaque touche joue alors les deux notes.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` sur `POLY` : quatre voix analogiques, attribuées aux touches. Joue un accord de cinq notes : l'une ne sonnera pas ou en coupera une autre. Le manuel ne dit pas laquelle.
+2. En `POLY`, `VOICE MODE DEPTH` vers la droite passe en `DUO` : deux voix empilées par touche, donc deux notes à la fois. Ce n'est pas la duophonie de Reid.
+3. `UNISON` empile les quatre voix sur une note, comme l'unisson du 4-Voice ; `VOICE MODE DEPTH` les désaccorde.
+4. `CHORD` fait jouer un accord à une seule touche.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un **duophonique** joue la note la plus haute et la plus basse, souvent par un seul filtre et un seul VCA.
+- Un **paraphonique** donne une porte à chaque note, mais un filtre, un VCA et des enveloppes communs : seule la première note a son attaque.
+- Un vrai **polyphonique** forme chaque note seule ; avec peu de voix, il les attribue, et une note de trop en vole une.
+
+</Takeaway>

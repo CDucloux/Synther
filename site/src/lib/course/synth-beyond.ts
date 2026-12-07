@@ -312,7 +312,70 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('polyphony', 'Duophonie et polyphonie', 'Duophony and polyphony', { requires: ['mono-keyboards'] }),
+  {
+    slug: 'polyphony',
+    title: { fr: 'Duophonie et polyphonie', en: 'Duophony and polyphony' },
+    subtitle: { fr: 'Deux notes, paraphonie, voix attribuées, vol de note', en: 'Two notes, paraphony, assigned voices, note stealing' },
+    minutes: 10,
+    available: true,
+    requires: ['mono-keyboards'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 131,
+        polyphony: [
+          { phrase: 'chord', mode: 'para' },
+          { phrase: 'chord', mode: 'poly' },
+        ],
+        seconds: 7.6,
+        prompt: { fr: 'Le même accord égrené, sur deux synthés. Sur lequel chaque note a-t-elle sa propre attaque ?', en: 'The same broken chord, on two synths. On which one does each note get its own attack?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Le premier est paraphonique : un seul filtre et un seul VCA, lancés par la première note. Les suivantes entrent au niveau de maintien, sans attaque.',
+          en: 'The first is paraphonic: a single filter and VCA, started by the first note. The next ones come in at the sustain level, with no attack.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 131,
+        polyphony: [
+          { phrase: 'chord', mode: 'voices' },
+          { phrase: 'chord', mode: 'poly' },
+        ],
+        seconds: 7.6,
+        prompt: { fr: 'Cinq notes égrenées puis tenues. Sur quel synthé la note grave disparaît-elle avant la fin ?', en: 'Five notes played one by one, then held. On which synth does the low note vanish before the end?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Le premier n’a que quatre voix : la cinquième note vole la voix de la première, le Do grave, qui se tait.',
+          en: 'The first only has four voices: the fifth note steals the voice of the first one, the low C, which goes silent.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 147,
+        polyphony: [{ phrase: 'drone', mode: 'duo' }],
+        seconds: 4.4,
+        prompt: { fr: 'Un bourdon grave tenu, une note aiguë détachée, sur un duophonique. Quand la note aiguë se tait, le bourdon…', en: 'A held low drone and a detached high note, on a duophonic synth. When the high note stops, the drone…' },
+        options: [
+          { fr: 'reste identique', en: 'stays the same' },
+          { fr: 'change de volume et de timbre', en: 'changes in level and tone' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Une seule touche tenue est à la fois la plus haute et la plus basse : les deux oscillateurs la jouent, le son grossit d’un coup. Et chaque appui relance l’enveloppe du bourdon.',
+          en: 'A single held key is both the highest and the lowest: both oscillators play it, and the sound suddenly thickens. And every press restarts the drone’s envelope.',
+        },
+      },
+    ],
+  },
   soon('effects', 'Délais, chorus et réverbération', 'Delay, chorus and reverb', { requires: ['modulation'] }),
 ];
 

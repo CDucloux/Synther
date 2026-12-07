@@ -43,6 +43,8 @@ const STARTERS = [
   'startLfo',
   'playPriority',
   'playPriorities',
+  'playPolyphony',
+  'playPolyphonies',
   'startSampleHold',
   'playSampleHolds',
   'startAlias',
