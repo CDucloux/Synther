@@ -23,6 +23,7 @@ import type { SampleHoldSettings } from '../sample-hold';
 import type { AliasListen } from '../aliasing';
 import type { PrioritySettings } from '../priority';
 import type { PolySettings } from '../polyphony';
+import type { EffectSettings } from '../effects';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -86,6 +87,8 @@ export interface EarQuestion {
   priority?: PrioritySettings[];
   /** Polyphonie (`polyphony.ts`) : la phrase jouée par chaque architecture, l'une après l'autre. */
   polyphony?: PolySettings[];
+  /** Effets à retard (`effects.ts`) : la source passée par chaque réglage, l'un après l'autre. */
+  effects?: EffectSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */
   sampleHold?: SampleHoldSettings[];
   /** Sinus de 1 kHz échantillonné (`aliasing.ts`) : chaque écoute l'une après l'autre. */

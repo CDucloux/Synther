@@ -1,0 +1,150 @@
+---
+lesson: effects
+lang: en
+sections: [clock, loop, wave, filter, detune, knob]
+description: "Echo, reverb, chorus, flanger: a single circuit, the delay line, wired in different ways."
+sources:
+  - title: "From Springs, Plates & Buckets To Physical Modelling"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 22, Sound On Sound, February 2001"
+    kind: article
+    note: "Echoes and reverb, a click in a room (direct sound, early reflections, tail), echoes merging below 30 ms, Sabine's RT60 (60 dB), room modes, echo chamber, plate, spring (three modes, 12.5 ms, 40 Hz reinforced, 60 Hz in antiphase, metallic “boing”), Sangster's BBD (Philips, 1969), reverb placed inside the patch to imitate an instrument body (1 to 4 ms, a 0.34 m cavity for 500 Hz)"
+    url: "https://www.soundonsound.com/techniques/springs-plates-buckets-physical-modelling"
+  - title: "From Analogue To Digital Effects"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 60, Sound On Sound, April 2004"
+    kind: article
+    note: "BBD: anti-aliasing filter, stages, clock, reconstruction filter; delay set by the number of stages and the clock speed; digital line: converter, shift register of D flip-flops, output converter, same structure"
+    url: "https://www.soundonsound.com/techniques/analogue-digital-effects"
+  - title: "Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 61, Sound On Sound, May 2004"
+    kind: article
+    note: "Why BBD and digital sound different (errors that build up at each stage), tape machine with heads, multiple taps, direct sound added, syncopated echoes, tape loop and erase head, feedback from 0 to 100 %, ping-pong, three delays in series with feedback that imitate reverb (slightly metallic)"
+    url: "https://www.soundonsound.com/techniques/creative-synthesis-delays"
+  - title: "More Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 62, Sound On Sound, June 2004"
+    kind: article
+    note: "Modulated delay (faster clock at the output = higher pitch), chorus from 10 to 50 ms, shorter = flanger, slow LFO or 5 to 7 Hz, three paths at 0°, 120° and 240°, two LFOs (0.5 to 0.7 Hz and 6 to 7 Hz), Solina (around 1 Hz and 6 Hz), stereo chorus without direct sound, the Roland CE-1 and its stereo output, 1980s chorus (Synthex, Prophet VS, DX)"
+    url: "https://www.soundonsound.com/techniques/more-creative-synthesis-delays"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "No built-in effect is described"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 and 24 (EFFECTS section: DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH, SHIFT + DEPTH for the mix), p. 52 and 53 (list: DELAY Ping Pong, Tape BPM, One Tap, Doubling; REVERB Plate, Room, Early Ref; CHORUS Triphase, ENSEMBLE, FLANGER, PHASER)"
+---
+
+import DelayLab from '../../../islands/DelayLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Echo, reverb, chorus, flanger: these effects seem unrelated. Reid shows that they all rest on the same circuit, a line that gives back the sound a little later. What changes is the length of the delay, the feedback and the modulation.
+
+## A delayed sound
+
+The simplest model is a tape recorder: one head records, another plays back a little further along. The delay depends on the gap between the heads and the speed of the tape.
+
+<Term lang="en" term="Delay line">
+  A circuit that gives back at its output the signal received at its input, a set time later. The basis of echo, artificial reverb, chorus and flanger.
+</Term>
+
+In analogue electronics, we use the **BBD** (bucket brigade device), invented in 1969 by John Sangster at Philips. The name comes from a line of firemen passing buckets: each stage samples the voltage and hands it to the next, at the pace of a clock. The delay depends on the number of stages and the clock speed.
+
+A digital line has the same structure: a converter at the input, a chain of memory cells, a converter at the output. So why do they sound different? In a BBD, each stage adds a small error, and these errors add up: noise, a sound that wears a little on each pass. In digital, only the converters change the sound.
+
+## Echo
+
+A delay on its own just gives a shifted “ping”, after the beat. So we add the direct sound: “ping… ping”. With several playback heads, or several taps on the line, you get several echoes, even or offset for a syncopated rhythm.
+
+<Term lang="en" term="Feedback">
+  The share of a delay's output sent back to its input (“regeneration”). At 0 %, a single echo; the higher it goes, the longer the echoes keep repeating.
+</Term>
+
+On a tape echo, the loop passes under the heads again, and an erase head removes part of it on each turn: that is feedback. Cross two lines, the left feeding the right and vice versa, and the echoes bounce from one side to the other: **ping-pong**.
+
+<DelayLab client:visible={{ rootMargin: '600px' }} lang="en" title="Delay line" />
+
+The plot shows the response to a click: the direct sound on the left, then each repeat. The time scale is logarithmic, to see both 1 ms and 1 s. Slide the delay from 1 s down to 1 ms and hear the echo turn into a colour.
+
+## Reverb
+
+In a room, sound reaches you along thousands of paths. A click there first gives the direct sound, then a few distinct **early reflections**, finally a dense **tail**. Below about 30 ms, the ear no longer separates two echoes: the tail is heard as a single sound that fades away. The time it takes to drop by 60 dB is the **RT60**, defined by Wallace Sabine in the late 1890s.
+
+<Stats items={[{ value: '30 ms', label: 'below this gap, echoes merge' }, { value: '60 dB', label: 'drop that defines RT60' }, { value: '3', label: 'vibration modes of a spring' }]} />
+
+Before digital, there were three solutions. The **echo chamber**: a reverberant room, a loudspeaker, a microphone. The **plate**: a large vibrating steel sheet, as bulky as a grand piano. The **spring**, small enough to fit inside a synth.
+
+A spring has only three modes: compression, bending and twisting, against thousands in a room. If the wave takes 12.5 ms to travel along it, a round trip lasts 25 ms: at 40 Hz the echo reinforces the sound, at 60 Hz it weakens it. Hence the metallic “boing”. Try “Spring”, then “Reverb”: three delays in series, each with feedback, Reid's patch.
+
+<Callout lang="en" kind="tip">
+  Even with three lines, Reid finds the result slightly metallic: three fixed delays give three series of frequencies, like the spring's three modes. But to the ear, you no longer hear separate echoes, you hear reverb.
+</Callout>
+
+## The body of an instrument
+
+A reverb is also a filter: each delay reinforces some frequencies and weakens others. Reid draws a physical modelling idea from it. At the bridge, a violin string vibrates almost as a sawtooth. It is the body, a small reverberant room, that makes it a violin.
+
+So you only need to place very short delays, 1 to 4 ms, inside the patch, before the filter and the amp. For a body that resonates at 500 Hz, the sound makes the round trip through 34 cm of air:
+
+<Formula math={`t = (2 x) / c = (2 times 0.34 "m") / (340 "m/s") = hl(2 "ms")`} caption="x = size of the cavity, c = speed of sound">t = 2x / c = 2 × 0.34 m / 340 m/s = <b>2 ms</b></Formula>
+
+Pick “Body” in the card: 2 ms with feedback, and the short notes take on a boxy resonance. Three different delays in parallel would give three families of modes, like the three dimensions of a body.
+
+## Chorus, flanger, ensemble
+
+Make the delay vary while the sound passes through it. If the clock speeds up, the samples come out closer together than they went in: the pitch rises. If it slows down, the pitch falls. An LFO on the delay therefore produces vibrato, like an off-centre record.
+
+Mix this copy with the direct sound: it keeps drifting away and back, and the sound thickens. That is **chorus**. The delay should stay between 10 and 50 ms; shorter, you get a **flanger**, the comb from the phase lesson sweeping the spectrum; longer, you hear an echo.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You modulate a 3 ms delay, with feedback, and mix it with the direct sound. You get…" options={['an echo', 'a flanger', 'a reverb']} answer={1} explain="Below 10 ms, you hear no repeat: the delay carves a comb of frequencies, and the modulation makes it sweep." />
+
+Two paths still sound thin: two singers, not a choir. The “ensembles” of string machines use three lines modulated by the same LFO, shifted by 120° from one path to the next; without this shift, you would only get vibrato. Many add a second, slow LFO (0.5 to 0.7 Hz) to the first, fast one (6 to 7 Hz). The 1974 Solina runs at around 1 and 6 Hz.
+
+<Callout lang="en" kind="tip">
+  The classic chorus is stereo: paths 1 and 2 on the left, 2 and 3 on the right, without the direct sound. Roland at first sold few CE-1 pedals; they took off when players plugged the stereo output into a second amp.
+</Callout>
+
+Long seen as a fix for cheap keyboards, chorus became respectable in the 1980s: the Elka Synthex's is famous, Sequential added one to the Prophet VS, Yamaha put it back on its DX range.
+
+<SheetSound lang="en" sheet="minilogue-xd/narcotic-lead" spotify="1mcXIx2mj0Y3lMuOoGELyz">
+
+The sheet runs the riff through three minilogue xd effects: Stereo chorus, Doubling (a short delay with no feedback) and a little reverb.
+
+</SheetSound>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Delays and effects">
+  <div slot="messenger">
+
+1. The Messenger has no built-in effects: its manual describes none. Add them after it, with pedals or in your software.
+2. For chorus without an effect, slightly detune `OSC 2 FREQ`: two oscillators beating, the trick of synths without chorus.
+
+  </div>
+  <div slot="xd">
+
+1. The `DEL/REV/MOD` switch picks the effect, `OFF/ON/SELECT` turns it on or changes its type, `TIME` and `DEPTH` set it. `SHIFT` + `DEPTH` sets the mix for `DEL` and `REV`.
+2. `DEL`: `Ping Pong` for bouncing echoes, `Tape BPM` for a tape echo locked to the tempo, `One Tap` for an echo without feedback, `Doubling` for a short delay that thickens.
+3. `REV`: `Plate` imitates the plate, `Room` a small room, `Early Ref` brings out the early reflections.
+4. `MOD`: `CHORUS` `Triphase` is Reid's three-phase chorus; also try `ENSEMBLE` and `FLANGER` on a held chord.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **delay line** gives the sound back later: analogue BBD or digital memory, same principle.
+- Beyond 30 to 50 ms, you hear **echoes**; with feedback and blended, they make a reverb.
+- Shorter and modulated, the delay makes a **chorus** (10 to 50 ms) or a flanger (a few ms).
+
+</Takeaway>

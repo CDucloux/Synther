@@ -376,6 +376,72 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('effects', 'Délais, chorus et réverbération', 'Delay, chorus and reverb', { requires: ['modulation'] }),
+  {
+    slug: 'effects',
+    title: { fr: 'Délais, chorus et réverbération', en: 'Delay, chorus and reverb' },
+    subtitle: { fr: 'Une ligne à retard : écho, réverbération, chorus, flanger', en: 'One delay line: echo, reverb, chorus, flanger' },
+    minutes: 11,
+    available: true,
+    requires: ['modulation'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 262,
+        effects: [
+          { kind: 'single', source: 'pluck', time: 0.015, feedback: 0.3, depth: 0, rate: 0.5 },
+          { kind: 'single', source: 'pluck', time: 0.35, feedback: 0.3, depth: 0, rate: 0.5 },
+        ],
+        seconds: 7,
+        prompt: { fr: 'Les mêmes notes, retardées de 15 ms puis de 350 ms. Dans lequel entends-tu des répétitions distinctes ?', en: 'The same notes, delayed by 15 ms then by 350 ms. In which one do you hear distinct repeats?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Sous 30 ms environ, l’oreille ne sépare plus les échos : ils se fondent dans le son et changent son timbre. À 350 ms, chaque répétition s’entend.',
+          en: 'Below about 30 ms, the ear no longer separates the echoes: they merge into the sound and change its tone. At 350 ms, each repeat can be heard.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 131,
+        effects: [
+          { kind: 'single', source: 'pad', time: 0.02, feedback: 0, depth: 0, rate: 0.8 },
+          { kind: 'ensemble', source: 'pad', time: 0.015, feedback: 0, depth: 0.7, rate: 6 },
+        ],
+        seconds: 8,
+        prompt: { fr: 'Le même accord, avec un retard d’une vingtaine de millisecondes. Dans lequel le son bouge-t-il ?', en: 'The same chord, with a delay of about twenty milliseconds. In which one does the sound move?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un retard fixe mélangé au son direct ne fait que le colorer. Modulé, ici trois voies à 120° l’une de l’autre, il désaccorde sans cesse la copie : c’est l’ensemble.',
+          en: 'A fixed delay mixed with the direct sound only colours it. Modulated, here three paths 120° apart, it keeps detuning the copy: that is the ensemble.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 262,
+        effects: [
+          { kind: 'single', source: 'pluck', time: 0.025, feedback: 0.8, depth: 0.1, rate: 0.7 },
+          { kind: 'reverb', source: 'pluck', time: 0.09, feedback: 0.6, depth: 0, rate: 0.5 },
+        ],
+        seconds: 7,
+        prompt: { fr: 'Deux traînes après les mêmes notes. Laquelle a la sonorité métallique d’un ressort ?', en: 'Two tails after the same notes. Which one has the metallic sound of a spring?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'Un seul retard court qui se répète renforce une seule série de fréquences : le « boing » du ressort. Trois retards en série mélangent leurs échos en un nuage plus proche d’une réverbération.',
+          en: 'A single short delay repeating reinforces a single series of frequencies: the spring’s “boing”. Three delays in series blend their echoes into a cloud closer to reverb.',
+        },
+      },
+    ],
+  },
 ];
 

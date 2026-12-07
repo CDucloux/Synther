@@ -45,6 +45,8 @@ const STARTERS = [
   'playPriorities',
   'playPolyphony',
   'playPolyphonies',
+  'startEffect',
+  'playEffects',
   'startSampleHold',
   'playSampleHolds',
   'startAlias',
