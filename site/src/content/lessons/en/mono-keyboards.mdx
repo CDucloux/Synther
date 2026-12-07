@@ -1,0 +1,145 @@
+---
+lesson: mono-keyboards
+lang: en
+sections: [keys, stairs, envelope, stack, note, wave, knob]
+description: "A monophonic synth plays a single note: which one, when its envelopes restart, and how the pitch glides from one to the next."
+sources:
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 18, Sound On Sound, October 2000"
+    kind: article
+    note: "Thread of the lesson (D F A C phrase of four beats, lowest, highest, last and first note priorities, up, down and turning lines, rules (i) and (ii), non-zero sustain, single and multiple triggering, reset to zero, retrigger on release, 24 behaviours, the held low note trick, tour of monosynths, the author's CS20)"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "From Sample & Hold To Sample-rate Converters (1)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 16, Sound On Sound, August 2000"
+    kind: article
+    note: "A slew on the keyboard voltage is portamento"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-1"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 19 (MULTI-TRIG: by default, no retrigger when playing legato, like the Minimoog Model D), p. 30 (CONFIG 1.3 Glide Config, 1.5 Envelope Modes, 2.1 Note Priority)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE UNISON), p. 35 (EG Legato, Portamento Mode Auto or On)"
+---
+
+import PriorityLab from '../../../islands/PriorityLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A monophonic synth plays one note at a time. Yet when you play a line, you almost always hold two keys at once: you release the previous one a little after pressing the next. So the synth has to pick a note, and decide whether its envelopes restart. Both choices change the way you play.
+
+## Four keys, one voice
+
+Reid starts from a simple phrase: D, F, A, C, one note per beat, each held for four beats. On an organ, the four notes pile up. On a monosynth, a rule decides which one you hear.
+
+<Term lang="en" term="Note priority">
+  The rule that picks, among the keys held down, the one a monophonic synth plays: the lowest, the highest, the last pressed or the first.
+</Term>
+
+On this rising line, highest-note priority lets each note speak on time. Lowest-note priority keeps the D until you release it: the following notes arrive late. On a falling line, it is the other way round.
+
+## What the synth plays
+
+In the card, the grey bars are the keys, the green line is the note that comes out. Pick a phrase, a priority, then reduce the overlap.
+
+<PriorityLab client:visible={{ rootMargin: '600px' }} lang="en" title="Monophonic keyboard" />
+
+Last-note priority looks like highest-note on a rising line, and like lowest-note on a falling one. On the turning line, the four rules give four different results, and two of them play only three notes.
+
+<Callout lang="en" kind="tip">
+  Reid's two rules. With lowest-note priority, holding a low note too long delays the higher note that follows. With highest-note priority, it is holding a high note that delays the next lower one. The other way round, the fault goes unnoticed.
+</Callout>
+
+## When the envelopes restart
+
+The keyboard sends three things: the pitch, a **gate** while a key is held, and a **trigger** that starts the envelopes. If the gate stays open from one note to the next, you need a sustain above zero, or the late notes cannot be heard.
+
+- **Single triggering**: the envelopes only restart once every key has been released. Legato notes glide on with no new attack. That is the Minimoog.
+- **Multiple triggering**: each key press restarts the envelopes. With lowest-note priority, the attack then lands in the wrong place, on a note you cannot hear yet.
+- **On release too**: some synths retrigger when you release a key while another is still held. Notes speak correctly, but slurs become impossible.
+
+<Callout lang="en" kind="warning">
+  Worse still, says Reid: an envelope that **resets to zero** on every trigger. On a lowest-note keyboard, the held D is chopped into pieces, and the following notes get no attack at all.
+</Callout>
+
+<Stats items={[{ value: '4', label: 'priority rules' }, { value: '6+', label: 'trigger and envelope combinations' }, { value: '24', label: 'behaviours at least' }]} />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="On a Minimoog, you play two legato notes: the second pressed before releasing the first. The second…" options={['starts with a new attack', 'changes pitch with no new attack', 'does not sound']} answer={1} explain="Single triggering: the envelopes only restart once all keys are released. The pitch changes, the envelope carries on." />
+
+## The low note trick
+
+Reid describes a technique of 1970s soloists. On a synth with highest-note priority and multiple triggering, hold a low C with your left hand, then play a solo with your right.
+
+Played legato, the solo sounds normal. But as soon as the right hand lets go, the pitch drops back to the low C, with no new attack, since no key was pressed. With a touch of portamento, it swoops down, then climbs back with the next attack.
+
+<Callout lang="en" kind="tip">
+  Play staccato, with small gaps: the low C slips in between each note and the solo seems to span two or three octaves. In the card: “Pedal”, priority “Highest”, triggering “On press” and a little glide. According to Reid, it makes you sound like a virtuoso, or rather like Rick Wakeman.
+</Callout>
+
+## Who plays what
+
+Reid ends with a tour of well-known monosynths. He draws a geographical rule from it: American synths are almost all lowest-note priority, Japanese ones mostly highest-note.
+
+<Table title="Keyboards of a few monosynths, after Reid">
+
+| Synth | Priority | Triggering |
+|---|---|---|
+| Minimoog, Prodigy | lowest | single |
+| ARP Axxe, Explorer | lowest | on each higher note |
+| Roland SH09, Korg 700S | highest | single |
+| Korg MS20, Yamaha CS20 | highest | single |
+| Roland SH2000 | highest | on press and release |
+| Crumar Spirit | last, then first | not stated |
+
+</Table>
+
+The Americans dominated from 1970 to 1975, the Japanese from 1976 to 1981. Reid, used to ARPs, tells how he thought his CS20 was broken: half the notes spoke late, because he released the high notes too late.
+
+## Glide
+
+**Glide**, or portamento, makes the pitch slide from one note to the next instead of jumping. You know the circuit: it is a slew placed on the keyboard voltage.
+
+<Term lang="en" term="Portamento (glide)">
+  A continuous slide of the pitch from one note to the next. Its time is set with a knob; its shape depends on the circuit.
+</Term>
+
+On analogue synths the slide is usually exponential: fast at first, then slower and slower towards the target note. Other machines glide in a straight line, either at a fixed rate (a wide interval takes longer) or in a fixed time (every interval takes the same time). Then comes when to glide: only between legato notes, or always.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Priority, triggering, glide">
+  <div slot="messenger">
+
+1. Note priority: `SETTINGS`, then `PGM 16` (`CONFIG`), `PAGE` to page 2, `PGM 1` (Note Priority). Choose `PGM 1` (last), `PGM 2` (lowest) or `PGM 3` (highest), then `SETTINGS` to confirm. A global setting, for every sound.
+2. By default, the envelopes do not restart when playing legato, like on the Minimoog. `MULTI-TRIG` restarts them on every new key.
+3. `CONFIG 1.5` (Envelope Modes): `PGM 1` and `PGM 2` switch on a Reset of the filter envelope and of the amp envelope. The manual says no more: listen to it while playing legato with `MULTI-TRIG`.
+4. `GLIDE` sets the time. `CONFIG 1.3` picks the shape (`PGM 14` exponential, `15` linear constant rate, `16` linear constant time) and the mode (`PGM 1` Legato Glide, `PGM 2` Gated Glide).
+5. Try the low note trick: highest priority, `MULTI-TRIG` on, `GLIDE` around 9 o'clock, a low C held down.
+
+  </div>
+  <div slot="xd">
+
+1. The minilogue xd is polyphonic: for monophonic playing, set `VOICE MODE` to `UNISON` (its four voices stacked on a single note).
+2. The manual does not say which note wins when you hold several in `UNISON`: listen for it with the card in mind.
+3. `EG Legato` (`PROGRAM EDIT`, `OTHER SETTINGS`): `Off`, each legato note restarts the envelope; `On`, it carries on.
+4. `PORTAMENTO` sets the time; with `Portamento Mode` on `Auto` it only glides when playing legato, on `On` it always does.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A monosynth picks a note through a **priority**: lowest, highest, last or first. Depending on the line, holding a key too long delays the next one.
+- **Triggering** decides whether the envelopes restart: single (Minimoog), on each press, or on release too.
+- **Glide** is a slew on the pitch: its shape and its mode (legato or always) change the playing.
+
+</Takeaway>

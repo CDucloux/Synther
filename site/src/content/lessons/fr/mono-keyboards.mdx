@@ -1,0 +1,145 @@
+---
+lesson: mono-keyboards
+lang: fr
+sections: [keys, stairs, envelope, stack, note, wave, knob]
+description: "Un synthé monophonique ne joue qu'une note : laquelle, quand ses enveloppes repartent, et comment la hauteur glisse de l'une à l'autre."
+sources:
+  - title: "Priorities & Triggers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 18, Sound On Sound, octobre 2000"
+    kind: article
+    note: "Fil de la leçon (phrase Ré Fa La Do de quatre temps, priorités à la note basse, haute, dernière et première, montée, descente et aller-retour, règles (i) et (ii), maintien non nul, déclenchement simple et multiple, remise à zéro, redéclenchement au relâché, 24 comportements, truc de la note grave tenue, tour des monosynthés, CS20 de l'auteur)"
+    url: "https://www.soundonsound.com/techniques/priorities-triggers"
+  - title: "From Sample & Hold To Sample-rate Converters (1)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 16, Sound On Sound, août 2000"
+    kind: article
+    note: "Un slew sur la tension du clavier, c'est le portamento"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-1"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 19 (MULTI-TRIG : par défaut, pas de redéclenchement en legato, comme le Minimoog Model D), p. 30 (CONFIG 1.3 Glide Config, 1.5 Envelope Modes, 2.1 Note Priority)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE UNISON), p. 35 (EG Legato, Portamento Mode Auto ou On)"
+---
+
+import PriorityLab from '../../../islands/PriorityLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un synthé monophonique ne joue qu'une note à la fois. Pourtant, en jouant une ligne, tu tiens presque toujours deux touches en même temps : tu lâches la précédente un peu après avoir enfoncé la suivante. Le synthé doit donc choisir une note, et décider si ses enveloppes repartent. Ces deux choix changent ta façon de jouer.
+
+## Quatre touches, une voix
+
+Reid part d'une phrase simple : Ré, Fa, La, Do, une note par temps, chacune tenue quatre temps. Sur un orgue, les quatre notes se superposent. Sur un monophonique, une règle décide laquelle on entend.
+
+<Term lang="fr" term="Priorité de note">
+  La règle qui choisit, parmi les touches enfoncées, celle que joue un synthé monophonique : la plus basse, la plus haute, la dernière enfoncée ou la première.
+</Term>
+
+Sur cette montée, la priorité à la note haute fait parler chaque note à l'heure. La priorité à la note basse garde le Ré jusqu'à ce que tu le lâches : les notes suivantes arrivent en retard. Sur une descente, c'est l'inverse.
+
+## Ce que joue le synthé
+
+Dans la carte, les barres grises sont les touches, la ligne verte la note qui sort. Choisis une phrase, une priorité, puis réduis la tenue en trop.
+
+<PriorityLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Clavier monophonique" />
+
+La priorité à la dernière note ressemble à la note haute sur une montée, et à la note basse sur une descente. Sur l'aller-retour, les quatre règles donnent quatre résultats différents, et deux d'entre elles ne jouent que trois notes.
+
+<Callout lang="fr" kind="tip">
+  Les deux règles de Reid. Note basse prioritaire : tenir une note grave trop longtemps retarde la note plus aiguë qui suit. Note haute prioritaire : c'est en tenant une note aiguë qu'on retarde la note grave suivante. Dans l'autre sens, le défaut passe inaperçu.
+</Callout>
+
+## Quand les enveloppes repartent
+
+Le clavier envoie trois choses : la hauteur, une **porte** tant qu'une touche est tenue, et un **déclenchement** qui lance les enveloppes. Si la porte reste ouverte d'une note à l'autre, il faut un maintien au-dessus de zéro, sinon les notes tardives ne s'entendent pas.
+
+- **Déclenchement simple** : les enveloppes ne repartent que quand toutes les touches ont été lâchées. Les notes liées glissent sans nouvelle attaque. C'est le Minimoog.
+- **Déclenchement multiple** : chaque appui relance les enveloppes. Avec la priorité à la note basse, l'attaque tombe alors au mauvais endroit, sur une note qu'on n'entend pas encore.
+- **Au relâché aussi** : certains synthés redéclenchent quand tu lâches une touche, tant qu'une autre reste tenue. Les notes parlent bien, mais les liaisons deviennent impossibles.
+
+<Callout lang="fr" kind="warning">
+  Pire encore, selon Reid : une enveloppe qui **repart de zéro** à chaque déclenchement. Sur un clavier à note basse, le Ré tenu est haché en morceaux, et les notes suivantes n'ont aucune attaque.
+</Callout>
+
+<Stats items={[{ value: '4', label: 'règles de priorité' }, { value: '6+', label: 'combinaisons déclenchement et enveloppe' }, { value: '24', label: 'comportements au moins' }]} />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sur un Minimoog, tu joues deux notes liées : la seconde enfoncée avant d'avoir lâché la première. La seconde…" options={['repart avec une nouvelle attaque', 'change de hauteur sans nouvelle attaque', 'ne sonne pas']} answer={1} explain="Déclenchement simple : les enveloppes ne repartent qu'après avoir lâché toutes les touches. La hauteur change, l'enveloppe continue." />
+
+## Le truc de la note grave
+
+Reid décrit une technique des solistes des années 70. Sur un synthé à note haute prioritaire et déclenchement multiple, tiens un Do grave de la main gauche, puis joue un solo de la main droite.
+
+Legato, le solo sonne normalement. Mais dès que la main droite lâche, la hauteur retombe sur le Do grave, sans nouvelle attaque, puisqu'aucune touche n'a été enfoncée. Avec un soupçon de portamento, elle plonge vers le grave, puis remonte avec l'attaque suivante.
+
+<Callout lang="fr" kind="tip">
+  Joue staccato, avec de petits trous : le Do grave s'intercale entre chaque note et le solo semble couvrir deux ou trois octaves. Dans la carte : « Pédale », priorité « Haute », déclenchement « À l’appui » et un peu de glide. Selon Reid, ça te donne l'air d'un virtuose, ou plutôt de Rick Wakeman.
+</Callout>
+
+## Qui joue quoi
+
+Reid termine par un tour des monophoniques connus. Il en tire une règle géographique : les synthés américains sont presque tous à note basse prioritaire, les japonais surtout à note haute.
+
+<Table title="Claviers de quelques monosynthés, d'après Reid">
+
+| Synthé | Priorité | Relance |
+|---|---|---|
+| Minimoog, Prodigy | basse | simple |
+| ARP Axxe, Explorer | basse | à chaque note plus haute |
+| Roland SH09, Korg 700S | haute | simple |
+| Korg MS20, Yamaha CS20 | haute | simple |
+| Roland SH2000 | haute | à l'appui et au relâché |
+| Crumar Spirit | dernière, puis première | non précisé |
+
+</Table>
+
+Les américains ont dominé de 1970 à 1975, les japonais de 1976 à 1981. Reid, habitué aux ARP, raconte avoir cru son CS20 en panne : la moitié des notes partaient en retard, parce qu'il lâchait trop tard les notes aiguës.
+
+## Le glide
+
+Le **glide**, ou portamento, fait glisser la hauteur d'une note à la suivante au lieu de la faire sauter. Tu connais le circuit : c'est un slew posé sur la tension du clavier.
+
+<Term lang="fr" term="Portamento (glide)">
+  Glissement continu de la hauteur d'une note à la suivante. Son temps se règle au potard ; sa forme dépend du circuit.
+</Term>
+
+Sur les synthés analogiques, la glissade est d'ordinaire exponentielle : rapide au départ, puis de plus en plus lente vers la note visée. D'autres machines glissent en ligne droite, soit à vitesse fixe (un grand intervalle prend plus de temps), soit en durée fixe (tout intervalle prend le même temps). Reste à savoir quand glisser : seulement entre notes liées, ou toujours.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Priorité, déclenchement, glide">
+  <div slot="messenger">
+
+1. Priorité de note : `SETTINGS`, puis `PGM 16` (`CONFIG`), `PAGE` sur la page 2, `PGM 1` (Note Priority). Choisis `PGM 1` (dernière), `PGM 2` (basse) ou `PGM 3` (haute), puis `SETTINGS` pour valider. Réglage global, pour tous les sons.
+2. Par défaut, les enveloppes ne repartent pas en legato, comme sur le Minimoog. `MULTI-TRIG` les relance à chaque nouvelle touche.
+3. `CONFIG 1.5` (Envelope Modes) : `PGM 1` et `PGM 2` activent un Reset de l'enveloppe du filtre et de celle de l'ampli. Le manuel n'en dit pas plus : écoute-le en jouant legato avec `MULTI-TRIG`.
+4. `GLIDE` règle le temps. `CONFIG 1.3` choisit la forme (`PGM 14` exponentielle, `15` linéaire à vitesse constante, `16` linéaire à temps constant) et le mode (`PGM 1` Legato Glide, `PGM 2` Gated Glide).
+5. Essaie le truc de la note grave : priorité haute, `MULTI-TRIG` allumé, `GLIDE` vers 9 h, un Do grave tenu.
+
+  </div>
+  <div slot="xd">
+
+1. Le minilogue xd est polyphonique : pour un jeu monophonique, `VOICE MODE` sur `UNISON` (ses quatre voix empilées sur une seule note).
+2. Le manuel ne dit pas quelle note gagne quand tu en tiens plusieurs en `UNISON` : écoute-le avec la carte en tête.
+3. `EG Legato` (`PROGRAM EDIT`, `OTHER SETTINGS`) : `Off`, chaque note legato relance l'enveloppe ; `On`, elle continue.
+4. `PORTAMENTO` règle le temps ; `Portamento Mode` sur `Auto`, il ne glisse qu'en legato, sur `On`, toujours.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un monophonique choisit une note par une **priorité** : basse, haute, dernière ou première. Selon la phrase, tenir une touche trop longtemps retarde la suivante.
+- Le **déclenchement** décide si les enveloppes repartent : simple (Minimoog), à chaque appui, ou au relâché aussi.
+- Le **glide** est un slew sur la hauteur : sa forme et son mode (legato ou toujours) changent le jeu.
+
+</Takeaway>

@@ -248,7 +248,70 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('mono-keyboards', 'Clavier mono : priorités et glide', 'Mono keyboards: priority and glide', { requires: ['envelope'] }),
+  {
+    slug: 'mono-keyboards',
+    title: { fr: 'Clavier mono : priorités et glide', en: 'Mono keyboards: priority and glide' },
+    subtitle: { fr: 'Note basse, haute ou dernière, déclenchements, glide', en: 'Lowest, highest or last note, triggering, glide' },
+    minutes: 9,
+    available: true,
+    requires: ['envelope'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 294,
+        priority: [
+          { phrase: 'up', priority: 'low', triggering: 'single', overlap: 3, glide: 0 },
+          { phrase: 'up', priority: 'high', triggering: 'single', overlap: 3, glide: 0 },
+        ],
+        seconds: 6.2,
+        prompt: { fr: 'La même montée, touches tenues trop longtemps, sur deux claviers. Sur lequel les notes partent-elles à l’heure ?', en: 'The same rising line, keys held too long, on two keyboards. On which one do the notes start on time?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Le premier donne la priorité à la note la plus basse : chaque note plus haute attend qu’on lâche la précédente. Le second joue la plus haute, donc chaque nouvelle note tout de suite.',
+          en: 'The first gives priority to the lowest note: each higher note waits until the previous one is released. The second plays the highest, so each new note at once.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 131,
+        priority: [{ phrase: 'pedal', priority: 'high', triggering: 'multi', overlap: 0, glide: 0.05 }],
+        seconds: 3.6,
+        prompt: { fr: 'Entre deux notes de la main droite, on entend…', en: 'Between two right-hand notes, you hear…' },
+        options: [
+          { fr: 'Un silence', en: 'Silence' },
+          { fr: 'Une note grave tenue', en: 'A held low note' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un Do grave reste enfoncé. Priorité à la note haute : dès que la main droite lâche, la hauteur retombe sur lui, en glissant, sans nouvelle attaque.',
+          en: 'A low C stays held down. Highest-note priority: as soon as the right hand lets go, the pitch drops back to it, gliding, with no new attack.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 294,
+        priority: [
+          { phrase: 'up', priority: 'last', triggering: 'single', overlap: 0.5, glide: 0 },
+          { phrase: 'up', priority: 'last', triggering: 'multi', overlap: 0.5, glide: 0 },
+        ],
+        seconds: 5,
+        prompt: { fr: 'Deux montées liées. Dans laquelle chaque note a-t-elle sa propre attaque ?', en: 'Two legato rising lines. In which one does each note get its own attack?' },
+        options: [
+          { fr: 'La première', en: 'The first' },
+          { fr: 'La seconde', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'En déclenchement simple, comme le Minimoog, les enveloppes ne repartent que si toutes les touches ont été lâchées. Le déclenchement multiple les relance à chaque appui.',
+          en: 'With single triggering, as on the Minimoog, the envelopes only restart once every key has been released. Multiple triggering restarts them on every key press.',
+        },
+      },
+    ],
+  },
   soon('polyphony', 'Duophonie et polyphonie', 'Duophony and polyphony', { requires: ['mono-keyboards'] }),
   soon('effects', 'Délais, chorus et réverbération', 'Delay, chorus and reverb', { requires: ['modulation'] }),
 ];

@@ -21,6 +21,7 @@ import type { LeadSettings } from '../lead';
 import type { SyncSettings } from '../hard-sync';
 import type { SampleHoldSettings } from '../sample-hold';
 import type { AliasListen } from '../aliasing';
+import type { PrioritySettings } from '../priority';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -80,6 +81,8 @@ export interface EarQuestion {
   lead?: LeadSettings[];
   /** Lead sync (`hard-sync.ts`) : quatre notes du riff avec chaque réglage, l'un après l'autre. */
   sync?: SyncSettings[];
+  /** Clavier monophonique (`priority.ts`) : la phrase jouée avec chaque réglage, l'un après l'autre. */
+  priority?: PrioritySettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */
   sampleHold?: SampleHoldSettings[];
   /** Sinus de 1 kHz échantillonné (`aliasing.ts`) : chaque écoute l'une après l'autre. */
