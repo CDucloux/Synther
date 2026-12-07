@@ -1525,6 +1525,12 @@ html {
   gap: var(--space-1);
 }
 
+/* Chiffres clés dans une carte interactive : sur la piste, pour se détacher de la carte. */
+.stats--inset .stats__item {
+  padding: var(--space-3);
+  background: var(--surface-2);
+}
+
 .stats__value {
   font: 500 22px/28px var(--font-mono);
   color: var(--ink);

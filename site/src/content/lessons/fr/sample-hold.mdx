@@ -1,0 +1,166 @@
+---
+lesson: sample-hold
+lang: fr
+sections: [stairs, noise, metronome, sharp, wave, pulse, filter, knob]
+description: "Un interrupteur, un condensateur et une horloge : du hasard en paliers, des séquences, et le principe même du son numérique."
+sources:
+  - title: "From Sample & Hold To Sample-rate Converters (1)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 16, Sound On Sound, août 2000"
+    kind: article
+    note: "Fil de la première moitié (circuit à interrupteur et condensateur, horloge, bruit échantillonné vers la hauteur ou le filtre, « Karn Evil 9 », track and hold du MS20, séquenceur à 16 pas, 0 à 2 V sur deux octaves, quantificateur à 1/12 V, générateur de gammes et arpège au hasard, slew et dent de requin)"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-1"
+  - title: "From Sample & Hold To Sample-rate Converters (2)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 17, Sound On Sound, septembre 2000"
+    kind: article
+    note: "Fil de la seconde moitié (séquenceur de 13 pas accéléré jusqu'à l'audio, escalier = dent de scie, exemple du CD, convertisseurs, théorème de Shannon-Nyquist, sinus de 10 kHz lu à 50 ; 25 ; 13,33 et 11,11 kHz, repliement, filtres anti-repliement et de reconstruction)"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-2"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 3.1"
+    kind: book
+    note: "Théorème d'échantillonnage : fréquence de Nyquist = moitié de la fréquence d'échantillonnage ; au-dessus, un sinus coïncide aux échantillons avec un sinus plus grave, celui que rend la reconstruction (foldover, ou aliasing)"
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node41.html"
+  - title: "Classic Tracks: Donna Summer « I Feel Love »"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, octobre 2009"
+    kind: article
+    note: "Basse jouée sur un Moog modulaire, calée sur une pulsation enregistrée sur la bande"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 22 à 24 (séquenceur de 64 pas), p. 27 (NOTE PROB et NOTE POOL : notes tirées au hasard dans une réserve choisie), p. 29 (KB S+H : nouvelle valeur au hasard à chaque touche, vers le réglage de son choix)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (arpégiateur, types RANDOM 1 à 3), p. 25 à 27 (séquenceur polyphonique de 16 pas)"
+---
+
+import SampleHoldLab from '../../../islands/SampleHoldLab.svelte';
+import AliasLab from '../../../islands/AliasLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Jusqu'ici, tes réglages bougeaient en douceur : une enveloppe monte, un LFO ondule. Cette leçon fait l'inverse : elle fige une tension, puis la fait sauter d'un coup. De ce geste tout simple sortent le hasard en paliers, les séquenceurs et, au bout du chemin, tout le son numérique.
+
+## Un interrupteur et un condensateur
+
+Le circuit tient en deux pièces. Un interrupteur se ferme un instant : le condensateur se charge à la tension présente à l'entrée. L'interrupteur se rouvre : plus rien ne peut entrer ni sortir, le condensateur garde cette tension.
+
+<Term lang="fr" term="Sample and hold (S&H)">
+  Sample and hold (échantillonneur-bloqueur) : un module qui mesure la tension d'entrée à chaque coup d'horloge et la garde jusqu'au coup suivant. Sa sortie avance par paliers.
+</Term>
+
+Pour fermer l'interrupteur, il faut une **horloge** : un oscillateur lent qui sort de courtes impulsions régulières. Sur les synthés analogiques, c'est d'ordinaire le front montant de l'impulsion qui déclenche la mesure.
+
+## Du hasard en paliers
+
+On peut échantillonner n'importe quoi : un LFO, une enveloppe, un son. Mais l'entrée la plus courante est le **bruit** : chaque mesure tombe sur une valeur au hasard. Reid en tire deux usages classiques.
+
+<SampleHoldLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Sample and hold" />
+
+Vers le **cutoff**, chaque coup d'horloge change le timbre : c'est le préréglage « Filtre au hasard ». Vers la **hauteur**, à très faible profondeur et lissée, la variation ne s'entend plus comme des notes : elle donne vie à un son numérique trop parfait. Essaie « Dérive humaine ».
+
+<SongRef lang="fr" artist="Emerson, Lake & Palmer" title="Karn Evil 9: 1st Impression, Part 1" year={1973} spotify="10zTqUf8yMDQVcE1GQPCFx">
+
+Reid cite la « First Impression » de Karn Evil 9 comme le son type du bruit échantillonné vers le filtre.
+
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+  Le Korg MS20 a une variante : le **track and hold**. Tant que l'impulsion d'horloge est haute, la sortie suit l'entrée ; elle ne se fige qu'à la retombée. La largeur de l'impulsion décide donc de la part de suivi et de la part de maintien.
+</Callout>
+
+## Le séquenceur pas à pas
+
+Le sample and hold fait du hasard, pas des mélodies. Pour choisir la tension de chaque pas, il faut un **séquenceur** : une rangée de 16 potentiomètres, que l'horloge lit l'un après l'autre avant de revenir au premier.
+
+Branche sa sortie sur un oscillateur à 1 V par octave. Si chaque potentiomètre va de 0 à 2 V, chaque pas choisit une note sur deux octaves. Les 16 positions dessinent alors la ligne comme sur une partition. Reid prend l'exemple de la basse disco héritée de « I Feel Love ».
+
+<SheetSound lang="fr" sheet="messenger/i-feel-love-bass" player="Giorgio Moroder" spotify="1vCBk33l9HaWp5FOnhSGxk">
+
+Un Moog modulaire, calé sur une pulsation enregistrée sur la bande (*Sound On Sound*, 2009).
+
+</SheetSound>
+
+## Le quantificateur
+
+Un potentiomètre donne n'importe quelle tension, y compris entre deux notes : régler un séquenceur juste devient un calvaire. Le **quantificateur** arrondit chaque tension à celle du demi-ton le plus proche.
+
+<Formula math={`"un demi-ton" = 1/12 "V" approx hl("0,083 V")`} caption="sur un synthé à 1 V par octave">un demi-ton = 1/12 V ≈ <b>0,083 V</b></Formula>
+
+Placé derrière un sample and hold, il transforme le hasard en vraies notes. Mieux : un **générateur de gammes** ne laisse passer que les notes choisies. Avec les notes d'un accord, on obtient un arpège au hasard, l'effet préféré de Reid. Essaie « Arpège au hasard » dans la carte.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un quantificateur reçoit une tension qui monte lentement et sans à-coups. En sortie…" options={['la même pente, plus lisse', 'un escalier : un demi-ton après l’autre', 'des notes au hasard']} answer={1} explain="Il garde la même note tant que la tension reste dans sa plage, puis saute au demi-ton suivant : un portamento devient un glissando." />
+
+## Lisser : le slew
+
+Parfois, les sauts sont trop brutaux. Un **slew** (lissage) ralentit chaque changement de tension : la sortie glisse vers sa nouvelle valeur. Sur une sortie de sample and hold, chaque palier prend une forme arrondie, la « dent de requin » de Reid.
+
+<Callout lang="fr" kind="tip">
+  Tu connais déjà ce circuit : un slew placé sur la tension du clavier, c'est le **portamento**. La hauteur glisse d'une note à l'autre au lieu de sauter.
+</Callout>
+
+## Plus vite que l'oreille
+
+Reid règle un séquenceur sur 13 pas, une gamme chromatique d'une octave, puis accélère l'horloge. À une impulsion par seconde, on entend une gamme. À 130 par seconde, la gamme repasse 10 fois par seconde : on entend un son. Envoie maintenant ces 13 paliers directement au haut-parleur : c'est un escalier qui monte puis retombe, une **dent de scie** en marches, à 1/13 de la fréquence de l'horloge.
+
+Le même raisonnement mène au CD. Reid y voit un séquenceur très rapide : 44 100 valeurs par seconde, chacune tenue jusqu'à la suivante. Six valeurs basses puis six hautes, en boucle, font un carré.
+
+<Formula math={`(44 thin 100) / 12 = hl(3 thin 675 "Hz")`} caption="six échantillons bas, six hauts : un carré">44 100 / 12 = <b>3 675 Hz</b></Formula>
+
+## Nyquist et le repliement
+
+Pour numériser, on fait l'inverse : un sample and hold mesure le signal à intervalles réguliers, puis chaque mesure devient un nombre. Le théorème d'échantillonnage, dit de **Shannon-Nyquist**, fixe la seule condition : prendre plus de deux mesures par cycle de la plus haute fréquence présente.
+
+<Term lang="fr" term="Fréquence de Nyquist">
+  Fréquence de Nyquist : la moitié de la fréquence d'échantillonnage. En dessous, un signal peut être reconstruit sans aucune erreur ; au-dessus, il se replie.
+</Term>
+
+Au-delà de cette moitié, un sinus coïncide, aux instants mesurés, avec un sinus plus grave. C'est ce dernier que la reconstruction rend : un **alias**, autant sous la moitié que l'original était au-dessus. Reid lit un sinus de 10 kHz à 50, 25, 13,33 puis 11,11 kHz ; la carte reprend ses exemples divisés par dix.
+
+<AliasLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Échantillonner un sinus de 1 kHz" />
+
+<Formula math={`f_"alias" = hl(f_e - f) quad "quand" f_e slash 2 < f < f_e`} caption="f = fréquence entrante, fₑ = fréquence d'échantillonnage">f alias = <b>fₑ − f</b> quand fₑ/2 &lt; f &lt; fₑ</Formula>
+
+Un alias ne s'enlève plus une fois entré. D'où un filtre passe-bas avant la conversion, le **filtre anti-repliement**. À la sortie, un autre passe-bas, le **filtre de reconstruction**, retrouve la courbe exacte entre les échantillons.
+
+<Callout lang="fr" kind="warning">
+  « Le numérique, c'est des marches » : faux, répond Reid. Les marches sont une façon de dessiner les échantillons. Après le filtre de reconstruction, il n'en reste rien ; un son numérique ne sonne mal que s'il est mal conçu.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Hasard et séquences">
+  <div slot="messenger">
+
+1. Maintiens `SETTINGS`, choisis `KB S+H` (`PGM 11`), puis tourne `CUTOFF` : chaque touche tire une nouvelle valeur au hasard pour le cutoff. Le sample and hold suit ici le clavier, pas une horloge.
+2. Le séquenceur garde jusqu'à 64 pas. Enregistre une ligne (`RECORD`), puis lance-la (`PLAY`).
+3. `NOTE PROB` (`SETTINGS`, `PGM 4`) remplace certains pas par une note au hasard ; `NOTE POOL` choisit la réserve de notes. Remplis la réserve avec un accord : c'est le générateur de gammes de Reid, un arpège au hasard.
+4. `GLIDE` est un slew sur la hauteur : monte-le et joue deux notes liées, la hauteur glisse de l'une à l'autre.
+
+  </div>
+  <div slot="xd">
+
+1. L'arpégiateur propose `RANDOM 1` à `RANDOM 3` : les notes de l'accord tenu, dans un ordre tiré au hasard.
+2. Le séquenceur compte 16 pas et joue des accords (4 notes au plus par pas).
+3. Le LFO n'a pas de forme aléatoire (`SQR`, `TRI`, `SAW`) : pas de vrai sample and hold sur le minilogue xd.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un **sample and hold** mesure une tension à chaque coup d'horloge et la garde : du bruit à l'entrée donne du hasard en paliers.
+- Un **séquenceur** choisit la tension de chaque pas, un **quantificateur** l'arrondit au demi-ton, un **slew** la fait glisser.
+- Échantillonner, c'est le principe du **numérique** : plus de deux mesures par cycle, sinon le son se replie en alias.
+
+</Takeaway>

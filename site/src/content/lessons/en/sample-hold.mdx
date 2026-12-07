@@ -1,0 +1,166 @@
+---
+lesson: sample-hold
+lang: en
+sections: [stairs, noise, metronome, sharp, wave, pulse, filter, knob]
+description: "A switch, a capacitor and a clock: stepped randomness, sequences, and the very principle of digital audio."
+sources:
+  - title: "From Sample & Hold To Sample-rate Converters (1)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 16, Sound On Sound, August 2000"
+    kind: article
+    note: "Thread of the first half (switch and capacitor circuit, clock, sampled noise to pitch or filter, “Karn Evil 9”, the MS20's track and hold, 16-step sequencer, 0 to 2 V over two octaves, quantiser at 1/12 V, scale generator and random arpeggio, slew and shark's tooth)"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-1"
+  - title: "From Sample & Hold To Sample-rate Converters (2)"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 17, Sound On Sound, September 2000"
+    kind: article
+    note: "Thread of the second half (13-step sequencer sped up to audio rate, staircase = sawtooth, the CD example, converters, Shannon-Nyquist theorem, a 10 kHz sine read at 50, 25, 13.33 and 11.11 kHz, aliasing, anti-aliasing and reconstruction filters)"
+    url: "https://www.soundonsound.com/techniques/sample-hold-sample-rate-converters-2"
+  - title: "The Theory and Technique of Electronic Music"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007, section 3.1"
+    kind: book
+    note: "Sampling theorem: Nyquist frequency = half the sample rate; above it, a sinusoid matches a lower one at the samples, and that lower one is what reconstruction gives (foldover, or aliasing)"
+    url: "http://msp.ucsd.edu/techniques/latest/book-html/node41.html"
+  - title: "Classic Tracks: Donna Summer “I Feel Love”"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, October 2009"
+    kind: article
+    note: "Bass played on a Moog modular, locked to a pulse recorded on the tape"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 22 to 24 (64-step sequencer), p. 27 (NOTE PROB and NOTE POOL: notes drawn at random from a chosen pool), p. 29 (KB S+H: a new random value on each key, sent to the control of your choice)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 16 (arpeggiator, RANDOM 1 to 3 types), p. 25 to 27 (16-step polyphonic sequencer)"
+---
+
+import SampleHoldLab from '../../../islands/SampleHoldLab.svelte';
+import AliasLab from '../../../islands/AliasLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+So far your controls have moved smoothly: an envelope rises, an LFO sways. This lesson does the opposite: it freezes a voltage, then makes it jump at once. Out of that simple move come stepped randomness, sequencers and, at the end of the road, all of digital audio.
+
+## A switch and a capacitor
+
+The circuit has two parts. A switch closes for an instant: the capacitor charges to the voltage at the input. The switch opens again: nothing can get in or out, so the capacitor keeps that voltage.
+
+<Term lang="en" term="Sample and hold (S&H)">
+  Sample and hold: a module that measures its input voltage on each clock tick and keeps it until the next one. Its output moves in steps.
+</Term>
+
+To close the switch you need a **clock**: a slow oscillator that puts out short, regular pulses. On analogue synths it is usually the rising edge of the pulse that triggers the measurement.
+
+## Randomness in steps
+
+You can sample anything: an LFO, an envelope, a sound. But the most common input is **noise**: each measurement lands on a random value. Reid draws two classic uses from it.
+
+<SampleHoldLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sample and hold" />
+
+Sent to the **cutoff**, each clock tick changes the tone: that is the “Random filter” preset. Sent to the **pitch**, at a very low depth and slewed, the variation no longer sounds like notes: it brings an overly perfect digital sound to life. Try “Human drift”.
+
+<SongRef lang="en" artist="Emerson, Lake & Palmer" title="Karn Evil 9: 1st Impression, Part 1" year={1973} spotify="10zTqUf8yMDQVcE1GQPCFx">
+
+Reid names the “First Impression” of Karn Evil 9 as the typical sound of sampled noise sent to the filter.
+
+</SongRef>
+
+<Callout lang="en" kind="tip">
+  The Korg MS20 has a variant: **track and hold**. While the clock pulse is high, the output follows the input; it only freezes on the falling edge. The pulse width therefore sets how much of the time it tracks and how much it holds.
+</Callout>
+
+## The step sequencer
+
+A sample and hold makes randomness, not melodies. To choose the voltage of each step you need a **sequencer**: a row of 16 potentiometers that the clock reads one after the other before going back to the first.
+
+Patch its output into a 1 V per octave oscillator. If each potentiometer spans 0 to 2 V, each step picks a note over two octaves. The 16 positions then draw the line much as a score would. Reid's example is the disco bass handed down from “I Feel Love”.
+
+<SheetSound lang="en" sheet="messenger/i-feel-love-bass" player="Giorgio Moroder" spotify="1vCBk33l9HaWp5FOnhSGxk">
+
+A Moog modular, locked to a pulse recorded on the tape (*Sound On Sound*, 2009).
+
+</SheetSound>
+
+## The quantiser
+
+A potentiometer gives any voltage at all, including between two notes: tuning a sequencer becomes a chore. The **quantiser** rounds each voltage to that of the nearest semitone.
+
+<Formula math={`"one semitone" = 1/12 "V" approx hl(0.083 "V")`} caption="on a 1 V per octave synth">one semitone = 1/12 V ≈ <b>0.083 V</b></Formula>
+
+Placed after a sample and hold, it turns randomness into real notes. Better still, a **scale generator** only lets the chosen notes through. With the notes of a chord you get a random arpeggio, Reid's favourite effect. Try “Random arpeggio” in the card.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A quantiser receives a voltage that rises slowly and smoothly. At its output…" options={['the same slope, smoother', 'a staircase: one semitone after another', 'random notes']} answer={1} explain="It keeps the same note as long as the voltage stays in its range, then jumps to the next semitone: a portamento becomes a glissando." />
+
+## Smoothing: the slew
+
+Sometimes the jumps are too abrupt. A **slew** slows down every change of voltage: the output glides to its new value. On a sample and hold output, each step takes a rounded shape, Reid's “shark's tooth”.
+
+<Callout lang="en" kind="tip">
+  You already know this circuit: a slew on the keyboard voltage is **portamento**. The pitch glides from one note to the next instead of jumping.
+</Callout>
+
+## Faster than the ear
+
+Reid sets a sequencer to 13 steps, a chromatic scale over one octave, then speeds up the clock. At one pulse per second you hear a scale. At 130 per second the scale repeats 10 times a second: you hear a tone. Now send those 13 steps straight to the speaker: it is a staircase that climbs then falls back, a stepped **sawtooth**, at 1/13 of the clock frequency.
+
+The same reasoning leads to the CD. Reid sees it as a very fast sequencer: 44,100 values a second, each held until the next. Six low values then six high ones, over and over, make a square wave.
+
+<Formula math={`(44 thin 100) / 12 = hl(3 thin 675 "Hz")`} caption="six low samples, six high: a square wave">44,100 / 12 = <b>3,675 Hz</b></Formula>
+
+## Nyquist and aliasing
+
+Digitising works the other way round: a sample and hold measures the signal at regular intervals, then each measurement becomes a number. The sampling theorem, known as **Shannon-Nyquist**, sets the one condition: take more than two measurements per cycle of the highest frequency present.
+
+<Term lang="en" term="Nyquist frequency">
+  Nyquist frequency: half the sample rate. Below it, a signal can be rebuilt without any error; above it, it folds back.
+</Term>
+
+Beyond that half, a sine matches, at the measured instants, a lower sine. That lower one is what reconstruction gives back: an **alias**, as far below the half as the original was above it. Reid reads a 10 kHz sine at 50, 25, 13.33 and then 11.11 kHz; the card uses his examples divided by ten.
+
+<AliasLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sampling a 1 kHz sine" />
+
+<Formula math={`f_"alias" = hl(f_s - f) quad "when" f_s slash 2 < f < f_s`} caption="f = incoming frequency, fₛ = sample rate">f alias = <b>fₛ − f</b> when fₛ/2 &lt; f &lt; fₛ</Formula>
+
+Once an alias is in, it cannot be removed. Hence a low-pass filter before conversion, the **anti-aliasing filter**. At the output, another low-pass, the **reconstruction filter**, recovers the exact curve between the samples.
+
+<Callout lang="en" kind="warning">
+  “Digital audio is a series of steps”: wrong, says Reid. The steps are just a way of drawing the samples. After the reconstruction filter none of them remain; digital audio only sounds bad when it is badly designed.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Randomness and sequences">
+  <div slot="messenger">
+
+1. Hold `SETTINGS`, choose `KB S+H` (`PGM 11`), then turn `CUTOFF`: each key draws a new random value for the cutoff. Here the sample and hold follows the keyboard, not a clock.
+2. The sequencer holds up to 64 steps. Record a line (`RECORD`), then start it (`PLAY`).
+3. `NOTE PROB` (`SETTINGS`, `PGM 4`) replaces some steps with a random note; `NOTE POOL` picks the pool of notes. Fill the pool with a chord: that is Reid's scale generator, a random arpeggio.
+4. `GLIDE` is a slew on the pitch: turn it up and play two legato notes, the pitch glides from one to the other.
+
+  </div>
+  <div slot="xd">
+
+1. The arpeggiator offers `RANDOM 1` to `RANDOM 3`: the notes of the held chord, in an order drawn at random.
+2. The sequencer has 16 steps and plays chords (4 notes at most per step).
+3. The LFO has no random shape (`SQR`, `TRI`, `SAW`): no true sample and hold on the minilogue xd.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **sample and hold** measures a voltage on each clock tick and keeps it: noise at the input gives stepped randomness.
+- A **sequencer** sets the voltage of each step, a **quantiser** rounds it to the semitone, a **slew** makes it glide.
+- Sampling is the principle of **digital audio**: more than two measurements per cycle, or the sound folds back into an alias.
+
+</Takeaway>

@@ -183,10 +183,71 @@ export const synthBeyond: Lesson[] = [
   },
   soon('formants', 'Formants et voix', 'Formants and the voice', { requires: ['additive', 'filter'] }),
   soon('vocoder', 'Le vocodeur', 'The vocoder', { requires: ['formants'] }),
-  soon('sample-hold', 'Sample and hold et séquenceurs', 'Sample and hold and sequencers', {
+  {
+    slug: 'sample-hold',
+    title: { fr: 'Sample and hold et séquenceurs', en: 'Sample and hold and sequencers' },
+    subtitle: { fr: 'Hasard, quantificateur, séquenceur, échantillonnage', en: 'Randomness, quantiser, sequencer, sampling' },
+    minutes: 10,
+    available: true,
     part: part('Jouer et contrôler', 'Playing and control'),
     requires: ['modulation'],
-  }),
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 220,
+        sampleHold: [
+          { source: 'noise', target: 'pitch', quantize: 'off', rate: 6, slew: 0, depth: 1 },
+          { source: 'noise', target: 'pitch', quantize: 'semitones', rate: 6, slew: 0, depth: 1 },
+        ],
+        seconds: 5,
+        prompt: { fr: 'Deux passages de notes au hasard. Lequel passe par un quantificateur ?', en: 'Two runs of random notes. Which one goes through a quantiser?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Sans quantificateur, les hauteurs tombent entre les notes et sonnent faux ; arrondies au demi-ton, ce sont de vraies notes, tirées au hasard.',
+          en: 'Without a quantiser the pitches land between the notes and sound out of tune; rounded to the semitone, they are real notes, drawn at random.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 220,
+        sampleHold: [{ source: 'noise', target: 'cutoff', quantize: 'off', rate: 4, slew: 0.09, depth: 0.9 }],
+        seconds: 3,
+        prompt: { fr: 'D’un coup d’horloge à l’autre, le timbre…', en: 'From one clock tick to the next, the tone…' },
+        options: [
+          { fr: 'Saute d’un coup', en: 'Jumps at once' },
+          { fr: 'Glisse d’une valeur à l’autre', en: 'Glides from one value to the next' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un lissage (slew) arrondit chaque palier : le cutoff glisse vers sa nouvelle valeur, la « dent de requin » de Reid.',
+          en: 'A slew rounds off each step: the cutoff glides to its new value, Reid’s “shark’s tooth”.',
+        },
+      },
+      {
+        wave: 'sine',
+        freq: 1000,
+        alias: [
+          { listen: 'original', rate: 1111 },
+          { listen: 'rebuilt', rate: 1111 },
+        ],
+        seconds: 3,
+        prompt: { fr: 'Un sinus de 1 kHz, puis le même lu 1 111 fois par seconde et reconstruit. Le second son est…', en: 'A 1 kHz sine, then the same one read 1,111 times a second and rebuilt. The second sound is…' },
+        options: [
+          { fr: 'Le même sinus', en: 'The same sine' },
+          { fr: 'Bien plus grave', en: 'Much lower' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Moins de deux échantillons par cycle : le 1 kHz se replie sous 555 Hz et ressort à 111 Hz. C’est un alias, et on ne peut plus l’enlever.',
+          en: 'Fewer than two samples per cycle: the 1 kHz folds back below 555 Hz and comes out at 111 Hz. It is an alias, and it can no longer be removed.',
+        },
+      },
+    ],
+  },
   soon('mono-keyboards', 'Clavier mono : priorités et glide', 'Mono keyboards: priority and glide', { requires: ['envelope'] }),
   soon('polyphony', 'Duophonie et polyphonie', 'Duophony and polyphony', { requires: ['mono-keyboards'] }),
   soon('effects', 'Délais, chorus et réverbération', 'Delay, chorus and reverb', { requires: ['modulation'] }),
