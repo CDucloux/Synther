@@ -242,7 +242,7 @@ export const synthInstruments: Lesson[] = [
         ],
         answer: 1,
         explain: {
-          fr: 'Un triangle revient toujours pareil : l’oreille entend le motif. Le hasard (échantillonneur-bloqueur sur du bruit) n’en laisse aucun.',
+          fr: 'Un triangle revient toujours pareil : l’oreille entend le motif. Le hasard (sample and hold sur du bruit) n’en laisse aucun.',
           en: 'A triangle always comes back the same: the ear hears the pattern. Randomness (sample and hold on noise) leaves none.',
         },
       },

@@ -8,7 +8,7 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 18, Sound On Sound, octobre 2000"
     kind: article
-    note: "Fil de la leçon (phrase Ré Fa La Do de quatre temps, priorités à la note basse, haute, dernière et première, montée, descente et aller-retour, règles (i) et (ii), maintien non nul, déclenchement simple et multiple, remise à zéro, redéclenchement au relâché, 24 comportements, truc de la note grave tenue, tour des monosynthés, CS20 de l'auteur)"
+    note: "Fil de la leçon (phrase Ré Fa La Do de quatre temps, priorités à la note basse, haute, dernière et première, montée, descente et aller-retour, règles (i) et (ii), sustain non nul, single trigger et multi-trigger, remise à zéro, trigger au relâché, 24 comportements, truc de la note grave tenue, tour des monosynthés, CS20 de l'auteur)"
     url: "https://www.soundonsound.com/techniques/priorities-triggers"
   - title: "From Sample & Hold To Sample-rate Converters (1)"
     author: "Gordon Reid"
@@ -19,7 +19,7 @@ sources:
   - title: "Messenger User's Manual"
     author: "Moog Music"
     kind: manual
-    note: "P. 19 (MULTI-TRIG : par défaut, pas de redéclenchement en legato, comme le Minimoog Model D), p. 30 (CONFIG 1.3 Glide Config, 1.5 Envelope Modes, 2.1 Note Priority)"
+    note: "P. 19 (MULTI-TRIG : par défaut, pas de nouveau trigger en legato, comme le Minimoog Model D), p. 30 (CONFIG 1.3 Glide Config, 1.5 Envelope Modes, 2.1 Note Priority)"
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
@@ -61,28 +61,28 @@ La priorité à la dernière note ressemble à la note haute sur une montée, et
 
 ## Quand les enveloppes repartent
 
-Le clavier envoie trois choses : la hauteur, une **porte** tant qu'une touche est tenue, et un **déclenchement** qui lance les enveloppes. Si la porte reste ouverte d'une note à l'autre, il faut un maintien au-dessus de zéro, sinon les notes tardives ne s'entendent pas.
+Le clavier envoie trois choses : la hauteur, une **gate** tant qu'une touche est tenue, et un **trigger** qui lance les enveloppes. Si la gate reste ouverte d'une note à l'autre, il faut un sustain au-dessus de zéro, sinon les notes tardives ne s'entendent pas.
 
-- **Déclenchement simple** : les enveloppes ne repartent que quand toutes les touches ont été lâchées. Les notes liées glissent sans nouvelle attaque. C'est le Minimoog.
-- **Déclenchement multiple** : chaque appui relance les enveloppes. Avec la priorité à la note basse, l'attaque tombe alors au mauvais endroit, sur une note qu'on n'entend pas encore.
-- **Au relâché aussi** : certains synthés redéclenchent quand tu lâches une touche, tant qu'une autre reste tenue. Les notes parlent bien, mais les liaisons deviennent impossibles.
+- **Single trigger** : les enveloppes ne repartent que quand toutes les touches ont été lâchées. Les notes liées glissent sans nouvelle attaque. C'est le Minimoog.
+- **Multi-trigger** : chaque appui relance les enveloppes. Avec la priorité à la note basse, l'attaque tombe alors au mauvais endroit, sur une note qu'on n'entend pas encore.
+- **Trigger au relâché aussi** : certains synthés envoient un trigger quand tu lâches une touche, tant qu'une autre reste tenue. Les notes parlent bien, mais les liaisons deviennent impossibles.
 
 <Callout lang="fr" kind="warning">
-  Pire encore, selon Reid : une enveloppe qui **repart de zéro** à chaque déclenchement. Sur un clavier à note basse, le Ré tenu est haché en morceaux, et les notes suivantes n'ont aucune attaque.
+  Pire encore, selon Reid : une enveloppe qui **repart de zéro** à chaque trigger. Sur un clavier à note basse, le Ré tenu est haché en morceaux, et les notes suivantes n'ont aucune attaque.
 </Callout>
 
-<Stats items={[{ value: '4', label: 'règles de priorité' }, { value: '6+', label: 'combinaisons déclenchement et enveloppe' }, { value: '24', label: 'comportements au moins' }]} />
+<Stats items={[{ value: '4', label: 'règles de priorité' }, { value: '6+', label: 'combinaisons trigger et enveloppe' }, { value: '24', label: 'comportements au moins' }]} />
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sur un Minimoog, tu joues deux notes liées : la seconde enfoncée avant d'avoir lâché la première. La seconde…" options={['repart avec une nouvelle attaque', 'change de hauteur sans nouvelle attaque', 'ne sonne pas']} answer={1} explain="Déclenchement simple : les enveloppes ne repartent qu'après avoir lâché toutes les touches. La hauteur change, l'enveloppe continue." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sur un Minimoog, tu joues deux notes liées : la seconde enfoncée avant d'avoir lâché la première. La seconde…" options={['repart avec une nouvelle attaque', 'change de hauteur sans nouvelle attaque', 'ne sonne pas']} answer={1} explain="Single trigger : les enveloppes ne repartent qu'après avoir lâché toutes les touches. La hauteur change, l'enveloppe continue." />
 
 ## Le truc de la note grave
 
-Reid décrit une technique des solistes des années 70. Sur un synthé à note haute prioritaire et déclenchement multiple, tiens un Do grave de la main gauche, puis joue un solo de la main droite.
+Reid décrit une technique des solistes des années 70. Sur un synthé à note haute prioritaire et multi-trigger, tiens un Do grave de la main gauche, puis joue un solo de la main droite.
 
 Legato, le solo sonne normalement. Mais dès que la main droite lâche, la hauteur retombe sur le Do grave, sans nouvelle attaque, puisqu'aucune touche n'a été enfoncée. Avec un soupçon de portamento, elle plonge vers le grave, puis remonte avec l'attaque suivante.
 
 <Callout lang="fr" kind="tip">
-  Joue staccato, avec de petits trous : le Do grave s'intercale entre chaque note et le solo semble couvrir deux ou trois octaves. Dans la carte : « Pédale », priorité « Haute », déclenchement « À l’appui » et un peu de glide. Selon Reid, ça te donne l'air d'un virtuose, ou plutôt de Rick Wakeman.
+  Joue staccato, avec de petits trous : le Do grave s'intercale entre chaque note et le solo semble couvrir deux ou trois octaves. Dans la carte : « Pédale », priorité « Haute », trigger « Multi » et un peu de glide. Selon Reid, ça te donne l'air d'un virtuose, ou plutôt de Rick Wakeman.
 </Callout>
 
 ## Qui joue quoi
@@ -91,13 +91,13 @@ Reid termine par un tour des monophoniques connus. Il en tire une règle géogra
 
 <Table title="Claviers de quelques monosynthés, d'après Reid">
 
-| Synthé | Priorité | Relance |
+| Synthé | Priorité | Trigger |
 |---|---|---|
-| Minimoog, Prodigy | basse | simple |
-| ARP Axxe, Explorer | basse | à chaque note plus haute |
-| Roland SH09, Korg 700S | haute | simple |
-| Korg MS20, Yamaha CS20 | haute | simple |
-| Roland SH2000 | haute | à l'appui et au relâché |
+| Minimoog, Prodigy | basse | single |
+| ARP Axxe, Explorer | basse | multi, note plus haute |
+| Roland SH09, Korg 700S | haute | single |
+| Korg MS20, Yamaha CS20 | haute | single |
+| Roland SH2000 | haute | appui et relâché |
 | Crumar Spirit | dernière, puis première | non précisé |
 
 </Table>
@@ -116,7 +116,7 @@ Sur les synthés analogiques, la glissade est d'ordinaire exponentielle : rapide
 
 ## Sur ton synthé
 
-<OnYourSynth lang="fr" title="Priorité, déclenchement, glide">
+<OnYourSynth lang="fr" title="Priorité, trigger, glide">
   <div slot="messenger">
 
 1. Priorité de note : `SETTINGS`, puis `PGM 16` (`CONFIG`), `PAGE` sur la page 2, `PGM 1` (Note Priority). Choisis `PGM 1` (dernière), `PGM 2` (basse) ou `PGM 3` (haute), puis `SETTINGS` pour valider. Réglage global, pour tous les sons.
@@ -139,7 +139,7 @@ Sur les synthés analogiques, la glissade est d'ordinaire exponentielle : rapide
 <Takeaway lang="fr">
 
 - Un monophonique choisit une note par une **priorité** : basse, haute, dernière ou première. Selon la phrase, tenir une touche trop longtemps retarde la suivante.
-- Le **déclenchement** décide si les enveloppes repartent : simple (Minimoog), à chaque appui, ou au relâché aussi.
+- Le **trigger** décide si les enveloppes repartent : single trigger (Minimoog), multi-trigger à chaque appui, ou au relâché aussi.
 - Le **glide** est un slew sur la hauteur : sa forme et son mode (legato ou toujours) changent le jeu.
 
 </Takeaway>

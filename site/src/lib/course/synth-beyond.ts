@@ -306,7 +306,7 @@ export const synthBeyond: Lesson[] = [
         ],
         answer: 1,
         explain: {
-          fr: 'En déclenchement simple, comme le Minimoog, les enveloppes ne repartent que si toutes les touches ont été lâchées. Le déclenchement multiple les relance à chaque appui.',
+          fr: 'En single trigger, comme le Minimoog, les enveloppes ne repartent que si toutes les touches ont été lâchées. Le multi-trigger les relance à chaque appui.',
           en: 'With single triggering, as on the Minimoog, the envelopes only restart once every key has been released. Multiple triggering restarts them on every key press.',
         },
       },
@@ -335,7 +335,7 @@ export const synthBeyond: Lesson[] = [
         ],
         answer: 1,
         explain: {
-          fr: 'Le premier est paraphonique : un seul filtre et un seul VCA, lancés par la première note. Les suivantes entrent au niveau de maintien, sans attaque.',
+          fr: 'Le premier est paraphonique : un seul filtre et un seul VCA, lancés par la première note. Les suivantes entrent au niveau de sustain, sans attaque.',
           en: 'The first is paraphonic: a single filter and VCA, started by the first note. The next ones come in at the sustain level, with no attack.',
         },
       },

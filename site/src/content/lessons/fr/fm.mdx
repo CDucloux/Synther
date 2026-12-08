@@ -2,7 +2,7 @@
 lesson: fm
 lang: fr
 sections: [wave, harmonics, knob, table, envelope, stack, loop, keys]
-description: "Un vibrato à fréquence audio devient un timbre : bandes à C ± n·M, indice qui règle la richesse, rapport C:M harmonique ou métallique, opérateurs et réinjection."
+description: "Un vibrato à fréquence audio devient un timbre : bandes à C ± n·M, indice qui règle la richesse, rapport C:M harmonique ou métallique, opérateurs et feedback."
 sources:
   - title: "An Introduction To Frequency Modulation"
     author: "Gordon Reid"
@@ -14,7 +14,7 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 13, Sound On Sound, mai 2000"
     kind: article
-    note: "Rapports C:M, fréquences négatives repliées en phase inversée, fonctions de Bessel, 1:1 comme une scie filtrée, 1:2 comme un carré, 1:3, rapports non entiers, FM sur synthé analogique, opérateurs et algorithmes, deux modulantes ou deux porteuses, réinjection"
+    note: "Rapports C:M, fréquences négatives repliées en phase inversée, fonctions de Bessel, 1:1 comme une scie filtrée, 1:2 comme un carré, 1:3, rapports non entiers, FM sur synthé analogique, opérateurs et algorithmes, deux modulantes ou deux porteuses, feedback"
     url: "https://www.soundonsound.com/techniques/more-frequency-modulation"
   - title: "The Theory and Technique of Electronic Music"
     author: "Miller Puckette"
@@ -123,9 +123,9 @@ Les schémas de FM deviennent vite illisibles. On les simplifie avec l'**opérat
 
 Une disposition d'opérateurs s'appelle un **algorithme**. Une modulante peut en moduler une autre, en cascade. Deux modulantes sur une porteuse donnent la somme des deux timbres prévus ; une modulante sur deux porteuses agit sur chacune comme si elle était seule. Les porteuses se mélangent ensuite comme des partiels : par exemple, un son tenu et une attaque complexe à part.
 
-## La réinjection
+## Le feedback
 
-Branche la sortie d'un opérateur sur sa propre entrée de modulation : c'est la **réinjection** (feedback). Un sinus de 100 Hz se module alors à 100 Hz, rapport 1:1, et donne une série harmonique complète. Le niveau réinjecté règle la brillance.
+Branche la sortie d'un opérateur sur sa propre entrée de modulation : c'est le **feedback** (réinjection). Un sinus de 100 Hz se module alors à 100 Hz, rapport 1:1, et donne une série harmonique complète. Le niveau de feedback règle la brillance.
 
 <Callout lang="fr" kind="warning">
   Avec deux opérateurs en boucle et des fréquences sans rapport entier, chaque passage complique le spectre du suivant. Le son tourne presque aussitôt au bruit : inutilisable pour une note, précieux pour des percussions.

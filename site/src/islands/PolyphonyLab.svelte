@@ -56,8 +56,8 @@
     phrases: { chord: { fr: 'Accord égrené', en: 'Broken chord' }, drone: { fr: 'Bourdon et mélodie', en: 'Drone and melody' } },
     modes: { duo: { fr: 'Duo', en: 'Duo' }, para: { fr: 'Para', en: 'Para' }, voices: { fr: '4 voix', en: '4 voices' }, poly: { fr: 'Poly', en: 'Poly' } },
     notes: {
-      duo: { fr: 'Duophonique (ARP Odyssey) : la note la plus haute et la plus basse, un filtre et un VCA, redéclenchés à chaque appui.', en: 'Duophonic (ARP Odyssey): the highest and lowest notes, one filter and one VCA, retriggered on every press.' },
-      para: { fr: 'Paraphonique : une porte par note, puis un seul filtre et un seul VCA, lancés par la première note.', en: 'Paraphonic: one gate per note, then a single filter and VCA, started by the first note.' },
+      duo: { fr: 'Duophonique (ARP Odyssey) : la note la plus haute et la plus basse, un filtre et un VCA, en multi-trigger.', en: 'Duophonic (ARP Odyssey): the highest and lowest notes, one filter and one VCA, retriggered on every press.' },
+      para: { fr: 'Paraphonique : une gate par note, puis un seul filtre et un seul VCA, lancés par la première note.', en: 'Paraphonic: one gate per note, then a single filter and VCA, started by the first note.' },
       voices: { fr: 'Quatre voix complètes attribuées en rotation ; une cinquième note vole une voix.', en: 'Four complete voices assigned in rotation; a fifth note steals a voice.' },
       poly: { fr: 'Polyphonie complète : un filtre, un VCA et des enveloppes pour chaque note.', en: 'Full polyphony: a filter, a VCA and envelopes for every note.' },
     },

@@ -72,10 +72,10 @@
   const ui = {
     phrases: { up: { fr: 'Montée', en: 'Up' }, down: { fr: 'Descente', en: 'Down' }, turn: { fr: 'Aller-retour', en: 'Turn' }, pedal: { fr: 'Pédale', en: 'Pedal' } },
     priorities: { low: { fr: 'Basse', en: 'Lowest' }, high: { fr: 'Haute', en: 'Highest' }, last: { fr: 'Dernière', en: 'Last' }, first: { fr: 'Première', en: 'First' } },
-    triggerings: { single: { fr: 'Simple', en: 'Single' }, multi: { fr: 'À l’appui', en: 'On press' }, both: { fr: 'Appui, relâché', en: 'Press, release' } },
+    triggerings: { single: { fr: 'Single', en: 'Single' }, multi: { fr: 'Multi', en: 'Multi' }, both: { fr: 'Multi + relâché', en: 'Multi + release' } },
     presets: { minimoog: 'Minimoog', arp: 'ARP Axxe', ms20: 'Korg MS20', sh2000: 'Roland SH2000' },
     priority: { fr: 'Priorité', en: 'Priority' },
-    triggering: { fr: 'Déclenchement', en: 'Triggering' },
+    triggering: { fr: 'Trigger', en: 'Trigger' },
     overlap: { fr: 'Tenue en trop', en: 'Held too long' },
     glide: { fr: 'Glide', en: 'Glide' },
     beats: { fr: 'temps', en: 'beats' },
@@ -84,7 +84,7 @@
     onTime: { fr: 'à l’heure', en: 'on time' },
     late: { fr: 'en retard', en: 'late' },
     never: { fr: 'jamais jouées', en: 'never played' },
-    trigger: { fr: 'déclenchement', en: 'trigger' },
+    trigger: { fr: 'trigger', en: 'trigger' },
   };
   const decimal = (value: number, digits: number): string => value.toFixed(digits).replace('.', lang === 'fr' ? ',' : '.');
   const overlapText = $derived(`${settings.overlap > 0 ? '+' : ''}${decimal(settings.overlap, 1)} ${ui.beats[lang]}`);

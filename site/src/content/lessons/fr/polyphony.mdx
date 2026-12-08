@@ -8,7 +8,7 @@ sources:
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 19, Sound On Sound, novembre 2000"
     kind: article
-    note: "Deux tensions de hauteur, note la plus haute et la plus basse (accord de Rém7), ARP Odyssey (1972) : une note seule sur les deux oscillateurs, déclenchement multiple, bourdon redéclenché ; Octave CAT et sa mémoire d'intervalle ; Korg 800DV (1975), duo-timbral, modes AC, AD, BC, BD, Repeat, premiers « partiels » avant le D50"
+    note: "Deux tensions de hauteur, note la plus haute et la plus basse (accord de Rém7), ARP Odyssey (1972) : une note seule sur les deux oscillateurs, multi-trigger, bourdon relancé ; Octave CAT et sa mémoire d'intervalle ; Korg 800DV (1975), duo-timbral, modes AC, AD, BC, BD, Repeat, premiers « partiels » avant le D50"
     url: "https://www.soundonsound.com/techniques/duophony"
   - title: "Introducing Polyphony"
     author: "Gordon Reid"
@@ -53,7 +53,7 @@ Un synthé à deux oscillateurs reste monophonique : les deux suivent la même t
 
 Détecter les extrêmes est le plus simple à construire. Joue Ré, Fa, La, Do : tu entends le Ré et le Do. Lâche le Do : le La devient la note la plus haute. Le premier synthé du commerce à jouer deux notes, l'ARP Odyssey de 1972, marchait ainsi.
 
-Mais tout passe ensuite par un seul filtre et un seul VCA. Et quand tu ne tiens qu'une touche, elle est à la fois la plus haute et la plus basse : les deux oscillateurs la jouent, le son grossit d'un coup. L'Odyssey redéclenche en plus à chaque appui, donc un bourdon tenu repart à chaque note de la mélodie.
+Mais tout passe ensuite par un seul filtre et un seul VCA. Et quand tu ne tiens qu'une touche, elle est à la fois la plus haute et la plus basse : les deux oscillateurs la jouent, le son grossit d'un coup. L'Odyssey est en plus en multi-trigger, donc un bourdon tenu repart à chaque note de la mélodie.
 
 <Callout lang="fr" kind="tip">
   Ce défaut a son usage, note Reid : dans un trait trop rapide pour lâcher chaque touche à temps, l'Odyssey sépare ses oscillateurs et attaque la note suivante quand même. Il suffit de bien placer les appuis.
@@ -61,7 +61,7 @@ Mais tout passe ensuite par un seul filtre et un seul VCA. Et quand tu ne tiens 
 
 ## Deux synthés dans une boîte
 
-Le Korg 800DV, en 1975, va plus loin : deux chemins complets, chacun avec oscillateurs, filtre, VCA et enveloppes. On dit qu'il est **duo-timbral** : deux sons différents, pas seulement deux notes. Et il n'envoie pas de déclenchements, seulement des portes : un bourdon tenu ne repart pas.
+Le Korg 800DV, en 1975, va plus loin : deux chemins complets, chacun avec oscillateurs, filtre, VCA et enveloppes. On dit qu'il est **duo-timbral** : deux sons différents, pas seulement deux notes. Et il n'envoie pas de triggers, seulement des gates : un bourdon tenu ne repart pas.
 
 Ses modes choisissent ce qu'on entend selon le nombre de touches. En AD, une touche joue le son du bas, deux touches les deux : deux parties, presque une vraie polyphonie à deux notes. Son mode Repeat relance les voix au rythme d'une horloge, assez pour imiter une boîte à rythmes analogique.
 
@@ -77,13 +77,13 @@ L'orgue électrique fait autrement. Douze oscillateurs maîtres, un par note de 
 
 ## La paraphonie
 
-Mets derrière cet orgue un filtre, un VCA et une enveloppe communs. Chaque touche a toujours sa porte, mais la forme du son est partagée.
+Mets derrière cet orgue un filtre, un VCA et une enveloppe communs. Chaque touche a toujours sa gate, mais la forme du son est partagée.
 
 <Term lang="fr" term="Paraphonique">
-  Se dit d'un synthé où chaque note a sa propre porte, mais où toutes passent ensuite par un seul filtre et un seul VCA, pilotés par une seule paire d'enveloppes.
+  Se dit d'un synthé où chaque note a sa propre gate, mais où toutes passent ensuite par un seul filtre et un seul VCA, pilotés par une seule paire d'enveloppes.
 </Term>
 
-La première note a son attaque. Les suivantes arrivent alors que l'enveloppe est déjà au maintien : elles entrent tout de suite, sans attaque ni coup de filtre. Écoute l'accord égrené dans la carte, puis passe en « Poly ».
+La première note a son attaque. Les suivantes arrivent alors que l'enveloppe est déjà au sustain : elles entrent tout de suite, sans attaque ni coup de filtre. Écoute l'accord égrené dans la carte, puis passe en « Poly ».
 
 <PolyphonyLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Quatre architectures" />
 
@@ -139,7 +139,7 @@ Le processeur lit aussi un potard à la fois, par petits sauts : c'est une sourc
 <Takeaway lang="fr">
 
 - Un **duophonique** joue la note la plus haute et la plus basse, souvent par un seul filtre et un seul VCA.
-- Un **paraphonique** donne une porte à chaque note, mais un filtre, un VCA et des enveloppes communs : seule la première note a son attaque.
+- Un **paraphonique** donne une gate à chaque note, mais un filtre, un VCA et des enveloppes communs : seule la première note a son attaque.
 - Un vrai **polyphonique** forme chaque note seule ; avec peu de voix, il les attribue, et une note de trop en vole une.
 
 </Takeaway>
