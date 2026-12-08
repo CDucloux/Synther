@@ -123,11 +123,18 @@ export class VaNode {
 
   /** Libère le processeur `after` secondes plus tard (la porte est déjà programmée). */
   release(after: number): void {
+    // Le processeur finit par un fondu de 15 ms (une voix coupée net en plein son claque) : on ne
+    // débranche qu'ensuite.
     const finish = () => {
       this.ended = true;
       this.node?.port.postMessage({ type: 'end' });
-      this.node?.disconnect();
-      this.output.disconnect();
+      const node = this.node;
+      const unplug = () => {
+        node?.disconnect();
+        this.output.disconnect();
+      };
+      if (typeof window === 'undefined') unplug();
+      else window.setTimeout(unplug, 60);
     };
     if (typeof window === 'undefined') finish();
     else window.setTimeout(finish, after * 1000);

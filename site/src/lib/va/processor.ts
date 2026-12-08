@@ -25,6 +25,9 @@ class VaProcessor extends AudioWorkletProcessor {
 
   private readonly voice = new VaVoice(sampleRate);
   private ended = false;
+  /** Fondu de sortie demandé par `end` (1 → 0), ou -1 : couper net une voix qui sonne encore claque. */
+  private fade = -1;
+  private readonly fadeStep = 1 / (0.015 * sampleRate);
   /** Dernière valeur de la porte : passer d'une valeur ouverte à une autre (1 et 0,9) = déclenchement. */
   private lastGate = 0;
 
@@ -32,7 +35,10 @@ class VaProcessor extends AudioWorkletProcessor {
     super();
     this.port.onmessage = (event: MessageEvent<Message>) => {
       const message = event.data;
-      if (message.type === 'end') this.ended = true;
+      if (message.type === 'end') {
+        if (this.voice.silent) this.ended = true;
+        else if (this.fade < 0) this.fade = 1;
+      }
       else if (message.type === 'table') this.voice.setTable(message.table);
       else Object.assign(this.voice.settings, message.settings);
     };
@@ -52,7 +58,18 @@ class VaProcessor extends AudioWorkletProcessor {
       this.lastGate = level;
       voice.gate(level > 0.5);
       voice.settings.cutoff = cutoff.length > 1 ? cutoff[index] : cutoff[0];
-      out[index] = voice.next();
+      // Porte fermée et volume à zéro : rien à calculer (une nappe garde des voix en attente de libération).
+      let sample = level <= 0.5 && voice.silent ? 0 : voice.next();
+      if (this.fade >= 0) {
+        sample *= this.fade;
+        this.fade -= this.fadeStep;
+        if (this.fade <= 0) {
+          out.fill(0, index);
+          this.ended = true;
+          return false;
+        }
+      }
+      out[index] = sample;
     }
     return true;
   }

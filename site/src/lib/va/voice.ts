@@ -116,6 +116,9 @@ export const DEFAULTS: VaSettings = {
   lfoPitch: 0,
 };
 
+/** Pas du calcul lent (dérive, écart des oscillateurs), en échantillons. */
+const CONTROL = 32;
+
 /** Coupure au-delà de laquelle (sans résonance) le filtre est retiré du circuit. */
 export const OPEN = 20000;
 
@@ -137,6 +140,11 @@ export class VaVoice {
   private readonly drift1: Drift;
   private readonly drift2: Drift;
   private lfoPhase = 0;
+  /** Dérive et écart du second oscillateur, recalculés tous les `CONTROL` échantillons (ils bougent lentement). */
+  private controlCount = 0;
+  private ratio1 = 1;
+  private ratio2 = 1;
+  private interval2 = 1;
   private gated = false;
   private started = false;
 
@@ -147,8 +155,8 @@ export class VaVoice {
     this.filterEnv = new Envelope(rate);
     this.ampStages = new StageEnvelope(rate);
     this.filterStages = new StageEnvelope(rate);
-    this.drift1 = new Drift(rate);
-    this.drift2 = new Drift(rate);
+    this.drift1 = new Drift(rate / CONTROL);
+    this.drift2 = new Drift(rate / CONTROL);
   }
 
   /** Forme sur mesure (une période, TABLE_SIZE points) pour les deux oscillateurs ; ils partent de la phase 0. */
@@ -184,8 +192,9 @@ export class VaVoice {
     }
   }
 
+  /** Volume retombé à zéro (seule compte l'enveloppe en service : ADSR ou cinq étapes). */
   get silent(): boolean {
-    return this.ampEnv.stage === 'idle' && this.ampStages.stage === 'idle';
+    return (this.settings.stages ? this.ampStages : this.ampEnv).stage === 'idle';
   }
 
   next(): number {
@@ -201,20 +210,28 @@ export class VaVoice {
     const sweep = set.stages ? this.filterStages.next(set.stages) : this.filterEnv.next(fa, fd, fs, fr);
     const bend = set.lfoPitch * lfo + set.envPitch * sweep;
     const base = bend ? this.freq * Math.pow(2, bend / 12) : this.freq;
-    const pitch1 = base * Math.pow(2, this.drift1.next() / 1200);
-    let pitch2 = (base * Math.pow(2, (set.interval + set.envPitch2 * sweep) / 12) + set.detuneHz) * Math.pow(2, this.drift2.next() / 1200);
+    if (this.controlCount <= 0) {
+      this.controlCount = CONTROL;
+      this.ratio1 = Math.pow(2, this.drift1.next() / 1200);
+      this.ratio2 = Math.pow(2, this.drift2.next() / 1200);
+      this.interval2 = Math.pow(2, set.interval / 12);
+    }
+    this.controlCount -= 1;
+    const interval2 = set.envPitch2 ? Math.pow(2, (set.interval + set.envPitch2 * sweep) / 12) : this.interval2;
+    const pitch1 = base * this.ratio1;
+    let pitch2 = (base * interval2 + set.detuneHz) * this.ratio2;
     this.one.wave = set.wave1;
     this.two.wave = set.wave2;
     this.one.width = set.width;
     this.two.width = set.width;
     const first = this.one.tick(pitch1 / this.rate);
-    if (set.fm) pitch2 = Math.max(0, pitch2 * (1 + set.fm * first.value));
-    const second = set.osc2 > 0 || set.sync ? this.two.tick(pitch2 / this.rate, set.sync ? first.wrapped : -1).value : 0;
-    let mix = set.osc1 * first.value + set.osc2 * second;
+    if (set.fm) pitch2 = Math.max(0, pitch2 * (1 + set.fm * first));
+    const second = set.osc2 > 0 || set.sync ? this.two.tick(pitch2 / this.rate, set.sync ? this.one.wrapped : -1) : 0;
+    let mix = set.osc1 * first + set.osc2 * second;
     if (set.sub > 0) {
       this.three.wave = set.subWave;
       this.three.width = 0.5;
-      mix += set.sub * this.three.tick(pitch1 / 2 / this.rate).value;
+      mix += set.sub * this.three.tick(pitch1 / 2 / this.rate);
     }
     if (set.noise > 0) mix += set.noise * (Math.random() * 2 - 1);
     this.ampEnv.linear = set.linearAttack;

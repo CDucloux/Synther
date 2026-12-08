@@ -112,7 +112,9 @@ export class Pad {
 
   private play(chord: number[], at: number): void {
     const { attack, release, detune } = this.settings;
-    const length = padRelease(release) + PAD_HOLD + 0.2;
+    // Voix libérée quand le release est à environ -50 dB (1,5 fois sa durée) : inaudible sous l'accord
+    // suivant, et assez tôt pour ne pas empiler les voix (chacune coûte du calcul ; trop, et le son grésille).
+    const length = PAD_HOLD + 1.5 * padRelease(release) + 0.1;
     for (const midi of chord) {
       const voice = new VaNode(
         this.ctx,

@@ -61,6 +61,8 @@ export class Oscillator {
   private integral = 0;
   /** Phase du premier échantillon : le triangle part de là quand il sort (ZERO échantillons plus tard). */
   private first = -1;
+  /** Moment où la phase a bouclé au dernier échantillon (fraction d'échantillon), ou -1. */
+  wrapped = -1;
 
   /** Valeur naïve (sans correction) à la phase `phase` ; carré pour le triangle (intégré ensuite). */
   private naive(phase: number): number {
@@ -98,9 +100,10 @@ export class Oscillator {
   /**
    * Avance d'un échantillon. `step` = fréquence / fréquence d'échantillonnage. `reset` : le maître
    * est repassé par zéro `reset` échantillon avant l'échantillon en cours (synchronisation dure),
-   * ou -1. `wrapped` : moment où la phase a bouclé (même convention), ou -1.
+   * ou -1. Rend la valeur ; `wrapped` garde le moment où la phase a bouclé (même convention), ou -1.
+   * (Pas d'objet rendu : une allocation par échantillon réveille le ramasse-miettes dans le fil audio.)
    */
-  tick(step: number, reset = -1): { value: number; wrapped: number } {
+  tick(step: number, reset = -1): number {
     const jumps = this.wave === 'saw' || this.wave === 'pulse' || this.wave === 'triangle';
     const old = this.phase;
     let phase = old + step;
@@ -135,6 +138,7 @@ export class Oscillator {
       else this.integral = this.integral * (1 - 2e-4) + 4 * step * value;
       value = this.count > ZERO ? this.integral : 0;
     }
-    return { value, wrapped };
+    this.wrapped = wrapped;
+    return value;
   }
 }

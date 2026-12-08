@@ -12,7 +12,9 @@ export function audioContext(): AudioContext | null {
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
   if (!context) {
-    context = new Ctor({ latencyHint: 'interactive' });
+    // 25 ms de tampon de sortie plutôt que le minimum ('interactive', environ 3 ms) : le calcul du synthé
+    // (AudioWorklet) a de la marge contre un à-coup du téléphone, sinon le son grésille. Imperceptible au toucher.
+    context = new Ctor({ latencyHint: 0.025 });
     // Le moteur de synthé (AudioWorklet) se charge tout de suite, en tâche de fond.
     void loadVa(context);
     // Contexte créé avant tout geste (préparation d'une carte) : il démarre au premier toucher de la
