@@ -21,8 +21,8 @@ params:
   vco2: {wave: saw, octave: 8, pitch: 7}
   mixer: {vco1: 1023, vco2: 900}
   filter: {cutoff: 430, resonance: 60, keytrack: 50}
-  amp_eg: {a: 640, d: 700, s: 980, r: 700}
-  eg: {a: 600, d: 900, int: 12, target: cutoff}
+  amp_eg: {a: 380, d: 700, s: 980, r: 560}
+  eg: {a: 380, d: 900, int: 12, target: cutoff}
   mod_fx: {on: true, type: Ensemble, subtype: Stereo, time: 300, depth: 60}
   reverb: {on: true, type: Hall, time: 760, depth: 40}
 
@@ -42,12 +42,12 @@ steps:
   - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +7 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 900, *MULTI* 0."
   - "*FILTER* : *CUTOFF* 430, *RESONANCE* 60, *KEY TRACK* 50 %."
-  - "*EG* sur CUTOFF : *ATTACK* 600, *DECAY* 900, *EG INT* +12 %."
-  - "*AMP EG* : *ATTACK* 640, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 700."
+  - "*EG* sur CUTOFF : *ATTACK* 380, *DECAY* 900, *EG INT* +12 %."
+  - "*AMP EG* : *ATTACK* 380, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 560."
   - "*EFFECTS* : MOD FX Ensemble Stereo (*TIME* 300, 60 %), REVERB Hall (*TIME* 760, 40 %)."
 tweaks:
   - "Trop sourd sous la voix : *CUTOFF* vers 520."
-  - "Les accords se mélangent au changement : *RELEASE* vers 550."
+  - "Les accords se mélangent au changement : *RELEASE* vers 450."
   - "Pas assez large : *DEPTH* de l'Ensemble vers 75 %."
 playing:
   - "Intro : Fa deux mesures, La mineur deux mesures, en boucle [1]."
@@ -67,7 +67,7 @@ analysis:
       un peu le filtre pendant que l'accord monte : il s'éclaire en entrant.
   - title: "Les enveloppes : des accords qui gonflent"
     text: >-
-      Attaque lente : chaque accord arrive en fondu, jamais d'un coup.
+      Attaque d'une demi-seconde environ : chaque accord gonfle vite, sans frapper.
       *SUSTAIN* presque plein, puisqu'un accord tient deux mesures, et
       *RELEASE* long pour que Fa et La mineur se tuilent sans trou.
   - title: "L'espace : l'ensemble et la salle"

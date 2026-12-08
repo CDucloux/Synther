@@ -22,6 +22,12 @@ export interface StepOptions {
   step: () => number;
   /** Part du pas où la porte reste ouverte (0 à 1). */
   gate: () => number;
+  /** Avance de programmation, en secondes (0,06 par défaut : un réglage agit presque tout de suite).
+   *  Plus long pour une lecture sans réglage en direct : une page occupée ne retarde plus les notes. */
+  ahead?: number;
+  /** Départ du premier pas sur l'horloge audio (par défaut : dans 50 ms). Plusieurs lecteurs qui
+   *  jouent ensemble partagent ce départ : créer leurs voix prend du temps, ils restent alignés. */
+  start?: number;
   loop: boolean;
   /** Appelé quand un pas est programmé : `at` = son départ sur l'horloge audio. */
   onStep?: (step: Step, index: number, at: number, slidIn: boolean) => void;
@@ -50,7 +56,7 @@ export class StepPlayer {
     this.va = va;
     this.steps = steps;
     this.options = options;
-    this.next = ctx.currentTime + 0.05;
+    this.next = options.start ?? ctx.currentTime + 0.05;
     this.timer = window.setInterval(() => this.tick(), TICK);
     this.tick();
   }
@@ -71,7 +77,7 @@ export class StepPlayer {
       if (now > this.last) this.finish();
       return;
     }
-    while (this.next < now + AHEAD) {
+    while (this.next < now + (this.options.ahead ?? AHEAD)) {
       if (this.index >= this.steps.length) {
         if (!this.options.loop) break;
         this.index = 0;

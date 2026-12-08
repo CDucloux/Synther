@@ -1,6 +1,8 @@
 // Lecture d'une fiche son (`sheet-sound.ts`) par le moteur du site : une voix `VaNode` par note d'accord
 // (une seule pour le Messenger), chacune menée par son lecteur de pas, et les effets de la fiche
 // (chorus, écho, réverbération du minilogue XD) en nœuds du navigateur avant la sortie commune.
+// Plusieurs fiches superposées (deux couches d'un même son, deux passes enregistrées sur la machine)
+// jouent en parallèle, chacune avec ses voix et ses effets, sur la même horloge.
 
 import { audioContext, VaNode } from './audio';
 import { dryOutput } from './room';
@@ -143,24 +145,33 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
   return { input, nodes };
 }
 
-/** Une fiche jouée en boucle. */
+// Avance de programmation : pas de réglage en direct ici, on peut voir loin. Une page occupée (lecteur
+// Spotify qui se charge, défilement sur téléphone) ne retarde plus les changements d'accord.
+const AHEAD = 0.25;
+
+/** Une ou plusieurs fiches jouées en boucle, ensemble. */
 export class SheetPlayback {
-  private readonly players: StepPlayer[];
-  private readonly nodes: AudioNode[];
+  private readonly players: StepPlayer[] = [];
+  private readonly nodes: AudioNode[] = [];
   onEnd: (() => void) | null = null;
 
-  constructor(ctx: AudioContext, sound: SheetSound) {
-    const chain = effects(ctx, sound.fx);
-    this.nodes = chain.nodes;
-    const voices = Math.max(1, ...sound.steps.map((step) => step.notes.length));
-    this.players = Array.from({ length: voices }, (_, index) => {
-      const va = new VaNode(ctx, sound.voice, chain.input);
-      const steps: Step[] = sound.steps.map((step) => {
-        const note = step.notes[index];
-        return { freq: note === undefined ? null : midiHz(note + sound.shift), length: step.length };
-      });
-      return new StepPlayer(ctx, va, steps, { step: () => sound.stepSeconds, gate: () => sound.gate, loop: true });
-    });
+  constructor(ctx: AudioContext, layers: SheetSound[]) {
+    // Départ commun, assez loin pour laisser le temps de créer toutes les voix (huit pour deux couches).
+    const start = ctx.currentTime + 0.12;
+    for (const sound of layers) {
+      const chain = effects(ctx, sound.fx);
+      this.nodes.push(...chain.nodes);
+      const voices = Math.max(1, ...sound.steps.map((step) => step.notes.length));
+      for (let index = 0; index < voices; index++) {
+        const va = new VaNode(ctx, sound.voice, chain.input);
+        const steps: Step[] = sound.steps.map((step) => {
+          const note = step.notes[index];
+          return { freq: note === undefined ? null : midiHz(note + sound.shift), length: step.length };
+        });
+        const options = { step: () => sound.stepSeconds, gate: () => sound.gate, loop: true, ahead: AHEAD, start };
+        this.players.push(new StepPlayer(ctx, va, steps, options));
+      }
+    }
   }
 
   /** Pas qui sonne maintenant (index dans la grille), ou -1. */
@@ -181,8 +192,8 @@ export class SheetPlayback {
   }
 }
 
-/** La fiche en boucle, pour la carte. */
-export function playSheet(sound: SheetSound): SheetPlayback | null {
+/** La fiche (ou ses couches superposées) en boucle, pour la carte. */
+export function playSheet(layers: SheetSound[]): SheetPlayback | null {
   const ctx = audioContext();
-  return ctx ? new SheetPlayback(ctx, sound) : null;
+  return ctx && layers.length ? new SheetPlayback(ctx, layers) : null;
 }

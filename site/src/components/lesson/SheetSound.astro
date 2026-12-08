@@ -18,14 +18,15 @@ import type { Lang } from '../../lib/i18n';
 interface Props {
   lang: Lang;
   sheet: string;
+  /** Deuxième fiche jouée en même temps (même grille, autre programme : deux passes superposées). */
+  layer?: string;
   spotify?: string;
   player?: string;
   at?: string;
 }
-const { lang, sheet, spotify, player, at } = Astro.props;
-const entry = await getEntry('sounds', sheet);
-if (!entry) throw new Error(`Fiche son introuvable : sounds/${sheet}.yaml`);
-const data = entry.data as unknown as {
+const { lang, sheet, layer, spotify, player, at } = Astro.props;
+
+interface SheetData {
   synth: Machine;
   title: string;
   confidence: number;
@@ -33,13 +34,7 @@ const data = entry.data as unknown as {
   params: Params;
   sequence?: Record<string, unknown>;
   settings?: SheetSetting[];
-};
-const schemaEntry = await getEntry('machines', data.synth);
-if (!schemaEntry) throw new Error(`Schéma introuvable : template/schema/${data.synth}.yaml`);
-const schema = schemaEntry.data as unknown as MachineSchema & { name: string };
-
-const { artist, song, year } = data.reference;
-const role = data.title.startsWith(song) ? data.title.slice(song.length).trim() : '';
+}
 const slugify = (text: string): string =>
   text
     .normalize('NFD')
@@ -48,10 +43,35 @@ const slugify = (text: string): string =>
     .replace(/&/g, 'and')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-const href = langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`);
-const sound = sheetSound(data.synth, data.params, data.sequence, data.settings);
-const sections = panelSections(data.synth, schema, data.params);
-const machineName = schema.name.replace(/^(Moog|Korg) /, '');
+// Rôles écrits en français dans quelques titres de fiche : leur nom anglais.
+const roleIn = (role: string): string => (lang === 'en' ? role.replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role);
+
+/** Une fiche : son joué, réglages à recopier, lien vers le PDF. */
+async function load(id: string) {
+  const entry = await getEntry('sounds', id);
+  if (!entry) throw new Error(`Fiche son introuvable : sounds/${id}.yaml`);
+  const data = entry.data as unknown as SheetData;
+  const schemaEntry = await getEntry('machines', data.synth);
+  if (!schemaEntry) throw new Error(`Schéma introuvable : template/schema/${data.synth}.yaml`);
+  const schema = schemaEntry.data as unknown as MachineSchema & { name: string };
+  const { artist, song } = data.reference;
+  const role = data.title.startsWith(song) ? data.title.slice(song.length).trim() : '';
+  return {
+    data,
+    schema,
+    role: roleIn(role),
+    href: langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`),
+    sound: sheetSound(data.synth, data.params, data.sequence, data.settings),
+    sections: panelSections(data.synth, schema, data.params),
+  };
+}
+
+const sheets = [await load(sheet), ...(layer ? [await load(layer)] : [])];
+const [main] = sheets;
+const { data, sound } = main;
+const { artist, song, year } = data.reference;
+const machineName = main.schema.name.replace(/^(Moog|Korg) /, '');
+const layered = sheets.length > 1;
 
 const ui = {
   title: { fr: `Sur le ${machineName}`, en: `On the ${machineName}` },
@@ -70,45 +90,63 @@ const ui = {
       : 'Played by the site’s engine with the sheet’s step grid and settings. Positions converted without calibration: an approximation of the synth.',
   },
   missing: { fr: 'Non joué ici', en: 'Not played here' },
+  layered: {
+    fr: 'Deux programmes superposés : sur le synthé, enregistre une passe par fiche, sur la même grille.',
+    en: 'Two layered programs: on the synth, record one pass per sheet, on the same grid.',
+  },
   open: { fr: 'Ouvrir la fiche', en: 'Open the sheet' },
 };
-// Rôles écrits en français dans quelques titres de fiche : leur nom anglais.
-const shownRole = lang === 'en' ? role.replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role;
+const shownRole = sheets.map((item) => item.role).join(' + ');
 const title = `${ui.title[lang]}${lang === 'fr' ? ' :' : ':'} ${shownRole || song}`;
+const layers = sheets.map((item) => ({ name: item.role || song, sound: item.sound }));
 ---
 
 <div class="sheet-sound">
   <SongRef lang={lang} artist={artist} title={song} year={year} player={player} at={at} spotify={spotify}><slot /></SongRef>
-  <SheetPlayer client:visible={{ rootMargin: '600px' }} lang={lang} title={title} sound={sound}>
+  <SheetPlayer client:visible={{ rootMargin: '600px' }} lang={lang} title={title} layers={layers}>
     <p class="data-card__note">{ui.engine[lang]}</p>
-    <details class="sheet-sound__panel">
-      <summary>
-        <Icon name="knob" size={16} stroke={2} />
-        {ui.settings[lang]}
-        <span class="sheet-sound__trust">{ui.trust[lang]} {data.confidence}/3 · {ui.confidence[lang][data.confidence]}</span>
-      </summary>
-      <dl class="sheet-sound__grid">
-        {
-          sections.map((section) => (
-            <div class="sheet-sound__section">
-              <dt>{section.title}</dt>
-              <dd>
-                {section.rows.map((row) => (
-                  <span class="sheet-sound__row">
-                    {row.label && <span class="sheet-sound__label">{row.label} </span>}<span class="sheet-sound__value">{row.value}</span>
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-      {sound.missing.length > 0 && <p class="sheet-sound__missing">{ui.missing[lang]} : {sound.missing.join(', ')}.</p>}
-    </details>
-    <a class="sheet-sound__open" data-ripple href={href}>
-      <Icon name="sheet" size={16} stroke={2} />
-      {ui.open[lang]} {lang === 'fr' ? `« ${song} »` : `“${song}”`} ({shownRole})
-    </a>
+    {layered && <p class="data-card__note">{ui.layered[lang]}</p>}
+    {
+      sheets.map((item) => (
+        <details class="sheet-sound__panel">
+          <summary>
+            <Icon name="knob" size={16} stroke={2} />
+            {layered ? `${ui.settings[lang]} · ${item.role}` : ui.settings[lang]}
+            <span class="sheet-sound__trust">
+              {ui.trust[lang]} {item.data.confidence}/3 · {ui.confidence[lang][item.data.confidence]}
+            </span>
+          </summary>
+          <dl class="sheet-sound__grid">
+            {item.sections.map((section) => (
+              <div class="sheet-sound__section">
+                <dt>{section.title}</dt>
+                <dd>
+                  {section.rows.map((row) => (
+                    <span class="sheet-sound__row">
+                      {row.label && <span class="sheet-sound__label">{row.label} </span>}
+                      <span class="sheet-sound__value">{row.value}</span>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {item.sound.missing.length > 0 && (
+            <p class="sheet-sound__missing">
+              {ui.missing[lang]} : {item.sound.missing.join(', ')}.
+            </p>
+          )}
+        </details>
+      ))
+    }
+    {
+      sheets.map((item) => (
+        <a class="sheet-sound__open" data-ripple href={item.href}>
+          <Icon name="sheet" size={16} stroke={2} />
+          {ui.open[lang]} {lang === 'fr' ? `« ${song} »` : `“${song}”`} ({item.role})
+        </a>
+      ))
+    }
   </SheetPlayer>
 </div>
 

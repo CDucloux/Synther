@@ -7,22 +7,22 @@ reference:
   artist: Michael Jackson
   song: Thriller
   year: 1982
-  part: "intro : accords plaqués, puis accord tenu sur la basse"
+  part: "intro, couche 1 de 2 : les cordes (à superposer à Thriller Brass)"
   original_synth: "Roland Jupiter-8 et Sequential Prophet-5 superposés (programmation Anthony Marinelli), orgue Synclavier dans le grave"
   original_synth_short: Jupiter-8 + Prophet-5
 summary: >-
-  Le lever de rideau de Thriller : des cordes synthétiques épaisses qui
-  frappent sur deux octaves, puis restent suspendues sur la basse. Deux
-  scies à l'octave, un filtre résonant qui claque, chorus et reverb.
+  Le lever de rideau de Thriller, couche douce : des cordes synthétiques
+  sur deux octaves qui frappent, puis restent suspendues sur la basse. À
+  doubler par la fiche Thriller Brass, plus résonante, en deuxième passe.
 
 params:
   voice: {mode: poly, tempo: 118}
   vco1: {wave: saw, octave: 8}
   vco2: {wave: saw, octave: 16, pitch: 8}
   mixer: {vco1: 1023, vco2: 900}
-  filter: {cutoff: 560, resonance: 420, keytrack: 50}
-  amp_eg: {a: 0, d: 450, s: 720, r: 480}
-  eg: {a: 0, d: 380, int: 40, target: cutoff}
+  filter: {cutoff: 600, resonance: 80, keytrack: 50}
+  amp_eg: {a: 0, d: 600, s: 820, r: 480}
+  eg: {a: 0, d: 500, int: 22, target: cutoff}
   mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 380, depth: 55}
   reverb: {on: true, type: Hall, time: 600, depth: 30}
 
@@ -38,17 +38,16 @@ steps:
   - "Programme init (201 à 500), *VOICE MODE* POLY, *TEMPO* 118."
   - "*VCO 1* SAW 8', *VCO 2* SAW 16' (main gauche), *PITCH* +8 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 900, *MULTI* 0."
-  - "*FILTER* : *CUTOFF* 560, *RESONANCE* 420, *KEY TRACK* 50 %."
-  - "*EG* sur CUTOFF : *ATTACK* 0, *DECAY* 380, *EG INT* +40 % : le stab."
-  - "*AMP EG* : *ATTACK* 0, *DECAY* 450, *SUSTAIN* 720, *RELEASE* 480."
+  - "*FILTER* : *CUTOFF* 600, *RESONANCE* 80, *KEY TRACK* 50 %."
+  - "*EG* sur CUTOFF : *ATTACK* 0, *DECAY* 500, *EG INT* +22 %."
+  - "*AMP EG* : *ATTACK* 0, *DECAY* 600, *SUSTAIN* 820, *RELEASE* 480."
   - "*EFFECTS* : MOD FX Chorus Stereo (*TIME* 380, 55 %), REVERB Hall (*TIME* 600, 30 %)."
 tweaks:
-  - "Stab trop mou : *EG INT* vers +50 %."
-  - "La résonance siffle : *RESONANCE* vers 300."
-  - "Vraie superposition : une passe *RESONANCE* 80, une passe 650, mêlées."
+  - "Les cordes couvrent le cuivre : *VCO 1* et *VCO 2* du *MIXER* vers 800."
+  - "Trop brillant : *CUTOFF* vers 520."
 playing:
-  - "*VCO 2* en 16' joue déjà l'octave de la main gauche."
-  - "Puis tenir do dièse, ré dièse et sol dièse (octave 4) quatre mesures, sous la basse."
+  - "Couche 1 : enregistre cette passe, puis Thriller Brass par-dessus, même grille."
+  - "*VCO 2* en 16' joue l'octave de la main gauche. Puis tenir do dièse, ré dièse, sol dièse (octave 4)."
 
 analysis:
   - title: "Les oscillateurs : deux synthés, deux octaves"
@@ -58,31 +57,29 @@ analysis:
       Les accords se jouent à deux mains, sur deux octaves : le XD n'a que
       quatre voix, alors *VCO 2* en 16' double chaque note une octave plus
       bas. Ses 8 cents d'écart font battre les deux scies.
-  - title: "Le filtre : la résonance qui mord"
+  - title: "Le filtre : la couche douce"
     text: >-
-      L'une des deux couches est bien plus résonante que l'autre. Le XD n'a
-      qu'un filtre par voix : *RESONANCE* à mi-chemin, entre les deux. L'*EG*,
-      rapide et forte, fait passer cette bosse dans les harmoniques à chaque
-      accord : c'est le claquement du stab.
+      Pour les nappes des couplets, MusicRadar part de deux scies désaccordées,
+      coupure vers 650 Hz [3]. Cette couche reste douce, presque sans
+      résonance : le mordant vient de l'autre programme, Thriller Brass.
+      L'*EG* ouvre juste un peu le filtre à chaque accord plaqué.
   - title: "Les enveloppes : frapper, puis tenir"
     text: >-
-      Attaque nulle et *DECAY* court : l'accord plaqué frappe, puis retombe
-      sur un sustain encore haut. Le dernier accord tient ainsi quatre
-      mesures, plus doux que l'attaque. Le *RELEASE* moyen évite les coupures
-      sèches entre deux positions.
-  - title: "L'espace : le chorus fait le pupitre"
+      Attaque nulle : l'accord plaqué part net, puis retombe sur un sustain
+      haut. Le dernier accord tient ainsi quatre mesures. Le *RELEASE* moyen
+      évite les coupures sèches entre deux positions.
+  - title: "L'espace : deux passes, un pupitre"
     text: >-
-      Aucune source ne décrit d'effet sur l'intro : le chorus est notre
-      raccourci pour le désaccord des deux synthés superposés. MusicRadar conseille
-      pour les nappes une petite modulation de hauteur sur un seul oscillateur,
-      « comme un chorus » [3]. La reverb Hall installe la salle.
+      Le XD n'a qu'un filtre par voix : deux couches aux résonances
+      différentes ne tiennent pas dans un programme. On enregistre donc deux
+      passes, comme deux claviers. Aucune source ne décrit d'effet sur
+      l'intro : chorus et reverb Hall sont notre choix.
 
 traceability:
   - "Documenté [1][2] : ouverture programmée par Anthony Marinelli sur Prophet-5 et Jupiter-8 ; orgue de Synclavier dans le grave [2]."
   - "Documenté [4][5] : accords et rythme de l'intro, sur deux partitions officielles ; tempo 118 [5]."
-  - "Recette [3] : deux scies désaccordées vers 650 Hz, pour les nappes des couplets, pas l'intro."
-  - "Indication de l'utilisateur, non sourcée : deux octaves à deux mains, deux claviers dont un bien plus résonant."
-  - "Reconstitué : réglages XD (une seule couche, résonance moyenne), effets ; voicings lus sur un aperçu peu net."
+  - "Indication de l'utilisateur, non sourcée : deux octaves à deux mains, deux claviers dont un bien plus résonant et cuivré."
+  - "Reconstitué : partage en deux couches (laquelle vient de quel synthé : inconnu), réglages XD, effets ; voicings lus sur un aperçu peu net."
 
 sources:
   - title: "How I Programmed The Synth Opening On Michael Jackson's Thriller: Jupiter 8 Pt.2"

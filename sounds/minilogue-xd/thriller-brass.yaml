@@ -1,0 +1,99 @@
+synth: minilogue-xd
+title: Thriller Brass
+category: brass
+tags: [pop, funk, "80s", brass, résonance, accords]
+confidence: 2
+reference:
+  artist: Michael Jackson
+  song: Thriller
+  year: 1982
+  part: "intro, couche 2 de 2 : le cuivre résonant (à superposer à Thriller Strings)"
+  original_synth: "Roland Jupiter-8 et Sequential Prophet-5 superposés (programmation Anthony Marinelli), orgue Synclavier dans le grave"
+  original_synth_short: Jupiter-8 + Prophet-5
+summary: >-
+  La couche qui mord, dans l'intro de Thriller : un cuivre de Jupiter-8,
+  résonant, qui claque à chaque accord plaqué. À enregistrer par-dessus la
+  fiche Thriller Strings, sur la même grille.
+
+params:
+  voice: {mode: poly, tempo: 118}
+  vco1: {wave: saw, octave: 8}
+  vco2: {wave: saw, octave: 16, pitch: 5}
+  mixer: {vco1: 1023, vco2: 850}
+  filter: {cutoff: 450, resonance: 650, keytrack: 50}
+  amp_eg: {a: 140, d: 500, s: 650, r: 420}
+  eg: {a: 160, d: 450, int: 55, target: cutoff}
+  reverb: {on: true, type: Hall, time: 600, depth: 25}
+
+sequence:
+  hand: true
+  tempo: 118
+  gate: 95
+  title: Intro
+  steps: >-
+    C#5+E5+G#5+C#6 _ _ B4+E5+G#5+B5 _ _ _ _ _ _ _ _ _ _ _ _ |
+    B4+E5+G#5+B5 _ _ _ A#4+C#5+F#5+A#5 _ _ _ G#4+B4+E5+G#5 _ _ _ _ _ _ _
+steps:
+  - "Programme init (201 à 500), *VOICE MODE* POLY, *TEMPO* 118."
+  - "*VCO 1* SAW 8', *VCO 2* SAW 16' (main gauche), *PITCH* +5 cents."
+  - "*MIXER* : *VCO 1* 1023, *VCO 2* 850, *MULTI* 0."
+  - "*FILTER* : *CUTOFF* 450, *RESONANCE* 650, *KEY TRACK* 50 %."
+  - "*EG* sur CUTOFF : *ATTACK* 160, *DECAY* 450, *EG INT* +55 %."
+  - "*AMP EG* : *ATTACK* 140, *DECAY* 500, *SUSTAIN* 650, *RELEASE* 420."
+  - "*EFFECTS* : MOD FX OFF, REVERB Hall (*TIME* 600, 25 %)."
+tweaks:
+  - "Pas assez cuivré : *ATTACK* de l'*EG* vers 250."
+  - "La résonance siffle : *RESONANCE* vers 500."
+playing:
+  - "Couche 2 : par-dessus Thriller Strings, même grille ; *VCO 2* en 16' fait la main gauche."
+
+analysis:
+  - title: "Les oscillateurs : la matière du cuivre"
+    text: >-
+      Gearnews attribue au Jupiter-8 la « fameuse séquence de cuivres » de
+      l'intro, avec le Prophet-5 [2]. Deux *scies* : un cuivre a besoin de
+      toutes les harmoniques. *VCO 2* en 16' double les accords une octave
+      plus bas, comme la main gauche.
+  - title: "Le filtre : résonant, et qui s'ouvre en retard"
+    text: >-
+      *RESONANCE* haute : une bosse marquée là où passe la coupure, la couleur
+      nasillarde de cette couche. L'*EG* ouvre le filtre en une fraction de
+      seconde, pas d'un coup : les aigus arrivent juste après l'attaque. C'est
+      le « parp » d'un cuivre^[les aigus d'un cuivre parlent en retard sur le
+      grave, Synth Secrets 25].
+  - title: "Les enveloppes : le claquement"
+    text: >-
+      L'*EG* retombe vite (*DECAY* 450) : chaque accord plaqué claque, puis le
+      timbre se calme sur l'accord tenu. L'*AMP EG* garde une attaque brève,
+      pour que l'ouverture du filtre s'entende.
+  - title: "L'espace : sec, devant les cordes"
+    text: >-
+      Pas de chorus : le cuivre reste net et centré, les cordes de l'autre
+      passe font la largeur. Une reverb Hall plus discrète que sur les cordes
+      les place dans la même salle.
+
+traceability:
+  - "Documenté [1][2] : Jupiter-8 et Prophet-5 sur la « séquence de cuivres » de l'intro [2], programmation d'Anthony Marinelli [1]."
+  - "Documenté [3][4] : accords et rythme de l'intro, sur deux partitions officielles ; tempo 118 [4]."
+  - "Indication de l'utilisateur, non sourcée : une couche bien plus résonante, au son cuivré typique du Jupiter-8."
+  - "Reconstitué : partage en deux couches, réglages XD, effets ; voicings lus sur un aperçu peu net."
+
+sources:
+  - title: "How I Programmed The Synth Opening On Michael Jackson's Thriller: Jupiter 8 Pt.2"
+    site: Anthony Marinelli, YouTube
+    date: 16 juin 2023
+    url: https://www.youtube.com/watch?v=lV3513KzSGE
+    note: titre lu, vidéo non visionnée
+  - title: "Darkness Falls: How To Sound Like Michael Jackson, Thriller"
+    site: Gearnews (Stefan Wyeth)
+    date: 31 octobre 2023
+    url: https://www.gearnews.com/darkness-falls-how-to-sound-like-michael-jackson-thriller/
+    note: "« the Jupiter 8 was used to create the famous brass intro sequence »"
+  - title: "Thriller, piano, chant et guitare (Rod Temperton)"
+    site: Musicnotes, Hal Leonard, MN0072610
+    url: https://www.musicnotes.com/sheetmusic/michael-jackson/thriller/MN0072610
+    note: page 1, mesures 1 à 6
+  - title: "Thriller, arrangement SATB et piano (Mark Brymer)"
+    site: Musicnotes, Hal Leonard, MN0128230
+    url: https://www.musicnotes.com/sheetmusic/michael-jackson/thriller/MN0128230
+    note: page 1, mesures 9 à 12

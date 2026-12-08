@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>37 fiches</b> · 🎤 18 groupes · 🎹 21 pour le Moog Messenger · 16 pour le Korg minilogue XD
+📄 <b>38 fiches</b> · 🎤 18 groupes · 🎹 21 pour le Moog Messenger · 17 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -66,6 +66,7 @@
 | **MGMT** | Little Dark Age | 2017 | Basse | Moog Messenger | Korg Polysix (probable) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMGMT%5D%20Little%20Dark%20Age%20%28Bass%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Lead (intro) | Korg minilogue XD | Non documenté | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BMGMT%5D%20Little%20Dark%20Age%20%28Intro%29.pdf) |
 | **Michael Jackson** | Thriller | 1982 | Basse | Moog Messenger | ARP 2600 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMichael%20Jackson%5D%20Thriller%20%28Bass%29.pdf) |
+| **Michael Jackson** | Thriller | 1982 | Brass (brass) | Korg minilogue XD | Jupiter-8 + Prophet-5 | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BMichael%20Jackson%5D%20Thriller%20%28Brass%29.pdf) |
 | **Michael Jackson** | Thriller | 1982 | Pad (strings) | Korg minilogue XD | Jupiter-8 + Prophet-5 | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BMichael%20Jackson%5D%20Thriller%20%28Strings%29.pdf) |
 | **New Order** | The Perfect Kiss | 1985 | Arpège (séquence 1) | Moog Messenger | Prophet-5 (séquences) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BNew%20Order%5D%20The%20Perfect%20Kiss%20%28S%C3%A9quence%201%29.pdf) |
 | **New Order** | The Perfect Kiss | 1985 | Basse (séquence 2) | Moog Messenger | Prophet-5 (séquences) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BNew%20Order%5D%20The%20Perfect%20Kiss%20%28S%C3%A9quence%202%29.pdf) |
