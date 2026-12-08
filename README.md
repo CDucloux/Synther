@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>36 fiches</b> · 🎤 17 groupes · 🎹 21 pour le Moog Messenger · 15 pour le Korg minilogue XD
+📄 <b>37 fiches</b> · 🎤 18 groupes · 🎹 21 pour le Moog Messenger · 16 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -43,6 +43,7 @@
 | **The Black Eyed Peas** | I Gotta Feeling | 2009 | Pluck (intro) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BThe%20Black%20Eyed%20Peas%5D%20I%20Gotta%20Feeling%20%28Intro%29.pdf) |
 | **Bronski Beat** | Smalltown Boy | 1984 | Basse | Moog Messenger | Roland MC-202 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BBronski%20Beat%5D%20Smalltown%20Boy%20%28Bass%29.pdf) |
 | **Bronski Beat** | Smalltown Boy | 1984 | Pluck (lead) | Korg minilogue XD | Yamaha DX7 | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BBronski%20Beat%5D%20Smalltown%20Boy%20%28Lead%29.pdf) |
+| **Bruce Springsteen** | Streets of Philadelphia | 1993 | Pad | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BBruce%20Springsteen%5D%20Streets%20of%20Philadelphia%20%28Pad%29.pdf) |
 | **Cerrone** | Supernature | 1977 | Basse (séquence) | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCerrone%5D%20Supernature%20%28S%C3%A9quence%29.pdf) |
 | **Cerrone** | Supernature | 1977 | Lead | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCerrone%5D%20Supernature%20%28Lead%29.pdf) |
 | **Cerrone** | Supernature | 1977 | Pad (nappe) | Korg minilogue XD | Polymoog ? | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BCerrone%5D%20Supernature%20%28Nappe%29.pdf) |
