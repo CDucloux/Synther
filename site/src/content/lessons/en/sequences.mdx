@@ -1,0 +1,175 @@
+---
+lesson: sequences
+lang: en
+sections: [loop, keys, metronome, filter, note, knob]
+description: "A sequence replays steps in a loop; an arpeggiator builds those steps from a held chord. What keeps them alive: the gate, the accents, and a filter that moves from step to step."
+sources:
+  - title: "Chris Franke on Sequencers"
+    venue: "Electronics & Music Maker, March 1983 (mu:zines archive)"
+    kind: article
+    note: "1973 Moog sequencer, one knob per step, stepless pitch; quantised switches at the end of 1974; a “programmer” chains sequences (4 times the first, 8 times the second); pages of 16 rows = one bar of sixteenths; meters from 3/8 to 15/16, 7/4 his favourite, two pulses layered; 8 accent levels; step on, off, legato or accent; change pitch, cutoff, accents and colour; never the same thing more than 50 times"
+    url: "https://www.muzines.co.uk/articles/chris-franke-on-sequencers/5932"
+  - title: "Chris Franke: The Sequencer King"
+    author: "Ashok Prema"
+    venue: "Sound On Sound, May 1994"
+    kind: article
+    note: "From the Moog modular to the 1973 Moog sequencer; programmer for 4-bar or 8-bar runs"
+    url: "https://www.soundonsound.com/node/4926398"
+  - title: "Making The Most Of Arpeggiators"
+    author: "Paul Ward"
+    venue: "Sound On Sound, April 1996"
+    kind: article
+    note: "Arpeggiators descend from 8 or 16-note step sequencers; up, down, up/down (C E G E) and random modes; hold (latch); range of 1 to 3 octaves; gate time; short, percussive sounds"
+    url: "https://www.soundonsound.com/techniques/making-most-arpeggiators"
+  - title: "Exploring Analogue, part 3"
+    author: "Steve Howell"
+    venue: "Sound On Sound, July 1994"
+    kind: article
+    note: "A sequencer sent to the cutoff gives a different tone on every step"
+    url: "https://www.soundonsound.com/techniques/exploring-analogue-part-3"
+  - title: "Classic Tracks: Donna Summer “I Feel Love”"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, October 2009"
+    kind: article
+    note: "Moog modular brought in by Robbie Wedel, locked to the tape by a pulse recorded on track 16"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Recording Random Access Memories: Daft Punk"
+    author: "Paul Tingen"
+    venue: "Sound On Sound, July 2013"
+    kind: article
+    note: "“Giorgio by Moroder”: arpeggio recorded in the first sessions, in layers played over MIDI through several synths"
+    url: "https://www.soundonsound.com/people/recording-random-access-memories-daft-punk"
+  - title: "In and Out of Order"
+    venue: "International Musician & Recording World, October 1985 (mu:zines archive)"
+    kind: article
+    note: "Peter Hook: the Low-Life sequences played by the Prophet-5 and its Polysequencer"
+    url: "https://www.muzines.co.uk/articles/in-and-out-of-order/12679"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 22 to 24 (64-step sequencer, HOLD = tie, ADV = rest, keyboard transposition from C5, PARAM RECORD: one panel setting per step), p. 25 and 26 (ARP PATTERN: 13 patterns; ARP OCTAVE), p. 27 (GATE LENGTH from 6.25 to 100%)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE ARP/LATCH: MANUAL, RISE, FALL, RISE FALL, POLY, RANDOM types; latch), p. 25 to 27 (16-step sequencer, motion sequences: four knobs or switches recorded), p. 37 (Default Gate Time, Swing, Step Length)"
+---
+
+import ArpeggioLab from '../../../islands/ArpeggioLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A sequence is a line the machine replays on its own, step after step. The arpeggiator is its cousin: it builds the line from a chord you hold. In both cases the danger is the same: a loop that turns without living.
+
+## Steps that loop
+
+You saw the principle with sample and hold: a clock reads a row of settings one after the other, then goes back to the start. Chris Franke, of Tangerine Dream, made it his instrument from 1973.
+
+<Term lang="en" term="Sequence">
+  A row of steps read in a loop by a clock. Each step holds a note, and often more: a length, an accent, a tie to the next step.
+</Term>
+
+His first Moog sequencer, in 1973, had one knob per step, with no detents: tuning a scale took time. At the end of 1974, switches for semitones and octaves made it playable.
+
+<Stats items={[
+  { value: '16', label: 'steps: one bar of sixteenths' },
+  { value: '8', label: 'accent levels (Franke)' },
+  { value: '64', label: 'steps on the Messenger' },
+]} />
+
+## The arpeggiator
+
+<Term lang="en" term="Arpeggiator">
+  A sequencer whose notes come from the chord held on the keyboard. It plays them one at a time, in tempo, in a chosen order.
+</Term>
+
+Sound On Sound links it directly to 8 or 16-note sequencers. The basic modes are the same everywhere. A hold option (or latch) keeps the arpeggio going when you let go of the keys.
+
+<Table title="Arpeggiator modes, on the chord C E G">
+
+| Mode | What it plays |
+|---|---|
+| up | C E G, C E G… |
+| down | G E C, G E C… |
+| up/down | C E G E, C E G E… (the ends do not repeat) |
+| random | a chord note drawn on every step |
+| 2-octave range | C E G C' E' G', then back |
+
+</Table>
+
+Try the four modes on an A minor chord. The strip shows the note cycle; the plot, the cutoff over two bars and the accent on each beat.
+
+<ArpeggioLab client:visible={{ rootMargin: '600px' }} lang="en" title="Arpeggio in A minor" />
+
+## Gate, accents and meter
+
+The gate sets how much of the step the note holds: short, the notes are staccato; full, they touch. Sound On Sound recommends short, percussive sounds for arpeggios: each note must stand out.
+
+Franke set eight accent levels, and each step could be on, off, legato or accented. He also liked odd meters, up to 7/4, and layered two different pulses.
+
+<Callout lang="en" kind="tip">
+  A three-note chord against four sixteenths per beat: the note cycle and the pulse do not line up. The beat accent lands on a different note each time. That offset is what makes the best sequences turn.
+</Callout>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In up/down mode, the chord C E G gives a cycle of…" options={['3 notes', '4 notes', '6 notes']} answer={1} explain="C E G, then E on the way down: the ends do not repeat, so the cycle has 4 notes." />
+
+## Keeping the sequence alive
+
+For Franke, replaying the same loop quickly turns into a “broken record”. His rule: never play the same thing more than 50 times. He changed the pitch, but also the cutoff, the accents and the colour from one note to the next.
+
+Steve Howell puts it another way: sent to the cutoff, a sequencer gives each step a different tone. You then hear a melody of colours on top of the melody of notes. Raise MOTION in the lab: the same notes open, then close.
+
+<Callout lang="en" kind="tip" title="Chaining">
+  Franke had a “programmer” that chained sequences: four times the first, eight times the second. Varying the structure matters as much as varying the sound.
+</Callout>
+
+## Famous sequences
+
+“I Feel Love” came from a Moog modular, locked to the tape by a pulse recorded on track 16 (*Sound On Sound*, 2009); its sheet plays in the sample and hold lesson. Here are two more sequences with their own sheet.
+
+<SheetSound lang="en" sheet="messenger/giorgio-by-moroder-sequence" spotify="0oks4FnzhNp5QPTZtoet7c">
+
+The arpeggio was recorded in the first sessions, in layers played over MIDI through several synths (*Sound On Sound*, 2013).
+
+</SheetSound>
+
+<SheetSound lang="en" sheet="messenger/perfect-kiss-sequence-1" spotify="3sUkg8trbIMhGgKgcQHGVC">
+
+According to Peter Hook, the *Low-Life* sequences ran on a Prophet-5 and its Polysequencer (*International Musician*, 1985).
+
+</SheetSound>
+
+## On your synth
+
+<OnYourSynth lang="en" title="An arpeggio that lives">
+  <div slot="messenger">
+
+1. A short sound: `F ENV` and `A ENV` `SUSTAIN` at MIN, `DECAY` around 10 o'clock, `EG AMOUNT` around 2 o'clock.
+2. `DIRECTION` on `PAT`, then `SETTINGS` 1 (`ARP PATTERN`): `Up`, `Down` or one of the 13 patterns. `RND` plays at random.
+3. `SETTINGS` 2 (`ARP OCTAVE`) for the range, `SETTINGS` 3 (`GATE LENGTH`) from 6.25 to 100%.
+4. Hold a chord, `PLAY`. Turn `CUTOFF` while it plays: that is Franke's advice.
+5. In sequence mode (`DIRECTION` on `SEQ`), `PARAM RECORD` stores one panel setting per step: a different cutoff on each note.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` on `ARP/LATCH`, `DEPTH` picks the type: `RISE`, `FALL`, `RISE FALL`, `RANDOM`…
+2. Push the lever down: latch keeps the arpeggio going when you let go of the chord. `TEMPO` sets the speed.
+3. `PROGRAM EDIT`, `SEQ EDIT`: `Default Gate Time` and `Swing`.
+4. For a sequence: 16 polyphonic steps, and a motion sequence on `CUTOFF` so each step changes colour.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **sequence** replays steps; an **arpeggiator** draws them from a held chord, in a chosen mode.
+- The **gate** and the **accents** make the rhythm; a cycle that does not line up with the pulse makes it turn.
+- To avoid the broken record, **move the cutoff** and chain variations.
+
+</Takeaway>

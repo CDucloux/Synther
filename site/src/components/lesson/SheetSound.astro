@@ -72,7 +72,9 @@ const ui = {
   missing: { fr: 'Non joué ici', en: 'Not played here' },
   open: { fr: 'Ouvrir la fiche', en: 'Open the sheet' },
 };
-const title = `${ui.title[lang]} : ${role || song}`;
+// Rôles écrits en français dans quelques titres de fiche : leur nom anglais.
+const shownRole = lang === 'en' ? role.replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role;
+const title = `${ui.title[lang]}${lang === 'fr' ? ' :' : ':'} ${shownRole || song}`;
 ---
 
 <div class="sheet-sound">
@@ -105,7 +107,7 @@ const title = `${ui.title[lang]} : ${role || song}`;
     </details>
     <a class="sheet-sound__open" data-ripple href={href}>
       <Icon name="sheet" size={16} stroke={2} />
-      {ui.open[lang]} « {song} » ({role})
+      {ui.open[lang]} {lang === 'fr' ? `« ${song} »` : `“${song}”`} ({shownRole})
     </a>
   </SheetPlayer>
 </div>

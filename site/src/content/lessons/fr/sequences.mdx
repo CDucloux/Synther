@@ -1,0 +1,175 @@
+---
+lesson: sequences
+lang: fr
+sections: [loop, keys, metronome, filter, note, knob]
+description: "Une séquence rejoue des pas en boucle ; un arpégiateur fabrique ces pas à partir d'un accord tenu. Ce qui les fait vivre : la gate, les accents, et un filtre qui bouge d'un pas à l'autre."
+sources:
+  - title: "Chris Franke on Sequencers"
+    venue: "Electronics & Music Maker, mars 1983 (archive mu:zines)"
+    kind: article
+    note: "Séquenceur Moog de 1973, un potentiomètre par pas, hauteur sans crans ; commutateurs quantifiés fin 1974 ; un « programmeur » enchaîne les séquences (4 fois la première, 8 fois la seconde) ; pages de 16 lignes = une mesure de doubles croches ; mesures de 3/8 à 15/16, 7/4 préférée, deux pulsations superposées ; 8 niveaux d'accent ; pas allumé, éteint, lié ou accentué ; changer hauteur, cutoff, accents et couleur ; pas plus de 50 fois la même chose"
+    url: "https://www.muzines.co.uk/articles/chris-franke-on-sequencers/5932"
+  - title: "Chris Franke: The Sequencer King"
+    author: "Ashok Prema"
+    venue: "Sound On Sound, mai 1994"
+    kind: article
+    note: "Du Moog modulaire au séquenceur Moog de 1973 ; programmeur pour des enchaînements de 4 ou 8 mesures"
+    url: "https://www.soundonsound.com/node/4926398"
+  - title: "Making The Most Of Arpeggiators"
+    author: "Paul Ward"
+    venue: "Sound On Sound, avril 1996"
+    kind: article
+    note: "Les arpégiateurs descendent des séquenceurs pas à pas de 8 ou 16 notes ; modes montant, descendant, aller-retour (do mi sol mi), hasard ; maintien (hold, latch) ; étendue de 1 à 3 octaves ; gate time ; sons courts et percussifs"
+    url: "https://www.soundonsound.com/techniques/making-most-arpeggiators"
+  - title: "Exploring Analogue, partie 3"
+    author: "Steve Howell"
+    venue: "Sound On Sound, juillet 1994"
+    kind: article
+    note: "Un séquenceur envoyé au cutoff donne un timbre différent à chaque pas"
+    url: "https://www.soundonsound.com/techniques/exploring-analogue-part-3"
+  - title: "Classic Tracks: Donna Summer « I Feel Love »"
+    author: "Richard Buskin"
+    venue: "Sound On Sound, octobre 2009"
+    kind: article
+    note: "Moog modulaire apporté par Robbie Wedel, calé sur la bande par une pulsation enregistrée sur la piste 16"
+    url: "https://www.soundonsound.com/techniques/classic-tracks-donna-summer-feel-love"
+  - title: "Recording Random Access Memories: Daft Punk"
+    author: "Paul Tingen"
+    venue: "Sound On Sound, juillet 2013"
+    kind: article
+    note: "« Giorgio by Moroder » : arpège enregistré dès les premières séances, en couches jouées en MIDI par plusieurs synthés"
+    url: "https://www.soundonsound.com/people/recording-random-access-memories-daft-punk"
+  - title: "In and Out of Order"
+    venue: "International Musician & Recording World, octobre 1985 (archive mu:zines)"
+    kind: article
+    note: "Peter Hook : les séquences de Low-Life jouées par le Prophet-5 et son Polysequencer"
+    url: "https://www.muzines.co.uk/articles/in-and-out-of-order/12679"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 22 à 24 (séquenceur de 64 pas, HOLD = liaison, ADV = silence, transposition au clavier par rapport au C5, PARAM RECORD : un réglage de façade par pas), p. 25 et 26 (ARP PATTERN : 13 motifs ; ARP OCTAVE), p. 27 (GATE LENGTH de 6,25 à 100 %)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (VOICE MODE ARP/LATCH : types MANUAL, RISE, FALL, RISE FALL, POLY, RANDOM ; latch), p. 25 à 27 (séquenceur de 16 pas, motion sequences : quatre potards ou commutateurs enregistrés), p. 37 (Default Gate Time, Swing, Step Length)"
+---
+
+import ArpeggioLab from '../../../islands/ArpeggioLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une séquence, c'est une ligne que la machine rejoue toute seule, pas après pas. L'arpégiateur en est le cousin : il fabrique la ligne à partir d'un accord que tu tiens. Dans les deux cas, le danger est le même : une boucle qui tourne sans vivre.
+
+## Des pas qui tournent
+
+Tu as vu le principe avec le sample and hold : une horloge lit une rangée de réglages, l'un après l'autre, puis revient au début. Chris Franke, de Tangerine Dream, en a fait son instrument dès 1973.
+
+<Term lang="fr" term="Séquence">
+  Une suite de pas lue en boucle par une horloge. Chaque pas porte une note, et souvent plus : une durée, un accent, une liaison avec le pas suivant.
+</Term>
+
+Son premier séquenceur Moog, en 1973, avait un potentiomètre par pas, sans crans : régler une gamme juste prenait du temps. Fin 1974, des commutateurs par demi-tons et par octaves l'ont rendu jouable.
+
+<Stats items={[
+  { value: '16', label: 'pas : une mesure de doubles croches' },
+  { value: '8', label: 'niveaux d’accent (Franke)' },
+  { value: '64', label: 'pas sur le Messenger' },
+]} />
+
+## L'arpégiateur
+
+<Term lang="fr" term="Arpégiateur">
+  Un séquenceur dont les notes viennent de l'accord tenu au clavier. Il les joue une à une, au tempo, dans un ordre choisi.
+</Term>
+
+Sound On Sound le rattache directement aux séquenceurs de 8 ou 16 notes. Les modes de base sont partout les mêmes. Une option de maintien (hold, ou latch) laisse tourner l'arpège quand on lâche les touches.
+
+<Table title="Les modes d'un arpégiateur, sur l'accord do mi sol">
+
+| Mode | Ce qu'il joue |
+|---|---|
+| montant | do mi sol, do mi sol… |
+| descendant | sol mi do, sol mi do… |
+| aller-retour | do mi sol mi, do mi sol mi… (les extrêmes ne se répètent pas) |
+| hasard | une note de l'accord tirée à chaque pas |
+| étendue 2 octaves | do mi sol do' mi' sol', puis retour |
+
+</Table>
+
+Essaie les quatre modes sur un accord de la mineur. La bande montre le cycle de notes ; le tracé, le cutoff sur deux mesures et les accents de chaque temps.
+
+<ArpeggioLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Arpège en la mineur" />
+
+## Gate, accents et métrique
+
+La gate règle la part du pas où la note tient : courte, les notes sont piquées ; à fond, elles se touchent. Sound On Sound conseille des sons courts et percussifs pour l'arpège : chaque note doit se détacher.
+
+Franke réglait huit niveaux d'accent, et chaque pas pouvait être allumé, éteint, lié ou accentué. Il aimait aussi les mesures impaires, jusqu'au 7/4, et superposait deux pulsations différentes.
+
+<Callout lang="fr" kind="tip">
+  Un accord de trois notes contre quatre doubles croches par temps : le cycle de notes et la pulsation ne tombent pas ensemble. L'accent du temps se pose chaque fois sur une autre note. C'est ce décalage qui fait tourner les meilleures séquences.
+</Callout>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="En mode aller-retour, l'accord do mi sol donne un cycle de…" options={['3 notes', '4 notes', '6 notes']} answer={1} explain="Do mi sol, puis mi pour redescendre : les extrêmes ne se répètent pas, le cycle compte 4 notes." />
+
+## Garder la séquence vivante
+
+Pour Franke, rejouer la même boucle tourne vite au « disque rayé ». Sa règle : ne pas jouer la même chose plus de 50 fois. Il changeait la hauteur, mais aussi le cutoff, les accents et la couleur d'une note à l'autre.
+
+Steve Howell le dit autrement : envoyé au cutoff, un séquenceur donne un timbre différent à chaque pas. On entend alors une mélodie de couleurs par-dessus la mélodie de notes. Monte MOUVEMENT dans le labo : les mêmes notes s'ouvrent puis se referment.
+
+<Callout lang="fr" kind="tip" title="Enchaîner">
+  Franke avait un « programmeur » qui enchaînait les séquences : quatre fois la première, huit fois la seconde. Varier la structure compte autant que varier le son.
+</Callout>
+
+## Des séquences célèbres
+
+« I Feel Love » sortait d'un Moog modulaire, calé sur la bande par une pulsation enregistrée sur la piste 16 (*Sound On Sound*, 2009) ; sa fiche se joue dans la leçon sur le sample and hold. Voici deux autres séquences qui ont leur fiche.
+
+<SheetSound lang="fr" sheet="messenger/giorgio-by-moroder-sequence" spotify="0oks4FnzhNp5QPTZtoet7c">
+
+L'arpège a été enregistré dès les premières séances, en couches jouées en MIDI par plusieurs synthés (*Sound On Sound*, 2013).
+
+</SheetSound>
+
+<SheetSound lang="fr" sheet="messenger/perfect-kiss-sequence-1" spotify="3sUkg8trbIMhGgKgcQHGVC">
+
+Selon Peter Hook, les séquences de *Low-Life* tournaient sur un Prophet-5 et son Polysequencer (*International Musician*, 1985).
+
+</SheetSound>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un arpège qui vit">
+  <div slot="messenger">
+
+1. Un son court : `F ENV` et `A ENV` en `SUSTAIN` MIN, `DECAY` vers 10 h, `EG AMOUNT` vers 14 h.
+2. `DIRECTION` sur `PAT`, puis `SETTINGS` 1 (`ARP PATTERN`) : `Up`, `Down` ou un des 13 motifs. `RND` joue au hasard.
+3. `SETTINGS` 2 (`ARP OCTAVE`) pour l'étendue, `SETTINGS` 3 (`GATE LENGTH`) de 6,25 à 100 %.
+4. Tiens un accord, `PLAY`. Tourne `CUTOFF` pendant que ça joue : c'est le conseil de Franke.
+5. En séquence (`DIRECTION` sur `SEQ`), `PARAM RECORD` fixe un réglage de façade par pas : un cutoff différent sur chaque note.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` sur `ARP/LATCH`, `DEPTH` choisit le type : `RISE`, `FALL`, `RISE FALL`, `RANDOM`…
+2. Abaisse le levier : le latch garde l'arpège quand tu lâches l'accord. `TEMPO` règle la vitesse.
+3. `PROGRAM EDIT`, `SEQ EDIT` : `Default Gate Time` et `Swing`.
+4. Pour une séquence : 16 pas polyphoniques, et une motion sequence sur `CUTOFF` pour que chaque pas change de couleur.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une **séquence** rejoue des pas ; un **arpégiateur** les tire d'un accord tenu, dans un mode choisi.
+- La **gate** et les **accents** donnent le rythme ; un cycle qui ne tombe pas sur la pulsation fait tourner.
+- Pour éviter le disque rayé, fais **bouger le cutoff** et enchaîne des variantes.
+
+</Takeaway>
