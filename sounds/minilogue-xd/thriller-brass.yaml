@@ -16,7 +16,7 @@ summary: >-
   fiche Thriller Strings, sur la même grille.
 
 params:
-  voice: {mode: poly, tempo: 118}
+  voice: {mode: poly, tempo: 118, octave: -1}
   vco1: {wave: saw, octave: 8}
   vco2: {wave: saw, octave: 16, pitch: 5}
   mixer: {vco1: 1023, vco2: 850}
@@ -34,7 +34,7 @@ sequence:
     C#5+E5+G#5+C#6 _ _ B4+E5+G#5+B5 _ _ _ _ _ _ _ _ _ _ _ _ |
     B4+E5+G#5+B5 _ _ _ A#4+C#5+F#5+A#5 _ _ _ G#4+B4+E5+G#5 _ _ _ _ _ _ _
 steps:
-  - "Programme init (201 à 500), *VOICE MODE* POLY, *TEMPO* 118."
+  - "Programme init (201 à 500), *VOICE MODE* POLY, *TEMPO* 118, *OCTAVE* -1 : une octave sous les cordes."
   - "*VCO 1* SAW 8', *VCO 2* SAW 16' (main gauche), *PITCH* +5 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 850, *MULTI* 0."
   - "*FILTER* : *CUTOFF* 450, *RESONANCE* 650, *KEY TRACK* 50 %."
@@ -52,8 +52,8 @@ analysis:
     text: >-
       Gearnews attribue au Jupiter-8 la « fameuse séquence de cuivres » de
       l'intro, avec le Prophet-5 [2]. Deux *scies* : un cuivre a besoin de
-      toutes les harmoniques. *VCO 2* en 16' double les accords une octave
-      plus bas, comme la main gauche.
+      toutes les harmoniques. Le cuivre joue une octave sous les cordes
+      (*OCTAVE* -1), et *VCO 2* en 16' le double encore une octave plus bas.
   - title: "Le filtre : résonant, et qui s'ouvre en retard"
     text: >-
       *RESONANCE* haute : une bosse marquée là où passe la coupure, la couleur
@@ -75,7 +75,7 @@ analysis:
 traceability:
   - "Documenté [1][2] : Jupiter-8 et Prophet-5 sur la « séquence de cuivres » de l'intro [2], programmation d'Anthony Marinelli [1]."
   - "Documenté [3][4] : accords et rythme de l'intro, sur deux partitions officielles ; tempo 118 [4]."
-  - "Indication de l'utilisateur, non sourcée : une couche bien plus résonante, au son cuivré typique du Jupiter-8."
+  - "Indication de l'utilisateur, non sourcée : une couche bien plus résonante, au son cuivré typique du Jupiter-8, une octave sous les cordes."
   - "Reconstitué : partage en deux couches, réglages XD, effets ; voicings lus sur un aperçu peu net."
 
 sources:
