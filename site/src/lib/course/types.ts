@@ -26,6 +26,7 @@ import type { PolySettings } from '../polyphony';
 import type { EffectSettings } from '../effects';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
+import type { PadSettings } from '../pad';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -91,6 +92,8 @@ export interface EarQuestion {
   polyphony?: PolySettings[];
   /** Effets à retard (`effects.ts`) : la source passée par chaque réglage, l'un après l'autre. */
   effects?: EffectSettings[];
+  /** Nappe (`pad.ts`) : deux accords de la suite avec chaque réglage, l'un après l'autre. */
+  pad?: PadSettings[];
   /** Balayage de filtre (`filter-sweep.ts`) : la note grave avec chaque réglage, l'un après l'autre. */
   filterSweep?: SweepSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */

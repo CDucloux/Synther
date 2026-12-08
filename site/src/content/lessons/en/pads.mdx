@@ -1,0 +1,157 @@
+---
+lesson: pads
+lang: en
+sections: [stack, detune, envelope, filter, note, knob]
+description: "A pad is a held chord that fades in, moves a little and fades out slowly. Detune and chorus thicken it; a low cut and a modest level keep it in its place in the track."
+sources:
+  - title: "Perfect Pads"
+    author: "Dave Gale"
+    venue: "Sound On Sound, April 2021"
+    kind: article
+    note: "A pad needs at least two notes, most often a three-note chord; Jarre's Oxygène; saw plus a square an octave below; three choruses in series; full sustain, slow attack and release; slow phaser (0.1 Hz); built-in chorus on the Poly-6 and the Juno-6 and 60; Super-Saw of the JP-8000 and the Virus"
+    url: "https://www.soundonsound.com/techniques/perfect-pads"
+  - title: "Creating & Using Synth Pad Sounds"
+    author: "Mike Senior"
+    venue: "Sound On Sound, May 2010"
+    kind: article
+    note: "Gentle high-pass from 300 Hz against muddiness; narrow cut of about 5 dB where hearing is most sensitive; pad energy below 200 Hz is rarely useful; not keen on detuning (the chord loses clarity, the mix turns cloudy), prefers sweeps, PWM or inter-oscillator vibrato; reverb tails make chord changes sluggish; if you can hear the pad, it is too loud"
+    url: "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds"
+  - title: "Designing Cubase Synth Pads"
+    author: "John Walden"
+    venue: "Sound On Sound, February 2007"
+    kind: article
+    note: "Slight detuning between oscillators gives a fatter sound"
+    url: "https://www.soundonsound.com/techniques/designing-cubase-synth-pads"
+  - title: "Synthesizing Strings: String Machines"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 46, Sound On Sound, February 2003"
+    kind: article
+    note: "Two detuned saws: thicker, too far apart sounds out of tune; filter half open, moderate keytracking, trapezoid level; external chorus"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Darkness Falls: How To Sound Like Michael Jackson, Thriller"
+    author: "Stefan Wyeth"
+    venue: "Gearnews, 31 October 2023"
+    kind: web
+    note: "Thriller's opening programmed by Anthony Marinelli on a Jupiter-8 and a Prophet-5; Synclavier organ in the low end"
+    url: "https://www.gearnews.com/darkness-falls-how-to-sound-like-michael-jackson-thriller/"
+  - title: "The synth sounds of Michael Jackson's Thriller"
+    author: "Dan Carr"
+    venue: "MusicRadar, 30 November 2022"
+    kind: web
+    note: "Verse pads: two detuned saws, cutoff around 650 Hz"
+    url: "https://www.musicradar.com/news/thriller-synth-sounds"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Monophonic synth (one voice); envelope ATTACK and RELEASE, OSC 2 FREQ for detuning; no built-in effects"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE POLY (four voices), VCO 2 PITCH in cents, AMP EG, MOD FX CHORUS and ENSEMBLE, REVERB"
+---
+
+import PadLab from '../../../islands/PadLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A pad is the carpet of a track: held chords, behind everything else. It must fill without crowding. It all comes down to three gestures: fade in, move a little, leave room.
+
+## A floating chord
+
+<Term lang="en" term="Pad">
+  A held sound, played in chords, that fades in and out slowly. The name says it: padding under the melody.
+</Term>
+
+Dave Gale reminds us in Sound On Sound: a pad needs at least two notes, most often a three-note chord. So you need a polyphonic synth, or several passes. Full sustain, slow attack and release are its signature.
+
+## Thickening: detune and chorus
+
+You heard it with string ensembles: two slightly detuned saws beat, and the sound thickens. Chorus does the rest. Gale recalls that the Korg Poly-6 and the Roland Juno-6 and 60 had it built in, to keep the texture lush.
+
+<PadLab client:visible={{ rootMargin: '600px' }} lang="en" title="Pad in A minor" />
+
+The plot shows the level of each chord. Lengthen the release: each chord spills over the next. Turn off detune and chorus: the chord stays in tune, but it no longer lives.
+
+<Callout lang="en" kind="warning" title="Opinions differ">
+  John Walden recommends a slight detune for a fatter sound. Mike Senior is wary of it: the chord loses clarity. He prefers to make the pad move with a sweep or PWM. Reid settles it his way: a little thickens, too much sounds out of tune.
+</Callout>
+
+## Fading in and out
+
+A short attack makes the chord hit: that is a stab. A slow attack makes it swell, like a string section coming in. The release sets the exit: it joins the chords, but too long, it blurs them.
+
+Senior has the same complaint about reverb tails: they make chord changes sluggish. A pad that lingers muddies the harmony.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your pad's chord changes sound mushy. You first shorten…" options={['the attack', 'the release (and the reverb)', 'the detune']} answer={1} explain="What spills from one chord into the next is the exit: release and reverb tail. The attack sets the entry." />
+
+## Leaving room
+
+A pad's low end quickly gets in the bass's way. For Senior, its energy below 200 Hz is rarely useful: it makes the mix woolly. He filters gently from 300 Hz, and cuts about 5 dB where hearing is most sensitive.
+
+<Stats items={[
+  { value: '≈ 300 Hz', label: 'recommended low cut (Senior)' },
+  { value: '< 200 Hz', label: 'pad energy rarely useful' },
+  { value: '≈ 5 dB', label: 'cut where hearing is most sensitive' },
+]} />
+
+Senior's last piece of advice: if you can clearly hear the pad, it is probably too loud. You should miss it when it stops, not notice it while it plays.
+
+<Table title="What makes a pad">
+
+| Gesture | Setting | Effect |
+|---|---|---|
+| fade in | slow attack | the chord swells instead of hitting |
+| join | medium release | the chords follow on without gaps |
+| thicken | two detuned saws, chorus | beating, width |
+| tidy up | low cut, modest level | the bass breathes, the mix clears |
+
+</Table>
+
+## The Thriller intro
+
+The opening of “Thriller” sets out stabbed chords, then a chord held under the bass. The sheet plays it on the minilogue XD: two detuned saws in each voice, filter half open, chorus and reverb. No source describes an effect on the intro: the chorus is our way of imitating two layered synths.
+
+<SheetSound lang="en" sheet="minilogue-xd/thriller-strings" spotify="2LlQb7Uoj1kKyGhlkBf9aC">
+
+A Jupiter-8 and a Prophet-5 layered, programmed by Anthony Marinelli (Gearnews, 2023).
+
+</SheetSound>
+
+For the verse pads, MusicRadar starts from the same base: two detuned saws, cutoff around 650 Hz.
+
+## On your synth
+
+<OnYourSynth lang="en" title="A pad">
+  <div slot="messenger">
+
+1. The Messenger is monophonic: a pad is played in several recorded passes, one note per pass, or as a drone on a single note.
+2. `OSC 1` and `OSC 2` on saw, `OSC 2 FREQ` just off noon for the detune.
+3. `A ENV`: `ATTACK` around 12 o'clock, `SUSTAIN` high, `RELEASE` around 12 o'clock.
+4. `CUTOFF` around 1 o'clock, little `RESONANCE`, low `EG AMOUNT`.
+5. No chorus on board: add it with a pedal, or when recording.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` on `POLY`: four voices.
+2. `VCO 1` and `VCO 2` on `SAW`, `VCO 2` `PITCH` at about +8 cents.
+3. `AMP EG`: `ATTACK` around 500, `SUSTAIN` high, `RELEASE` around 550.
+4. `CUTOFF` around 600, low `RESONANCE`.
+5. `MOD FX` on `CHORUS` or `ENSEMBLE`, `REVERB` in moderation.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **pad** holds chords: slow attack and release are its signature.
+- **Detune** and **chorus** thicken it and make it move; too much and it turns cloudy.
+- It **leaves room**: low cut around 300 Hz, measured release, modest level.
+
+</Takeaway>

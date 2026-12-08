@@ -26,6 +26,7 @@ import { playPolyphonies } from './polyphony';
 import { playEffects } from './effects';
 import { playArpeggios } from './arpeggio';
 import { playFilterSweeps } from './filter-sweep';
+import { playPads } from './pad';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -166,6 +167,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.lead) {
     const voice = playLeads(question.lead, seconds / question.lead.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.pad) {
+    const voice = playPads(question.pad, seconds / question.pad.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.filterSweep) {

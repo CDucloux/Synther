@@ -1,0 +1,157 @@
+---
+lesson: pads
+lang: fr
+sections: [stack, detune, envelope, filter, note, knob]
+description: "Une nappe est un accord tenu qui entre doucement, bouge un peu et sort lentement. Désaccord et chorus l'épaississent ; un coupe-bas et un volume modeste la gardent à sa place dans le morceau."
+sources:
+  - title: "Perfect Pads"
+    author: "Dave Gale"
+    venue: "Sound On Sound, avril 2021"
+    kind: article
+    note: "Une nappe demande au moins deux notes, le plus souvent un accord de trois sons ; Oxygène de Jarre ; scie et carré une octave en dessous ; trois chorus en série ; sustain plein, attaque et release lents ; phaser lent (0,1 Hz) ; chorus intégrés du Poly-6 et des Juno-6 et 60 ; Super-Saw du JP-8000 et du Virus"
+    url: "https://www.soundonsound.com/techniques/perfect-pads"
+  - title: "Creating & Using Synth Pad Sounds"
+    author: "Mike Senior"
+    venue: "Sound On Sound, mai 2010"
+    kind: article
+    note: "Coupe-bas doux dès 300 Hz contre l'empâtement ; creux étroit d'environ 5 dB dans la zone où l'oreille est la plus sensible ; l'énergie d'une nappe sous 200 Hz sert rarement ; peu enthousiaste pour le désaccord (l'accord perd en netteté, le mix devient trouble) ; préfère balayages, PWM ou vibrato entre oscillateurs ; queues de reverb qui alourdissent les changements d'accord ; une nappe qu'on entend distinctement est souvent trop forte"
+    url: "https://www.soundonsound.com/techniques/creating-using-synth-pad-sounds"
+  - title: "Designing Cubase Synth Pads"
+    author: "John Walden"
+    venue: "Sound On Sound, février 2007"
+    kind: article
+    note: "Un léger désaccord entre oscillateurs donne un son plus gras"
+    url: "https://www.soundonsound.com/techniques/designing-cubase-synth-pads"
+  - title: "Synthesizing Strings: String Machines"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 46, Sound On Sound, février 2003"
+    kind: article
+    note: "Deux scies désaccordées : plus épais, trop d'écart sonne faux ; filtre à mi-course, keytrack modéré, volume en trapèze ; chorus externe"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Darkness Falls: How To Sound Like Michael Jackson, Thriller"
+    author: "Stefan Wyeth"
+    venue: "Gearnews, 31 octobre 2023"
+    kind: web
+    note: "Ouverture de Thriller programmée par Anthony Marinelli sur un Jupiter-8 et un Prophet-5 ; orgue de Synclavier dans le grave"
+    url: "https://www.gearnews.com/darkness-falls-how-to-sound-like-michael-jackson-thriller/"
+  - title: "The synth sounds of Michael Jackson's Thriller"
+    author: "Dan Carr"
+    venue: "MusicRadar, 30 novembre 2022"
+    kind: web
+    note: "Nappes des couplets : deux scies désaccordées, coupure vers 650 Hz"
+    url: "https://www.musicradar.com/news/thriller-synth-sounds"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Synthé monophonique (une voix) ; ATTACK et RELEASE des enveloppes, OSC 2 FREQ pour le désaccord ; pas d'effet intégré"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE POLY (quatre voix), PITCH du VCO 2 en cents, AMP EG, MOD FX CHORUS et ENSEMBLE, REVERB"
+---
+
+import PadLab from '../../../islands/PadLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une nappe, c'est le tapis du morceau : des accords tenus, derrière tout le reste. Elle doit remplir sans encombrer. Tout tient en trois gestes : entrer doucement, bouger un peu, laisser de la place.
+
+## Un accord qui flotte
+
+<Term lang="fr" term="Nappe">
+  Un son tenu, joué en accords, qui entre et sort lentement. En anglais, « pad » : un rembourrage sous la mélodie.
+</Term>
+
+Dave Gale le rappelle dans Sound On Sound : une nappe demande au moins deux notes, le plus souvent un accord de trois sons. Il faut donc un synthé polyphonique, ou plusieurs passes. Sustain plein, attaque et release lents en sont la signature.
+
+## Épaissir : désaccord et chorus
+
+Tu l'as entendu avec les ensembles de cordes : deux scies un peu désaccordées battent, et le son s'épaissit. Le chorus fait le reste. Gale rappelle que le Korg Poly-6 et les Roland Juno-6 et 60 l'avaient intégré, pour garder une texture riche.
+
+<PadLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Nappe en la mineur" />
+
+Le tracé montre le volume de chaque accord. Allonge le release : chaque accord déborde sur le suivant. Coupe désaccord et chorus : l'accord reste juste, mais il ne vit plus.
+
+<Callout lang="fr" kind="warning" title="Les avis divergent">
+  John Walden conseille un léger désaccord pour un son plus gras. Mike Senior, lui, s'en méfie : l'accord perd en netteté. Il préfère faire bouger la nappe par un balayage ou de la PWM. Reid tranche à sa façon : un peu épaissit, trop sonne faux.
+</Callout>
+
+## Entrer et sortir
+
+Une attaque courte fait frapper l'accord : c'est un stab. Une attaque lente le fait monter, comme un pupitre de cordes qui entre. Le release règle la sortie : il relie les accords, mais trop long, il les mélange.
+
+Senior fait le même reproche aux queues de reverb : elles alourdissent les changements d'accord. Une nappe qui traîne brouille l'harmonie.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Les changements d'accord de ta nappe sonnent pâteux. Tu raccourcis d'abord…" options={['l’attaque', 'le release (et la reverb)', 'le désaccord']} answer={1} explain="Ce qui déborde d'un accord sur le suivant, c'est la sortie : release et queue de reverb. L'attaque règle l'entrée." />
+
+## Laisser de la place
+
+Le grave d'une nappe gêne vite la basse. Pour Senior, son énergie sous 200 Hz sert rarement : elle rend le mix laineux. Il filtre doucement à partir de 300 Hz, et creuse d'environ 5 dB la zone où l'oreille est la plus sensible.
+
+<Stats items={[
+  { value: '≈ 300 Hz', label: 'coupe-bas conseillé (Senior)' },
+  { value: '< 200 Hz', label: 'énergie de nappe rarement utile' },
+  { value: '≈ 5 dB', label: 'creux là où l’oreille est la plus sensible' },
+]} />
+
+Dernier conseil de Senior : une nappe qu'on entend distinctement est souvent trop forte. Elle doit manquer quand on la coupe, pas se remarquer quand elle joue.
+
+<Table title="Ce qui fait une nappe">
+
+| Geste | Réglage | Effet |
+|---|---|---|
+| entrer | attaque lente | l'accord monte au lieu de frapper |
+| relier | release moyen | les accords s'enchaînent sans trou |
+| épaissir | deux scies désaccordées, chorus | battements, largeur |
+| ranger | coupe-bas, volume modeste | la basse respire, le mix s'éclaircit |
+
+</Table>
+
+## L'intro de Thriller
+
+L'ouverture de « Thriller » pose des accords plaqués, puis un accord tenu sous la basse. La fiche la reprend sur le minilogue XD : deux scies désaccordées dans chaque voix, filtre à mi-course, chorus et reverb. Aucune source ne décrit d'effet sur l'intro : le chorus est notre façon d'imiter deux synthés superposés.
+
+<SheetSound lang="fr" sheet="minilogue-xd/thriller-strings" spotify="2LlQb7Uoj1kKyGhlkBf9aC">
+
+Un Jupiter-8 et un Prophet-5 superposés, programmés par Anthony Marinelli (Gearnews, 2023).
+
+</SheetSound>
+
+Pour les nappes des couplets, MusicRadar part de la même base : deux scies désaccordées, coupure vers 650 Hz.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Une nappe">
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : une nappe s'y joue en plusieurs passes enregistrées, une note par passe, ou en bourdon sur une seule note.
+2. `OSC 1` et `OSC 2` en scie, `OSC 2 FREQ` à peine à côté de midi pour le désaccord.
+3. `A ENV` : `ATTACK` vers 12 h, `SUSTAIN` haut, `RELEASE` vers 12 h.
+4. `CUTOFF` vers 13 h, peu de `RESONANCE`, `EG AMOUNT` faible.
+5. Pas de chorus à bord : ajoute-le avec une pédale, ou à l'enregistrement.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` sur `POLY` : quatre voix.
+2. `VCO 1` et `VCO 2` sur `SAW`, `VCO 2` `PITCH` à +8 cents environ.
+3. `AMP EG` : `ATTACK` vers 500, `SUSTAIN` haut, `RELEASE` vers 550.
+4. `CUTOFF` vers 600, `RESONANCE` basse.
+5. `MOD FX` sur `CHORUS` ou `ENSEMBLE`, `REVERB` sans excès.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une **nappe** tient des accords : attaque et release lents en sont la signature.
+- **Désaccord** et **chorus** l'épaississent et la font bouger ; trop, elle devient trouble.
+- Elle **laisse de la place** : coupe-bas vers 300 Hz, release mesuré, volume modeste.
+
+</Takeaway>
