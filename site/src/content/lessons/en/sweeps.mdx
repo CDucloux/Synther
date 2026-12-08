@@ -1,0 +1,134 @@
+---
+lesson: sweeps
+lang: en
+sections: [knob, harmonics, loop, envelope, filter]
+description: "A sweep moves the cutoff across a large part of its travel: by hand, by LFO or by envelope. With resonance, each harmonic sings as it passes."
+sources:
+  - title: "Synth School, part 2: Resonance, Envelopes & Routing"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, August 1997"
+    kind: article
+    note: "Small cutoff moves are barely audible: sweep a sizeable portion of the range; with resonance, the harmonics are picked out one by one; slow sweep of a low note; self-oscillation (Eno with Roxy Music); great synthesists play the knobs (Larry Fast with Peter Gabriel); slow LFO to cutoff; a plucked string starts bright and dies away; the filter must be partly closed to hear the envelope"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-2"
+  - title: "Synth School, part 1"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, June 1997"
+    kind: article
+    note: "12 and 24 dB slopes; close the filter quickly for a plucked string"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-1"
+  - title: "Back to Basics, part 3"
+    author: "Steve Howell"
+    venue: "Electronics & Music Maker, March 1985 (mu:zines archive)"
+    kind: article
+    note: "The cutoff sets the lower limit of the sweep, the modulation amount its width; wide sweep = low cutoff and strong modulation; self-oscillating filter swept by the envelope"
+    url: "https://www.muzines.co.uk/articles/back-to-basics/9017"
+  - title: "Back to Basics, part 5"
+    author: "Steve Howell"
+    venue: "Electronics & Music Maker, May 1985 (mu:zines archive)"
+    kind: article
+    note: "The envelope amount sets the upper limit; no effect with the cutoff at maximum; the sustain gives the resting tone; an inverted envelope needs a high cutoff"
+    url: "https://www.muzines.co.uk/articles/back-to-basics/9043"
+  - title: "Exploring Analogue, part 1"
+    author: "Steve Howell"
+    venue: "Sound On Sound, May 1994"
+    kind: article
+    note: "Envelope sweep shaped like the amp envelope"
+    url: "https://www.soundonsound.com/techniques/exploring-analogue-part-1"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "LFO 1 (RATE 0.05 to 12 Hz, DESTINATION CUTOFF, bipolar DEPTH), bipolar EG AMOUNT, RESONANCE up to self-oscillation, RES BASS"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "LFO (MODE NORMAL 0.05 to 28 Hz, TARGET CUTOFF, INT), EG (TARGET CUTOFF, EG INT from -100 to +100%), motion sequences"
+---
+
+import SweepLab from '../../../islands/SweepLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A sweep is the cutoff travelling while the note holds. The gesture looks simple, but it carries whole tracks. Three hands can make it: yours, the LFO, the envelope.
+
+## Sweeping means travelling
+
+Paul Wiffen notes it in Sound On Sound: a small cutoff move is barely audible. For a real effect, you have to cover a large part of the travel.
+
+<Term lang="en" term="Sweep">
+  A continuous move of the cutoff over a wide range while a note sounds. The tone goes from dull to bright, or the other way.
+</Term>
+
+For Wiffen, what sets a great synthesist apart is what they do with the knobs during a solo. He names Larry Fast with Peter Gabriel, and Brian Eno in early Roxy Music: few notes, a lot of tone.
+
+## Resonance makes the harmonics sing
+
+Without resonance, a sweep brightens or darkens the sound. With resonance, the filter's peak passes over each harmonic and brings it out, one by one. You hear a small melody of whistles on a single note.
+
+<SweepLab client:visible={{ rootMargin: '600px' }} lang="en" title="Sweep on a low A" />
+
+The thin lines on the plot are the harmonics of A1 (55 Hz). Wiffen recommends a low note for this: all its harmonics fall within hearing.
+
+<Callout lang="en" kind="tip" title="Up to the whistle">
+  At the end of the resonance range, the filter oscillates on its own and puts out a sine wave. Wiffen sees it as a weapon against a guitarist in front of a stack of amps, and names Eno using it with Roxy Music.
+</Callout>
+
+## The LFO: a gesture that repeats
+
+An LFO sent to the cutoff changes the tone all the time. Wiffen finds it especially pleasing at very slow rates; with resonance, the harmonics come out in turn, one way then the other.
+
+Steve Howell gives the two-knob rule: the cutoff sets the bottom of the sweep, the modulation amount sets its width. A big sweep is therefore a low cutoff and a lot of modulation.
+
+<Table title="Three ways to sweep">
+
+| Source | What happens | Use |
+|---|---|---|
+| your hand | the cutoff follows your gesture | solos, build-ups, nuance |
+| the LFO | steady back and forth, unrelated to the notes | slow, breathing sweep |
+| the envelope | the same curve on every note | bright attack, plucked note |
+
+</Table>
+
+## The envelope: the same curve on every note
+
+An envelope sent to the cutoff gives the same move on every note, even played fast. Wiffen recalls that a plucked string starts very bright, then falls back to the fundamental: that is the gesture.
+
+<Callout lang="en" kind="warning" title="Leave some room">
+  If the cutoff is already wide open, the envelope has nothing left to open: Wiffen and Howell both say so. Close the filter partly before looking for the effect. A negative envelope, the other way round, needs a high cutoff to have something to close.
+</Callout>
+
+In the lab, switch to Envelope and turn the amount below zero: each note starts dull and opens up. Then raise the cutoff to hear the difference.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You want a very wide LFO sweep. You set…" options={['high cutoff, little modulation', 'low cutoff, lots of modulation', 'cutoff at maximum, resonance full up']} answer={1} explain="The cutoff sets the starting point, the modulation the width of the trip. Starting low and modulating hard covers the most ground." />
+
+## On your synth
+
+<OnYourSynth lang="en" title="A slow, resonant sweep">
+  <div slot="messenger">
+
+1. `OSC 1` on saw, `OCTAVE` `16'`, `4P` filter, `RESONANCE` around 1:30. For a bass, `RES BASS` keeps the low end.
+2. Hold a low note and turn `CUTOFF` slowly, from 9 to 4 o'clock: listen to the harmonics go by.
+3. By LFO: `LFO 1` `DESTINATION` on `CUTOFF`, `RATE` around 8 o'clock (by ear, very slow), `DEPTH` well away from noon.
+4. By envelope: `EG AMOUNT` right of noon opens, left of noon closes; to close, raise `CUTOFF` first.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` on `SAW`, `RESONANCE` around 600, a low note.
+2. Turn `CUTOFF` by hand, or record its path in a motion sequence.
+3. By LFO: `MODE` `NORMAL`, `WAVE` `TRI`, `TARGET` `CUTOFF`, low `RATE`, high `INT`.
+4. By envelope: `EG` `TARGET` `CUTOFF`, positive `EG INT` to open, negative (down to -100%) to close.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **sweep** covers a large part of the cutoff's travel; a small move goes unheard.
+- **Resonance** brings out the harmonics one by one; a low note shows the most.
+- The **LFO** repeats the gesture regardless of the notes, the **envelope** replays it on every note: give it room.
+
+</Takeaway>

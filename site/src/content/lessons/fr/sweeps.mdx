@@ -1,0 +1,134 @@
+---
+lesson: sweeps
+lang: fr
+sections: [knob, harmonics, loop, envelope, filter]
+description: "Un balayage fait traverser au cutoff une grande partie de sa course : à la main, au LFO ou à l'enveloppe. Avec de la résonance, chaque harmonique chante au passage."
+sources:
+  - title: "Synth School, partie 2 : Resonance, Envelopes & Routing"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, août 1997"
+    kind: article
+    note: "Un petit mouvement du cutoff s'entend à peine : balayer une grande partie de la course ; avec résonance, les harmoniques ressortent une à une ; balayage lent d'une note grave ; auto-oscillation (Eno avec Roxy Music) ; les grands synthétistes jouent des potards (Larry Fast avec Peter Gabriel) ; LFO lent vers le cutoff ; corde pincée brillante qui s'éteint ; le filtre doit être en partie fermé pour entendre l'enveloppe"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-2"
+  - title: "Synth School, partie 1"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, juin 1997"
+    kind: article
+    note: "Pentes 12 et 24 dB ; refermer vite le filtre pour une corde pincée"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-1"
+  - title: "Back to Basics, partie 3"
+    author: "Steve Howell"
+    venue: "Electronics & Music Maker, mars 1985 (archive mu:zines)"
+    kind: article
+    note: "Le cutoff fixe la limite basse du balayage, la quantité de modulation sa largeur ; balayage large = cutoff bas et modulation forte ; filtre auto-oscillant balayé par l'enveloppe"
+    url: "https://www.muzines.co.uk/articles/back-to-basics/9017"
+  - title: "Back to Basics, partie 5"
+    author: "Steve Howell"
+    venue: "Electronics & Music Maker, mai 1985 (archive mu:zines)"
+    kind: article
+    note: "La quantité d'enveloppe fixe la limite haute ; aucun effet si le cutoff est au maximum ; le sustain donne le timbre de repos ; une enveloppe inversée demande un cutoff haut"
+    url: "https://www.muzines.co.uk/articles/back-to-basics/9043"
+  - title: "Exploring Analogue, partie 1"
+    author: "Steve Howell"
+    venue: "Sound On Sound, mai 1994"
+    kind: article
+    note: "Balayage par l'enveloppe, de même forme que celle du volume"
+    url: "https://www.soundonsound.com/techniques/exploring-analogue-part-1"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "LFO 1 (RATE 0,05 à 12 Hz, DESTINATION CUTOFF, DEPTH bipolaire), EG AMOUNT bipolaire, RESONANCE jusqu'à l'auto-oscillation, RES BASS"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "LFO (MODE NORMAL 0,05 à 28 Hz, TARGET CUTOFF, INT), EG (TARGET CUTOFF, EG INT de -100 à +100 %), motion sequences"
+---
+
+import SweepLab from '../../../islands/SweepLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un balayage, c'est le cutoff qui voyage pendant que la note tient. Le geste paraît simple, mais il porte des morceaux entiers. Trois mains peuvent le faire : la tienne, le LFO, l'enveloppe.
+
+## Balayer, c'est traverser
+
+Paul Wiffen le constate dans Sound On Sound : un petit mouvement du cutoff s'entend à peine. Pour un vrai effet, il faut parcourir une grande partie de la course.
+
+<Term lang="fr" term="Balayage">
+  Un déplacement continu du cutoff sur une large plage, pendant qu'une note sonne. Le timbre passe de sourd à brillant, ou l'inverse.
+</Term>
+
+Pour Wiffen, ce qui distingue un grand synthétiste, c'est ce qu'il fait des potards pendant un solo. Il cite Larry Fast avec Peter Gabriel, et Brian Eno au début de Roxy Music : peu de notes, beaucoup de timbre.
+
+## La résonance fait chanter les harmoniques
+
+Sans résonance, le balayage éclaircit ou assombrit le son. Avec résonance, la pointe du filtre passe sur chaque harmonique et la fait ressortir, une à une. On entend une petite mélodie de sifflements sur une seule note.
+
+<SweepLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Balayage sur un La grave" />
+
+Les lignes fines du tracé sont les harmoniques du La1 (55 Hz). Wiffen conseille justement une note grave : toutes ses harmoniques tombent dans ce qu'on entend.
+
+<Callout lang="fr" kind="tip" title="Jusqu'au sifflement">
+  Au bout de la résonance, le filtre oscille seul et sort une sinusoïde. Wiffen y voit une arme contre un guitariste devant son ampli, et cite Eno qui s'en servait avec Roxy Music.
+</Callout>
+
+## Le LFO : un geste qui se répète
+
+Un LFO envoyé au cutoff fait varier le timbre sans arrêt. Wiffen trouve l'effet particulièrement beau à vitesse très lente ; avec de la résonance, les harmoniques ressortent tour à tour, dans un sens puis dans l'autre.
+
+Steve Howell donne la règle des deux potards : le cutoff fixe le bas du balayage, la quantité de modulation fixe sa largeur. Un grand balayage, c'est donc un cutoff bas et beaucoup de modulation.
+
+<Table title="Trois façons de balayer">
+
+| Source | Ce qui se passe | Usage |
+|---|---|---|
+| la main | le cutoff suit ton geste | solos, montées, nuances |
+| le LFO | va-et-vient régulier, sans lien avec les notes | balayage lent qui respire |
+| l'enveloppe | la même courbe à chaque note | attaque brillante, note pincée |
+
+</Table>
+
+## L'enveloppe : la même courbe à chaque note
+
+Une enveloppe vers le cutoff redonne le même mouvement à chaque note, même jouée vite. Wiffen rappelle qu'une corde pincée part très brillante, puis retombe vers la fondamentale : c'est ce geste-là.
+
+<Callout lang="fr" kind="warning" title="Laisse de la place">
+  Si le cutoff est déjà grand ouvert, l'enveloppe n'a plus rien à ouvrir : Wiffen et Howell le disent tous deux. Ferme le filtre en partie avant de chercher l'effet. À l'inverse, une enveloppe négative a besoin d'un cutoff haut pour avoir de quoi fermer.
+</Callout>
+
+Dans le labo, passe en Enveloppe et descends la quantité sous zéro : chaque note part sourde et s'ouvre. Remonte ensuite le cutoff pour entendre la différence.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu veux un très grand balayage au LFO. Tu règles…" options={['cutoff haut, peu de modulation', 'cutoff bas, beaucoup de modulation', 'cutoff au maximum, résonance à fond']} answer={1} explain="Le cutoff fixe le point de départ, la modulation la largeur du trajet. Partir bas et moduler fort couvre le plus de chemin." />
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un balayage lent et résonant">
+  <div slot="messenger">
+
+1. `OSC 1` en scie, `OCTAVE` `16'`, filtre `4P`, `RESONANCE` vers 13 h 30. Pour une basse, `RES BASS` garde le grave.
+2. Tiens une note grave et tourne `CUTOFF` lentement, de 9 h à 16 h : écoute les harmoniques passer.
+3. Au LFO : `LFO 1` `DESTINATION` sur `CUTOFF`, `RATE` vers 8 h (à l'oreille, très lent), `DEPTH` loin de midi.
+4. À l'enveloppe : `EG AMOUNT` à droite de midi ouvre, à gauche ferme ; pour fermer, monte d'abord `CUTOFF`.
+
+  </div>
+  <div slot="xd">
+
+1. `VCO 1` sur `SAW`, `RESONANCE` vers 600, une note grave.
+2. Tourne `CUTOFF` à la main, ou enregistre son trajet dans une motion sequence.
+3. Au LFO : `MODE` `NORMAL`, `WAVE` `TRI`, `TARGET` `CUTOFF`, `RATE` bas, `INT` fort.
+4. À l'enveloppe : `EG` `TARGET` `CUTOFF`, `EG INT` positif pour ouvrir, négatif (jusqu'à -100 %) pour fermer.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un **balayage** parcourt une grande partie de la course du cutoff ; un petit geste ne s'entend pas.
+- La **résonance** fait ressortir les harmoniques une à une ; une note grave en montre le plus.
+- Le **LFO** répète le geste sans les notes, l'**enveloppe** le redonne à chaque note : laisse-lui de la place.
+
+</Takeaway>

@@ -25,6 +25,7 @@ import type { PrioritySettings } from '../priority';
 import type { PolySettings } from '../polyphony';
 import type { EffectSettings } from '../effects';
 import type { ArpSettings } from '../arpeggio';
+import type { SweepSettings } from '../filter-sweep';
 
 export interface EarQuestion {
   /** Onde jouée ; sans `options`, c'est aussi la bonne réponse (choix parmi les quatre ondes). */
@@ -90,6 +91,8 @@ export interface EarQuestion {
   polyphony?: PolySettings[];
   /** Effets à retard (`effects.ts`) : la source passée par chaque réglage, l'un après l'autre. */
   effects?: EffectSettings[];
+  /** Balayage de filtre (`filter-sweep.ts`) : la note grave avec chaque réglage, l'un après l'autre. */
+  filterSweep?: SweepSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */

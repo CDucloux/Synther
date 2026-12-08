@@ -39,6 +39,8 @@ const STARTERS = [
   'playLeads',
   'playArpeggio',
   'playArpeggios',
+  'playFilterSweep',
+  'playFilterSweeps',
   'playSync',
   'playSyncs',
   'playSheet',
