@@ -2,31 +2,31 @@
 lesson: effects
 lang: fr
 sections: [clock, loop, wave, filter, detune, knob]
-description: "Écho, réverbération, chorus, flanger : un seul circuit, la ligne à retard, monté de façons différentes."
+description: "Delay, reverb, chorus, flanger : un seul circuit, la delay line, câblé de façons différentes."
 sources:
   - title: "From Springs, Plates & Buckets To Physical Modelling"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 22, Sound On Sound, février 2001"
     kind: article
-    note: "Échos et réverbération, clic dans une pièce (son direct, premières réflexions, queue), échos fondus sous 30 ms, RT60 de Sabine (60 dB), modes d'une pièce, chambre d'écho, plaque, ressort (trois modes, 12,5 ms, 40 Hz renforcé, 60 Hz en opposition, « boing » métallique), BBD de Sangster (Philips, 1969), réverbération placée dans le patch pour imiter le corps d'un instrument (1 à 4 ms, cavité de 0,34 m pour 500 Hz)"
+    note: "Delay et reverb, clic dans une pièce (son direct, early reflections, tail), échos fondus sous 30 ms, RT60 de Sabine (60 dB), modes d'une pièce, echo chamber, plate, spring (trois modes, 12,5 ms, 40 Hz renforcé, 60 Hz en opposition, « boing » métallique), BBD de Sangster (Philips, 1969), reverb placée dans le patch pour imiter le corps d'un instrument (1 à 4 ms, cavité de 0,34 m pour 500 Hz)"
     url: "https://www.soundonsound.com/techniques/springs-plates-buckets-physical-modelling"
   - title: "From Analogue To Digital Effects"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 60, Sound On Sound, avril 2004"
     kind: article
-    note: "BBD : filtre anti-repliement, étages, horloge, filtre de reconstruction ; retard fixé par le nombre d'étages et la vitesse de l'horloge ; ligne numérique : convertisseur, registre à décalage de bascules D, convertisseur de sortie, même structure"
+    note: "BBD : filtre anti-repliement, étages, horloge, filtre de reconstruction ; delay time fixé par le nombre d'étages et la vitesse de l'horloge ; delay numérique : convertisseur, registre à décalage de bascules D, convertisseur de sortie, même structure"
     url: "https://www.soundonsound.com/techniques/analogue-digital-effects"
   - title: "Creative Synthesis With Delays"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 61, Sound On Sound, mai 2004"
     kind: article
-    note: "Pourquoi BBD et numérique sonnent différemment (erreurs qui s'accumulent à chaque étage), magnéto à têtes, prises multiples, son direct ajouté, échos syncopés, boucle de bande et tête d'effacement, réinjection de 0 à 100 %, ping-pong, trois délais en série réinjectés qui imitent une réverbération (un peu métallique)"
+    note: "Pourquoi BBD et numérique sonnent différemment (erreurs qui s'accumulent à chaque étage), tape echo à têtes, taps multiples, dry ajouté, échos syncopés, boucle de bande et tête d'effacement, feedback de 0 à 100 %, ping-pong delay, trois delays en série avec feedback qui imitent une reverb (un peu métallique)"
     url: "https://www.soundonsound.com/techniques/creative-synthesis-delays"
   - title: "More Creative Synthesis With Delays"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 62, Sound On Sound, juin 2004"
     kind: article
-    note: "Retard modulé (horloge plus rapide en sortie = hauteur plus haute), chorus de 10 à 50 ms, plus court = flanger, LFO lent ou de 5 à 7 Hz, trois voies à 0°, 120° et 240°, deux LFO (0,5 à 0,7 Hz et 6 à 7 Hz), Solina (vers 1 Hz et 6 Hz), chorus stéréo sans son direct, Roland CE-1 et sa sortie stéréo, chorus des années 80 (Synthex, Prophet VS, DX)"
+    note: "Delay modulé (horloge plus rapide en sortie = hauteur plus haute), chorus de 10 à 50 ms, plus court = flanger, LFO lent ou de 5 à 7 Hz, trois voies à 0°, 120° et 240°, deux LFO (0,5 à 0,7 Hz et 6 à 7 Hz), Solina (vers 1 Hz et 6 Hz), chorus stéréo sans dry, Roland CE-1 et sa sortie stéréo, chorus des années 80 (Synthex, Prophet VS, DX)"
     url: "https://www.soundonsound.com/techniques/more-creative-synthesis-delays"
   - title: "Messenger User's Manual"
     author: "Moog Music"
@@ -35,7 +35,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 23 et 24 (section EFFECTS : DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH, SHIFT + DEPTH pour le mélange), p. 52 et 53 (liste : DELAY Ping Pong, Tape BPM, One Tap, Doubling ; REVERB Plate, Room, Early Ref ; CHORUS Triphase, ENSEMBLE, FLANGER, PHASER)"
+    note: "P. 23 et 24 (section EFFECTS : DEL/REV/MOD, OFF/ON/SELECT, TIME, DEPTH, SHIFT + DEPTH pour le dry/wet), p. 52 et 53 (liste : DELAY Ping Pong, Tape BPM, One Tap, Doubling ; REVERB Plate, Room, Early Ref ; CHORUS Triphase, ENSEMBLE, FLANGER, PHASER)"
 ---
 
 import DelayLab from '../../../islands/DelayLab.svelte';
@@ -48,83 +48,83 @@ import Stats from '../../../components/lesson/Stats.astro';
 import SheetSound from '../../../components/lesson/SheetSound.astro';
 import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
 
-Écho, réverbération, chorus, flanger : ces effets semblent sans rapport. Reid montre qu'ils reposent tous sur le même circuit, une ligne qui rend le son un peu plus tard. Ce qui change, c'est la durée du retard, la réinjection et la modulation.
+Delay, reverb, chorus, flanger : ces effets semblent sans rapport. Reid montre qu'ils reposent tous sur le même circuit, une ligne qui rend le son un peu plus tard. Ce qui change, c'est le delay time, le feedback et la modulation.
 
 ## Un son en retard
 
-Le modèle le plus simple est un magnétophone : une tête enregistre, une autre relit un peu plus loin. Le retard dépend de l'écart entre les têtes et de la vitesse de la bande.
+Le modèle le plus simple est un magnétophone : une tête enregistre, une autre relit un peu plus loin. Le delay time dépend de l'écart entre les têtes et de la vitesse de la bande : c'est le **tape echo**.
 
-<Term lang="fr" term="Ligne à retard">
-  Circuit qui rend à sa sortie le signal reçu à son entrée, un temps donné plus tard. Base de l'écho, de la réverbération artificielle, du chorus et du flanger.
+<Term lang="fr" term="Delay line">
+  Ligne à retard : circuit qui rend à sa sortie le signal reçu à son entrée, un temps donné plus tard. Base du delay, de la reverb artificielle, du chorus et du flanger.
 </Term>
 
-En électronique analogique, on utilise le **BBD** (bucket brigade device), inventé en 1969 par John Sangster chez Philips. Le nom vient d'une chaîne de pompiers qui se passent des seaux : chaque étage échantillonne la tension et la passe au suivant, au rythme d'une horloge. Le retard dépend du nombre d'étages et de la vitesse de l'horloge.
+En analogique, on utilise le **BBD** (bucket brigade device), inventé en 1969 par John Sangster chez Philips. Le nom vient d'une chaîne de pompiers qui se passent des seaux : chaque étage échantillonne la tension et la passe au suivant, au rythme d'une horloge. Le delay time dépend du nombre d'étages et de la vitesse de l'horloge.
 
-Une ligne numérique a la même structure : un convertisseur en entrée, une chaîne de cases mémoire, un convertisseur en sortie. Pourquoi sonnent-elles différemment ? Dans un BBD, chaque étage ajoute une petite erreur, et ces erreurs s'additionnent : bruit, son qui s'use à chaque passage. En numérique, seuls les convertisseurs modifient le son.
+Un delay numérique a la même structure : un convertisseur en entrée, une chaîne de cases mémoire, un convertisseur en sortie. Pourquoi sonnent-ils différemment ? Dans un BBD, chaque étage ajoute une petite erreur, et ces erreurs s'additionnent : bruit, son qui s'use à chaque passage. En numérique, seuls les convertisseurs modifient le son.
 
-## L'écho
+## Le delay
 
-Un retard seul ne fait qu'un « ping » décalé, après le temps. On ajoute donc le son direct : « ping… ping ». Avec plusieurs têtes de lecture, ou plusieurs prises sur la ligne, on obtient plusieurs échos, égaux ou décalés pour un rythme syncopé.
+Une delay line seule ne fait qu'un « ping » décalé, après le temps. On ajoute donc le son direct, le **dry**, au son traité, le **wet** : « ping… ping ». Avec plusieurs têtes de lecture, ou plusieurs **taps** sur la ligne, on obtient plusieurs échos, égaux ou décalés pour un rythme syncopé.
 
-<Term lang="fr" term="Réinjection">
-  Part de la sortie d'un retard renvoyée à son entrée (« regeneration », « feedback »). À 0 %, un seul écho ; plus elle monte, plus les échos se répètent longtemps.
+<Term lang="fr" term="Feedback">
+  Part de la sortie du delay renvoyée à son entrée (« regeneration » sur les vieux appareils). À 0 %, un seul écho ; plus il monte, plus les échos se répètent longtemps.
 </Term>
 
-Sur un écho à bande, la boucle repasse sous les têtes, et une tête d'effacement en retire une partie à chaque tour : c'est la réinjection. Croise deux lignes, la gauche alimentant la droite et inversement, et les échos rebondissent d'un côté à l'autre : le **ping-pong**.
+Sur un tape echo, la boucle de bande repasse sous les têtes, et une tête d'effacement en retire une partie à chaque tour : c'est le feedback. Croise deux lignes, la gauche alimentant la droite et inversement, et les échos rebondissent d'un côté à l'autre : le **ping-pong delay**.
 
-<DelayLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Ligne à retard" />
+<DelayLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Delay line" />
 
-Le tracé montre la réponse à un clic : le son direct à gauche, puis chaque répétition. L'échelle du temps est logarithmique, pour voir à la fois 1 ms et 1 s. Fais glisser le retard de 1 s vers 1 ms et écoute l'écho devenir une couleur.
+Le tracé montre la réponse à un clic : le son direct à gauche, puis chaque répétition. L'échelle du temps est logarithmique, pour voir à la fois 1 ms et 1 s. Fais glisser le time de 1 s vers 1 ms et écoute l'écho devenir une couleur.
 
-## La réverbération
+## La reverb
 
-Dans une pièce, le son te parvient par des milliers de chemins. Un clic y donne d'abord le son direct, puis quelques **premières réflexions** distinctes, enfin une **queue** dense. Sous 30 ms environ, l'oreille ne sépare plus deux échos : la queue s'entend comme un seul son qui s'éteint. Le temps qu'elle met à baisser de 60 dB est le **RT60**, défini par Wallace Sabine à la fin des années 1890.
+Dans une pièce, le son te parvient par des milliers de chemins. Un clic y donne d'abord le son direct, puis quelques **early reflections** distinctes (premières réflexions), enfin une **tail** dense (la queue). Sous 30 ms environ, l'oreille ne sépare plus deux échos : la tail s'entend comme un seul son qui s'éteint. Le temps qu'elle met à baisser de 60 dB est le **RT60**, défini par Wallace Sabine à la fin des années 1890.
 
-<Stats items={[{ value: '30 ms', label: 'sous cet écart, les échos se fondent' }, { value: '60 dB', label: 'chute qui définit le RT60' }, { value: '3', label: 'modes de vibration d’un ressort' }]} />
+<Stats items={[{ value: '30 ms', label: 'sous cet écart, les échos se fondent' }, { value: '60 dB', label: 'chute qui définit le RT60 (decay time)' }, { value: '3', label: 'modes de vibration d’une spring' }]} />
 
-Avant le numérique, on avait trois solutions. La **chambre d'écho** : une pièce réverbérante, un haut-parleur, un micro. La **plaque** : une grande feuille d'acier vibrante, aussi encombrante qu'un piano à queue. Le **ressort**, assez petit pour entrer dans un synthé.
+Avant le numérique, on avait trois solutions. L'**echo chamber** : une pièce réverbérante, un haut-parleur, un micro. La **plate reverb** : une grande feuille d'acier vibrante, aussi encombrante qu'un piano à queue. La **spring reverb**, à ressort, assez petite pour entrer dans un synthé.
 
-Un ressort n'a que trois modes : compression, flexion et torsion, contre des milliers dans une pièce. Si l'onde met 12,5 ms à le traverser, un aller-retour dure 25 ms : à 40 Hz, l'écho renforce le son, à 60 Hz il l'atténue. D'où le « boing » métallique. Essaie « Ressort », puis « Réverb » : trois retards en série, chacun réinjecté, le montage de Reid.
+Un ressort n'a que trois modes : compression, flexion et torsion, contre des milliers dans une pièce. Si l'onde met 12,5 ms à le traverser, un aller-retour dure 25 ms : à 40 Hz, l'écho renforce le son, à 60 Hz il l'atténue. D'où le « boing » métallique de la spring. Essaie « Spring », puis « Reverb » : trois delays en série, chacun avec son feedback, le montage de Reid.
 
 <Callout lang="fr" kind="tip">
-  Même avec trois lignes, Reid trouve le résultat un peu métallique : trois retards fixes donnent trois séries de fréquences, comme les trois modes du ressort. Mais à l'oreille, on n'entend plus d'échos séparés, on entend de la réverbération.
+  Même avec trois lignes, Reid trouve le résultat un peu métallique : trois delay times fixes donnent trois séries de fréquences, comme les trois modes de la spring. Mais à l'oreille, on n'entend plus d'échos séparés, on entend de la reverb.
 </Callout>
 
 ## Le corps d'un instrument
 
-Une réverbération est aussi un filtre : chaque retard renforce certaines fréquences et en atténue d'autres. Reid en tire une idée de modélisation physique. Au chevalet, la corde d'un violon vibre presque en dent de scie. C'est la caisse, une petite pièce réverbérante, qui en fait un violon.
+Une reverb est aussi un filtre : chaque delay renforce certaines fréquences et en atténue d'autres. Reid en tire une idée de **physical modelling**. Au chevalet, la corde d'un violon vibre presque en dent de scie. C'est la caisse, une petite pièce réverbérante, qui en fait un violon.
 
-Il suffit donc de placer des retards très courts, 1 à 4 ms, dans le patch, avant le filtre et l'ampli. Pour une caisse qui résonne à 500 Hz, le son fait l'aller-retour dans 34 cm d'air :
+Il suffit donc de placer des delays très courts, 1 à 4 ms, dans le patch, avant le filtre et l'ampli. Pour une caisse qui résonne à 500 Hz, le son fait l'aller-retour dans 34 cm d'air :
 
 <Formula math={`t = (2 x) / c = (2 times "0,34 m") / "340 m/s" = hl("2 ms")`} caption="x = taille de la cavité, c = vitesse du son">t = 2x / c = 2 × 0,34 m / 340 m/s = <b>2 ms</b></Formula>
 
-Choisis « Corps » dans la carte : 2 ms réinjectées, et les notes brèves prennent une résonance de boîte. Trois retards différents en parallèle donneraient trois familles de modes, comme les trois dimensions d'une caisse.
+Choisis « Body » dans la carte : 2 ms avec du feedback, et les notes brèves prennent une résonance de boîte. Trois delays différents en parallèle donneraient trois familles de modes, comme les trois dimensions d'une caisse.
 
 ## Chorus, flanger, ensemble
 
-Fais varier le retard pendant que le son le traverse. Si l'horloge accélère, les échantillons ressortent plus serrés qu'ils ne sont entrés : la hauteur monte. Si elle ralentit, la hauteur baisse. Un LFO sur le retard produit donc un vibrato, comme un disque mal centré.
+Fais varier le delay time pendant que le son traverse la ligne. Si l'horloge accélère, les échantillons ressortent plus serrés qu'ils ne sont entrés : la hauteur monte. Si elle ralentit, la hauteur baisse. Un LFO sur le time produit donc un vibrato, comme un disque mal centré.
 
-Mélange cette copie au son direct : elle s'en écarte et s'en rapproche sans cesse, et le son s'épaissit. C'est le **chorus**. Le retard doit rester entre 10 et 50 ms ; plus court, on obtient un **flanger**, le peigne de la leçon sur la phase qui balaie le spectre ; plus long, on entend un écho.
+Mélange cette copie au dry : elle s'en écarte et s'en rapproche sans cesse, et le son s'épaissit. C'est le **chorus**. Le delay time doit rester entre 10 et 50 ms ; plus court, on obtient un **flanger**, le comb filter de la leçon sur la phase qui balaie le spectre ; plus long, on entend un écho.
 
-<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu modules un retard de 3 ms, réinjecté, et tu le mélanges au son direct. Tu obtiens…" options={['un écho', 'un flanger', 'une réverbération']} answer={1} explain="Sous 10 ms, on n'entend pas de répétition : le retard creuse un peigne de fréquences, et la modulation le fait balayer." />
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu modules un delay de 3 ms, avec du feedback, et tu le mélanges au dry. Tu obtiens…" options={['un écho', 'un flanger', 'une reverb']} answer={1} explain="Sous 10 ms, on n'entend pas de répétition : le delay creuse un comb filter, et la modulation le fait balayer." />
 
-Deux voies sonnent encore pauvres : deux chanteurs, pas un chœur. Les « ensembles » des machines à cordes utilisent trois lignes modulées par le même LFO, décalé de 120° d'une voie à l'autre ; sans ce décalage, on n'aurait qu'un vibrato. Beaucoup y ajoutent un second LFO, lent (0,5 à 0,7 Hz), au premier, rapide (6 à 7 Hz). La Solina de 1974 tourne vers 1 et 6 Hz.
+Deux voies sonnent encore pauvres : deux chanteurs, pas un chœur. Les « ensembles » des string machines utilisent trois lignes modulées par le même LFO, décalé de 120° d'une voie à l'autre ; sans ce décalage, on n'aurait qu'un vibrato. Beaucoup y ajoutent un second LFO, lent (0,5 à 0,7 Hz), au premier, rapide (6 à 7 Hz). La Solina de 1974 tourne vers 1 et 6 Hz.
 
 <Callout lang="fr" kind="tip">
-  Le chorus classique est stéréo : voies 1 et 2 à gauche, 2 et 3 à droite, sans le son direct. Roland a d'abord peu vendu sa pédale CE-1 ; elle a décollé quand des musiciens ont branché sa sortie stéréo sur un second ampli.
+  Le chorus classique est stéréo : voies 1 et 2 à gauche, 2 et 3 à droite, sans le dry. Roland a d'abord peu vendu sa pédale CE-1 ; elle a décollé quand des musiciens ont branché sa sortie stéréo sur un second ampli.
 </Callout>
 
 Longtemps vu comme un cache-misère pour claviers bon marché, le chorus devient noble dans les années 1980 : celui de l'Elka Synthex est célèbre, Sequential l'ajoute au Prophet VS, Yamaha le remet sur ses DX.
 
 <SheetSound lang="fr" sheet="minilogue-xd/narcotic-lead" spotify="1mcXIx2mj0Y3lMuOoGELyz">
 
-La fiche passe le riff par trois effets du minilogue xd : chorus Stereo, Doubling (un retard court sans réinjection) et un peu de réverbération.
+La fiche passe le riff par trois effets du minilogue xd : chorus Stereo, delay Doubling (un delay court sans feedback) et un peu de reverb.
 
 </SheetSound>
 
 ## Sur ton synthé
 
-<OnYourSynth lang="fr" title="Retards et effets">
+<OnYourSynth lang="fr" title="Delay, chorus, reverb">
   <div slot="messenger">
 
 1. Le Messenger n'a pas d'effets intégrés : son manuel n'en décrit aucun. Ajoute-les après lui, avec des pédales ou dans ton logiciel.
@@ -133,9 +133,9 @@ La fiche passe le riff par trois effets du minilogue xd : chorus Stereo, Doublin
   </div>
   <div slot="xd">
 
-1. Le sélecteur `DEL/REV/MOD` choisit l'effet, `OFF/ON/SELECT` l'allume ou change de type, `TIME` et `DEPTH` le règlent. `SHIFT` + `DEPTH` dose le mélange pour `DEL` et `REV`.
-2. `DEL` : `Ping Pong` pour les rebonds, `Tape BPM` pour un écho à bande calé sur le tempo, `One Tap` pour un écho sans réinjection, `Doubling` pour un retard court qui épaissit.
-3. `REV` : `Plate` imite la plaque, `Room` une petite pièce, `Early Ref` met en avant les premières réflexions.
+1. Le sélecteur `DEL/REV/MOD` choisit l'effet, `OFF/ON/SELECT` l'allume ou change de type, `TIME` et `DEPTH` le règlent. `SHIFT` + `DEPTH` dose le dry/wet pour `DEL` et `REV`.
+2. `DEL` : `Ping Pong` pour les rebonds, `Tape BPM` pour un tape echo calé sur le tempo, `One Tap` pour un écho sans feedback, `Doubling` pour un delay court qui épaissit.
+3. `REV` : `Plate` imite la plate reverb, `Room` une petite pièce, `Early Ref` met en avant les early reflections.
 4. `MOD` : `CHORUS` `Triphase` est le chorus à trois phases de Reid ; essaie aussi `ENSEMBLE` et `FLANGER` sur un accord tenu.
 
   </div>
@@ -143,8 +143,8 @@ La fiche passe le riff par trois effets du minilogue xd : chorus Stereo, Doublin
 
 <Takeaway lang="fr">
 
-- Une **ligne à retard** rend le son plus tard : BBD analogique ou mémoire numérique, même principe.
-- Au-delà de 30 à 50 ms, on entend des **échos** ; réinjectés et mêlés, ils font une réverbération.
-- Plus court et modulé, le retard fait un **chorus** (10 à 50 ms) ou un flanger (quelques ms).
+- Une **delay line** rend le son plus tard : BBD analogique ou mémoire numérique, même principe.
+- Au-delà de 30 à 50 ms, on entend des **échos** ; avec du feedback et mêlés, ils font une reverb.
+- Plus court et modulé, le delay fait un **chorus** (10 à 50 ms) ou un flanger (quelques ms).
 
 </Takeaway>

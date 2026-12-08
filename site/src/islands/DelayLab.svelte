@@ -68,24 +68,24 @@
 
   const ui = {
     presets: {
-      echo: { fr: 'Écho', en: 'Echo' },
+      echo: { fr: 'Delay', en: 'Delay' },
       pingpong: { fr: 'Ping-pong', en: 'Ping-pong' },
-      spring: { fr: 'Ressort', en: 'Spring' },
-      body: { fr: 'Corps', en: 'Body' },
+      spring: { fr: 'Spring', en: 'Spring' },
+      body: { fr: 'Body', en: 'Body' },
       flanger: { fr: 'Flanger', en: 'Flanger' },
       chorus: { fr: 'Chorus', en: 'Chorus' },
       ensemble: { fr: 'Ensemble', en: 'Ensemble' },
-      reverb: { fr: 'Réverb', en: 'Reverb' },
+      reverb: { fr: 'Reverb', en: 'Reverb' },
     },
     sources: { pluck: { fr: 'Notes brèves', en: 'Short notes' }, pad: { fr: 'Accord tenu', en: 'Held chord' } },
-    time: { fr: 'Retard', en: 'Delay' },
-    feedback: { fr: 'Réinjection', en: 'Feedback' },
-    depth: { fr: 'Modulation', en: 'Modulation' },
-    rate: { fr: 'Vitesse', en: 'Rate' },
-    zones: { flanger: 'flanger', chorus: 'chorus', echo: { fr: 'écho', en: 'echo' } },
+    time: { fr: 'Time', en: 'Time' },
+    feedback: { fr: 'Feedback', en: 'Feedback' },
+    depth: { fr: 'Depth', en: 'Depth' },
+    rate: { fr: 'Rate', en: 'Rate' },
+    zones: { flanger: 'flanger', chorus: 'chorus', echo: { fr: 'delay', en: 'delay' } },
     echoes: { fr: 'répétitions audibles', en: 'audible repeats' },
     voices: { fr: 'voies modulées', en: 'modulated paths' },
-    comb: { fr: 'entre deux pics du peigne', en: 'between two comb peaks' },
+    comb: { fr: 'entre deux pics du comb filter', en: 'between two comb filter peaks' },
   };
   const decimal = (value: number, digits: number): string => value.toFixed(digits).replace('.', lang === 'fr' ? ',' : '.');
   const seconds = (time: number): string => (time < 0.01 ? `${decimal(time * 1000, 1)} ms` : time < 1 ? `${Math.round(time * 1000)} ms` : `${decimal(time, 2)} s`);
