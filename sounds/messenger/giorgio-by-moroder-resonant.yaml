@@ -1,0 +1,106 @@
+synth: messenger
+title: Giorgio by Moroder Séquence résonante
+category: arp
+tags: [disco, "2010s", sequence, resonance]
+confidence: 1
+reference:
+  artist: Daft Punk
+  song: Giorgio by Moroder
+  year: 2013
+  part: "même arpège, couche résonante derrière la couche claire"
+  original_synth: "plusieurs synthés superposés, joués en MIDI (modèles non précisés)"
+  original_synth_short: synthés superposés
+summary: >-
+  La deuxième couche de l'arpège : les mêmes doubles croches dans un filtre
+  très résonant, à la manière d'une TB-303, dont on tourne le *CUTOFF* et la
+  *RESONANCE* pendant que la séquence tourne. Couche 2 de 2, plus discrète.
+
+params:
+  osc:
+    oct1: 16
+    wave1: 12
+  mixer:
+    osc1: 14
+  filter:
+    mode: lp4
+    cutoff: 12.5
+    eg_amount: 13.5
+    resonance: 14
+    kb_tracking: false
+    res_bass: false
+  fenv: {a: 7, d: 9.5, s: 7.5, r: 9}
+  aenv: {a: 7, d: 10.5, s: 8, r: 9}
+  env: {multi_trig: true}
+
+sequence:
+  tempo: 113
+  gate: 50
+  steps: >-
+    A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
+    A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
+    E4 E3 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4 |
+    E3 E4 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4
+  ride:
+    - control: filter.cutoff
+      path: "12 13.5 12.5 14 12"
+      text: "*CUTOFF* entre midi et 2:00"
+    - control: filter.resonance
+      path: "13.5 15 14 15.5 13.5"
+      text: "*RESONANCE* entre 1:30 et 3:30, lentement"
+
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "*OCTAVE 1* sur 16', *WAVESHAPE 1* à midi (scie). *MIXER* : *OSC 1* ≈ 2:00 seul."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 2:00, *KB TRACKING* OFF, *RES BASS* OFF."
+  - "*EG AMOUNT* ≈ 1:30 (+30 %). Enveloppe filtre : *DECAY* ≈ 9:30, *SUSTAIN* ≈ 7:30."
+  - "Enveloppe ampli : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00, *RELEASE* ≈ 9:00. *MULTI-TRIG* ON."
+tweaks:
+  - "Ça siffle : *RESONANCE* vers 1:00. Couvre la couche claire : *OSC 1* vers 1:00."
+playing:
+  - "Deuxième passe, par-dessus la couche claire, même grille."
+
+analysis:
+  - title: "L'oscillateur : une scie seule"
+    text: >-
+      Une seule *scie*, riche en harmoniques : c'est la matière que la
+      résonance va creuser. Même octave que la couche claire (16'), même
+      grille : sur le disque, deux pistes de synthé jouent les mêmes notes [3].
+  - title: "Le filtre : la résonance qui chante"
+    text: >-
+      Mesuré sur l'extrait : une bosse de résonance vers 1,1 à 1,5 kHz qui
+      fait ressortir les harmoniques 10 à 17 des notes graves, sans suivre le
+      clavier. D'où *KB TRACKING* OFF et une *RESONANCE* haute : chaque note
+      « parle » au même endroit, comme une TB-303^[Comparaison de
+      l'utilisateur, pas une source sur le matériel du disque.].
+  - title: "Les enveloppes : un coup de filtre"
+    text: >-
+      L'enveloppe de filtre s'ouvre à chaque pas et retombe en moins d'une
+      double croche : le « wouip » acide. Le volume reste court pour ne pas
+      couvrir la couche claire, qui porte la note.
+  - title: "Le mouvement : on tourne les potards"
+    text: >-
+      La séquence boucle, la résonance bouge : *CUTOFF* et *RESONANCE* se
+      tournent à la main (ligne « À LA MAIN »), lentement, sans retomber au même
+      endroit. C'est ce qui rend l'arpège vivant. Le phaser de l'original manque
+      ici.
+
+traceability:
+  - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques)."
+  - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : bosse de résonance vers 1,1 à 1,5 kHz qui ne suit pas les notes, sur les mêmes pas que l'arpège ; extrait sans grave sous 250 Hz."
+  - "Reconstitué : couche résonante décrite par l'utilisateur (« style TB 303 ») ; aucun document sur le synthé qui la joue. Réglages, positions et gestes à la main à l'oreille et d'après la mesure."
+
+sources:
+  - title: "Recording Random Access Memories: Daft Punk"
+    site: Sound On Sound (Paul Tingen)
+    date: juillet 2013
+    url: https://www.soundonsound.com/people/recording-random-access-memories-daft-punk
+    note: récit de Peter Franco sur l'arpège et les synthés des premières séances
+  - title: "Giorgio by Moroder"
+    site: Wikipédia (anglais)
+    url: https://en.wikipedia.org/wiki/Giorgio_by_Moroder
+    note: 113 BPM, La mineur, crédits (synthé modulaire Daft Punk)
+  - title: "Giorgio by Moroder, pistes Modular Synth et Phaser Modular Synth"
+    site: Songsterr, tablature de contributeur
+    date: septembre 2026
+    url: https://www.songsterr.com/a/wsa/daft-punk-giorgio-by-moroder-tab-s405392
+    note: mesures 55 à 62, comparées à la piste basse (Nathan East)

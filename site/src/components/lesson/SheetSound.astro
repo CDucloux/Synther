@@ -44,7 +44,7 @@ const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 // Rôles écrits en français dans quelques titres de fiche : leur nom anglais.
-const roleIn = (role: string): string => (lang === 'en' ? role.replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role);
+const roleIn = (role: string): string => (lang === 'en' ? role.replace(/^Séquence résonante/, 'Resonant sequence').replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role);
 
 /** Une fiche : son joué, réglages à recopier, lien vers le PDF. */
 async function load(id: string) {
