@@ -36,6 +36,8 @@ Dans la réponse à l'utilisateur, dire ce que les sources de rang 1 et 2 ont do
 
 - Anthony Marinelli : *Thriller* (basse ARP 2600 « Tonus », vidéo jkJVim4X9C4 ; 7 parties de basse avec Greg Phillinganes, 4UqxOg3M-OM), *PYT* (ARP 2600), *Billie Jean* (4 couches de basse) ; fiches de patch : Thriller Bass (ARP 2600), Chameleon Bass (ARP Odyssey).
 - Imaginando : *The Son of Flynn* (arpège, basse, nappe ; projet Ableton) ; *I Feel Love* (basse et nappe ; projet Ableton : piste « Bass arp », 130 BPM).
+- *Thriller* (intro, accords) : vidéos d'Anthony Marinelli « How I Programmed The Synth Opening On Michael Jackson's Thriller » (parties 1 à 3 : Prophet-5 et Jupiter-8 ; descriptions lues, vidéos non visionnées) ; Gearnews (oct. 2023 : orgue Synclavier dans le grave) ; MusicRadar (nov. 2022 : nappes des couplets) ; aperçus Musicnotes MN0072610 et MN0128230 lisibles en image (première page seulement). Imaginando : rien sur Thriller.
+- Songsterr refuse désormais l'accès automatisé (ERR_ACCESS_POLICY, décembre 2026) : ne pas insister, chercher une partition (aperçus Musicnotes) ou une autre transcription.
 - Songsterr : *I Feel Love* (s1867855, piste Synth Bass, 128 BPM, écho noté en doubles croches).
 - *Take On Me* (a-ha) : SOS Classic Tracks (mars 2011, Juno-60 de Tarney, DX7, PPG Wave) ; mu:zines « Sound Diving #2 » (analyse des pistes séparées : basse DX7 E.Bass 1, riff en couches Juno + PPG) ; Imaginando (projet Ableton : Bass, Keys, Organ, Lead) ; Songsterr s460755 (pistes Synth Bass et Keyboard, 169 BPM).
 - mu:zines, série « Sound Diving » (muzines.co.uk/blog) : analyses de pistes séparées de tubes des années 80, source de rang 1-2.

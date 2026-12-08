@@ -1,0 +1,106 @@
+synth: minilogue-xd
+title: Thriller Strings
+category: pad
+tags: [pop, funk, "80s", strings, chorus, accords]
+confidence: 2
+reference:
+  artist: Michael Jackson
+  song: Thriller
+  year: 1982
+  part: "intro : accords plaqués, puis accord tenu sur la basse"
+  original_synth: "Roland Jupiter-8 et Sequential Prophet-5 superposés (programmation Anthony Marinelli), orgue Synclavier dans le grave"
+  original_synth_short: Jupiter-8 + Prophet-5
+summary: >-
+  Le lever de rideau de Thriller : des cordes synthétiques épaisses qui
+  frappent, puis restent suspendues sur la basse. Deux scies désaccordées,
+  un filtre à mi-course, chorus et reverb.
+
+params:
+  voice: {mode: poly, tempo: 118}
+  vco1: {wave: saw, octave: 8}
+  vco2: {wave: saw, octave: 8, pitch: 8}
+  mixer: {vco1: 1023, vco2: 950}
+  filter: {cutoff: 620, resonance: 80, keytrack: 50}
+  amp_eg: {a: 60, d: 700, s: 880, r: 560}
+  eg: {a: 120, d: 650, int: 22, target: cutoff}
+  mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 380, depth: 55}
+  reverb: {on: true, type: Hall, time: 600, depth: 30}
+
+sequence:
+  hand: true
+  tempo: 118
+  gate: 95
+  title: Intro
+  steps: >-
+    C#5+E5+G#5+C#6 _ _ B4+E5+G#5+B5 _ _ _ _ _ _ _ _ _ _ _ _ |
+    B4+E5+G#5+B5 _ _ _ A#4+C#5+F#5+A#5 _ _ _ G#4+B4+E5+G#5 _ _ _ _ _ _ _
+steps:
+  - "Programme init (201 à 500), *VOICE MODE* POLY, *TEMPO* 118."
+  - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +8 cents (deux synthés jamais tout à fait justes ensemble)."
+  - "*MIXER* : *VCO 1* 1023, *VCO 2* 950, *MULTI* 0."
+  - "*FILTER* : *CUTOFF* 620, *RESONANCE* 80, *KEY TRACK* 50 %."
+  - "*EG* sur CUTOFF : *ATTACK* 120, *DECAY* 650, *EG INT* +22 %."
+  - "*AMP EG* : *ATTACK* 60, *DECAY* 700, *SUSTAIN* 880, *RELEASE* 560."
+  - "*EFFECTS* : MOD FX Chorus Stereo (*TIME* 380, 55 %), REVERB Hall (*TIME* 600, 30 %)."
+tweaks:
+  - "Pas assez de mordant sur les accords plaqués : *EG INT* vers +35 %, *ATTACK* de l'*AMP EG* à 0."
+  - "Trop brillant, ça couvre la voix : *CUTOFF* vers 520."
+playing:
+  - "Puis tenir do dièse, ré dièse et sol dièse (octave 4) quatre mesures, sous la basse."
+
+analysis:
+  - title: "Les oscillateurs : deux synthés pour un accord"
+    text: >-
+      Anthony Marinelli a programmé l'ouverture sur un Prophet-5 et un
+      Jupiter-8 [1][2] ; Gearnews ajoute un orgue de Synclavier dans le grave [2].
+      Deux instruments qui jouent les mêmes notes ne sont jamais parfaitement
+      accordés : leurs scies battent. Le XD imite ce
+      double par deux scies à 8 cents d'écart dans chaque voix.
+  - title: "Le filtre : à mi-course, avec une bouffée"
+    text: >-
+      Pour les nappes des couplets, MusicRadar part de deux scies désaccordées,
+      coupure vers 650 Hz [3] : assez ouvert pour la brillance des cordes, assez
+      fermé pour rester doux. Ici, l'*EG* ouvre un peu le filtre à chaque accord
+      plaqué : les attaques claquent, l'accord tenu s'apaise.
+  - title: "Les enveloppes : frapper, puis tenir"
+    text: >-
+      Attaque courte et sustain haut : les accords plaqués partent net, et le
+      dernier tient quatre mesures sans faiblir. Le *RELEASE* moyen évite que
+      les accords se coupent sec quand on change de position.
+  - title: "L'espace : le chorus fait le pupitre"
+    text: >-
+      Aucune source ne décrit d'effet sur l'intro : le chorus est notre
+      raccourci pour le désaccord des deux synthés superposés. MusicRadar conseille
+      pour les nappes une petite modulation de hauteur sur un seul oscillateur,
+      « comme un chorus » [3]. La reverb Hall installe la salle.
+
+traceability:
+  - "Documenté [1][2] : ouverture programmée par Anthony Marinelli sur Prophet-5 et Jupiter-8 ; orgue de Synclavier dans le grave [2]."
+  - "Documenté [4][5] : accords et rythme de l'intro, sur deux partitions officielles ; tempo 118 [5]."
+  - "Recette [3] : deux scies désaccordées vers 650 Hz, pour les nappes des couplets, pas l'intro."
+  - "Reconstitué : réglages XD, chorus, reverb ; voicings lus sur un aperçu peu net ; orgue grave non joué."
+
+sources:
+  - title: "How I Programmed The Synth Opening On Michael Jackson's Thriller: Jupiter 8 Pt.2"
+    site: Anthony Marinelli, YouTube
+    date: 16 juin 2023
+    url: https://www.youtube.com/watch?v=lV3513KzSGE
+    note: description lue, vidéo non visionnée
+  - title: "Darkness Falls: How To Sound Like Michael Jackson, Thriller"
+    site: Gearnews (Stefan Wyeth)
+    date: 31 octobre 2023
+    url: https://www.gearnews.com/darkness-falls-how-to-sound-like-michael-jackson-thriller/
+    note: synthés de l'intro
+  - title: "The synth sounds of Michael Jackson's Thriller (and how to recreate them in your DAW)"
+    site: MusicRadar (Dan Carr)
+    date: 30 novembre 2022
+    url: https://www.musicradar.com/news/thriller-synth-sounds
+    note: recette des nappes des couplets
+  - title: "Thriller, piano, chant et guitare (Rod Temperton)"
+    site: Musicnotes, Hal Leonard, MN0072610
+    url: https://www.musicnotes.com/sheetmusic/michael-jackson/thriller/MN0072610
+    note: page 1, mesures 1 à 6
+  - title: "Thriller, arrangement SATB et piano (Mark Brymer)"
+    site: Musicnotes, Hal Leonard, MN0128230
+    url: https://www.musicnotes.com/sheetmusic/michael-jackson/thriller/MN0128230
+    note: page 1, mesures 9 à 12
