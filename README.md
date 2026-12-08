@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>38 fiches</b> · 🎤 18 groupes · 🎹 21 pour le Moog Messenger · 17 pour le Korg minilogue XD
+📄 <b>39 fiches</b> · 🎤 19 groupes · 🎹 22 pour le Moog Messenger · 17 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -75,6 +75,7 @@
 | **Nine Inch Nails** | Into the Void | 1999 | Basse | Moog Messenger | Inconnu (Nord Lead, Minimoog ?) | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BNine%20Inch%20Nails%5D%20Into%20the%20Void%20%28Bass%29.pdf) |
 | **The Prodigy** | Omen | 2009 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Bass%29.pdf) |
 | **The Prodigy** | Omen | 2009 | Lead | Moog Messenger | Access Virus TI Polar | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Lead%29.pdf) |
+| **Rammstein** | Du Hast | 1997 | Effet (phone) | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BRammstein%5D%20Du%20Hast%20%28Phone%29.pdf) |
 | **Van Halen** | Jump | 1984 | Cuivres | Korg minilogue XD | Oberheim OB-Xa | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BVan%20Halen%5D%20Jump%20%28Brass%29.pdf) |
 <!-- fiches:end -->
 

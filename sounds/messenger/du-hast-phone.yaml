@@ -1,0 +1,76 @@
+synth: messenger
+title: Du Hast Phone
+category: fx
+tags: [metal, indus, "90s", sequence, bips]
+confidence: 1
+reference:
+  artist: Rammstein
+  song: Du Hast
+  year: 1997
+  part: "fin du morceau : la suite de bips « téléphone »"
+  original_synth: "non documenté (claviers de Christian « Flake » Lorenz)"
+  original_synth_short: non documenté
+summary: >-
+  Les bips de la fin de Du Hast : une double croche continue en mi mineur,
+  de Mi5 à Fa dièse 6, dans un timbre presque pur. Ces hauteurs tombent dans
+  la zone des tonalités de touches de téléphone : d'où l'effet « phone ».
+
+params:
+  osc: {oct1: 8, wave1: 11}
+  filter: {cutoff: 15, resonance: 7, eg_amount: 12, kb_tracking: true}
+  aenv: {a: 7, d: 12, s: 17, r: 8.5}
+
+sequence:
+  tempo: 125
+  gate: 80
+  steps: >-
+    E6 D6 A5 C6 B5 E5 A5 C6 | D6 B5 F#6 E6 F#6 E6 D6 E6 |
+    D6 A5 C6 C6 E6 B5 C6 E5 | C6 A5 C6 D6 C6 B5 F#6 _
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "*OCTAVE 1* sur 8', *WAVESHAPE 1* sur 11:00 (triangle). *MIXER* : *OSC 1* seul."
+  - "*FILTER* : *CUTOFF* ≈ 3:00, sans *RESONANCE*, *EG AMOUNT* à midi, *KB TRACKING* ON."
+  - "Enveloppe ampli : *ATTACK* à 0, *SUSTAIN* à fond, *RELEASE* ≈ 8:30 (bips séparés)."
+  - "*SEQ* : 32 pas (grille ci-contre), *TEMPO* 125, *GATE LENGTH* 80 %."
+tweaks:
+  - "Trop doux, pas assez « téléphone » : *WAVESHAPE 1* vers 12:00 (un peu de scie)."
+  - "Les bips se collent : *GATE LENGTH* vers 60 %."
+  - "Trop dur dans l'aigu : *CUTOFF* vers 1:00."
+playing:
+  - "Boucle de deux mesures, à lancer sur la fin du morceau."
+  - "Les 32 pas se saisissent en *RECORD* : *HOLD* pour la liaison finale."
+
+analysis:
+  - title: "L'oscillateur : un bip presque pur"
+    text: >-
+      Mesuré sur l'extrait : les harmoniques 2 et 3 restent 14 à 28 dB sous
+      la fondamentale. C'est un triangle, ou un sinus à peine coloré : le
+      *WAVESHAPE* à 11:00 donne exactement ce triangle sur le Messenger.
+  - title: "Le filtre : ouvert, pour garder le bip"
+    text: >-
+      Un triangle a peu d'aigus à retirer : *CUTOFF* haut, pas de résonance,
+      pas d'enveloppe. Le *KB TRACKING* garde le même éclat du Mi5 au Fa
+      dièse 6. Tout le caractère vient de la hauteur, pas du timbre.
+  - title: "Les enveloppes : des bips nets"
+    text: >-
+      Attaque nulle et *SUSTAIN* à fond : chaque note sort d'un bloc, comme un
+      bip de clavier téléphonique. La *GATE* à 80 % et un *RELEASE* court
+      laissent un petit blanc entre deux doubles croches.
+  - title: "Le jeu : pourquoi ça sonne « téléphone »"
+    text: >-
+      Les notes vont de 660 à 1 480 Hz : la même zone que les tonalités des
+      touches de téléphone^[697 à 1 477 Hz, deux sons à la fois par touche ;
+      ici, une seule note à la fois]. Ajoutée au timbre pur et au débit
+      rapide, cette hauteur donne l'illusion d'un numéro composé.
+
+traceability:
+  - "Mesuré sur l'enregistrement (extrait de 10,8 s fourni par l'utilisateur) : boucle de 32 doubles croches (3,84 s), tempo 125, notes Mi5 à Fa dièse 6, harmoniques 2 et 3 entre -14 et -28 dB."
+  - "Documenté [1] : tonalité de mi, tempo noté 120 sur la transcription officielle (le disque mesure 125)."
+  - "Incertain : pas 1 à 11, 16 à 18, 20, 22, 28, 30 et 31 nets ; les autres relevés sous les guitares, à vérifier à l'oreille."
+  - "Reconstitué : synthé d'origine inconnu, réglages Messenger."
+
+sources:
+  - title: "Du Hast, Guitar TAB Transcription (Rammstein)"
+    site: Musicnotes, MN0097716
+    url: https://www.musicnotes.com/sheetmusic/rammstein/du-hast/MN0097716
+    note: "page 1 : intro au clavier arrangée pour guitare, noire = 120 ; la fin n'est pas dans l'aperçu"
