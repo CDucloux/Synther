@@ -57,8 +57,13 @@ export class Oscillator {
   /** Forme sur mesure (une période, TABLE_SIZE points), pour `wave = 'table'`. */
   table: Float32Array | null = null;
   private readonly ring = new Float32Array(RING);
+  /** Pas de phase de chaque échantillon, lu avec le même retard que la sortie (intégrale du triangle). */
+  private readonly steps = new Float32Array(RING);
   private count = 0;
   private integral = 0;
+  /** Coupe-continu du triangle : entrée et sortie précédentes. */
+  private dcIn = 0;
+  private dcOut = 0;
   /** Phase du premier échantillon : le triangle part de là quand il sort (ZERO échantillons plus tard). */
   private first = -1;
   /** Moment où la phase a bouclé au dernier échantillon (fraction d'échantillon), ou -1. */
@@ -128,15 +133,22 @@ export class Oscillator {
     if (this.first < 0) this.first = phase;
     const ring = this.ring;
     ring[this.count & (RING - 1)] += this.naive(phase);
+    this.steps[this.count & (RING - 1)] = step;
     const slot = (this.count - ZERO) & (RING - 1);
     let value = ring[slot];
     ring[slot] = 0;
     this.count += 1;
     if (this.wave === 'triangle') {
-      // Intégrale du carré, avec une très légère fuite (sous 5 Hz) pour ne pas dériver.
+      // Intégrale du carré, avec une très légère fuite (sous 5 Hz) pour ne pas dériver. Le pas est celui
+      // de l'échantillon qui sort (retardé de ZERO) : sous FM, le pas du moment faussait l'intégrale.
       if (this.count === ZERO + 1) this.integral = this.first < 0.5 ? 4 * this.first - 1 : 3 - 4 * this.first;
-      else this.integral = this.integral * (1 - 2e-4) + 4 * step * value;
-      value = this.count > ZERO ? this.integral : 0;
+      else this.integral = this.integral * (1 - 2e-4) + 4 * this.steps[slot] * value;
+      // Sous FM, un front lissé sur 16 échantillons où le pas change ne s'intègre pas tout à fait à zéro :
+      // un coupe-continu très bas (même constante que la fuite) retire le décalage qui s'accumule.
+      const raw = this.count > ZERO ? this.integral : 0;
+      this.dcOut = raw - this.dcIn + (1 - 2e-4) * this.dcOut;
+      this.dcIn = raw;
+      value = this.dcOut;
     }
     this.wrapped = wrapped;
     return value;

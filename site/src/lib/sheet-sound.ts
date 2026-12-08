@@ -35,6 +35,16 @@ export interface SheetStep {
   length: number;
 }
 
+/**
+ * Geste à la main pendant la lecture (`sequence.ride` de la fiche) : un potard suit un trajet réparti
+ * sur toute la grille, qui boucle. `frames` : réglages de la voix qui changent, un jeu par pas de la grille.
+ */
+export interface SheetRide {
+  control: string;
+  path: number[];
+  frames: Partial<VaSettings>[];
+}
+
 /** Partie d'un morceau (intro, refrain…) : sa grille, jouée en boucle quand on la choisit. */
 export interface SheetPart {
   title: string;
@@ -60,6 +70,8 @@ export interface SheetSound {
   demo: boolean;
   /** Réglages de la fiche que le moteur ne joue pas. */
   missing: string[];
+  /** Gestes à la main pendant la lecture (potards qui bougent). */
+  rides: SheetRide[];
 }
 
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
@@ -196,6 +208,29 @@ function minilogue(params: Params, missing: string[]): { voice: Partial<VaSettin
   return { voice, shift, fx };
 }
 
+type Convert = (params: Params, missing: string[]) => { voice: Partial<VaSettings> };
+
+/**
+ * Trajet d'un potard (`control` = « section.réglage », `path` = positions) → réglages de la voix à
+ * chaque pas : la position est interpolée sur la façade, puis convertie comme le reste de la fiche.
+ * Seuls les réglages de la voix que le geste fait bouger sont gardés.
+ */
+function rideFrames(convert: Convert, params: Params, ride: { control: string; path: string }, length: number): SheetRide {
+  const [section, key] = ride.control.split('.');
+  const path = ride.path.split(/\s+/).filter(Boolean).map(Number);
+  const voices = Array.from({ length }, (_, index) => {
+    const along = (index / length) * (path.length - 1);
+    const low = Math.floor(along);
+    const value = path[low] + (path[Math.min(low + 1, path.length - 1)] - path[low]) * (along - low);
+    return convert({ ...params, [section]: { ...params[section], [key]: value } }, []).voice;
+  });
+  const moving = Object.keys(voices[0]).filter((name) =>
+    voices.some((voice) => JSON.stringify(voice[name as keyof VaSettings]) !== JSON.stringify(voices[0][name as keyof VaSettings])),
+  ) as (keyof VaSettings)[];
+  const frames = voices.map((voice) => Object.fromEntries(moving.map((name) => [name, voice[name]])) as Partial<VaSettings>);
+  return { control: ride.control, path, frames };
+}
+
 const NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const STEPS = [0, 2, 4, 5, 7, 9, 11];
 
@@ -263,6 +298,11 @@ export function sheetSound(
   // Écho externe écrit dans la grille (`sequence.echo`, en pas) : une seule répétition, à droite.
   const echo = Number(sequence?.echo ?? 0);
   if (echo > 0) Object.assign(fx, { delayTime: echo * stepSeconds, delayFeedback: 0, split: true });
+  const convert: Convert = machine === 'messenger' ? messenger : minilogue;
+  const loop = steps.reduce((sum, step) => sum + step.length, 0);
+  const rides = Array.isArray(sequence?.ride) && loop
+    ? (sequence.ride as { control: string; path: string }[]).map((ride) => rideFrames(convert, params, ride, loop))
+    : [];
   return {
     machine,
     voice,
@@ -276,6 +316,7 @@ export function sheetSound(
     gate: clamp(Number(sequence?.gate ?? 50) / 100, 0.05, 1),
     demo,
     missing,
+    rides,
   };
 }
 

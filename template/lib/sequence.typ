@@ -36,6 +36,7 @@
 /// Autres parties du morceau (`parts` : refrain…) : une grille titrée de
 /// plus chacune, avec ses transpositions ; la grille principale prend alors
 /// le titre `title` de la séquence.
+/// Gestes à la main (`ride`) : une ligne « À LA MAIN » sous les grilles.
 /// - `sequence` : bloc `sequence` du YAML.
 /// - `spec` : `extra.sequence` du schéma de la machine (libellé, unité et
 ///   valeur neutre des réglages, aide à la transposition).
@@ -133,6 +134,13 @@
     text(size: font-size.sequence-settings, settings.join(h(1.2mm) + "·" + h(1.2mm)))
     v(0.2mm)
     for grid-data in grids { grid-block(grid-data) }
+    // Gestes à la main pendant la lecture (`ride` : un potard qui bouge).
+    let rides = sequence.at("ride", default: none)
+    if rides != none and rides.len() > 0 {
+      block(below: 1.2mm, par(hanging-indent: 3.4mm, bullet-mark
+        + text(weight: "extrabold", "À LA MAIN") + " : "
+        + rides.map(item => md(item.text)).join(" · ")))
+    }
     bullets(playing)
   })
 }

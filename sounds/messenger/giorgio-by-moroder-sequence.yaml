@@ -13,8 +13,8 @@ reference:
 summary: >-
   L'arpège qui démarre quand Moroder parle du « click » : des doubles croches
   qui sautent entre la fondamentale grave et l'accord de La mineur, puis de Mi
-  mineur. Un son clair et pincé, filtre qui s'ouvre à chaque note, deux scies
-  à peine désaccordées pour imiter les couches de synthés.
+  mineur. Une scie et un carré désaccordés, filtre résonant qui s'ouvre à
+  chaque note, et des potards qui bougent à la main : rien n'est figé.
 
 params:
   lfo1:
@@ -26,16 +26,16 @@ params:
     oct1: 8
     oct2: 8
     wave1: 12
-    wave2: 12
+    wave2: 13.5
     osc2_freq: 12.25
   mixer:
-    osc1: 17
-    osc2: 15
+    osc1: 15
+    osc2: 17
   filter:
     mode: lp4
-    cutoff: 13.5
-    eg_amount: 12.5
-    resonance: 10
+    cutoff: 12
+    eg_amount: 13.5
+    resonance: 11
     kb_tracking: true
   fenv: {a: 7, d: 10.5, s: 8, r: 10}
   aenv: {a: 7, d: 12, s: 9, r: 10.5}
@@ -46,61 +46,68 @@ sequence:
   gate: 50
   steps: >-
     A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
-    A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4
-  transpose:
-    - {key: C5, text: "2 mesures : La mineur"}
-    - {key: G4, text: "2 mesures : Mi mineur, puis on reprend"}
+    A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
+    E4 E3 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4 |
+    E3 E4 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4
+  ride:
+    - control: filter.cutoff
+      path: "11.5 13 12 14 11.5"
+      text: "*CUTOFF* 11:30 à 2:00"
+    - control: filter.resonance
+      path: "10 12.5 10.5 12 10"
+      text: "*RESONANCE* 10:00 à 12:30"
+    - control: aenv.a
+      path: "7 8.5 7 8 7"
+      text: "*ATTACK* ampli MIN à 8:30, lentement, chacun à son rythme"
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *OCTAVE 2* sur 8', *WAVESHAPE 1* et *2* à midi (deux scies)."
-  - "*OSC 2 FREQ* ≈ 12:15 (léger battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30, *RESONANCE* ≈ 10:00, *KB TRACKING* ON."
-  - "*EG AMOUNT* ≈ 12:30 (+10 %). Enveloppe filtre : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00."
+  - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:30 (carré)."
+  - "*OSC 2 FREQ* ≈ 12:15 (battement). *MIXER* : *OSC 2* à fond, *OSC 1* ≈ 3:00."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* midi, *RESONANCE* ≈ 11:00, *KB TRACKING* ON."
+  - "*EG AMOUNT* ≈ 1:30 (+30 %). Enveloppe filtre : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00."
   - "Enveloppe ampli : *DECAY* midi, *SUSTAIN* ≈ 9:00, *RELEASE* ≈ 10:30. *MULTI-TRIG* ON."
   - "*LFO 1* : TRI vers CUTOFF, *RATE* ≈ 9:00, *DEPTH* ≈ 12:30 (le filtre respire)."
 tweaks:
-  - "Trop sourd, les notes aiguës se perdent : *CUTOFF* vers 2:30."
-  - "Pas assez pincé : *DECAY* du filtre vers 10:00, *EG AMOUNT* vers 1:00 (+20 %)."
-  - "Trop grave ou trop aigu : *OCTAVE 1* et *2* d'un cran (16' ou 4')."
+  - "Trop « scie », trop brillant : *OSC 1* vers 1:00, *CUTOFF* vers 11:00."
+  - "Pas assez pincé : *DECAY* du filtre vers 10:00, *EG AMOUNT* vers 2:00."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 32 notes, *RECORD*, *PLAY*. Tenir Do5 puis Sol4 (grille) pour passer de La mineur à Mi mineur."
+  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 notes, *RECORD*, *PLAY*."
 
 analysis:
-  - title: "Les oscillateurs : deux scies pour des couches de synthés"
+  - title: "Les oscillateurs : deux ondes pour des couches de synthés"
     text: >-
       L'arpège a été joué en MIDI à travers plusieurs synthés superposés [1]
       (Prophet 5, Jupiter 6, Juno 106, CS80 étaient dans la pièce, sans savoir
-      lesquels ont servi). Le Messenger n'a qu'une voix : deux *scies* à la même
-      octave, légèrement désaccordées^[Les deux ondes « battent » : le son
-      s'épaissit comme deux instruments qui jouent ensemble.], donnent cette
-      impression de couches.
-  - title: "Le filtre : clair, mais il claque"
+      lesquels ont servi). Le Messenger n'a qu'une voix : une *scie* et un
+      *carré* légèrement désaccordés^[Les deux ondes « battent » : le son
+      s'épaissit comme deux instruments qui jouent ensemble.] donnent ces
+      couches ; le carré, plus creux, retire le grain trop « scie ».
+  - title: "Le filtre : fermé, résonant, il claque"
     text: >-
-      Un *CUTOFF* moyen laisse passer le corps de la scie ; l'*EG AMOUNT* ouvre
-      encore le filtre à chaque double croche, puis il redescend vite : c'est le
-      petit « pic » qui détache les notes. *KB TRACKING* garde la même brillance
-      entre le La grave et le Mi aigu, une octave et demie plus haut.
+      Un *CUTOFF* assez bas garde le corps sans le grésillement de la scie ;
+      l'*EG AMOUNT* ouvre le filtre à chaque double croche puis il retombe vite :
+      c'est le « pic » qui détache les notes, souligné par la *RESONANCE*.
+      *KB TRACKING* garde la même couleur du La grave au Mi aigu.
   - title: "Les enveloppes : pincé, avec un peu de corps"
     text: >-
       Pas d'attaque : la note part net. Le filtre retombe vite mais garde un
       petit *SUSTAIN*, le volume tient un peu plus : à 113 BPM, une double croche
       dure 133 ms, juste le temps du pincement. *MULTI-TRIG* relance les
       enveloppes même quand deux notes se suivent.
-  - title: "Le mouvement : le saut d'octave qui fait tout"
+  - title: "Le mouvement : un arpège qui ne se répète jamais tout à fait"
     text: >-
       Le motif alterne la fondamentale grave et les notes de l'accord (La, Do,
-      Si, Mi) [3] : l'oreille entend deux voix, une basse qui pulse et une
-      mélodie au-dessus. Sur Mi mineur, c'est le même dessin cinq demi-tons plus
-      bas, d'où la transposition au clavier. L'original passe par un phaser et
-      des couches que le Messenger n'a pas : le *LFO 1* sur le filtre donne un
-      peu de ce mouvement.
+      Si, Mi) [3] : une basse qui pulse et une mélodie au-dessus, puis le même
+      dessin sur Mi mineur. Les notes bouclent, le timbre non : *CUTOFF*,
+      *RESONANCE* et *ATTACK* bougent à la main, le *LFO 1* fait respirer le
+      filtre. L'original ajoute un phaser et des couches absents ici.
 
 traceability:
   - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
   - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM, La mineur 2 mesures, Mi mineur 2 mesures), deux pistes « Modular Synth » identiques et différentes de la basse ; tempo et tonalité concordent avec [2]."
-  - "Réduit : la séquence va de La2 à Mi4 ; saisie une octave plus haut (La3 à Mi5, dans l’étendue du clavier), et le Mi mineur obtenu par transposition (même dessin)."
-  - "Reconstitué : formes d'onde, filtre, enveloppes et positions Messenger, à l'oreille ; phaser et couches absents."
+  - "Réduit : la séquence va de La2 à Mi4 ; saisie une octave plus haut (La3 à Mi5). Les 2 mesures de Mi mineur sont le même dessin cinq demi-tons plus bas [3], écrites en entier (64 pas)."
+  - "Reconstitué : formes d'onde, filtre, enveloppes, positions et gestes à la main, à l'oreille ; retour d'essai de l'utilisateur (« trop parfait, trop scie ») : carré au lieu d'une scie, filtre plus fermé et résonant, potards qui bougent. Phaser et couches absents."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"

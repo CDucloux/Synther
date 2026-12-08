@@ -6,7 +6,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { dryOutput } from './room';
-import { midiHz, StepPlayer, type Step } from './stepper';
+import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
 import type { SheetFx, SheetSound } from './sheet-sound';
 
 /**
@@ -145,6 +145,22 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
   return { input, nodes };
 }
 
+/**
+ * Gestes à la main de la fiche (potards qui bougent pendant la boucle) : à chaque pas, les réglages du
+ * trajet sont envoyés aux voix de la couche. Mouvements lents : un minuteur suffit (pas de précision
+ * à l'échantillon). Renvoie le minuteur, à arrêter avec la lecture.
+ */
+function ride(ctx: AudioContext, sound: SheetSound, vas: VaNode[], start: number): number {
+  let last = -1;
+  return window.setInterval(() => {
+    const index = Math.floor((ctx.currentTime - start) / sound.stepSeconds);
+    if (index < 0 || index === last) return;
+    last = index;
+    const settings = Object.assign({}, ...sound.rides.map((item) => item.frames[index % item.frames.length]));
+    for (const va of vas) liveSet(va, ctx, settings);
+  }, 25);
+}
+
 // Avance de programmation : pas de réglage en direct ici, on peut voir loin. Une page occupée (lecteur
 // Spotify qui se charge, défilement sur téléphone) ne retarde plus les changements d'accord.
 const AHEAD = 0.25;
@@ -153,6 +169,7 @@ const AHEAD = 0.25;
 export class SheetPlayback {
   private readonly players: StepPlayer[] = [];
   private readonly nodes: AudioNode[] = [];
+  private readonly timers: number[] = [];
   onEnd: (() => void) | null = null;
 
   constructor(ctx: AudioContext, layers: SheetSound[]) {
@@ -162,6 +179,7 @@ export class SheetPlayback {
       const chain = effects(ctx, sound.fx);
       this.nodes.push(...chain.nodes);
       const voices = Math.max(1, ...sound.steps.map((step) => step.notes.length));
+      const vas: VaNode[] = [];
       for (let index = 0; index < voices; index++) {
         const va = new VaNode(ctx, sound.voice, chain.input);
         const steps: Step[] = sound.steps.map((step) => {
@@ -170,7 +188,9 @@ export class SheetPlayback {
         });
         const options = { step: () => sound.stepSeconds, gate: () => sound.gate, loop: true, ahead: AHEAD, start };
         this.players.push(new StepPlayer(ctx, va, steps, options));
+        vas.push(va);
       }
+      if (sound.rides.length) this.timers.push(ride(ctx, sound, vas, start));
     }
   }
 
@@ -180,6 +200,7 @@ export class SheetPlayback {
   }
 
   stop(): void {
+    for (const timer of this.timers) window.clearInterval(timer);
     for (const player of this.players) player.stop();
     const nodes = this.nodes;
     window.setTimeout(() => {

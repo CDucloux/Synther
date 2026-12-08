@@ -70,6 +70,16 @@ function show(value: unknown, type: string | undefined, options: [string | numbe
   return `${sign}${String(value)}${unit}`;
 }
 
+/** Geste à la main : nom du potard sur la façade et trajet (« CUTOFF », « 11:00 → 2:00 → 11:00 »). */
+export function rideRow(machine: Machine, schema: MachineSchema, control: string, path: number[]): PanelSection['rows'][number] {
+  const [section, key] = control.split('.');
+  const [title, names] = LABELS[machine][section] ?? [section, {}];
+  const name = names[key] ?? key.toUpperCase();
+  const label = ['ATTACK', 'DECAY', 'SUSTAIN', 'RELEASE'].includes(name) ? `${title} ${name}` : name;
+  const spec = schema.params[section]?.[key];
+  return { label, value: path.map((value) => show(value, spec?.type, undefined, control)).join(' → ') };
+}
+
 /** Les sections de la façade réglées par la fiche, dans l'ordre du panneau. */
 export function panelSections(machine: Machine, schema: MachineSchema, params: Params): PanelSection[] {
   const sections: PanelSection[] = [];

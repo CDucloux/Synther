@@ -44,6 +44,8 @@ sequence:                         # optionnel : séquenceur du Messenger (manuel
     Bb4 B4 C5 . . C5 . C5 Bb4 . C5 . . . . .
   transpose:                      # optionnel : touche tenue pendant PLAY (référence C5 = non transposé)
     - {key: G4, text: "Sol, quand l'accord change"}
+  ride:                           # optionnel : gestes à la main pendant la lecture (le site les joue, le PDF les écrit sous la grille)
+    - {control: filter.cutoff, path: "11.5 13 12 14 11.5", text: "*CUTOFF* 11:30 à 2:00"}   # positions réparties sur toute la grille, qui boucle
   title: Intro                    # optionnel : nom de la grille principale, seulement avec `parts`
   parts:                          # optionnel : autres parties (refrain…), une grille titrée chacune, 64 pas max, transpose possible
     - {title: Refrain, steps: "F4 . F5 F5 ...", transpose: [{key: Db5, text: "mes. 8 (Si)"}]}

@@ -10,7 +10,7 @@ import { getEntry } from 'astro:content';
 import SongRef from './SongRef.astro';
 import Icon from '../Icon.svelte';
 import SheetPlayer from '../SheetPlayer.svelte';
-import { panelSections, type MachineSchema } from '../../lib/sheet-panel';
+import { panelSections, rideRow, type MachineSchema } from '../../lib/sheet-panel';
 import { sheetSound, type Machine, type Params, type SheetSetting } from '../../lib/sheet-sound';
 import { langHref } from '../../lib/paths';
 import type { Lang } from '../../lib/i18n';
@@ -56,13 +56,19 @@ async function load(id: string) {
   const schema = schemaEntry.data as unknown as MachineSchema & { name: string };
   const { artist, song } = data.reference;
   const role = data.title.startsWith(song) ? data.title.slice(song.length).trim() : '';
+  const sound = sheetSound(data.synth, data.params, data.sequence, data.settings);
   return {
     data,
     schema,
     role: roleIn(role),
     href: langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`),
-    sound: sheetSound(data.synth, data.params, data.sequence, data.settings),
-    sections: panelSections(data.synth, schema, data.params),
+    sound,
+    sections: [
+      ...panelSections(data.synth, schema, data.params),
+      ...(sound.rides.length
+        ? [{ title: lang === 'fr' ? 'À LA MAIN' : 'BY HAND', rows: sound.rides.map((ride) => rideRow(data.synth, schema, ride.control, ride.path)) }]
+        : []),
+    ],
   };
 }
 

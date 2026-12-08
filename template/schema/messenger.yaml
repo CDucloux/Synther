@@ -92,3 +92,6 @@ extra:
     # Transposition par touche tenue pendant la lecture (manuel p. 24).
     transpose: {key: str, text: str}
     transpose_hint: "touche tenue ; Do5 = 2e Do du clavier"
+    # Geste à la main pendant la lecture : `control` = section.réglage, `path` = positions
+    # successives réparties sur toute la grille (bouclée), `text` = ce qu'on fait, sous la grille.
+    ride: {control: str, path: str, text: str}

@@ -91,6 +91,8 @@ class SequenceExtra(_SchemaModel):
     fields: dict[str, ParamSpec]
     transpose: dict[str, Literal["str"]] | None = None
     transpose_hint: str | None = None
+    # Gestes à la main pendant la lecture : un potard qui suit un trajet.
+    ride: dict[str, Literal["str"]] | None = None
 
 
 Extra = Annotated[ListExtra | SequenceExtra, Field(discriminator="type")]

@@ -37,6 +37,7 @@ sequence:                         # optionnel : séquenceur pas à pas (manuel p
   gate: 50                        # Default Gate Time en % ; swing: 0 optionnel (-75 à +75 %)
   steps: >-                       # 16 pas max ; note (Bb4), accord (G3+Bb3+D4, 4 notes max), « . » silence (REST), « _ » liaison
     G3 Bb3 D4 G4 Bb4 D5 G3 Bb3 D4 G4 Bb4 D5 G3 Bb3 D4 D4
+# `ride` optionnel comme sur le Messenger (gestes à la main : `control` section.réglage, `path` valeurs écran, `text`).
 # Pas de `transpose` : le XD ne transpose pas la séquence au clavier. Notation standard des octaves (C4 = Do central).
 # Avec une séquence, garder `playing` à 1-2 puces courtes et `tweaks` à 3 puces : la page 1 doit tenir.
 

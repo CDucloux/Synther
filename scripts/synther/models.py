@@ -341,8 +341,56 @@ def _step_problems(
         yield "le pas 1 ne peut pas être une liaison"
 
 
+def _ride_validator(params: Mapping[str, Mapping[str, ParamSpec]]) -> Any:
+    """Geste à la main : `control` = « section.réglage » numérique de la
+    machine, `path` = positions successives dans sa plage (au moins deux)."""
+
+    def check(ride: Any) -> Any:
+        section, _, key = str(ride.control).partition(".")
+        spec = params.get(section, {}).get(key)
+        if spec is None or spec.type not in ("clock", "int", "number"):
+            known = ", ".join(
+                f"{name}.{item}"
+                for name, items in params.items()
+                for item, item_spec in items.items()
+                if item_spec.type in ("clock", "int", "number")
+            )
+            raise ValueError(
+                f"control « {ride.control} » : réglage numérique attendu "
+                f"({known})"
+            )
+        low, high = (
+            (7.0, 17.0) if spec.type == "clock" else (spec.min, spec.max)
+        )
+        tokens = str(ride.path).split()
+        try:
+            values = [float(token) for token in tokens]
+        except ValueError:
+            raise ValueError(
+                f"path « {ride.path} » : positions séparées par des espaces"
+            ) from None
+        if len(values) < 2:
+            raise ValueError("path : au moins deux positions")
+        outside = [
+            value
+            for value in values
+            if low is not None
+            and high is not None
+            and not low <= value <= high
+        ]
+        if outside:
+            raise ValueError(
+                f"path : {outside[0]:g} hors de la plage {low:g} à {high:g}"
+            )
+        return ride
+
+    return model_validator(mode="after")(check)
+
+
 def _sequence_model(
-    spec: SequenceExtra, options: OptionLists
+    spec: SequenceExtra,
+    options: OptionLists,
+    params: Mapping[str, Mapping[str, ParamSpec]],
 ) -> type[BaseModel]:
     fields: dict[str, Any] = {
         "steps": (Label, ...),
@@ -351,6 +399,13 @@ def _sequence_model(
     if spec.transpose is not None:
         transpose = _item_model("Transpose", spec.transpose)
         fields["transpose"] = (list[transpose] | None, None)  # type: ignore[valid-type]
+    if spec.ride is not None:
+        ride = create_model(
+            "Ride",
+            __base__=_item_model("RideItem", spec.ride),
+            __validators__={"ride_path": _ride_validator(params)},
+        )
+        fields["ride"] = (list[ride] | None, None)
     # Autres parties du morceau (refrain…) : une grille de plus chacune,
     # dans le même encadré ; la grille principale peut alors porter un titre.
     part_fields: dict[str, Any] = {
@@ -388,7 +443,7 @@ def _extra_fields(schema: MachineSchema) -> dict[str, Any]:
     fields: dict[str, Any] = {}
     for key, spec in schema.extra.items():
         if isinstance(spec, SequenceExtra):
-            model = _sequence_model(spec, schema.options)
+            model = _sequence_model(spec, schema.options, schema.params)
             fields[key] = (model | None, None)
         else:
             item = _item_model(key.capitalize(), spec.item)
