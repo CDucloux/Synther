@@ -12,29 +12,30 @@ reference:
   original_synth_short: Moog modulaire (TONTO)
 summary: >-
   Des noires courtes sur Mi bémol tout en bas (39 Hz), relancées par une
-  descente Sol bémol, Fa, Ré bémol : deux scies, un filtre qui claque.
+  descente Sol bémol, Fa, Ré bémol : deux scies à l'octave, un filtre qui fait « bwow ».
 
 params:
   osc:
     oct1: 32
-    oct2: 32
+    oct2: 16
     wave1: 12
     wave2: 12
     osc2_freq: 12.1
+    mod_amount: 12.1
+    mod_dest: fenv_osc2_freq
   mixer:
     osc1: 17
-    osc2: 16
-    sub: 13
+    osc2: 16.5
   filter:
     mode: lp4
-    cutoff: 11.5
-    eg_amount: 15.5
+    cutoff: 11
+    eg_amount: 14.5
     resonance: 9.5
     kb_tracking: true
     res_bass: true
-  fenv: {a: 7, d: 10, s: 8, r: 9.5}
-  aenv: {a: 7, d: 11, s: 10, r: 9}
-  perf: {glide: 9}
+  fenv: {a: 7, d: 10, s: 7, r: 9}
+  aenv: {a: 8, d: 11, s: 10, r: 8.5}
+  perf: {glide: 9.5}
 
 sequence:
   tempo: 100
@@ -58,39 +59,40 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 32', *WAVESHAPE 1* et *2* à midi (scies)."
-  - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* 4:00, *SUB OSC* 1:00."
-  - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *RES BASS* et *KB TRACKING* ON, *EG AMOUNT* 3:30 (+70 %)."
-  - "Filtre : *DECAY* 10:00, *SUSTAIN* 8:00. Ampli : *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 9:00."
-  - "*MULTI-TRIG* OFF (déclenchement simple), *GLIDE* 9:00 : un soupçon de portamento."
+  - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16' (octave du dessus), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
+  - "*MOD DESTINATION* F ENV→OSC 2 FREQ, *MOD AMOUNT* à peine à droite : la note s'affaisse."
+  - "4P LOW PASS, *CUTOFF* 11:00, *RESONANCE* 9:30, *RES BASS* et *KB TRACKING* ON, *EG AMOUNT* 2:30 (+50 %)."
+  - "Filtre : *DECAY* 10:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
+  - "*MULTI-TRIG* OFF, *GLIDE* 9:30."
 tweaks:
-  - "Trop mou : *EG AMOUNT* vers 4:00, *CUTOFF* vers 11:00."
+  - "Trop brillant ou nasillard : *EG AMOUNT* vers 2:00."
   - "Grave inaudible sur petites enceintes : *OCTAVE* 1 et 2 sur 16'."
 playing:
   - "Noires détachées, doubles croches un peu swinguées [1]."
 
 analysis:
-  - title: "Les oscillateurs : des scies en nombre"
+  - title: "Les oscillateurs : des scies à l'octave"
     text: >-
       Sur TONTO, la basse sortait de plusieurs oscillateurs en dent de scie du
       Moog modulaire, au moins trois selon Reverb^[Article lu seulement dans le
       résumé du moteur de recherche : la page refuse la lecture automatique.] [3].
-      Deux scies à peine désaccordées et le *SUB OSC* du Messenger donnent cette
-      masse : la scie apporte toutes les harmoniques, le désaccord fait battre
-      le son, le sub pose le Mi bémol à 39 Hz.
-  - title: "Le filtre : rond mais qui claque"
+      Sur la piste isolée, les harmoniques paires sont plus fortes que les
+      impaires et varient d'une note à l'autre : une scie à l'octave du dessus
+      s'ajoute à la scie grave. Aucun sub sous le Mi bémol à 39 Hz.
+  - title: "Le filtre : un « bwow » rond"
     text: >-
-      Un passe-bas 4 pôles, l'échelle de Moog qu'utilisait le modulaire. Coupure
-      assez basse pour la rondeur, *EG AMOUNT* fort pour le « pop » de chaque
-      note : sans ce coup de filtre, des noires répétées sur la même note
-      deviendraient un bourdon. *KB TRACKING* garde la même brillance de 39 à 49 Hz.
+      Un passe-bas 4 pôles, l'échelle de Moog du modulaire. À l'attaque, le son
+      monte jusque vers 900 Hz ; 250 ms plus tard, il ne reste que la
+      fondamentale et l'octave : un « bwow » rond, sans claquement aigu. D'où
+      une coupure au repos près de la note, un *EG AMOUNT* moyen et un *SUSTAIN*
+      de filtre à zéro. *KB TRACKING* garde ce dosage sur les octaves.
   - title: "Les enveloppes : courtes et répétées"
     text: >-
-      Le couplet repose sur des noires « courtes et nettes, sur la pulsation » [1].
-      À 100 BPM, une noire dure 600 ms : le filtre se referme bien avant, le
-      volume garde un peu de sustain pour le corps. Déclenchement simple, comme
-      les vieux Moog : les noires détachées relancent les enveloppes, les notes
-      liées du couplet glissent sans nouvelle attaque.
+      Des noires « courtes et nettes » [1] : sur la piste isolée, chaque note
+      sonne environ 330 ms sur 600, baisse de 14 dB en route, puis s'éteint net.
+      La hauteur s'affaisse d'un quart à un demi-ton pendant la note, d'où le
+      petit coup de *MOD AMOUNT*. Déclenchement simple : les notes liées
+      glissent (environ 100 ms) sans nouvelle attaque.
   - title: "Le jeu : une basse jouée, pas séquencée"
     text: >-
       Stevie Wonder enregistre d'abord la batterie, sans métronome, puis joue
@@ -100,10 +102,10 @@ analysis:
       un demi-ton sous la corde grave d'une basse quatre cordes [2].
 
 traceability:
-  - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13) et du pré-refrain en octaves (mesures 22 à 25) de la transcription en Mi bémol mineur pour cinq cordes, noires courtes, swing des doubles croches, Mi bémol mineur. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
-  - "Mesuré sur l'enregistrement d'exemple de bonedo [1] : environ 99 BPM (fichier joué par le transcripteur, pas l'original). Tempo du disque non documenté par nos sources."
-  - "Reconstitué : réglages du Messenger (aucune source ne publie le patch) ; notes saisies deux octaves plus haut, rendues à la bonne hauteur par les 32' ; swing, vibratos et glissé du pré-refrain non programmés dans la grille. Déclenchement simple et glide léger : retour d'essai de l'utilisateur (vieux synthé, un peu de portamento)."
-  - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit) et les pistes isolées publiées en vidéo."
+  - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13) et du pré-refrain en octaves (mesures 22 à 25) de la transcription, swing des doubles croches. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
+  - "Mesuré sur la piste isolée de la basse fournie par l'utilisateur : 100 BPM, Mi bémol 1 à 39 Hz, pas de sub ; harmoniques paires plus fortes que les impaires ; spectre jusque vers 900 Hz à l'attaque, fondamentale et octave seules après 250 ms ; attaque 12 ms, note d'environ 330 ms ; hauteur qui baisse de 25 à 50 cents pendant la note ; glides d'environ 100 ms."
+  - "Reconstitué : positions du Messenger déduites des mesures (pas de calibration) ; swing, vibratos et glissé du pré-refrain non programmés dans la grille ; l'octave du dessus et l'affaissement de la note n'agissent que sur l'oscillateur 2. Déclenchement simple : retour d'essai de l'utilisateur."
+  - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit)."
 
 sources:
   - title: "Die besten Bass Riffs in Noten und Tabs : Stevie Wonder, Superstition"
