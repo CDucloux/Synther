@@ -11,12 +11,12 @@ reference:
   original_synth: "Moog modulaire de TONTO (Malcolm Cecil et Robert Margouleff)"
   original_synth_short: Moog modulaire (TONTO)
 summary: >-
-  Des noires courtes sur Mi bémol grave (78 Hz), relancées par une
-  descente Sol bémol, Fa, Ré bémol : deux scies, un filtre qui fait « bwow ».
+  Des noires courtes sur Mi bémol tout en bas (39 Hz), relancées par une
+  descente Sol bémol, Fa, Ré bémol : deux scies à l'octave, un filtre qui fait « bwow ».
 
 params:
   osc:
-    oct1: 16
+    oct1: 32
     oct2: 16
     wave1: 12
     wave2: 12
@@ -57,13 +57,13 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "Scies : *OCTAVE 1* et *2* sur 16', *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
+  - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16' (octave du dessus), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
   - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:30 (+50 %)."
   - "Filtre : *DECAY* 10:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
   - "*MULTI-TRIG* OFF, *GLIDE* 8:30 (à peine)."
 tweaks:
   - "Trop brillant ou nasillard : *EG AMOUNT* vers 2:00."
-  - "Plus grave, comme le disque : *OCTAVE 1* sur 32', *OCTAVE 2* reste en 16'."
+  - "Grave inaudible sur petites enceintes : *OSC 2* à fond."
 playing:
   - "Noires détachées, doubles croches un peu swinguées [1]."
 
@@ -75,8 +75,7 @@ analysis:
       résumé du moteur de recherche : la page refuse la lecture automatique.] [3].
       Sur la piste isolée (Mi bémol à 39 Hz), les harmoniques paires dominent
       et varient d'une note à l'autre : une scie à l'octave du dessus s'ajoute
-      à la grave, et aucun sub. Ici, deux scies en 16' : une octave plus haut,
-      pour s'entendre.
+      à la grave, et aucun sub : *OCTAVE 1* en 32', *OCTAVE 2* en 16'.
   - title: "Le filtre : un « bwow » rond"
     text: >-
       Un passe-bas 4 pôles, l'échelle de Moog du modulaire. À l'attaque, le son
@@ -102,7 +101,7 @@ analysis:
 traceability:
   - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13) et du pré-refrain en octaves (mesures 22 à 25) de la transcription, swing des doubles croches. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
   - "Mesuré sur la piste isolée de la basse fournie par l'utilisateur : 100 BPM, Mi bémol 1 à 39 Hz, pas de sub ; harmoniques paires plus fortes que les impaires ; spectre jusque vers 900 Hz à l'attaque, fondamentale et octave seules après 250 ms ; attaque 12 ms, note d'environ 330 ms ; hauteur qui baisse de 25 à 50 cents pendant la note ; glides d'environ 100 ms."
-  - "Reconstitué : positions du Messenger déduites des mesures (pas de calibration) ; deux oscillateurs en 16', une octave au-dessus du disque, et *RES BASS* OFF (absent des Moog de 1972) : choix de l'utilisateur ; swing, vibratos et glissé du pré-refrain non programmés dans la grille . Déclenchement simple : retour d'essai de l'utilisateur."
+  - "Reconstitué : positions du Messenger déduites des mesures (pas de calibration) ; *RES BASS* OFF (absent des Moog de 1972) : choix de l'utilisateur ; swing, vibratos et glissé du pré-refrain non programmés dans la grille . Déclenchement simple : retour d'essai de l'utilisateur."
   - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit)."
 
 sources:
