@@ -16,6 +16,7 @@ template/schema/    <machine>.yaml : paramètres de chaque synthé (valeurs neut
 theory/             fiches de théorie imprimables (.typ, d'après Synth Secrets), gabarit template/theory.typ
 sheets/<machine>/   PDF générés (versionnés), nommés « [Artiste] Morceau (Rôle).pdf » ; sheets/theory/ pour la théorie
 fonts/              Montserrat (OFL), ne pas modifier
+scripts/fit.py      calage automatique d'une fiche sur un extrait (rendu par le moteur du site, empreinte, recherche)
 scripts/analyze.py  analyse d'un extrait audio (Demucs, notes, enveloppe, filtre, désaccord, glide, stéréo) → original-sources/analyses/
 scripts/build.py    point d'entrée : valide les YAML, compile en PDF (CLI typst, sinon paquet Python `typst`), vérifie les 2 pages, met à jour le README ; sous-commandes check · theory · previews
 scripts/synther/    le code : yamlfile.py (lecture YAML) · schema.py (schéma de machine validé, `machines()`) · models.py (modèles pydantic des fiches, générés depuis le schéma) · validate.py (load_sheet) · errors.py (erreurs pydantic en français) · tous les chemins en pathlib.Path, relatifs à la racine (constantes dans __init__.py) · sheet.py (fiche validée, nommage) · compiler.py (Typst, partagé avec la théorie) · readme.py · audio/ (analyse audio : signal, pitch, envelope, spectrum, space, report)
@@ -106,6 +107,7 @@ scripts/build.py check [yaml…]                    # valider seulement (schéma
 scripts/build.py theory [typ…]                    # fiches de théorie (theory/*.typ, pas de limite de pages)
 scripts/build.py previews                         # aperçus PNG du README (docs/), d'après les PDF existants
 scripts/analyze.py <audio> --debut S --duree S --piste bass   # analyse d'un extrait (extra analysis ; Demucs pour --piste)
+scripts/fit.py sounds/messenger/<slug>.yaml <audio> --debut S --duree S   # calage automatique des potards sur l'extrait (moteur du site, méthode dans knowledge/analyse-audio.md)
 # équivalent CLI :
 typst compile --root . --font-path fonts --input son=/sounds/messenger/<slug>.yaml template/sheet.typ "sheets/messenger/[Artiste] Morceau (Rôle).pdf"
 ```

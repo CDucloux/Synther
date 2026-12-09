@@ -103,3 +103,22 @@ grandeur.
    l'utilisateur a la machine.
 2. Comparaison mesurée : enregistrement de l'essai de l'utilisateur contre
    l'original, écart paramètre par paramètre.
+
+## Calage automatique sur un extrait (scripts/fit.py)
+
+Quand un extrait fait entendre la partie seule, ne pas régler « à l'œil » : lancer le calage.
+
+```bash
+scripts/fit.py sounds/messenger/<fiche>.yaml <audio> --debut S --duree S [--fenetre 0.25] [--potards …] [--modes lp4,lp2]
+```
+
+Méthode (reproductible : même moteur, même graine, même résultat ; empreinte du moteur dans `fit.json`) :
+1. **Rendu** de la grille de la fiche par le moteur du site sous Node (`site/tools/render-sheet.ts`), hasard à graine fixe.
+2. **Empreinte d'une note** : spectrogramme de chaque note de l'attaque à `--fenetre`, 40 bandes logarithmiques de 40 Hz à 8 kHz, moyenné sur les notes assez longues, en dB sous le maximum (plancher -60 dB). Le niveau ne compte pas ; la brillance, la descente du filtre et la tenue du volume comptent.
+3. **Écart** = moyenne quadratique des différences d'empreinte, en dB.
+4. **Recherche par motif** sur la grille d'horloge (pas 1 h, 0,5 h, 0,25 h), une passe par mode de filtre.
+5. **Test de retour** : un changement n'est gardé que s'il gagne au moins 0,3 dB sur la valeur de la fiche (sinon c'est du bruit). Puis **sensibilité** : écart ajouté par ±0,5 h, pour savoir quels potards la mesure fixe vraiment.
+
+Sortie courte (une trentaine de lignes) : écart avant et après, changements, sensibilité. `empreintes.png` (enregistrement | départ | calage) seulement pour un contrôle à l'œil. Trois minutes environ pour 13 potards. Contrôle conseillé : relancer sur les seuls potards d'ampli avec une fenêtre plus longue (`--fenetre 0.4`), la fenêtre courte ne voit pas la fin des notes longues.
+
+Limites : on cale le **moteur du site**, pas le Messenger réel (pas de calibration des potards) ; la fiche reste à vérifier à l'oreille sur la machine. Extrait avec d'autres instruments : isoler d'abord la partie (`scripts/analyze.py --piste bass`). Premier usage : Chameleon (2026-12-09), 6,1 → 2,9 dB.

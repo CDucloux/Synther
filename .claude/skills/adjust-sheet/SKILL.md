@@ -18,4 +18,4 @@ description: Corriger une fiche son existante à partir du retour d'essai de l'u
 
 ## Extrait audio
 
-Si l'utilisateur fournit l'original (ou son essai), lancer `scripts/analyze.py` (voir `knowledge/analyse-audio.md`) et s'appuyer sur les mesures pour la correction ; la comparaison mesurée essai / original viendra après la calibration du Messenger.
+Si l'utilisateur fournit l'original (ou son essai), lancer `scripts/analyze.py` (voir `knowledge/analyse-audio.md`) et s'appuyer sur les mesures pour la correction ; si l'extrait fait entendre la partie seule (fiche Messenger avec grille), caler les potards avec `scripts/fit.py` (méthode et limites dans `knowledge/analyse-audio.md`) plutôt qu'à l'œil, et ne lire que son résumé (pas les images) ; la comparaison mesurée essai / original viendra après la calibration du Messenger.
