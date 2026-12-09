@@ -34,16 +34,27 @@ params:
     res_bass: true
   fenv: {a: 7, d: 10, s: 8, r: 9.5}
   aenv: {a: 7, d: 11, s: 10, r: 9}
-  env: {multi_trig: true}
+  perf: {glide: 9}
 
 sequence:
   tempo: 100
   gate: 85
+  title: Couplet
   steps: >-
     Eb3 _ . . Eb3 _ . . Eb3 _ . . Eb3 _ Db3 D3 |
     Eb3 _ . . Eb3 _ . . Eb3 _ Gb3 _ F3 _ Db3 _ |
     Eb3 _ . . Eb3 _ . . Eb3 _ . . Eb3 _ . . |
     Eb3 _ . . Eb3 _ . . Eb3 _ Gb3 _ F3 _ Db3 _
+  parts:
+    - title: Pré-refrain
+      steps: >-
+        Eb3 _ Eb4 _ Eb3 Eb4 _ Eb3 Ab3 A3 Bb3 Db4 _ Bb3 Eb4 Eb4 |
+        Eb3 _ Eb4 _ Db4 Eb4 _ Eb4 Bb4 _ Gb4 _ Eb4 _ Eb4 Bb3 |
+        Eb3 _ Eb4 _ Eb3 Eb4 _ Eb3 Ab3 A3 Bb3 Db4 _ Bb3 Eb4 Eb4 |
+        Eb3 _ Eb4 _ Db4 Eb4 _ Eb4 Bb4 _ Gb4 _ Eb4 _ B3 Ab3
+
+settings:
+  - {name: "Glide Config (CONFIG 1.3)", value: "PGM 1 *Legato Glide* OFF : glisse à chaque note, comme un vieux Moog"}
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
@@ -51,14 +62,12 @@ steps:
   - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* 4:00, *SUB OSC* 1:00."
   - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *RES BASS* et *KB TRACKING* ON, *EG AMOUNT* 3:30 (+70 %)."
   - "Filtre : *DECAY* 10:00, *SUSTAIN* 8:00. Ampli : *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 9:00."
-  - "*MULTI-TRIG* ON : chaque noire relance les enveloppes."
+  - "*MULTI-TRIG* OFF (déclenchement simple), *GLIDE* 9:00 : un soupçon de portamento."
 tweaks:
-  - "Trop mou, les noires ne claquent pas : *EG AMOUNT* vers 4:00, *CUTOFF* vers 11:00."
-  - "Trop sec, plus de corps : *SUSTAIN* de l'ampli vers 11:00."
+  - "Trop mou : *EG AMOUNT* vers 4:00, *CUTOFF* vers 11:00."
   - "Grave inaudible sur petites enceintes : *OCTAVE* 1 et 2 sur 16'."
 playing:
-  - "Au clavier, comme Stevie Wonder : noires courtes et détachées."
-  - "Doubles croches avec un léger swing [1] : laisse traîner un peu les contretemps."
+  - "Noires détachées, doubles croches un peu swinguées [1]."
 
 analysis:
   - title: "Les oscillateurs : des scies en nombre"
@@ -79,8 +88,9 @@ analysis:
     text: >-
       Le couplet repose sur des noires « courtes et nettes, sur la pulsation » [1].
       À 100 BPM, une noire dure 600 ms : le filtre se referme bien avant, le
-      volume garde un peu de sustain pour le corps. *MULTI-TRIG* relance tout à
-      chaque note, indispensable sur un Mi bémol répété.
+      volume garde un peu de sustain pour le corps. Déclenchement simple, comme
+      les vieux Moog : les noires détachées relancent les enveloppes, les notes
+      liées du couplet glissent sans nouvelle attaque.
   - title: "Le jeu : une basse jouée, pas séquencée"
     text: >-
       Stevie Wonder enregistre d'abord la batterie, sans métronome, puis joue
@@ -90,9 +100,9 @@ analysis:
       un demi-ton sous la corde grave d'une basse quatre cordes [2].
 
 traceability:
-  - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13 de la transcription en Mi bémol mineur pour cinq cordes), noires courtes, swing des doubles croches, Mi bémol mineur. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
+  - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13) et du pré-refrain en octaves (mesures 22 à 25) de la transcription en Mi bémol mineur pour cinq cordes, noires courtes, swing des doubles croches, Mi bémol mineur. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
   - "Mesuré sur l'enregistrement d'exemple de bonedo [1] : environ 99 BPM (fichier joué par le transcripteur, pas l'original). Tempo du disque non documenté par nos sources."
-  - "Reconstitué : réglages du Messenger (aucune source ne publie le patch) ; notes saisies deux octaves plus haut, rendues à la bonne hauteur par les 32' ; swing non programmé dans la grille."
+  - "Reconstitué : réglages du Messenger (aucune source ne publie le patch) ; notes saisies deux octaves plus haut, rendues à la bonne hauteur par les 32' ; swing, vibratos et glissé du pré-refrain non programmés dans la grille. Déclenchement simple et glide léger : retour d'essai de l'utilisateur (vieux synthé, un peu de portamento)."
   - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit) et les pistes isolées publiées en vidéo."
 
 sources:
