@@ -25,13 +25,14 @@ params:
     osc1: 17
     osc2: 16.5
   filter:
-    mode: lp4
-    cutoff: 12.5
-    eg_amount: 14.5
+    mode: lp2
+    fb_ext: 12
+    cutoff: 12.25
+    eg_amount: 14
     resonance: 9.5
     kb_tracking: true
     res_bass: false
-  fenv: {a: 7, d: 10, s: 7, r: 9}
+  fenv: {a: 7, d: 9, s: 7, r: 9}
   aenv: {a: 8, d: 11, s: 10, r: 8.5}
   perf: {glide: 8.5}
 
@@ -57,12 +58,12 @@ settings:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16' (octave du dessus), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
-  - "4P LOW PASS, *CUTOFF* 12:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:30 (+50 %)."
-  - "Filtre : *DECAY* 10:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
+  - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16' (octave du dessus), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, *FB/EXT IN* midi, pas de *SUB OSC*."
+  - "2P LOW PASS, *CUTOFF* 12:15, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:00 (+40 %)."
+  - "Filtre : *DECAY* 9:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
   - "*MULTI-TRIG* OFF, *GLIDE* 8:30 (à peine)."
 tweaks:
-  - "Trop brillant ou nasillard : *EG AMOUNT* vers 2:00."
+  - "Trop brillant : *CUTOFF* vers midi ; trop sourd : vers 1:00."
   - "Grave inaudible sur petites enceintes : *OSC 2* à fond."
 playing:
   - "Noires détachées, doubles croches un peu swinguées [1]."
@@ -78,11 +79,12 @@ analysis:
       à la grave, et aucun sub : *OCTAVE 1* en 32', *OCTAVE 2* en 16'.
   - title: "Le filtre : un « bwow » rond"
     text: >-
-      Un passe-bas 4 pôles, l'échelle de Moog du modulaire. À l'attaque, le son
-      monte jusque vers 900 Hz ; 250 ms plus tard, il ne reste que la
-      fondamentale et l'octave : un « bwow » rond, sans claquement aigu. D'où
-      une coupure au repos qui laisse passer l'octave, un *EG AMOUNT* moyen et un *SUSTAIN*
-      de filtre à zéro. *KB TRACKING* garde ce dosage sur les octaves.
+      À l'attaque, le son monte jusque vers 900 Hz, puis se referme vite sur
+      la fondamentale et l'octave : un « bwow » rond. Le calage sur l'extrait
+      préfère la pente douce du 2 pôles, qui garde un peu de grain dans la
+      queue, à l'échelle 4 pôles du modulaire, trop sourde ici. *DECAY* court,
+      *SUSTAIN* de filtre à zéro ; *FB/EXT IN* à midi ajoute de la saturation.
+      *KB TRACKING* garde ce dosage sur les octaves.
   - title: "Les enveloppes : courtes et répétées"
     text: >-
       Des noires « courtes et nettes » [1] : sur la piste isolée, chaque note
@@ -101,6 +103,7 @@ analysis:
 traceability:
   - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13) et du pré-refrain en octaves (mesures 22 à 25) de la transcription, swing des doubles croches. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
   - "Mesuré sur la piste isolée de la basse fournie par l'utilisateur : 100 BPM, Mi bémol 1 à 39 Hz, pas de sub ; harmoniques paires plus fortes que les impaires ; spectre jusque vers 900 Hz à l'attaque, fondamentale et octave seules après 250 ms ; attaque 12 ms, note d'environ 330 ms ; hauteur qui baisse de 25 à 50 cents pendant la note ; glides d'environ 100 ms."
+  - "Calé (scripts/fit.py, extrait de 42 s fourni par l'utilisateur, 71 notes) : passe-bas 2 pôles, DECAY filtre plus court ; écart d'empreinte de 13,5 à 3,5 dB pour la version brute, jugée trop brillante à l'écoute : CUTOFF et EG AMOUNT ramenés à l'oreille par l'utilisateur, FB/EXT IN peu sensible (choisi à midi)."
   - "Reconstitué : positions du Messenger déduites des mesures (pas de calibration) ; *RES BASS* OFF (absent des Moog de 1972) : choix de l'utilisateur ; swing, vibratos et glissé du pré-refrain non programmés dans la grille . Déclenchement simple : retour d'essai de l'utilisateur."
   - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit)."
 
