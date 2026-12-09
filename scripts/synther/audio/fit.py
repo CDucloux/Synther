@@ -6,10 +6,13 @@ Méthode (reproductible, déterministe) :
    render-sheet.ts`).
 2. Empreinte d'une note : spectrogramme de chaque note, de l'attaque à
    `window` secondes, en bandes logarithmiques (40 Hz à 8 kHz), moyenné
-   sur toutes les notes assez longues, en dB sous le maximum, plancher à
-   -60 dB. Le niveau absolu ne compte pas, la forme oui (brillance,
-   descente du filtre, tenue du volume).
-3. Écart = moyenne quadratique des différences d'empreinte, en dB.
+   sur toutes les notes assez longues. Deux parties : la forme du spectre
+   (chaque trame en dB sous son propre maximum, plancher -60 dB : la
+   traîne d'aigus d'une note qui s'éteint compte autant que l'attaque) et
+   la courbe de volume (dB sous le maximum). Le niveau absolu ne compte
+   pas.
+3. Écart = racine de (moyenne des carrés des écarts de forme + moyenne
+   des carrés des écarts de volume), en dB.
 4. Recherche par motif (compass search) sur la grille des positions
    d'horloge : chaque potard essaie ±pas, garde ce qui réduit l'écart ;
    pas de 1 h, puis 0,5 h, puis 0,25 h. Une passe par mode de filtre.
@@ -189,13 +192,25 @@ def note_print(
                 minlength=len(BANDS) - 1,
             )
     decibels = 10 * np.log10(total / max(len(onsets), 1) + 1e-20)
-    result: Samples = np.maximum(decibels - decibels.max(), FLOOR_DB)
+    # Forme du spectre : chaque trame sous son propre maximum (une traîne
+    # d'aigus pèse autant au moment où la note s'éteint qu'à l'attaque).
+    shape = np.maximum(
+        decibels - decibels.max(axis=1, keepdims=True), FLOOR_DB
+    )
+    # Courbe de volume de la note, sous son maximum.
+    level = 10 * np.log10(total.sum(axis=1) / max(len(onsets), 1) + 1e-20)
+    level = np.maximum(level - level.max(), FLOOR_DB)
+    result: Samples = np.column_stack([shape, level])
     return result
 
 
 def distance(first: Samples, second: Samples) -> float:
-    """Écart entre deux empreintes : moyenne quadratique, en dB."""
-    return float(np.sqrt(np.mean((first - second) ** 2)))
+    """Écart entre deux empreintes, en dB : moyenne quadratique de
+    l'écart de forme du spectre, et de l'écart de courbe de volume (dernière
+    colonne), à poids égal."""
+    shape = np.mean((first[:, :-1] - second[:, :-1]) ** 2)
+    level = np.mean((first[:, -1] - second[:, -1]) ** 2)
+    return float(np.sqrt(shape + level))
 
 
 def with_value(params: Params, knob: str, value: Any) -> Params:

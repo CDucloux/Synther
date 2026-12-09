@@ -114,11 +114,11 @@ scripts/fit.py sounds/messenger/<fiche>.yaml <audio> --debut S --duree S [--fene
 
 Méthode (reproductible : même moteur, même graine, même résultat ; empreinte du moteur dans `fit.json`) :
 1. **Rendu** de la grille de la fiche par le moteur du site sous Node (`site/tools/render-sheet.ts`), hasard à graine fixe.
-2. **Empreinte d'une note** : spectrogramme de chaque note de l'attaque à `--fenetre`, 40 bandes logarithmiques de 40 Hz à 8 kHz, moyenné sur les notes assez longues, en dB sous le maximum (plancher -60 dB). Le niveau ne compte pas ; la brillance, la descente du filtre et la tenue du volume comptent.
-3. **Écart** = moyenne quadratique des différences d'empreinte, en dB.
+2. **Empreinte d'une note** : spectrogramme de chaque note de l'attaque à `--fenetre`, 40 bandes logarithmiques de 40 Hz à 8 kHz, moyenné sur les notes assez longues. Deux parties : la **forme du spectre**, chaque trame en dB sous son propre maximum (plancher -60 dB), et la **courbe de volume** de la note. Première version en dB sous le maximum global : elle noyait la traîne d'aigus d'une note qui s'éteint (retour de l'utilisateur sur Chameleon, « arrière-son en scie dans les aigus », +10 dB mesurés à 150 ms).
+3. **Écart** = racine de (moyenne des carrés des écarts de forme + moyenne des carrés des écarts de volume), en dB. Les chiffres de deux versions de l'écart ne se comparent pas.
 4. **Recherche par motif** sur la grille d'horloge (pas 1 h, 0,5 h, 0,25 h), une passe par mode de filtre.
 5. **Test de retour** : un changement n'est gardé que s'il gagne au moins 0,3 dB sur la valeur de la fiche (sinon c'est du bruit). Puis **sensibilité** : écart ajouté par ±0,5 h, pour savoir quels potards la mesure fixe vraiment.
 
 Sortie courte (une trentaine de lignes) : écart avant et après, changements, sensibilité. `empreintes.png` (enregistrement | départ | calage) seulement pour un contrôle à l'œil. Trois minutes environ pour 13 potards. Contrôle conseillé : relancer sur les seuls potards d'ampli avec une fenêtre plus longue (`--fenetre 0.4`), la fenêtre courte ne voit pas la fin des notes longues.
 
-Limites : on cale le **moteur du site**, pas le Messenger réel (pas de calibration des potards) ; la fiche reste à vérifier à l'oreille sur la machine. Extrait avec d'autres instruments : isoler d'abord la partie (`scripts/analyze.py --piste bass`). Premier usage : Chameleon (2026-12-09), 6,1 → 2,9 dB.
+Limites : on cale le **moteur du site**, pas le Messenger réel (pas de calibration des potards) ; la fiche reste à vérifier à l'oreille sur la machine. Extrait avec d'autres instruments : isoler d'abord la partie (`scripts/analyze.py --piste bass`). Premier usage : Chameleon (2026-12-09), 10,5 → 3,0 dB. Limite vue alors : le moteur (enveloppes exponentielles) ne reproduit pas exactement des aigus qui tiennent 80 ms puis tombent d'un coup ; il reste +6 dB de traîne à 150 ms.

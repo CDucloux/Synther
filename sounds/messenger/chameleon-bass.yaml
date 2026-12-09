@@ -11,7 +11,7 @@ reference:
   original_synth: "ARP Odyssey (premier modèle, 1972) dans un préampli qui sature"
   original_synth_short: ARP Odyssey
 summary: >-
-  La basse funk la plus copiée : une scie et une impulsion fine à l'unisson, un
+  La basse funk la plus copiée : une onde entre triangle et scie et une impulsion à l'unisson, un
   filtre fermé que l'enveloppe ouvre puis referme lentement (le « wah »), une
   saturation douce, et douze notes qui tournent sur deux mesures.
 
@@ -19,7 +19,7 @@ params:
   osc:
     oct1: 16
     oct2: 16
-    wave1: 12
+    wave1: 11
     wave2: 15.5
     osc2_freq: 12.1
   mixer:
@@ -27,14 +27,14 @@ params:
     osc2: 16.5
   filter:
     mode: lp2
-    fb_ext: 10.5
-    cutoff: 10
+    fb_ext: 7.5
+    cutoff: 9.75
     eg_amount: 14.75
-    resonance: 14.5
+    resonance: 13
     kb_tracking: false
     res_bass: false
   fenv: {a: 7.5, d: 10.5, s: 7, r: 9}
-  aenv: {a: 8.75, d: 10, s: 7, r: 9.5}
+  aenv: {a: 8.75, d: 11, s: 7, r: 9.5}
   env: {multi_trig: false}
 
 sequence:
@@ -46,25 +46,25 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* en 16'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* 3:30 (impulsion ≈ 22 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30, *FB/EXT IN* 10:30."
-  - "2P LOW PASS, *CUTOFF* 10:00, *RESONANCE* 2:30, *EG AMOUNT* 2:45 (+55 %), *KB TRACKING* OFF, *RES BASS* OFF."
+  - "*OCTAVE 1* et *2* en 16'. *WAVESHAPE 1* 11:00 (entre triangle et scie), *WAVESHAPE 2* 3:30 (impulsion ≈ 22 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30, *FB/EXT IN* MIN (sinon traîne d'aigus)."
+  - "2P LOW PASS, *CUTOFF* 9:45, *RESONANCE* 1:00, *EG AMOUNT* 2:45 (+55 %), *KB TRACKING* OFF, *RES BASS* OFF."
   - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* MIN, *RELEASE* 9:00 : le « wah » descend en 0,3 s."
-  - "Ampli : *ATTACK* 8:45 (pas de clic), *DECAY* 10:00, *SUSTAIN* MIN, *RELEASE* 9:30 : chaque note s'éteint. *MULTI-TRIG* OFF."
+  - "Ampli : *ATTACK* 8:45 (pas de clic), *DECAY* 11:00, *SUSTAIN* MIN, *RELEASE* 9:30 : chaque note s'éteint. *MULTI-TRIG* OFF."
 tweaks:
   - "Pas assez de « wah » : *DECAY* filtre vers 11:00 ; trop mou : vers 10:00."
   - "Trop carré, creux : *WAVESHAPE 2* plus à droite (plus fine) ou *OSC 2* plus bas."
-  - "Pas assez de grain : *FB/EXT IN* vers 11:30, ou un préampli qui sature après le synthé."
+  - "Traîne d'aigus « en scie » : *WAVESHAPE 1* vers 10:00."
 playing:
   - "Détaché, notes séparées : en déclenchement simple, deux notes liées ne relancent pas l'enveloppe [1]."
   - "Doubles croches droites dans l'intro, un peu swinguées dès l'entrée de la batterie [4]."
 
 analysis:
-  - title: "Les oscillateurs : une scie et une impulsion"
+  - title: "Les oscillateurs : rond dessous, nasal dessus"
     text: >-
-      Sur le disque, toutes les harmoniques sont là, comme une scie (mesuré).
       L'Odyssey joue deux impulsions fines que l'ADSR élargit [1] ; sur le
-      Messenger, deux impulsions sonnent trop carré : une scie pour le corps,
-      une impulsion vers 22 % pour le nasal.
+      Messenger, deux impulsions sonnent trop carré. Le calage garde une
+      impulsion vers 22 % pour le nasal et une onde entre triangle et scie :
+      moins d'aigus qui traînent quand la note s'éteint.
   - title: "Le filtre : un « wah » qui descend"
     text: >-
       La coupure part vers 3 kHz et redescend jusqu'à 300 Hz en 0,3 s sur
@@ -84,7 +84,7 @@ analysis:
 traceability:
   - "Documenté [1] : patch de l'Odyssey de 1972 (impulsions fines, PWM par l'ADSR, coupure fermée, ADSR, déclenchement simple, préampli), relevé par l'utilisateur dans la vidéo. [2] : filtre 12 dB/octave. [3][4] : notes et rythme."
   - "Mesuré sur l'enregistrement (extrait de 21 s fourni par l'utilisateur) : 94 BPM, onde type scie, « wah » de 3 kHz à 300 Hz en 0,3 s."
-  - "Calé (scripts/fit.py, 11 s de basse seule) : écart d'empreinte ramené de 6,1 à 2,9 dB ; potards les plus sûrs : DECAY filtre, CUTOFF, DECAY et ATTACK ampli. Moteur du site, sans calibration du Messenger."
+  - "Calé (scripts/fit.py, 11 s de basse seule, forme du spectre trame par trame et courbe de volume) : écart ramené de 10,5 à 3,0 dB ; potards les plus sûrs : DECAY filtre, CUTOFF, EG AMOUNT, ATTACK ampli. Traîne d'aigus encore un peu trop longue (+6 dB à 150 ms). Moteur du site, sans calibration du Messenger."
 
 sources:
   - title: "Vidéo d'Anthony Marinelli sur la basse de Chameleon (ARP Odyssey de 1972)"
