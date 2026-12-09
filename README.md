@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>40 fiches</b> · 🎤 19 groupes · 🎹 23 pour le Moog Messenger · 17 pour le Korg minilogue XD
+📄 <b>41 fiches</b> · 🎤 20 groupes · 🎹 24 pour le Moog Messenger · 17 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -77,6 +77,7 @@
 | **The Prodigy** | Omen | 2009 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Bass%29.pdf) |
 | **The Prodigy** | Omen | 2009 | Lead | Moog Messenger | Access Virus TI Polar | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Lead%29.pdf) |
 | **Rammstein** | Du Hast | 1997 | Effet (phone) | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BRammstein%5D%20Du%20Hast%20%28Phone%29.pdf) |
+| **Stevie Wonder** | Superstition | 1972 | Basse | Moog Messenger | Moog modulaire (TONTO) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BStevie%20Wonder%5D%20Superstition%20%28Bass%29.pdf) |
 | **Van Halen** | Jump | 1984 | Cuivres | Korg minilogue XD | Oberheim OB-Xa | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BVan%20Halen%5D%20Jump%20%28Brass%29.pdf) |
 <!-- fiches:end -->
 

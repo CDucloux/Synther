@@ -1,0 +1,111 @@
+synth: messenger
+title: Superstition Bass
+category: basse
+tags: [funk, soul, "1970s", moog, sequence]
+confidence: 2
+reference:
+  artist: Stevie Wonder
+  song: Superstition
+  year: 1972
+  part: basse de synthé du couplet, jouée au clavier par Stevie Wonder
+  original_synth: "Moog modulaire de TONTO (Malcolm Cecil et Robert Margouleff)"
+  original_synth_short: Moog modulaire (TONTO)
+summary: >-
+  Des noires courtes sur Mi bémol tout en bas (39 Hz), relancées par une
+  descente Sol bémol, Fa, Ré bémol : deux scies, un filtre qui claque.
+
+params:
+  osc:
+    oct1: 32
+    oct2: 32
+    wave1: 12
+    wave2: 12
+    osc2_freq: 12.1
+  mixer:
+    osc1: 17
+    osc2: 16
+    sub: 13
+  filter:
+    mode: lp4
+    cutoff: 11.5
+    eg_amount: 15.5
+    resonance: 9.5
+    kb_tracking: true
+    res_bass: true
+  fenv: {a: 7, d: 10, s: 8, r: 9.5}
+  aenv: {a: 7, d: 11, s: 10, r: 9}
+  env: {multi_trig: true}
+
+sequence:
+  tempo: 100
+  gate: 85
+  steps: >-
+    Eb3 _ . . Eb3 _ . . Eb3 _ . . Eb3 _ Db3 D3 |
+    Eb3 _ . . Eb3 _ . . Eb3 _ Gb3 _ F3 _ Db3 _ |
+    Eb3 _ . . Eb3 _ . . Eb3 _ . . Eb3 _ . . |
+    Eb3 _ . . Eb3 _ . . Eb3 _ Gb3 _ F3 _ Db3 _
+
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "*OCTAVE 1* et *2* sur 32', *WAVESHAPE 1* et *2* à midi (scies)."
+  - "*OSC 2 FREQ* à peine à droite de midi. *MIXER* : *OSC 1* à fond, *OSC 2* 4:00, *SUB OSC* 1:00."
+  - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *RES BASS* et *KB TRACKING* ON, *EG AMOUNT* 3:30 (+70 %)."
+  - "Filtre : *DECAY* 10:00, *SUSTAIN* 8:00. Ampli : *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 9:00."
+  - "*MULTI-TRIG* ON : chaque noire relance les enveloppes."
+tweaks:
+  - "Trop mou, les noires ne claquent pas : *EG AMOUNT* vers 4:00, *CUTOFF* vers 11:00."
+  - "Trop sec, plus de corps : *SUSTAIN* de l'ampli vers 11:00."
+  - "Grave inaudible sur petites enceintes : *OCTAVE* 1 et 2 sur 16'."
+playing:
+  - "Au clavier, comme Stevie Wonder : noires courtes et détachées."
+  - "Doubles croches avec un léger swing [1] : laisse traîner un peu les contretemps."
+
+analysis:
+  - title: "Les oscillateurs : des scies en nombre"
+    text: >-
+      Sur TONTO, la basse sortait de plusieurs oscillateurs en dent de scie du
+      Moog modulaire, au moins trois selon Reverb^[Article lu seulement dans le
+      résumé du moteur de recherche : la page refuse la lecture automatique.] [3].
+      Deux scies à peine désaccordées et le *SUB OSC* du Messenger donnent cette
+      masse : la scie apporte toutes les harmoniques, le désaccord fait battre
+      le son, le sub pose le Mi bémol à 39 Hz.
+  - title: "Le filtre : rond mais qui claque"
+    text: >-
+      Un passe-bas 4 pôles, l'échelle de Moog qu'utilisait le modulaire. Coupure
+      assez basse pour la rondeur, *EG AMOUNT* fort pour le « pop » de chaque
+      note : sans ce coup de filtre, des noires répétées sur la même note
+      deviendraient un bourdon. *KB TRACKING* garde la même brillance de 39 à 49 Hz.
+  - title: "Les enveloppes : courtes et répétées"
+    text: >-
+      Le couplet repose sur des noires « courtes et nettes, sur la pulsation » [1].
+      À 100 BPM, une noire dure 600 ms : le filtre se referme bien avant, le
+      volume garde un peu de sustain pour le corps. *MULTI-TRIG* relance tout à
+      chaque note, indispensable sur un Mi bémol répété.
+  - title: "Le jeu : une basse jouée, pas séquencée"
+    text: >-
+      Stevie Wonder enregistre d'abord la batterie, sans métronome, puis joue
+      la basse au clavier [2] : le léger swing des doubles croches vient de là [1].
+      La ligne colle au Mi bémol pendant huit mesures, puis la descente
+      pentatonique annonce les cuivres [2]. Le morceau est en Mi bémol mineur,
+      un demi-ton sous la corde grave d'une basse quatre cordes [2].
+
+traceability:
+  - "Documenté [1] : notes et rythme du couplet (mesures 10 à 13 de la transcription en Mi bémol mineur pour cinq cordes), noires courtes, swing des doubles croches, Mi bémol mineur. Documenté [2] : Moog, jeu au clavier après la batterie, tonalité. Hypothèse [3] : au moins trois oscillateurs en scie (résumé seulement)."
+  - "Mesuré sur l'enregistrement d'exemple de bonedo [1] : environ 99 BPM (fichier joué par le transcripteur, pas l'original). Tempo du disque non documenté par nos sources."
+  - "Reconstitué : réglages du Messenger (aucune source ne publie le patch) ; notes saisies deux octaves plus haut, rendues à la bonne hauteur par les 32' ; swing non programmé dans la grille."
+  - "Non consulté : la vidéo d'Anthony Marinelli avec Robert Margouleff sur ce son (Synthtopia, 2024 : son contenu n'est pas décrit par écrit) et les pistes isolées publiées en vidéo."
+
+sources:
+  - title: "Die besten Bass Riffs in Noten und Tabs : Stevie Wonder, Superstition"
+    site: bonedo.de (Thomas Meinlschmidt)
+    url: https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-stevie-wonder-superstition
+    note: "transcription en notes et TAB (PDF Mi bémol mineur, cinq cordes), Moog Bass joué par Stevie Wonder, swing, enregistrement d'exemple"
+  - title: "Dissecting the musical magic of Superstition"
+    site: MusicRadar (Roland Schmidt, Andy Price)
+    date: avril 2026
+    url: https://www.musicradar.com/artists/he-started-trying-to-play-chords-on-it-and-he-said-malcolm-bob-whats-wrong-with-this-instrument-it-only-plays-one-note-at-a-time-dissecting-the-musical-magic-of-superstition-the-song-stevie-wonder-just-couldnt-let-go
+    note: "basse au Moog ajoutée après la batterie (sans métronome), Mi bémol mineur, Mi bémol répété au couplet puis ligne doublée par les cuivres"
+  - title: "Stevie Wonder and TONTO: The Synth Orchestra Behind His Pivotal Albums"
+    site: Reverb
+    url: https://reverb.com/news/stevie-wonder-and-tonto-the-synth-orchestra-and-production-duo-behind-his-pivotal-albums
+    note: "page refusée (403) : seul le résumé du moteur de recherche a été lu (au moins trois oscillateurs en scie du Moog série III pour les basses)"
