@@ -26,7 +26,7 @@ params:
     osc2: 16.5
   filter:
     mode: lp4
-    cutoff: 11.5
+    cutoff: 12.5
     eg_amount: 14.5
     resonance: 9.5
     kb_tracking: true
@@ -58,7 +58,7 @@ settings:
 steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16' (octave du dessus), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
-  - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:30 (+50 %)."
+  - "4P LOW PASS, *CUTOFF* 12:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:30 (+50 %)."
   - "Filtre : *DECAY* 10:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
   - "*MULTI-TRIG* OFF, *GLIDE* 8:30 (à peine)."
 tweaks:
@@ -81,7 +81,7 @@ analysis:
       Un passe-bas 4 pôles, l'échelle de Moog du modulaire. À l'attaque, le son
       monte jusque vers 900 Hz ; 250 ms plus tard, il ne reste que la
       fondamentale et l'octave : un « bwow » rond, sans claquement aigu. D'où
-      une coupure au repos près de la note, un *EG AMOUNT* moyen et un *SUSTAIN*
+      une coupure au repos qui laisse passer l'octave, un *EG AMOUNT* moyen et un *SUSTAIN*
       de filtre à zéro. *KB TRACKING* garde ce dosage sur les octaves.
   - title: "Les enveloppes : courtes et répétées"
     text: >-
