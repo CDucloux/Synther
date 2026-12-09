@@ -19,7 +19,7 @@ params:
   osc:
     oct1: 16
     oct2: 16
-    wave1: 16.25
+    wave1: 15
     wave2: 15.75
     osc2_freq: 12.1
     mod_amount: 10
@@ -35,7 +35,7 @@ params:
     resonance: 11.5
     kb_tracking: false
     res_bass: false
-  fenv: {a: 7.75, d: 9.5, s: 12, r: 9}
+  fenv: {a: 7.75, d: 10, s: 8.5, r: 9}
   aenv: {a: 7.75, d: 9.5, s: 12, r: 9}
   env: {multi_trig: false}
 
@@ -48,10 +48,10 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "Impulsions fines : *OCTAVE 1* et *2* en 16', *WAVESHAPE 1* 4:15 (≈ 12 %), *WAVESHAPE 2* 3:45 (≈ 18 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30."
+  - "Impulsions fines : *OCTAVE 1* et *2* en 16', *WAVESHAPE 1* 3:00 (≈ 30 %), *WAVESHAPE 2* 3:45 (≈ 18 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30."
   - "*MOD DESTINATION* F ENV→OSC 2 WAVE, *MOD AMOUNT* 10:00 : l'impulsion s'élargit à l'attaque."
   - "2P LOW PASS, *CUTOFF* 11:00, *RESONANCE* 11:30, *EG AMOUNT* 3:30 (+70 %), *KB TRACKING* OFF, *RES BASS* OFF, *FB/EXT IN* 9:30."
-  - "Une seule enveloppe sur l'Odyssey : les deux à l'identique, *ATTACK* 7:45, *DECAY* 9:30, *SUSTAIN* midi, *RELEASE* 9:00. *MULTI-TRIG* OFF."
+  - "Ampli : *ATTACK* 7:45, *DECAY* 9:30, *SUSTAIN* midi, *RELEASE* 9:00. Filtre : pareil mais *DECAY* 10:00 et *SUSTAIN* 8:30, sinon le son reste ouvert et nasillard. *MULTI-TRIG* OFF."
 tweaks:
   - "L'impulsion s'affine à l'attaque au lieu de grossir : *MOD AMOUNT* à 2:00."
   - "Trop sourd : *CUTOFF* vers midi ; trop « couac » : *RESONANCE* 10:30."
@@ -63,20 +63,20 @@ playing:
 analysis:
   - title: "Les oscillateurs : deux impulsions"
     text: >-
-      Deux VCO à l'unisson, en impulsion très fine, l'une un peu plus large [1].
-      L'enveloppe élargit l'impulsion à chaque attaque, de fine à carrée :
-      le « wah » nasal du début de note [1]. Le Messenger ne module ainsi que
-      l'*OSC 2*.
+      Deux VCO à l'unisson, en impulsion très fine [1]. L'enveloppe élargit
+      l'impulsion à chaque attaque, de fine à carrée [1]. Le Messenger ne module
+      ainsi que l'*OSC 2* : l'*OSC 1* reste à mi-chemin (≈ 30 %), la largeur
+      moyenne de l'Odyssey pendant la note.
   - title: "Le filtre : ouvert par l'enveloppe"
     text: >-
       Passe-bas 2 pôles, rugueux, sur le premier Odyssey [2]. Coupure fermée,
       enveloppe qui ouvre tout, résonance à mi-course, pas de suivi du clavier [1].
       Le ladder du Messenger creuse plus le grave : *CUTOFF* à 11:00.
-  - title: "Les enveloppes : une seule ADSR"
+  - title: "Les enveloppes : le « wah » puis le corps"
     text: >-
-      Une ADSR pour filtre et ampli : attaque à peine décalée, decay court,
-      sustain à mi-course, release bref [1]. En déclenchement simple, il faut
-      détacher les notes pour relancer l'enveloppe [1].
+      L'Odyssey n'a qu'une ADSR : decay court, sustain à mi-course [1]. Sur le
+      Messenger, ce sustain laisse le filtre trop ouvert : *SUSTAIN* filtre à
+      8:30. Le filtre jaillit vers 3 kHz puis retombe vers 450 Hz en 0,1 s.
   - title: "Le jeu : douze notes, un préampli"
     text: >-
       Si bémol m7 puis Mi bémol 7 : fondamentale, septième, octave, puis montée
@@ -86,7 +86,7 @@ analysis:
 traceability:
   - "Documenté [1] : patch de l'Odyssey de 1972 (impulsions fines, PWM par l'ADSR, coupure fermée, résonance et enveloppe, ADSR, déclenchement simple, préampli), relevé par l'utilisateur dans la vidéo, non visionnée ici."
   - "Documenté [2] : filtre 12 dB/octave. [3][4] : notes et rythme ; 99 BPM selon Hooktheory (le morceau accélère)."
-  - "Reconstitué : positions converties sans calibration, PWM sur l'*OSC 2* seul, *FB/EXT IN* pour le préampli, grille une octave au-dessus du son (16')."
+  - "Reconstitué : positions converties sans calibration, PWM sur l'*OSC 2* seul, *SUSTAIN* filtre baissé (mesuré sur le moteur du site), *FB/EXT IN* pour le préampli, grille une octave au-dessus du son (16')."
 
 sources:
   - title: "Vidéo d'Anthony Marinelli sur la basse de Chameleon (ARP Odyssey de 1972)"

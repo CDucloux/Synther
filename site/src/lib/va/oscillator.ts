@@ -54,6 +54,8 @@ export class Oscillator {
   wave: OscWave = 'saw';
   /** Rapport cyclique de l'impulsion (0,02 à 0,98). */
   width = 0.5;
+  /** Front de l'impulsion au pas précédent (le rapport cyclique peut bouger d'un pas à l'autre). */
+  private lastEdge = 0.5;
   /** Forme sur mesure (une période, TABLE_SIZE points), pour `wave = 'table'`. */
   table: Float32Array | null = null;
   private readonly ring = new Float32Array(RING);
@@ -120,9 +122,14 @@ export class Oscillator {
       else if (this.wave === 'pulse' || this.wave === 'triangle') this.jump(2, wrapped);
     }
     const edge = this.wave === 'triangle' ? 0.5 : this.width;
-    if ((this.wave === 'pulse' || this.wave === 'triangle') && phase >= edge && (wrapped >= 0 || old < edge)) {
+    // Front descendant franchi ; le rapport cyclique qui bouge (PWM) déplace le front : on compare la phase
+    // d'avant au front d'avant, et un front qui repasse devant la phase remonte la forme (marche aussi).
+    if ((this.wave === 'pulse' || this.wave === 'triangle') && phase >= edge && (wrapped >= 0 || old < this.lastEdge)) {
       this.jump(-2, (phase - edge) / step);
+    } else if (this.wave === 'pulse' && wrapped < 0 && old >= this.lastEdge && phase < edge) {
+      this.jump(2, 0);
     }
+    this.lastEdge = edge;
     if (reset >= 0) {
       // Le maître repasse par zéro : la forme repart de son début.
       const at = Math.max(0, phase - reset * step);

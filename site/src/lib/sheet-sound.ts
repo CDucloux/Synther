@@ -102,6 +102,7 @@ function messenger(params: Params, missing: string[]): { voice: Partial<VaSettin
     wave1: one.wave,
     wave2: two.wave,
     width: one.wave === 'pulse' ? one.width : two.width,
+    width2: two.width,
     osc1: clock(mixer.osc1, 17),
     osc2: clock(mixer.osc2),
     sub: clock(mixer.sub),
@@ -123,6 +124,11 @@ function messenger(params: Params, missing: string[]): { voice: Partial<VaSettin
   };
   const amount = bipolar(osc.mod_amount);
   if (amount && osc.mod_dest === 'fenv_osc2_freq') voice.envPitch2 = 24 * amount;
+  else if (amount && osc.mod_dest === 'fenv_osc2_wave' && two.wave === 'pulse') {
+    // WAVESHAPE 2 déplacé par l'enveloppe (toute la course à fond, hypothèse) ; seule la zone des
+    // impulsions est jouée : 0,48 de rapport cyclique pour 3 h 30 de course, borné au carré.
+    voice.envWidth2 = clamp((-0.48 / 3.5) * 10 * amount, 0.02 - two.width, 0.5 - two.width);
+  }
   else if (amount && (osc.mod_dest ?? 'fm') === 'fm') voice.fm = 2 * Math.abs(amount);
   else if (amount) missing.push(`MOD ${({ fenv_osc2_wave: 'F ENV→OSC 2 WAVE', fenv_sub_wave: 'F ENV→SUB WAVE' } as Record<string, string>)[String(osc.mod_dest)] ?? String(osc.mod_dest)}`);
   // Un seul LFO dans le moteur : le LFO 1 vers la coupure d'abord, sinon le LFO 2 de la molette vers la hauteur.

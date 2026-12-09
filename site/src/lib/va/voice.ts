@@ -48,6 +48,10 @@ export interface VaSettings {
   /** Second oscillateur synchronisé sur le premier (synchronisation dure). */
   sync: boolean;
   width: number;
+  /** Rapport cyclique propre au second oscillateur (null = le même que `width`). */
+  width2: number | null;
+  /** Enveloppe de filtre vers le rapport cyclique du second oscillateur (écart à pleine enveloppe). */
+  envWidth2: number;
   /** Coupure ; à 20 kHz ou plus sans résonance, le filtre est retiré du circuit (son pur). */
   cutoff: number;
   resonance: number;
@@ -95,6 +99,8 @@ export const DEFAULTS: VaSettings = {
   detuneHz: 0,
   sync: false,
   width: 0.5,
+  width2: null,
+  envWidth2: 0,
   cutoff: 2000,
   resonance: 0,
   poles: 4,
@@ -223,7 +229,8 @@ export class VaVoice {
     this.one.wave = set.wave1;
     this.two.wave = set.wave2;
     this.one.width = set.width;
-    this.two.width = set.width;
+    const width2 = (set.width2 ?? set.width) + set.envWidth2 * sweep;
+    this.two.width = Math.min(0.98, Math.max(0.02, width2));
     const first = this.one.tick(pitch1 / this.rate);
     if (set.fm) pitch2 = Math.max(0, pitch2 * (1 + set.fm * first));
     const second = set.osc2 > 0 || set.sync ? this.two.tick(pitch2 / this.rate, set.sync ? this.one.wrapped : -1) : 0;

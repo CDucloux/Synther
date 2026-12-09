@@ -125,3 +125,9 @@ Format :
 - Suite (Superstition) : « cutoff encore trop fermé ». *CUTOFF* 11:30 → 12:30. Leçon : la coupure au repos mesurée « près de la note » est trop sombre en pratique ; avec 32' et 16' superposés, laisser passer l'octave (environ midi et demi).
 - Règle (utilisateur, 2026-12-09) : un son des années 70 et 80 a *RES BASS* OFF par définition, quelle que soit la RESONANCE : c'est une compensation moderne du Messenger. Années 90 et après : RES BASS possible selon le critère. Appliqué à I Feel Love, Supernature, Thriller, Smalltown Boy, The Perfect Kiss 2. Critère mis à jour dans `knowledge/machines/messenger.md`, `synthesis/08-basses.md` et le skill sound-sheet.
 - Retrait (utilisateur, 2026-12-09) : fiche « Take On Me » (Bass) supprimée, avec son PDF et sa carte sur le site : basse FM du DX7, trop loin de ce qu'un synthé soustractif peut reproduire. À éviter : les basses FM (DX7) sur le Messenger.
+
+## 2026-12-09 : Chameleon (Herbie Hancock), « le résultat est nul »
+
+- Mesuré sur le moteur du site : la brillance restait vers 1 kHz pendant toute la note (basse fine et nasillarde). Cause : le patch de l'Odyssey n'a qu'une ADSR, recopiée telle quelle sur les deux enveloppes du Messenger ; avec un EG AMOUNT fort, le *SUSTAIN* à midi laisse le filtre grand ouvert.
+- À retenir : **synthé d'origine à une seule enveloppe** (Odyssey, SH-101, Pro-One…) : ne pas recopier son sustain sur l'enveloppe de filtre du Messenger quand l'EG AMOUNT est fort. *SUSTAIN* filtre vers 8:00-9:00, l'ampli garde le sustain d'origine. Viser le critère de `machines/messenger.md` (attaque vers 1 à 3 kHz, corps vers 200 à 500 Hz).
+- PWM par l'enveloppe (F ENV→OSC 2 WAVE) maintenant jouée par le moteur du site (OSC 2 seul, comme le Messenger).
