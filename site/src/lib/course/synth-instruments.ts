@@ -334,6 +334,73 @@ export const synthInstruments: Lesson[] = [
       },
     ],
   },
+  {
+    slug: 'choirs',
+    title: { fr: 'Chœurs et voix', en: 'Choirs and voices' },
+    subtitle: { fr: 'Formants, voyelles, ensemble et vocodeur', en: 'Formants, vowels, ensemble and vocoder' },
+    minutes: 10,
+    available: true,
+    requires: ['string-ensembles', 'filter'],
+    test: [
+      {
+        wave: 'square',
+        freq: 220,
+        choir: [
+          { vowel: 'a', formants: false, choir: true },
+          { vowel: 'a', formants: true, choir: true },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel passe par des formants ?', en: 'Which one goes through formants?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Les trois bosses fixes du banc de formants font une voyelle. Sans elles, la source reste un bourdonnement d’anche.',
+          en: 'The three fixed peaks of the formant bank make a vowel. Without them, the source stays a reedy buzz.',
+        },
+      },
+      {
+        wave: 'square',
+        freq: 220,
+        choir: [
+          { vowel: 'u', formants: true, choir: true },
+          { vowel: 'a', formants: true, choir: true },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel chante « ou » ?', en: 'Which one sings “oo”?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 0,
+        explain: {
+          fr: 'En « ou », les deux premiers formants sont bas et serrés (300 et 870 Hz) : le son est sombre. Le « a » les ouvre (660 et 1 700 Hz).',
+          en: 'In “oo”, the first two formants are low and close (300 and 870 Hz): the sound is dark. The “a” opens them up (660 and 1,700 Hz).',
+        },
+      },
+      {
+        wave: 'square',
+        freq: 220,
+        choir: [
+          { vowel: 'a', formants: true, choir: false },
+          { vowel: 'a', formants: true, choir: true },
+        ],
+        seconds: 6,
+        prompt: { fr: 'Lequel sonne comme un chœur ?', en: 'Which one sounds like a choir?' },
+        options: [
+          { fr: 'Le premier', en: 'The first' },
+          { fr: 'Le second', en: 'The second' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Deux voix un peu désaccordées par note et l’ensemble : l’oreille entend une foule. Une voix par note reste un quatuor trop parfait.',
+          en: 'Two slightly detuned voices per note plus the ensemble: the ear hears a crowd. One voice per note stays a too-perfect quartet.',
+        },
+      },
+    ],
+  },
   soon('flutes', 'Flûtes', 'Flutes', { requires: ['brass'] }),
   soon('hammond', 'Orgue Hammond et Leslie', 'Hammond organ and Leslie', { requires: ['additive', 'effects'] }),
 ];

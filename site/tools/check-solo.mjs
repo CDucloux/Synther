@@ -43,6 +43,8 @@ const STARTERS = [
   'playFilterSweeps',
   'playPad',
   'playPads',
+  'playChoir',
+  'playChoirs',
   'playSync',
   'playSyncs',
   'playSheet',

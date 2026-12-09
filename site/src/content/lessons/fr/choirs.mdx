@@ -1,0 +1,190 @@
+---
+lesson: choirs
+lang: fr
+sections: [wave, table, filter, stack, loop, mixer, keys]
+description: "Une voix, c'est une source riche passée par quelques filtres fixes, les formants. Trois chiffres font une voyelle ; des voix désaccordées et un ensemble font un chœur. Puis le vocodeur, qui prête une voix à n'importe quel son."
+sources:
+  - title: "Formant Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 23, Sound On Sound, mars 2001"
+    kind: article
+    note: "Passe-bandes en série (plus serrés) et en parallèle (plusieurs bosses) ; formants indépendants de la hauteur jouée (scie à 100 et 200 Hz dans des filtres à 400, 800 et 1 200 Hz) ; égaliseur graphique trop large ; voix = oscillateur, bruit et filtres, formants (du latin formare) ; trois premiers formants de six voyelles, voix d'homme ; trois formants suffisent à reconnaître une voyelle (expériences des années 1950), six sonnent très réalistes ; gains et Q du « ee » ; largeur d'une centaine de hertz chez l'homme, un peu plus chez la femme ; F2 bouge le plus ; égaliseur paramétrique pour les formants fixes d'un instrument ; Yamaha FS1R ; un passe-bas résonant imité par deux formants, l'un à 0 Hz"
+    url: "https://www.soundonsound.com/techniques/formant-synthesis"
+  - title: "An Introduction To ESPs & Vocoders"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 15, Sound On Sound, juillet 2000"
+    kind: article
+    note: "Entrée externe, convertisseur hauteur-tension, suiveur d'enveloppe ; vocodeur de Homer Dudley (Bell Labs, 1939), Meyer-Eppler ; modulateur et porteuse, bancs de passe-bandes, suiveurs et VCA ; porteuse en scie ou mieux en impulsion arrondie (proche des cordes vocales) ; bruit à la place d'une bande pour les sifflantes (VP330) ; pentes de 6 ou 12 dB/octave ; dix bandes et du bruit suffisent pour « Mr Blue Sky » ; chœurs de Wendy Carlos pour Orange mécanique vocodés avec des modules Moog"
+    url: "https://www.soundonsound.com/techniques/introduction-esps-vocoders"
+  - title: "Control methods used in a study of the vowels"
+    author: "G. E. Peterson, H. L. Barney"
+    venue: "Journal of the Acoustical Society of America, vol. 24, p. 175-184, 1952"
+    kind: paper
+    note: "Dix voyelles de l'anglais américain (h_d) dites par 76 personnes (33 hommes, 28 femmes, 15 enfants) ; F1, F2, F3 moyens des hommes, lus dans le tableau reproduit par P. R. Cook (Music, Cognition, and Computerized Sound, MIT Press, 1999, chap. 11) et dans la description de la base par le manuel de Praat ; mêmes valeurs, arrondies, que le tableau de Reid"
+    url: "https://www.fon.hum.uva.nl/praat/manual/Peterson___Barney__1952_.html"
+  - title: "Roland VP330 Vocoder Plus"
+    author: "Richard Clewes ; encadré de Norman Fay"
+    venue: "Sound On Sound, septembre 1995"
+    kind: article
+    note: "Deux instruments en un : vocodeur et ensemble de cordes et de voix humaines ; voix d'homme et de femme, préréglages 4' ; sans l'effet d'ensemble, le VP330 sonne « plutôt maigre », avec lui la voix humaine est « excellente » ; ensemble imposé sur les cordes ; Vangelis s'en sert pour les cordes de Blade Runner"
+    url: "https://www.soundonsound.com/reviews/roland-vp330-vocoder-plus"
+  - title: "XILS-Lab XILS V+"
+    venue: "Sound On Sound, décembre 2013"
+    kind: article
+    note: "Human Voice du VP330 : une onde et des filtres de formants, Male 8', Male 4' et Female 4' ; sans traitement, deux « ahh » seulement ; avec l'ensemble, plein de caractère ; associé aux bandes originales de Chariots of Fire et Blade Runner ; Tony Banks (Genesis) remplace son Mellotron par un VP330 en tournée (Duke, 1980)"
+    url: "https://www.soundonsound.com/reviews/xils-lab-v"
+  - title: "‘Architecture & Morality’: How OMD Laid The Blueprint For Synth-Pop"
+    author: "Tim Peacock"
+    venue: "uDiscover Music, 2019 (republié en 2025)"
+    kind: web
+    note: "Paul Humphreys : boucles sur bande d'un chœur qui chante des notes seules, accords faits aux faders pour « Souvenir », puis achat d'un Mellotron (sons sur bande) pour avoir « des chœurs au bout des doigts »"
+    url: "https://www.udiscovermusic.com/stories/omd-architecture-and-morality-album"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE, OSC 2 FREQ), p. 16-17 (FILTER : 4P et 2P LOW PASS, BAND PASS 4 pôles ; RESONANCE ; KB TRACKING), p. 19 (ATTACK, RELEASE), p. 21 (LFO 1 vers OSC 2 FREQ)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY), p. 16 (PITCH, SHAPE), p. 21 (FILTER : passe-bas seul, KEYTRACK 0, 50 ou 100 %), p. 23 (LFO, TARGET PITCH), p. 54 (MOD FX : ENSEMBLE)"
+---
+
+import ChoirLab from '../../../islands/ChoirLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Ta voix est un synthé déjà câblé : une source, du bruit, et des filtres. Ces filtres ne bougent pas avec la note : ce sont eux qui font les voyelles. Reproduis-les, multiplie les voix, et tu tiens un chœur de synthé.
+
+## La voix, un synthé tout monté
+
+Les cordes vocales vibrent : elles donnent une onde riche en harmoniques, dont on règle la hauteur en les tendant. Le souffle donne du bruit. Le tout passe ensuite par la gorge, la bouche et le nez, un tuyau qui résonne sur certaines fréquences.
+
+<Term lang="fr" term="Formant">
+  Une résonance du conduit vocal (ou de la caisse d'un instrument) : une bosse fixe dans le spectre, qui renforce les harmoniques qui tombent dessus. Le mot vient du latin *formare*, donner forme.
+</Term>
+
+Oscillateur, générateur de bruit, banc de filtres passe-bande : Reid fait remarquer que c'est l'architecture d'un synthé. Pour la source, il conseille une impulsion arrondie plutôt qu'une scie : c'est la forme la plus proche de celle des cordes vocales.
+
+## Trois chiffres font une voyelle
+
+Ce sont les deux ou trois premiers formants qui distinguent les voyelles. Dès les années 1950, des expériences montrent que trois suffisent à les reconnaître. Les mesures de référence sont celles de Peterson et Barney (1952), sur 76 voix d'hommes, de femmes et d'enfants.
+
+<Table title="Trois premiers formants, voix d'homme (Peterson et Barney, 1952)">
+
+| Voyelle | Mot anglais | F1 (Hz) | F2 (Hz) | F3 (Hz) |
+|---|---|---|---|---|
+| « i » | heed | 270 | 2 290 | 3 010 |
+| « è » | head | 530 | 1 840 | 2 480 |
+| « a » bref | had | 660 | 1 720 | 2 410 |
+| « a » ouvert | hod | 730 | 1 090 | 2 440 |
+| « ou » | who'd | 300 | 870 | 2 240 |
+
+</Table>
+
+Aucune suite régulière : ni harmoniques, ni octaves. Selon Reid, c'est le deuxième formant qui bouge le plus quand on parle. Choisis la voyelle sur la carte et regarde les trois bosses se déplacer.
+
+<ChoirLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Chœur de synthé" />
+
+Coupe les formants : il reste un bourdonnement d'anche, sans voyelle. Reid note qu'avec six formants ou plus, le résultat devient très réaliste.
+
+## Un formant ne suit pas la note
+
+Sur un synthé, le filtre suit souvent le clavier (le keytrack) : le timbre glisse avec la note. Un formant, lui, reste en place. Passe une scie à 100 Hz dans des formants à 400, 800 et 1 200 Hz : ils renforcent les harmoniques 4, 8 et 12. Une octave plus haut, à 200 Hz, ce sont les harmoniques 2, 4 et 6.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu chantes « a » sur une note, puis une quinte plus haut. Qu'est-ce qui change dans le spectre ?" options={['Les formants montent d’une quinte', 'Les harmoniques montent, les formants restent', 'Rien du tout']} answer={1} explain="La hauteur déplace les harmoniques ; le conduit vocal garde sa forme, donc ses formants. D'autres harmoniques tombent dans les bosses, et la voyelle reste un « a »." />
+
+C'est aussi ce qui donne à une famille d'instruments son timbre reconnaissable sur toute la tessiture : toutes les guitares ont à peu près la même caisse. Un formant se décrit par sa fréquence, son gain et sa largeur, que l'on chiffre par le facteur Q.
+
+<Formula math={`Q = f_c / (Delta f)`} caption="Fréquence centrale divisée par la largeur de la bosse. Un formant à 1 kHz large de 100 Hz : Q = 10.">
+  Q égale fréquence centrale divisée par largeur de bande.
+</Formula>
+
+Chez l'homme, les formants mesurent une centaine de hertz de large, un peu plus dans l'aigu et chez la femme. Leurs Q montent donc avec la fréquence.
+
+<Callout lang="fr" kind="tip">
+  Un égaliseur graphique ne fait pas l'affaire : ses bandes sont trop larges et espacées régulièrement. Un égaliseur paramétrique (fréquence, gain, Q) imite bien des formants fixes, ceux d'une caisse de guitare ou de violon.
+</Callout>
+
+## De la voix au chœur
+
+Un chœur n'est pas une voix plus forte : ce sont des voix qui ne chantent jamais tout à fait juste ensemble. On retrouve le truc des ensembles de cordes : plusieurs oscillateurs un peu désaccordés, des vibratos qui ne sont pas en phase, puis un chorus d'ensemble.
+
+<Stats items={[{ value: '3', label: 'voix du Human Voice du VP330 : Male 8’, Male 4’, Female 4’' }, { value: '2', label: '« ahh » seulement, sans traitement' }, { value: '1 100 £', label: 'prix du VP330 neuf, selon SOS' }]} />
+
+Le Human Voice du Roland VP330 fait exactement cela : une onde, des filtres de formants, puis l'ensemble. *Sound On Sound* le dit sans détour : sans l'ensemble, il sonne maigre ; avec lui, la voix humaine est excellente. Active « Chœur » sur la carte pour entendre la même chose.
+
+<SongRef lang="fr" artist="Vangelis" title="Titles (Chariots of Fire)" year={1981} spotify="3VSM8URAow86pKBmR9TyZw">
+
+Bande originale que *Sound On Sound* associe pour toujours au Human Voice du VP330.
+
+</SongRef>
+
+## Le chœur sur bande
+
+Avant ces circuits, le chœur se jouait sur bande. Pour « Souvenir », OMD enregistre en boucle un chœur qui chante des notes seules, puis monte les accords aux faders de la console. Le groupe achète ensuite un Mellotron, dont chaque touche lit une bande enregistrée : des chœurs « au bout des doigts », dit Paul Humphreys.
+
+<SongRef lang="fr" artist="OMD" title="Souvenir" year={1981} player="Paul Humphreys" spotify="4i4QN9Zs5s7OZRRLIYHMmP">
+
+Accords faits de boucles d'un vrai chœur, une note par bande.
+
+</SongRef>
+
+En 1980, sur la tournée de *Duke*, Tony Banks (Genesis) remplace son Mellotron par un VP330 : les voix ne sont plus enregistrées, elles sont calculées.
+
+## Le vocodeur
+
+Le vocodeur fait l'inverse : il prend les formants d'une vraie voix, en direct, et les impose à un son de synthé. Homer Dudley l'invente aux Bell Labs en 1939, pour faire passer la parole dans moins de bande passante au téléphone.
+
+<Term lang="fr" term="Vocodeur">
+  Deux bancs de passe-bandes identiques. Le premier découpe la voix (le modulateur) en bandes, et un suiveur d'enveloppe mesure le niveau de chacune. Ces niveaux pilotent les VCA (amplificateurs commandés en tension) du second banc, qui découpe le son de synthé (la porteuse).
+</Term>
+
+La porteuse donne la hauteur et le timbre de base, la voix donne les formants et le rythme. Les filtres sont peu sélectifs (6 ou 12 dB par octave) : la parole n'en garde qu'une ressemblance lointaine. Les consonnes comme « s » ou « t » sont du bruit : le VP330 remplace une bande de la porteuse par un générateur de bruit pour les faire passer.
+
+<Stats items={[{ value: '1939', label: 'vocodeur de Dudley, Bell Labs' }, { value: '10', label: 'bandes, plus du bruit : assez selon Reid' }, { value: '6-12 dB', label: 'par octave, pente typique des bandes' }]} />
+
+Wendy Carlos refait ainsi les chœurs d'*Orange mécanique* avec des modules Moog ordinaires : filtres, suiveurs d'enveloppe, VCA.
+
+<SongRef lang="fr" artist="Electric Light Orchestra" title="Mr. Blue Sky" year={1977} spotify="2RlgNHKcydI9sayD2Df2xp">
+
+L'exemple de Reid : dix bandes et du bruit suffisent pour cette voix.
+
+</SongRef>
+
+## Sur ton synthé
+
+Ni le Messenger ni le minilogue xd n'a de banc de formants. Mais Reid montre qu'un passe-bas résonant ressemble à deux formants, l'un à 0 Hz, l'autre à la coupure. Coupure fixe et résonance : tu tiens une voyelle sombre, proche du « ou ».
+
+<OnYourSynth lang="fr" title="Un « ouh » de chœur">
+  <div slot="messenger">
+
+1. `OSC 1` en impulsion : `WAVESHAPE` un peu après le carré, vers 2:00. `OSC 2` pareil, `OSC 2 FREQ` à peine décalé de midi : deux voix qui battent.
+2. Filtre en `4P LOW PASS`, `KB TRACKING` coupé : la bosse reste en place quelle que soit la note. `CUTOFF` bas, `RESONANCE` vers 1:00, à l'oreille, jusqu'à entendre un « ou ».
+3. Variante : `BAND PASS` à la place, un seul formant, plus nasal. Tourne lentement le `CUTOFF` : la voyelle change.
+4. `ATTACK` du volume lent, `SUSTAIN` au maximum, `RELEASE` long ; `LFO 1` en triangle vers `OSC 2 FREQ`, `RATE` vers 5 Hz, `LFO 1 DEPTH` à peine au-dessus de midi.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` sur `POLY`. `VCO 1` et `VCO 2` sur `SQR`, `SHAPE` vers le tiers pour une impulsion ; `VCO 2` `PITCH` de quelques cents.
+2. `KEYTRACK` à 0 % : la bosse ne suit pas le clavier. `CUTOFF` bas, `RESONANCE` vers le milieu, à l'oreille, jusqu'au « ou ».
+3. `AMP EG` : `ATTACK` lent, `SUSTAIN` au maximum, `RELEASE` long. `LFO` en `TRI`, `TARGET` `PITCH`, `INT` très faible, pour le vibrato.
+4. `MOD FX` en `ENSEMBLE` : c'est lui qui transforme quatre voix en chœur, comme sur le VP330. Un peu de `REVERB` en dernier.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une voix = une source riche dans des **formants** fixes ; trois suffisent pour une voyelle.
+- Les formants **ne suivent pas la note** : keytrack coupé, la voyelle tient sur tout le clavier.
+- Un **chœur** = des voix désaccordées et un ensemble ; le vocodeur emprunte les formants d'une vraie voix.
+
+</Takeaway>

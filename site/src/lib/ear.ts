@@ -27,6 +27,7 @@ import { playEffects } from './effects';
 import { playArpeggios } from './arpeggio';
 import { playFilterSweeps } from './filter-sweep';
 import { playPads } from './pad';
+import { playChoirs } from './choir';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
 import type { CourseModule, EarQuestion } from './course';
 import type { Lang } from './i18n';
@@ -167,6 +168,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.lead) {
     const voice = playLeads(question.lead, seconds / question.lead.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.choir) {
+    const voice = playChoirs(question.choir, seconds / question.choir.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.pad) {

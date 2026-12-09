@@ -1,0 +1,190 @@
+---
+lesson: choirs
+lang: en
+sections: [wave, table, filter, stack, loop, mixer, keys]
+description: "A voice is a rich source through a few fixed filters, the formants. Three numbers make a vowel; detuned voices and an ensemble make a choir. Then the vocoder, which lends a voice to any sound."
+sources:
+  - title: "Formant Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 23, Sound On Sound, March 2001"
+    kind: article
+    note: "Band-pass filters in series (tighter) and in parallel (several peaks); formants independent of the played pitch (a saw at 100 and 200 Hz through filters at 400, 800 and 1,200 Hz); graphic EQ too broad; voice = oscillator, noise and filters, formants (from the Latin formare); first three formants of six vowels, male voice; three formants are enough to recognise a vowel (1950s experiments), six sound very lifelike; gains and Q of “ee”; width around 100 Hz for men, a little more for women; F2 moves the most; parametric EQ for an instrument’s fixed formants; Yamaha FS1R; a resonant low-pass imitated by two formants, one at 0 Hz"
+    url: "https://www.soundonsound.com/techniques/formant-synthesis"
+  - title: "An Introduction To ESPs & Vocoders"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 15, Sound On Sound, July 2000"
+    kind: article
+    note: "External input, pitch-to-voltage converter, envelope follower; Homer Dudley’s vocoder (Bell Labs, 1939), Meyer-Eppler; modulator and carrier, band-pass banks, followers and VCAs; carrier as a saw or better a rounded pulse (close to the vocal cords); noise instead of one band for sibilants (VP330); 6 or 12 dB/octave slopes; ten bands plus noise are enough for “Mr Blue Sky”; Wendy Carlos’s choirs for A Clockwork Orange vocoded with Moog modules"
+    url: "https://www.soundonsound.com/techniques/introduction-esps-vocoders"
+  - title: "Control methods used in a study of the vowels"
+    author: "G. E. Peterson, H. L. Barney"
+    venue: "Journal of the Acoustical Society of America, vol. 24, pp. 175-184, 1952"
+    kind: paper
+    note: "Ten American English vowels (h_d) spoken by 76 people (33 men, 28 women, 15 children); men’s average F1, F2, F3, read in the table reproduced by P. R. Cook (Music, Cognition, and Computerized Sound, MIT Press, 1999, ch. 11) and in the Praat manual’s description of the data; same values, rounded, as Reid’s table"
+    url: "https://www.fon.hum.uva.nl/praat/manual/Peterson___Barney__1952_.html"
+  - title: "Roland VP330 Vocoder Plus"
+    author: "Richard Clewes; sidebar by Norman Fay"
+    venue: "Sound On Sound, September 1995"
+    kind: article
+    note: "Two instruments in one: vocoder and string and human voice ensemble; male and female voices, 4' presets; without the ensemble effect the VP330 sounds “rather weedy”, with it the human voice is “excellent”; ensemble fixed on the strings; Vangelis used it for the strings of Blade Runner"
+    url: "https://www.soundonsound.com/reviews/roland-vp330-vocoder-plus"
+  - title: "XILS-Lab XILS V+"
+    venue: "Sound On Sound, December 2013"
+    kind: article
+    note: "VP330 Human Voice: a waveform and formant filters, Male 8', Male 4' and Female 4'; untreated, just two “ahh” sounds; with the ensemble, full of character; tied to the Chariots of Fire and Blade Runner soundtracks; Tony Banks (Genesis) replaced his Mellotron with a VP330 on tour (Duke, 1980)"
+    url: "https://www.soundonsound.com/reviews/xils-lab-v"
+  - title: "‘Architecture & Morality’: How OMD Laid The Blueprint For Synth-Pop"
+    author: "Tim Peacock"
+    venue: "uDiscover Music, 2019 (republished 2025)"
+    kind: web
+    note: "Paul Humphreys: tape loops of a choir singing single notes, chords built on the faders for “Souvenir”, then a Mellotron (sounds on tape) bought to have “choirs at our fingertips”"
+    url: "https://www.udiscovermusic.com/stories/omd-architecture-and-morality-album"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 15 (WAVESHAPE, OSC 2 FREQ), pp. 16-17 (FILTER: 4P and 2P LOW PASS, 4-pole BAND PASS; RESONANCE; KB TRACKING), p. 19 (ATTACK, RELEASE), p. 21 (LFO 1 to OSC 2 FREQ)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (POLY), p. 16 (PITCH, SHAPE), p. 21 (FILTER: low-pass only, KEYTRACK 0, 50 or 100 %), p. 23 (LFO, TARGET PITCH), p. 54 (MOD FX: ENSEMBLE)"
+---
+
+import ChoirLab from '../../../islands/ChoirLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Your voice is a synth that comes pre-patched: a source, some noise, and filters. Those filters do not move with the note: they are what makes the vowels. Copy them, multiply the voices, and you have a synth choir.
+
+## The voice, a ready-made synth
+
+The vocal cords vibrate: they give a wave rich in harmonics, whose pitch you set by tightening them. Breath gives noise. It all then goes through the throat, mouth and nose, a tube that resonates at certain frequencies.
+
+<Term lang="en" term="Formant">
+  A resonance of the vocal tract (or of an instrument’s body): a fixed peak in the spectrum, which boosts the harmonics that fall on it. The word comes from the Latin *formare*, to shape.
+</Term>
+
+Oscillator, noise generator, bank of band-pass filters: as Reid points out, that is a synth’s architecture. For the source, he suggests a rounded pulse rather than a saw: it is the shape closest to the vocal cords’ own.
+
+## Three numbers make a vowel
+
+The first two or three formants are what tell vowels apart. Back in the 1950s, experiments showed that three are enough to recognise them. The reference measurements are Peterson and Barney’s (1952), on 76 voices of men, women and children.
+
+<Table title="First three formants, male voice (Peterson and Barney, 1952)">
+
+| Vowel | Word | F1 (Hz) | F2 (Hz) | F3 (Hz) |
+|---|---|---|---|---|
+| “ee” | heed | 270 | 2,290 | 3,010 |
+| “e” | head | 530 | 1,840 | 2,480 |
+| short “a” | had | 660 | 1,720 | 2,410 |
+| open “a” | hod | 730 | 1,090 | 2,440 |
+| “oo” | who'd | 300 | 870 | 2,240 |
+
+</Table>
+
+No regular series: neither harmonics nor octaves. According to Reid, the second formant is the one that moves the most in speech. Pick the vowel on the card and watch the three peaks move.
+
+<ChoirLab client:visible={{ rootMargin: '600px' }} lang="en" title="Synth choir" />
+
+Switch the formants off: a reedy buzz remains, with no vowel. Reid notes that with six formants or more, the result becomes very lifelike.
+
+## A formant does not follow the note
+
+On a synth, the filter often follows the keyboard (keytrack): the timbre slides with the note. A formant stays put. Put a 100 Hz saw through formants at 400, 800 and 1,200 Hz: they boost harmonics 4, 8 and 12. An octave up, at 200 Hz, it is harmonics 2, 4 and 6.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You sing “a” on one note, then a fifth higher. What changes in the spectrum?" options={['The formants rise a fifth', 'The harmonics rise, the formants stay', 'Nothing at all']} answer={1} explain="Pitch moves the harmonics; the vocal tract keeps its shape, so its formants. Other harmonics fall into the peaks, and the vowel is still an “a”." />
+
+This is also what gives a family of instruments its recognisable timbre across the whole range: all guitars have roughly the same body. A formant is described by its frequency, its gain and its width, which you put a number on with the Q factor.
+
+<Formula math={`Q = f_c / (Delta f)`} caption="Centre frequency divided by the width of the peak. A formant at 1 kHz, 100 Hz wide: Q = 10.">
+  Q equals centre frequency divided by bandwidth.
+</Formula>
+
+In men, formants are around a hundred hertz wide, a little more in the treble and in women. So their Q rises with frequency.
+
+<Callout lang="en" kind="tip">
+  A graphic EQ will not do: its bands are too broad and evenly spaced. A parametric EQ (frequency, gain, Q) imitates fixed formants well, those of a guitar or violin body.
+</Callout>
+
+## From voice to choir
+
+A choir is not a louder voice: it is voices that never sing quite in tune together. This is the string ensemble trick again: several slightly detuned oscillators, vibratos out of phase, then an ensemble chorus.
+
+<Stats items={[{ value: '3', label: 'voices in the VP330’s Human Voice: Male 8’, Male 4’, Female 4’' }, { value: '2', label: '“ahh” sounds only, untreated' }, { value: '£1,100', label: 'price of a new VP330, according to SOS' }]} />
+
+The Roland VP330’s Human Voice does exactly this: a waveform, formant filters, then the ensemble. *Sound On Sound* puts it bluntly: without the ensemble it sounds weedy; with it, the human voice is excellent. Turn on “Choir” on the card to hear the same thing.
+
+<SongRef lang="en" artist="Vangelis" title="Titles (Chariots of Fire)" year={1981} spotify="3VSM8URAow86pKBmR9TyZw">
+
+A soundtrack *Sound On Sound* ties forever to the VP330’s Human Voice.
+
+</SongRef>
+
+## The choir on tape
+
+Before these circuits, choirs were played from tape. For “Souvenir”, OMD looped a choir singing single notes, then built the chords on the mixing desk faders. The band then bought a Mellotron, where each key plays a recorded tape: choirs “at our fingertips”, says Paul Humphreys.
+
+<SongRef lang="en" artist="OMD" title="Souvenir" year={1981} player="Paul Humphreys" spotify="4i4QN9Zs5s7OZRRLIYHMmP">
+
+Chords made of loops of a real choir, one note per tape.
+
+</SongRef>
+
+In 1980, on the *Duke* tour, Tony Banks (Genesis) replaced his Mellotron with a VP330: the voices are no longer recorded, they are computed.
+
+## The vocoder
+
+The vocoder does the opposite: it takes the formants of a real voice, live, and imposes them on a synth sound. Homer Dudley invented it at Bell Labs in 1939, to fit speech into less telephone bandwidth.
+
+<Term lang="en" term="Vocoder">
+  Two identical banks of band-pass filters. The first splits the voice (the modulator) into bands, and an envelope follower measures the level of each. Those levels drive the VCAs (voltage-controlled amplifiers) of the second bank, which splits the synth sound (the carrier).
+</Term>
+
+The carrier gives the pitch and the basic timbre, the voice gives the formants and the rhythm. The filters are not very selective (6 or 12 dB per octave): speech keeps only a distant likeness. Consonants like “s” or “t” are noise: the VP330 replaces one band of the carrier with a noise generator to let them through.
+
+<Stats items={[{ value: '1939', label: 'Dudley’s vocoder, Bell Labs' }, { value: '10', label: 'bands, plus noise: enough according to Reid' }, { value: '6-12 dB', label: 'per octave, typical band slope' }]} />
+
+Wendy Carlos rebuilt the choirs of *A Clockwork Orange* this way with ordinary Moog modules: filters, envelope followers, VCAs.
+
+<SongRef lang="en" artist="Electric Light Orchestra" title="Mr. Blue Sky" year={1977} spotify="2RlgNHKcydI9sayD2Df2xp">
+
+Reid’s example: ten bands and some noise are enough for this voice.
+
+</SongRef>
+
+## On your synth
+
+Neither the Messenger nor the minilogue xd has a formant bank. But Reid shows that a resonant low-pass looks like two formants, one at 0 Hz, the other at the cutoff. Fixed cutoff plus resonance: you get a dark vowel, close to “oo”.
+
+<OnYourSynth lang="en" title="A choir “ooh”">
+  <div slot="messenger">
+
+1. `OSC 1` as a pulse: `WAVESHAPE` a little past the square, around 2:00. `OSC 2` the same, `OSC 2 FREQ` barely off noon: two voices beating.
+2. Filter on `4P LOW PASS`, `KB TRACKING` off: the peak stays put whatever the note. `CUTOFF` low, `RESONANCE` around 1:00, by ear, until you hear an “oo”.
+3. Variation: `BAND PASS` instead, a single formant, more nasal. Turn the `CUTOFF` slowly: the vowel changes.
+4. Loudness `ATTACK` slow, `SUSTAIN` full, `RELEASE` long; `LFO 1` as a triangle to `OSC 2 FREQ`, `RATE` around 5 Hz, `LFO 1 DEPTH` just above noon.
+
+  </div>
+  <div slot="xd">
+
+1. `VOICE MODE` on `POLY`. `VCO 1` and `VCO 2` on `SQR`, `SHAPE` around a third for a pulse; `VCO 2` `PITCH` a few cents off.
+2. `KEYTRACK` at 0 %: the peak does not follow the keyboard. `CUTOFF` low, `RESONANCE` around the middle, by ear, until the “oo”.
+3. `AMP EG`: `ATTACK` slow, `SUSTAIN` full, `RELEASE` long. `LFO` on `TRI`, `TARGET` `PITCH`, `INT` very low, for vibrato.
+4. `MOD FX` on `ENSEMBLE`: this is what turns four voices into a choir, as on the VP330. A little `REVERB` last.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A voice = a rich source through fixed **formants**; three are enough for a vowel.
+- Formants **do not follow the note**: with keytrack off, the vowel holds across the keyboard.
+- A **choir** = detuned voices plus an ensemble; the vocoder borrows the formants of a real voice.
+
+</Takeaway>
