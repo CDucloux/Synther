@@ -5,10 +5,10 @@ description: Créer ou modifier un labo interactif du site Synther (site/) : îl
 
 # Créer un labo interactif
 
-Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `site/src/islands/OscLab.svelte` (labo complet) et `ListenCard.svelte` (écoute insérée dans une leçon).
+Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèles à suivre : `site/src/islands/FilterLab.svelte` (labo complet) et `ListenCard.svelte` (écoute insérée dans une leçon).
 
 
-**Architecture imposée** : `site/tools/check-architecture.mjs` fait échouer la compilation si une couche importe ce qu'elle ne doit pas (îlots : `lib/audio.ts` et `lib/course.ts` seulement, jamais `lib/audio/`, `lib/course/` ni `lib/va/`), si un fichier dépasse 500 lignes, ou si un îlot recopie une brique commune (`lib/plot.ts`, classes de `global.css`). Règles : `site/CLAUDE.md`, section « Architecture ». Corriger le code, jamais le contrôle.
+**Architecture imposée** : `site/tools/check-architecture.mjs` fait échouer la compilation si une couche importe ce qu'elle ne doit pas (îlots : le son par `lib/audio.ts` et le plan par `lib/course.ts`, jamais par `lib/audio/`, `lib/course/` ni `lib/va/`), si un fichier dépasse 500 lignes, ou si un îlot recopie une brique commune (`lib/plot.ts`, classes de `global.css`). Règles : `site/CLAUDE.md`, section « Architecture ». Corriger le code, jamais le contrôle.
 ## 1. Ce que le labo doit montrer
 
 - **Une notion**, celle de la leçon qu'il accompagne. Deux à quatre réglages au plus (contrôle segmenté, curseur).
@@ -21,7 +21,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 - Réglages : `site/src/components/Slider.svelte` (curseur, `bind:value`, `marks` facultatifs) ou, pour une carte qui imite une façade de synthé, une rangée `.knobs` de `Knob.svelte` (`label`, `text` = valeur affichée) ; jamais d'`<input type="range">` à nu (refusé à la compilation).
 - Briques communes, à réutiliser plutôt que recopier : `site/src/lib/plot.ts` (axes logarithmique et en décibels, tracé SVG, format des décibels) et les classes `.plot`, `.plot__label`, `.control`, `.control__value`, `.row-controls`, `.toggle-pill` de `global.css` (bloc « Cartes interactives »).
 - `site/src/lib/audio.ts` (point d'entrée ; code dans `site/src/lib/audio/`, un fichier par instrument ou rôle) : `startVoice({ wave, freq, cutoff, level, pulse, detuneHz })` renvoie une `Voice` (`setWave`, `setPulse`, `setFreq`, `setDetune`, `setCutoff`, `stop`) ; `pulse` = impulsion de rapport cyclique donné, `detuneHz` = second oscillateur désaccordé ; `playNote(options, durée, fin)` pour un son court. Rampes anti-clic déjà gérées.
-- Besoin d'un nouveau module (résonance du filtre, enveloppe ADSR = attaque, déclin, maintien, relâchement, LFO = oscillateur basse fréquence) : l'ajouter **dans `audio.ts`** (méthode de `Voice` ou nouvelle fonction), jamais de `AudioContext` créé dans un îlot.
+- Besoin d'un nouveau module (enveloppe, LFO…) : l'ajouter dans `site/src/lib/audio/` (méthode de `Voice` dans `voice.ts`, ou nouveau fichier par rôle) et le réexporter par `audio.ts` ; jamais de `AudioContext` créé dans un îlot.
 - Le son ne démarre qu'après un geste de l'utilisateur (bouton). Arrêter la voix dans `onDestroy`.
 - Volume de sortie modeste (`level` ≈ 0,1) : l'utilisateur écoute souvent au casque.
 - Garder la phrase `t(lang, 'soundNote')` (mode silencieux de l'iPhone) sous le bouton d'écoute.
@@ -30,7 +30,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 - Tracés et spectres en `var(--signal)`, ligne zéro en `var(--border)` ; contrôles en `var(--accent)`. Aucune couleur en dur.
 - Calculs partagés (forme d'onde, harmoniques, réponse d'un filtre, courbe d'enveloppe) dans `site/src/lib/` (par exemple `waves.ts`, ou un nouveau `filter.ts`), pas dans l'îlot.
-- Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »), `.range` (curseur 44 px).
+- Classes existantes : `.card`, `.card__label`, `.seg seg--large`, `.hint`, `.cta cta--accent push-bottom`, `.mono` pour les mesures (« 1 200 Hz », « La1 · 110 Hz »).
 - Îlot inséré dans une leçon : carte `.data-card` avec en-tête `.data-card__head` (pastille `.chip-icon` + titre `.data-card__title` + bouton `.play play--small`), note `.data-card__note` qui change avec le réglage. Modèles : `PulseWidth.svelte`, `DetuneCard.svelte`, `Spectrum.svelte`.
 - Mouvement (`site/docs/design.md`, section Mouvement) : tout élément touchable reçoit le ripple, une onde visible et pas d'effet de pression (classe existante ou `data-ripple`) ; contrôle segmenté avec sa pastille `<span class="seg__thumb">` et `--seg-count` / `--seg-index` sur le `.seg`, changements d'état animés avec les jetons `--dur-*` / `--ease-*`, apparitions avec `in:fly={rise()}` de `src/lib/motion.ts`. Pas de durée en dur.
 - Mesures affichées avec leur unité, en mono. Noms de notes par `noteName(freq, lang)`.
@@ -39,7 +39,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèle à suivre : `sit
 
 ## 4. La page
 
-- Pas de page de labo autonome : la page et l'onglet « Labos » ont été supprimés à la demande de l'utilisateur (2026-12-01). Un îlot interactif vit **dans une leçon**.
+- Pas de page de labo autonome (choix de l'utilisateur) : un îlot interactif vit **dans une leçon**.
 - Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course/<module>.ts`.
 - Un seul son à la fois : `const solo = exclusive(() => { /* arrêter le son et remettre l'affichage */ })` (de `lib/audio`) et `solo.claim()` juste avant de jouer, dans la même fonction (obligatoire : `tools/check-solo.mjs` fait échouer la compilation sinon).
 - Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible={{ rootMargin: '600px' }}` (prêt avant d'arriver à l'écran).
@@ -51,7 +51,7 @@ cd site && npm run build
 npx astro preview --port 4321 &
 google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
   --screenshot=/tmp/lab.png "http://localhost:4321/synther/fr/lesson/<slug>/"
-grep -rnP "\x{2014}|\x{2013}" src || echo ok
+LC_ALL=C.UTF-8 grep -rnP "\x{2014}|\x{2013}" src || echo ok
 ```
 
 Regarder la capture (tout tient, rien de coupé à 390 px de large). Dire à l'utilisateur ce qui n'a pas pu être testé ici (le son lui-même, le comportement au doigt), pour qu'il l'essaie sur son téléphone. Puis commit sur `main`, push, `gh run list --workflow site.yml --limit 1` jusqu'à `success`, et mettre à jour « À faire » dans `site/CLAUDE.md`.

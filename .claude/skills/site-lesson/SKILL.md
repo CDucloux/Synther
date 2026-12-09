@@ -78,9 +78,9 @@ cd site && npm run build
 npx astro preview --port 4321 &
 for p in fr/lesson/<slug>/ en/lesson/<slug>/ fr/test/<slug>/ fr/course/; do
   google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,844 --virtual-time-budget=4000 \
-    --screenshot=/tmp/$(echo $p | tr / _).png "http://localhost:4321/Synther/$p"
+    --screenshot=/tmp/$(echo $p | tr / _).png "http://localhost:4321/synther/$p"
 done
-grep -rnP "\x{2014}|\x{2013}" src || echo ok
+LC_ALL=C.UTF-8 grep -rnP "\x{2014}|\x{2013}" src || echo ok
 ```
 
 Regarder les captures (lisibilité, rien de coupé, cartes d'écoute présentes). Relire les deux langues côte à côte : même contenu, même ordre.
