@@ -23,6 +23,8 @@
     sequence?: Record<string, unknown>;
     settings?: SheetSetting[];
     sections: EditSection[];
+    /** Facteur de volume commun appliqué au niveau de la voix (lib/sheet-render.ts). */
+    gain: number;
   }
 
   interface Props {
@@ -124,7 +126,9 @@
   function apply(index: number): void {
     const { machine, sequence, settings } = layers[index].edit;
     const params = $state.snapshot(edits[index]) as Params;
-    const next = sheetSound(machine, params, sequence, settings);
+    const computed = sheetSound(machine, params, sequence, settings);
+    const level = (computed.voice.level ?? 0.32) * layers[index].edit.gain;
+    const next = { ...computed, voice: { ...computed.voice, level } };
     sounds[index] = next;
     try {
       localStorage.setItem(storeKey(index), JSON.stringify(params));

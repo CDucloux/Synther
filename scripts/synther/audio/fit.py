@@ -53,7 +53,11 @@ STEPS = (1.0, 0.5, 0.25)
 CLOCK_MIN, CLOCK_MAX = 7.0, 17.0
 # Gain minimal (dB) pour garder un changement de la fiche.
 IDENTIFIABLE_DB = 0.3
-ENGINE_FILES = ("site/src/lib/sheet-sound.ts", "site/src/lib/va")
+ENGINE_FILES = (
+    "site/src/lib/sheet-sound.ts",
+    "site/src/lib/sheet-render.ts",
+    "site/src/lib/va",
+)
 
 # Potards cherchés par défaut (Messenger) : timbre, filtre, enveloppes.
 DEFAULT_KNOBS = (

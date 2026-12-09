@@ -12,6 +12,7 @@ import Icon from '../Icon.svelte';
 import SheetPlayer from '../SheetPlayer.svelte';
 import { panelSections, rideRow, type MachineSchema } from '../../lib/sheet-panel';
 import { editSections } from '../../lib/sheet-edit';
+import { loudnessGain } from '../../lib/sheet-render';
 import { sheetSound, type Machine, type Params, type SheetSetting } from '../../lib/sheet-sound';
 import { langHref } from '../../lib/paths';
 import type { Lang } from '../../lib/i18n';
@@ -106,7 +107,13 @@ const ui = {
 };
 const shownRole = sheets.map((item) => item.role).join(' + ');
 const title = `${ui.title[lang]}${lang === 'fr' ? ' :' : ':'} ${shownRole || song}`;
-const layers = sheets.map((item) => ({ name: item.role || song, sound: item.sound, edit: item.edit }));
+// Volume commun des cartes du Messenger, d'après la première couche (les couches gardent leur équilibre).
+const gain = data.synth === 'messenger' ? loudnessGain(sound) : 1;
+const layers = sheets.map((item) => ({
+  name: item.role || song,
+  sound: { ...item.sound, voice: { ...item.sound.voice, level: (item.sound.voice.level ?? 0.32) * gain } },
+  edit: { ...item.edit, gain },
+}));
 ---
 
 <div class="sheet-sound">
