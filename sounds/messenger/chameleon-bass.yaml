@@ -1,8 +1,8 @@
 synth: messenger
 title: Chameleon Bass
 category: basse
-tags: [funk, jazz-funk, "1970s", arp, pwm, sequence]
-confidence: 3
+tags: [funk, jazz-funk, "1970s", arp, sequence]
+confidence: 2
 reference:
   artist: Herbie Hancock
   song: Chameleon
@@ -11,36 +11,34 @@ reference:
   original_synth: "ARP Odyssey (premier modèle, 1972) dans un préampli qui sature"
   original_synth_short: ARP Odyssey
 summary: >-
-  La basse funk la plus copiée : deux impulsions fines à l'unisson qui
-  s'élargissent à chaque attaque, un filtre 2 pôles fermé qui s'ouvre à
-  l'enveloppe, une saturation douce, et douze notes qui tournent sur deux mesures.
+  La basse funk la plus copiée : une scie et une impulsion fine à l'unisson, un
+  filtre fermé que l'enveloppe ouvre puis referme lentement (le « wah »), une
+  saturation douce, et douze notes qui tournent sur deux mesures.
 
 params:
   osc:
     oct1: 16
     oct2: 16
-    wave1: 15
-    wave2: 15.75
+    wave1: 12
+    wave2: 16.25
     osc2_freq: 12.1
-    mod_amount: 10
-    mod_dest: fenv_osc2_wave
   mixer:
     osc1: 16.5
     osc2: 16.5
   filter:
-    mode: lp2
-    fb_ext: 9.5
-    cutoff: 11
-    eg_amount: 15.5
-    resonance: 11.5
+    mode: lp4
+    fb_ext: 10.5
+    cutoff: 10
+    eg_amount: 15
+    resonance: 12
     kb_tracking: false
     res_bass: false
-  fenv: {a: 7.75, d: 10, s: 8.5, r: 9}
-  aenv: {a: 7.75, d: 9.5, s: 12, r: 9}
+  fenv: {a: 7.5, d: 10.5, s: 7, r: 9}
+  aenv: {a: 7.75, d: 11, s: 14, r: 9.5}
   env: {multi_trig: false}
 
 sequence:
-  tempo: 99
+  tempo: 94
   gate: 80
   steps: >-
     Bb2 _ _ Ab3 . . Bb3 _ . . C3 _ Db3 _ D3 _ |
@@ -48,35 +46,35 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "Impulsions fines : *OCTAVE 1* et *2* en 16', *WAVESHAPE 1* 3:00 (≈ 30 %), *WAVESHAPE 2* 3:45 (≈ 18 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30."
-  - "*MOD DESTINATION* F ENV→OSC 2 WAVE, *MOD AMOUNT* 10:00 : l'impulsion s'élargit à l'attaque."
-  - "2P LOW PASS, *CUTOFF* 11:00, *RESONANCE* 11:30, *EG AMOUNT* 3:30 (+70 %), *KB TRACKING* OFF, *RES BASS* OFF, *FB/EXT IN* 9:30."
-  - "Ampli : *ATTACK* 7:45, *DECAY* 9:30, *SUSTAIN* midi, *RELEASE* 9:00. Filtre : pareil mais *DECAY* 10:00 et *SUSTAIN* 8:30, sinon le son reste ouvert et nasillard. *MULTI-TRIG* OFF."
+  - "*OCTAVE 1* et *2* en 16'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* 4:15 (impulsion fine ≈ 12 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30, *FB/EXT IN* 10:30."
+  - "4P LOW PASS, *CUTOFF* 10:00, *RESONANCE* midi, *EG AMOUNT* 3:00 (+60 %), *KB TRACKING* OFF, *RES BASS* OFF."
+  - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* MIN, *RELEASE* 9:00 : le « wah » descend en 0,3 s."
+  - "Ampli : *ATTACK* 7:45, *DECAY* 11:00, *SUSTAIN* 2:00, *RELEASE* 9:30. *MULTI-TRIG* OFF."
 tweaks:
-  - "L'impulsion s'affine à l'attaque au lieu de grossir : *MOD AMOUNT* à 2:00."
-  - "Trop sourd : *CUTOFF* vers midi ; trop « couac » : *RESONANCE* 10:30."
-  - "Pas assez de grain : *FB/EXT IN* vers 11:00, ou un préampli qui sature après le synthé."
+  - "Pas assez de « wah » : *DECAY* filtre vers 11:00 ; trop mou : vers 10:00."
+  - "Trop carré, creux : *WAVESHAPE 2* plus à droite (plus fine) ou *OSC 2* plus bas."
+  - "Pas assez de grain : *FB/EXT IN* vers 11:30, ou un préampli qui sature après le synthé."
 playing:
   - "Détaché, notes séparées : en déclenchement simple, deux notes liées ne relancent pas l'enveloppe [1]."
   - "Doubles croches droites dans l'intro, un peu swinguées dès l'entrée de la batterie [4]."
 
 analysis:
-  - title: "Les oscillateurs : deux impulsions"
+  - title: "Les oscillateurs : une scie et une impulsion fine"
     text: >-
-      Deux VCO à l'unisson, en impulsion très fine [1]. L'enveloppe élargit
-      l'impulsion à chaque attaque, de fine à carrée [1]. Le Messenger ne module
-      ainsi que l'*OSC 2* : l'*OSC 1* reste à mi-chemin (≈ 30 %), la largeur
-      moyenne de l'Odyssey pendant la note.
-  - title: "Le filtre : ouvert par l'enveloppe"
+      Sur le disque, toutes les harmoniques sont là, comme une scie (mesuré).
+      L'Odyssey joue deux impulsions fines que l'ADSR élargit [1] ; sur le
+      Messenger, deux impulsions sonnent trop carré : une scie pour le corps,
+      une impulsion fine pour le nasal.
+  - title: "Le filtre : un « wah » qui descend"
     text: >-
-      Passe-bas 2 pôles, rugueux, sur le premier Odyssey [2]. Coupure fermée,
-      enveloppe qui ouvre tout, résonance à mi-course, pas de suivi du clavier [1].
-      Le ladder du Messenger creuse plus le grave : *CUTOFF* à 11:00.
-  - title: "Les enveloppes : le « wah » puis le corps"
+      La coupure part vers 3 kHz et descend en diagonale jusqu'à 300 Hz en
+      0,3 s, sur chaque note (mesuré). Le premier Odyssey a un filtre 2 pôles [2],
+      mais en 2P le ladder du Messenger garde les aigus allumés : 4P suit mieux.
+  - title: "Les enveloppes : le filtre tombe, le son tient"
     text: >-
-      L'Odyssey n'a qu'une ADSR : decay court, sustain à mi-course [1]. Sur le
-      Messenger, ce sustain laisse le filtre trop ouvert : *SUSTAIN* filtre à
-      8:30. Le filtre jaillit vers 3 kHz puis retombe vers 450 Hz en 0,1 s.
+      Une ADSR sur l'Odyssey [1]. Sur le Messenger, deux : filtre sans sustain
+      (le « wah » retombe), ampli qui tient (sustain ≈ 0,66 mesuré) avec une
+      attaque d'environ 20 ms qui adoucit le clic.
   - title: "Le jeu : douze notes, un préampli"
     text: >-
       Si bémol m7 puis Mi bémol 7 : fondamentale, septième, octave, puis montée
@@ -84,9 +82,9 @@ analysis:
       bord de la saturation sur les attaques [1].
 
 traceability:
-  - "Documenté [1] : patch de l'Odyssey de 1972 (impulsions fines, PWM par l'ADSR, coupure fermée, résonance et enveloppe, ADSR, déclenchement simple, préampli), relevé par l'utilisateur dans la vidéo, non visionnée ici."
-  - "Documenté [2] : filtre 12 dB/octave. [3][4] : notes et rythme ; 99 BPM selon Hooktheory (le morceau accélère)."
-  - "Reconstitué : positions converties sans calibration, PWM sur l'*OSC 2* seul, *SUSTAIN* filtre baissé (mesuré sur le moteur du site), *FB/EXT IN* pour le préampli, grille une octave au-dessus du son (16')."
+  - "Documenté [1] : patch de l'Odyssey de 1972 (impulsions fines, PWM par l'ADSR, coupure fermée, ADSR, déclenchement simple, préampli), relevé par l'utilisateur dans la vidéo. [2] : filtre 12 dB/octave. [3][4] : notes et rythme."
+  - "Mesuré sur l'enregistrement (extrait fourni par l'utilisateur, 21 s) : 94 BPM, onde type scie, « wah » de 3 kHz à 300 Hz en 0,3 s, sustain ≈ 0,66, attaque ≈ 20 ms."
+  - "Reconstitué : réglages calés sur le spectrogramme de l'extrait avec le moteur du site (sans calibration du Messenger) ; scie, 4P et pas de PWM s'écartent du patch [1] : à l'oreille, ils se rapprochent du disque."
 
 sources:
   - title: "Vidéo d'Anthony Marinelli sur la basse de Chameleon (ARP Odyssey de 1972)"
