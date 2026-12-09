@@ -15,6 +15,14 @@
     return module.lessons.slice(0, index + 1).filter((lesson) => lesson.part).length;
   }
 
+  // Retour d'une leçon (lien « #lesson-<slug> ») : la carte s'ouvre sur cette leçon, au milieu de l'écran, pas en haut.
+  $effect(() => {
+    const target = location.hash.startsWith('#lesson-') ? document.getElementById(location.hash.slice(1)) : null;
+    if (!target) return;
+    target.scrollIntoView({ block: 'center' });
+    target.classList.add('is-here');
+  });
+
   function choose(id: CourseModule['id']): void {
     selected = id;
     history.replaceState(null, '', langHref(lang, `course/${id}`));
@@ -43,7 +51,7 @@
     {#if lesson.part}
       <li class="part">{t(lang, 'part')} {partNumber(index)} · {lesson.part[lang]}</li>
     {/if}
-    <li>
+    <li id="lesson-{lesson.slug}">
       <svelte:element
         this={lesson.available ? 'a' : 'div'}
         class="step"
@@ -108,6 +116,18 @@
     border-radius: var(--radius-lg);
     color: inherit;
     text-decoration: none;
+  }
+  /* Leçon d'où l'on revient : repérée d'un fond violet qui s'efface (aucune marque de progression ne reste). */
+  :global(li.is-here) > .step {
+    animation: here calc(4 * var(--dur-slow)) var(--ease-out) both;
+  }
+  @keyframes here {
+    from {
+      background: var(--accent-line);
+    }
+    to {
+      background: transparent;
+    }
   }
   a.step:hover .title {
     color: var(--accent);

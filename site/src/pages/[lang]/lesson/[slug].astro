@@ -62,7 +62,7 @@ const kindLabel: Record<keyof typeof kindIcon, Record<Lang, string>> = {
 <Base lang={lang} title={lesson.title[lang]} description={entry.data.description} lesson>
   <header class="lesson-bar" data-lesson-bar>
     <div class="lesson-bar__row">
-      <a class="icon-btn icon-btn--flat" href={langHref(lang, `course/${module.id}`)} aria-label={t(lang, 'courseMap')}>
+      <a class="icon-btn icon-btn--flat" href={`${langHref(lang, `course/${module.id}`)}#lesson-${lesson.slug}`} aria-label={t(lang, 'courseMap')}>
         <Icon name="map" size={20} />
       </a>
       <div class="lesson-bar__titles">

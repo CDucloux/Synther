@@ -1359,9 +1359,20 @@ html {
   cursor: pointer;
 }
 
+.preset-chip {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+/* Choisi : aplat violet sombre, texte blanc et gras (retour de l'utilisateur : un simple filet lumineux faisait
+   « moche »). */
 .preset-chip[aria-pressed='true'] {
-  border-color: var(--accent);
+  background: var(--accent-line);
+  border-color: var(--accent-line);
   color: var(--ink);
+  font-weight: 600;
 }
 
 /* Bascule en pilule (balayage, remise à zéro…), avec ou sans icône ; violette quand elle est active. */
@@ -1870,6 +1881,43 @@ html {
   }
   .screen--lesson .lesson-bar {
     margin-right: calc(-1 * (var(--lesson-aside) + 48px + var(--space-5)));
+  }
+  /* Le bandeau de la leçon couvre toute la largeur de la fenêtre (demande de l'utilisateur) : son fond, son flou et
+     son filet passent sur un calque fixé en haut de la fenêtre (un calque fixe n'élargit pas la page). */
+  .screen--lesson .lesson-bar,
+  .screen--lesson .lesson-bar.is-scrolled {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+  .screen--lesson .lesson-bar::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--lesson-bar-height);
+    z-index: -1;
+    background: var(--bg-0);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  /* La barre de lecture aussi, d'un bord à l'autre (la leçon est centrée dans la fenêtre). */
+  .screen--lesson .lesson-bar__progress {
+    position: fixed;
+    top: calc(var(--lesson-bar-height) - 3px);
+    left: 0;
+    right: 0;
+    margin: 0;
+  }
+  .screen--lesson .lesson-bar.is-scrolled::before {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--border);
   }
   .screen--lesson .lesson-bar__toc {
     display: none;
