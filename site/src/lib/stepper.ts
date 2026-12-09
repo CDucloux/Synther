@@ -139,7 +139,8 @@ export function midiHz(midi: number): number {
  */
 export function liveSet(va: VaNode, ctx: BaseAudioContext, settings: Partial<VaSettings>): void {
   va.set(settings);
-  const { cutoff, resonance } = settings;
+  const { cutoff, resonance, interval } = settings;
   if (cutoff !== undefined) va.param('cutoff', (param) => param.setTargetAtTime(cutoff, ctx.currentTime, 0.01));
   if (resonance !== undefined) va.param('resonance', (param) => param.setTargetAtTime(resonance, ctx.currentTime, 0.01));
+  if (interval !== undefined) va.param('interval', (param) => param.setTargetAtTime(interval, ctx.currentTime, 0.01));
 }

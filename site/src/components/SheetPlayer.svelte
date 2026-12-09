@@ -2,26 +2,48 @@
   // Une fiche son jouée par le moteur du site : bouton de lecture, grille de pas de la fiche (le pas qui
   // sonne en violet). Les réglages à recopier et le lien vers la fiche sont autour, dans `SheetSound.astro`.
   // Fiche en plusieurs couches (deux programmes superposés) : elles jouent ensemble, et un contrôle
-  // segmenté permet d'en écouter une seule.
-  import { onDestroy, type Snippet } from 'svelte';
+  // segmenté permet d'en écouter une seule. « Modifier le son » ouvre la façade (`SheetEditor`) : chaque
+  // réglage changé s'entend tout de suite, et reste gardé dans ce navigateur pour cette fiche.
+  import { onDestroy, onMount, type Snippet } from 'svelte';
   import Icon from './Icon.svelte';
   import PlayIcon from './PlayIcon.svelte';
   import PianoRoll from './PianoRoll.svelte';
+  import SheetEditor from './SheetEditor.svelte';
   import { exclusive } from '../lib/audio';
   import { playSheet, type SheetPlayback } from '../lib/sheet-player';
-  import type { SheetSound } from '../lib/sheet-sound';
+  import { sheetSound, type Machine, type Params, type SheetSetting, type SheetSound } from '../lib/sheet-sound';
+  import { withValue, type EditSection } from '../lib/sheet-edit';
   import { t, type Lang } from '../lib/i18n';
+
+  /** De quoi refaire le son d'une fiche avec d'autres réglages (façade modifiable). */
+  interface SheetEdit {
+    id: string;
+    machine: Machine;
+    params: Params;
+    sequence?: Record<string, unknown>;
+    settings?: SheetSetting[];
+    sections: EditSection[];
+  }
 
   interface Props {
     lang: Lang;
     title: string;
     /** Couches de la fiche (une seule le plus souvent), avec leur nom (rôle de la fiche). */
-    layers: { name: string; sound: SheetSound }[];
+    layers: { name: string; sound: SheetSound; edit: SheetEdit }[];
     children?: Snippet;
   }
   let { lang, title, layers, children }: Props = $props();
 
   const sound = $derived(layers[0].sound);
+  // Réglages modifiés de chaque couche et son qui en découle (au départ : la fiche).
+  const clone = (params: Params): Params => JSON.parse(JSON.stringify(params)) as Params;
+  let edits = $state(layers.map((item) => clone(item.edit.params)));
+  let sounds = $state(layers.map((item) => item.sound));
+  let editing = $state(false);
+  // Couche dont on règle la façade.
+  let target = $state(0);
+  let restartTimer: ReturnType<typeof setTimeout> | undefined;
+  const storeKey = (index: number): string => `synther:sheet-edit:${layers[index].edit.id}`;
   let playing = $state(false);
   // Partie jouée (intro, refrain…) quand la fiche en a plusieurs.
   let part = $state(0);
@@ -42,6 +64,8 @@
     echo: { fr: 'écho à droite', en: 'echo on the right' },
     parts: { fr: 'Partie du morceau', en: 'Part of the song' },
     layers: { fr: 'Couches écoutées', en: 'Layers heard' },
+    edit: { fr: 'Modifier le son', en: 'Tweak the sound' },
+    target: { fr: 'Couche réglée', en: 'Layer being set' },
     both: { fr: 'Ensemble', en: 'Together' },
     // Titres des parties écrits en français dans la fiche.
     part: (title: string, lang: Lang): string =>
@@ -73,8 +97,8 @@
       return;
     }
     solo.claim();
-    const chosen = layer < 0 ? layers : [layers[layer]];
-    voice = playSheet(chosen.map((item) => ({ ...($state.snapshot(item.sound) as SheetSound), steps: $state.snapshot(gridOf(item.sound)) })));
+    const chosen = layer < 0 ? sounds : [sounds[layer]];
+    voice = playSheet(chosen.map((item) => ({ ...($state.snapshot(item) as SheetSound), steps: $state.snapshot(gridOf(item)) })));
     if (!voice) return;
     playing = true;
     frame = requestAnimationFrame(animate);
@@ -96,8 +120,63 @@
     if (wasPlaying) toggle();
   }
 
+  /** Son de la couche refait avec ses réglages modifiés, gardé, et envoyé aux voix qui jouent. */
+  function apply(index: number): void {
+    const { machine, sequence, settings } = layers[index].edit;
+    const params = $state.snapshot(edits[index]) as Params;
+    const next = sheetSound(machine, params, sequence, settings);
+    sounds[index] = next;
+    try {
+      localStorage.setItem(storeKey(index), JSON.stringify(params));
+    } catch {
+      // Stockage refusé (navigation privée) : les réglages valent pour cette visite seulement.
+    }
+    const position = layer < 0 ? index : layer === index ? 0 : -1;
+    if (!voice || position < 0) return;
+    if (voice.update(position, { ...next, steps: gridOf(next) })) return;
+    // Octave, accord ou effet : la lecture repart, une fois le geste fini.
+    clearTimeout(restartTimer);
+    restartTimer = setTimeout(() => {
+      if (!playing) return;
+      halt();
+      toggle();
+    }, 250);
+  }
+
+  function change(path: string, value: unknown): void {
+    edits[target] = withValue($state.snapshot(edits[target]) as Params, path, value);
+    apply(target);
+  }
+
+  function reset(): void {
+    edits[target] = clone(layers[target].edit.params);
+    apply(target);
+    try {
+      localStorage.removeItem(storeKey(target));
+    } catch {
+      // Rien à effacer.
+    }
+  }
+
+  // Réglages modifiés lors d'une visite précédente : repris (côté navigateur seulement).
+  onMount(() => {
+    layers.forEach((item, index) => {
+      try {
+        const saved = localStorage.getItem(storeKey(index));
+        if (!saved) return;
+        edits[index] = JSON.parse(saved) as Params;
+        apply(index);
+      } catch {
+        // Stockage illisible : on garde la fiche.
+      }
+    });
+  });
+
   const solo = exclusive(halt);
-  onDestroy(halt);
+  onDestroy(() => {
+    clearTimeout(restartTimer);
+    halt();
+  });
 </script>
 
 <section class="data-card">
@@ -127,12 +206,33 @@
     </div>
   {/if}
   <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} />
+  <button class="toggle-pill sheet-player__edit" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
+    <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
+  </button>
+  {#if editing}
+    {#if layers.length > 1}
+      <div class="seg sheet-player__parts" role="group" aria-label={ui.target[lang]} style="--seg-count: {layers.length}; --seg-index: {target}">
+        <span class="seg__thumb" aria-hidden="true"></span>
+        {#each layers as item, index (index)}
+          <button class="seg__item" aria-pressed={target === index} onclick={() => (target = index)}>{item.name}</button>
+        {/each}
+      </div>
+    {/if}
+    {#key target}
+      <SheetEditor {lang} sections={layers[target].edit.sections} original={layers[target].edit.params} edited={edits[target]} onchange={change} onreset={reset} />
+    {/key}
+  {/if}
   {@render children?.()}
 </section>
 
 <style>
   .sheet-player__parts {
     margin-top: var(--space-2);
+  }
+  .sheet-player__edit {
+    justify-self: start;
+    align-self: flex-start;
+    margin-top: var(--space-3);
   }
   .sheet-player__meta {
     margin: var(--space-2) 0 0;

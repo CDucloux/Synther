@@ -17,7 +17,7 @@ export interface PanelSection {
 }
 
 /** Nom de chaque section et de chaque réglage sur la façade. */
-const LABELS: Record<Machine, Record<string, [string, Record<string, string>]>> = {
+export const LABELS: Record<Machine, Record<string, [string, Record<string, string>]>> = {
   messenger: {
     lfo1: ['LFO 1', { rate: 'RATE', depth: 'DEPTH', wave: 'WAVESHAPE', dest: 'DESTINATION', sync: 'SYNC', kb_reset: 'KB RESET' }],
     osc: [
@@ -59,7 +59,7 @@ export function clockText(position: number): string {
 const PERCENT = ['eg.int', 'mod_fx.depth', 'reverb.depth', 'delay.depth', 'perf.mod_wheel'];
 const SIGNED = ['eg.int', 'lfo.int', 'vco1.pitch', 'vco2.pitch', 'perf.kb_octave', 'voice.octave'];
 
-function show(value: unknown, type: string | undefined, options: [string | number, string][] | undefined, path: string): string {
+export function show(value: unknown, type: string | undefined, options: [string | number, string][] | undefined, path: string): string {
   if (Array.isArray(value)) return value.map((item) => show(item, undefined, options, path)).join(', ');
   if (typeof value === 'boolean') return value ? 'ON' : 'OFF';
   const option = options?.find(([id]) => String(id) === String(value));

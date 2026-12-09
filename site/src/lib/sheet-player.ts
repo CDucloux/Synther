@@ -5,6 +5,7 @@
 // jouent en parallèle, chacune avec ses voix et ses effets, sur la même horloge.
 
 import { audioContext, VaNode } from './audio';
+import { DEFAULTS, type VaSettings } from './va';
 import { dryOutput } from './room';
 import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
 import type { SheetFx, SheetSound } from './sheet-sound';
@@ -150,15 +151,35 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
  * trajet sont envoyés aux voix de la couche. Mouvements lents : un minuteur suffit (pas de précision
  * à l'échantillon). Renvoie le minuteur, à arrêter avec la lecture.
  */
-function ride(ctx: AudioContext, sound: SheetSound, vas: VaNode[], start: number): number {
+function ride(ctx: AudioContext, layer: Layer, start: number): number {
   let last = -1;
   return window.setInterval(() => {
+    const { sound, vas } = layer;
     const index = Math.floor((ctx.currentTime - start) / sound.stepSeconds);
-    if (index < 0 || index === last) return;
+    if (index < 0 || index === last || !sound.rides.length) return;
     last = index;
     const settings = Object.assign({}, ...sound.rides.map((item) => item.frames[index % item.frames.length]));
     for (const va of vas) liveSet(va, ctx, settings);
   }, 25);
+}
+
+/** Une couche en cours de lecture : sa fiche (réglages du moment) et ses voix. */
+interface Layer {
+  sound: SheetSound;
+  vas: VaNode[];
+}
+
+/**
+ * Réglages de voix à envoyer pour passer de `before` à `after` : ceux qui changent, et ceux que la
+ * nouvelle conversion ne donne plus (remis à leur valeur neutre du moteur).
+ */
+function voiceChanges(before: Partial<VaSettings>, after: Partial<VaSettings>): Partial<VaSettings> {
+  const changed: Record<string, unknown> = {};
+  for (const name of new Set([...Object.keys(before), ...Object.keys(after)]) as Set<keyof VaSettings>) {
+    const next = name in after ? after[name] : DEFAULTS[name];
+    if (JSON.stringify(next) !== JSON.stringify(before[name] ?? DEFAULTS[name])) changed[name] = next;
+  }
+  return changed as Partial<VaSettings>;
 }
 
 // Avance de programmation : pas de réglage en direct ici, on peut voir loin. Une page occupée (lecteur
@@ -170,10 +191,13 @@ export class SheetPlayback {
   private readonly players: StepPlayer[] = [];
   private readonly nodes: AudioNode[] = [];
   private readonly timers: number[] = [];
+  private readonly layers: Layer[] = [];
+  private readonly ctx: AudioContext;
   onEnd: (() => void) | null = null;
 
   constructor(ctx: AudioContext, layers: SheetSound[]) {
     // Départ commun, assez loin pour laisser le temps de créer toutes les voix (huit pour deux couches).
+    this.ctx = ctx;
     const start = ctx.currentTime + 0.12;
     for (const sound of layers) {
       const chain = effects(ctx, sound.fx);
@@ -190,8 +214,25 @@ export class SheetPlayback {
         this.players.push(new StepPlayer(ctx, va, steps, options));
         vas.push(va);
       }
-      if (sound.rides.length) this.timers.push(ride(ctx, sound, vas, start));
+      const layer = { sound, vas };
+      this.layers.push(layer);
+      this.timers.push(ride(ctx, layer, start));
     }
+  }
+
+  /**
+   * Réglages d'une couche changés pendant la lecture (façade modifiable) : envoyés aux voix tout de
+   * suite. Renvoie `false` quand le changement demande de relancer la lecture (octave de l'oscillateur 1,
+   * accord, effets : ils ne se changent pas sur des voix qui jouent).
+   */
+  update(index: number, sound: SheetSound): boolean {
+    const layer = this.layers[index];
+    if (!layer) return false;
+    if (sound.shift !== layer.sound.shift || JSON.stringify(sound.fx) !== JSON.stringify(layer.sound.fx)) return false;
+    const settings = voiceChanges(layer.sound.voice, sound.voice);
+    for (const va of layer.vas) liveSet(va, this.ctx, settings);
+    layer.sound = sound;
+    return true;
   }
 
   /** Pas qui sonne maintenant (index dans la grille), ou -1. */

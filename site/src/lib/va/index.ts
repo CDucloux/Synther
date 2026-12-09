@@ -6,7 +6,7 @@ import processorUrl from './processor.ts?worker&url';
 import { TABLE_SIZE, type VaSettings } from './dsp';
 
 export type { VaSettings, OscWave } from './dsp';
-export { OPEN } from './dsp';
+export { OPEN, DEFAULTS } from './dsp';
 
 const loading = new WeakMap<BaseAudioContext, Promise<void>>();
 const ready = new WeakSet<BaseAudioContext>();

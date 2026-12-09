@@ -11,6 +11,7 @@ import SongRef from './SongRef.astro';
 import Icon from '../Icon.svelte';
 import SheetPlayer from '../SheetPlayer.svelte';
 import { panelSections, rideRow, type MachineSchema } from '../../lib/sheet-panel';
+import { editSections } from '../../lib/sheet-edit';
 import { sheetSound, type Machine, type Params, type SheetSetting } from '../../lib/sheet-sound';
 import { langHref } from '../../lib/paths';
 import type { Lang } from '../../lib/i18n';
@@ -63,6 +64,7 @@ async function load(id: string) {
     role: roleIn(role),
     href: langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`),
     sound,
+    edit: { id, machine: data.synth, params: data.params, sequence: data.sequence, settings: data.settings, sections: editSections(data.synth, schema) },
     sections: [
       ...panelSections(data.synth, schema, data.params),
       ...(sound.rides.length
@@ -104,7 +106,7 @@ const ui = {
 };
 const shownRole = sheets.map((item) => item.role).join(' + ');
 const title = `${ui.title[lang]}${lang === 'fr' ? ' :' : ':'} ${shownRole || song}`;
-const layers = sheets.map((item) => ({ name: item.role || song, sound: item.sound }));
+const layers = sheets.map((item) => ({ name: item.role || song, sound: item.sound, edit: item.edit }));
 ---
 
 <div class="sheet-sound">
