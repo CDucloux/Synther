@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>41 fiches</b> · 🎤 20 groupes · 🎹 24 pour le Moog Messenger · 17 pour le Korg minilogue XD
+📄 <b>40 fiches</b> · 🎤 20 groupes · 🎹 23 pour le Moog Messenger · 17 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -38,7 +38,6 @@
 <!-- fiches:start -->
 | Groupe | Morceau | Année | Type de son | Synthé | Son d'origine | Confiance | Fiche |
 |---|---|:-:|---|---|---|---|:-:|
-| **a-ha** | Take On Me | 1985 | Basse | Moog Messenger | Yamaha DX7 (E.Bass 1) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5Ba-ha%5D%20Take%20On%20Me%20%28Bass%29.pdf) |
 | **a-ha** | Take On Me | 1985 | Lead | Korg minilogue XD | Juno-60 + PPG Wave | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5Ba-ha%5D%20Take%20On%20Me%20%28Lead%29.pdf) |
 | **The Black Eyed Peas** | I Gotta Feeling | 2009 | Pluck (intro) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BThe%20Black%20Eyed%20Peas%5D%20I%20Gotta%20Feeling%20%28Intro%29.pdf) |
 | **Bronski Beat** | Smalltown Boy | 1984 | Basse | Moog Messenger | Roland MC-202 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BBronski%20Beat%5D%20Smalltown%20Boy%20%28Bass%29.pdf) |
@@ -61,7 +60,7 @@
 | **Depeche Mode** | Precious | 2005 | Lead | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BDepeche%20Mode%5D%20Precious%20%28Lead%29.pdf) |
 | **Donna Summer** | I Feel Love | 1977 | Basse | Moog Messenger | Moog modulaire | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BDonna%20Summer%5D%20I%20Feel%20Love%20%28Bass%29.pdf) |
 | **Gorillaz** | Stylo | 2010 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BGorillaz%5D%20Stylo%20%28Bass%29.pdf) |
-| **Herbie Hancock** | Chameleon | 1973 | Basse | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BHerbie%20Hancock%5D%20Chameleon%20%28Bass%29.pdf) |
+| **Herbie Hancock** | Chameleon | 1973 | Basse | Moog Messenger | ARP Odyssey | ⚫⚫⚫ documenté | [PDF](sheets/messenger/%5BHerbie%20Hancock%5D%20Chameleon%20%28Bass%29.pdf) |
 | **Liquido** | Narcotic | 1998 | Lead | Moog Messenger | Roland D-70 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
 | **Liquido** | Narcotic | 1998 | Lead | Korg minilogue XD | Roland D-70 | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Basse | Moog Messenger | Korg Polysix (probable) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMGMT%5D%20Little%20Dark%20Age%20%28Bass%29.pdf) |

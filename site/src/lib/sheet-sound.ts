@@ -124,7 +124,7 @@ function messenger(params: Params, missing: string[]): { voice: Partial<VaSettin
   const amount = bipolar(osc.mod_amount);
   if (amount && osc.mod_dest === 'fenv_osc2_freq') voice.envPitch2 = 24 * amount;
   else if (amount && (osc.mod_dest ?? 'fm') === 'fm') voice.fm = 2 * Math.abs(amount);
-  else if (amount) missing.push(`MOD DESTINATION ${String(osc.mod_dest)}`);
+  else if (amount) missing.push(`MOD ${({ fenv_osc2_wave: 'F ENV→OSC 2 WAVE', fenv_sub_wave: 'F ENV→SUB WAVE' } as Record<string, string>)[String(osc.mod_dest)] ?? String(osc.mod_dest)}`);
   // Un seul LFO dans le moteur : le LFO 1 vers la coupure d'abord, sinon le LFO 2 de la molette vers la hauteur.
   const depth = bipolar(lfo1.depth);
   const wheel = Number(perf.mod_wheel ?? 0) / 100;

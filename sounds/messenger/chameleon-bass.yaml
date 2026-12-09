@@ -1,105 +1,110 @@
 synth: messenger
 title: Chameleon Bass
 category: basse
-tags: [funk, jazz-funk, 70s, arp]
-confidence: 2
+tags: [funk, jazz-funk, "1970s", arp, pwm, sequence]
+confidence: 3
 reference:
   artist: Herbie Hancock
   song: Chameleon
   year: 1973
-  part: riff de basse de 12 notes, tout le morceau (album Head Hunters)
-  original_synth: ARP Odyssey (1972, façade blanche, filtre 2 pôles)
+  part: basse de synthé de l'intro et du thème (album Head Hunters), jouée au clavier par Herbie Hancock
+  original_synth: "ARP Odyssey (premier modèle, 1972) dans un préampli qui sature"
+  original_synth_short: ARP Odyssey
 summary: >-
-  Basse funk « baveuse » : scies graves, filtre 2 pôles assez fermé et résonant,
-  enveloppe de filtre qui retombe vite (le « pouet » de chaque note), un peu de
-  grain. Chaque note est redéclenchée, comme sur l'Odyssey.
+  La basse funk la plus copiée : deux impulsions fines à l'unisson qui
+  s'élargissent à chaque attaque, un filtre 2 pôles fermé qui s'ouvre à
+  l'enveloppe, une saturation douce, et douze notes qui tournent sur deux mesures.
 
 params:
   osc:
     oct1: 16
     oct2: 16
-    wave1: 12
-    wave2: 12
+    wave1: 16.25
+    wave2: 15.75
     osc2_freq: 12.1
+    mod_amount: 10
+    mod_dest: fenv_osc2_wave
   mixer:
-    osc1: 17
-    osc2: 15
+    osc1: 16.5
+    osc2: 16.5
   filter:
-    fb_ext: 10.5
     mode: lp2
-    cutoff: 12.5
-    eg_amount: 13
-    resonance: 13.5
+    fb_ext: 9.5
+    cutoff: 11
+    eg_amount: 15.5
+    resonance: 11.5
+    kb_tracking: false
     res_bass: false
-  fenv: {a: 7.25, d: 10.5, s: 7, r: 8.5}
-  aenv: {a: 7, d: 12, s: 17, r: 8.5}
-  env:
-    multi_trig: true
-    f_vel: true
+  fenv: {a: 7.75, d: 9.5, s: 12, r: 9}
+  aenv: {a: 7.75, d: 9.5, s: 12, r: 9}
+  env: {multi_trig: false}
+
+sequence:
+  tempo: 99
+  gate: 80
+  steps: >-
+    Bb2 _ _ Ab3 . . Bb3 _ . . C3 _ Db3 _ D3 _ |
+    Eb3 _ _ Bb3 . . Db4 _ . . G2 _ Ab2 _ A2 _
 
 steps:
-  - Maintenir *PANEL* 1 s (init).
-  - "*OCTAVE 1* et *OCTAVE 2* sur 16', *WAVESHAPE 1* et *2* à midi (scies). *OSC 2 FREQ* à peine à droite de midi (léger battement)."
-  - "*MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00. *FB / EXT IN* ≈ 10:30 pour le grain."
-  - "*FILTER* : 2P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 1:30, *RES BASS* OFF."
-  - "*EG AMOUNT* ≈ 1:00 (+20 %) ; enveloppe filtre : *ATTACK* presque à zéro, *DECAY* ≈ 10:30, *SUSTAIN* à zéro."
-  - "Enveloppe ampli : orgue (*SUSTAIN* à fond), *RELEASE* court ≈ 8:30."
-  - "*MULTI-TRIG* ON (chaque note relance les enveloppes, comme l'Odyssey) et *F ENV VEL* ON."
+  - "Maintenir *PANEL* 1 s (init)."
+  - "Impulsions fines : *OCTAVE 1* et *2* en 16', *WAVESHAPE 1* 4:15 (≈ 12 %), *WAVESHAPE 2* 3:45 (≈ 18 %), *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* et *OSC 2* à 4:30."
+  - "*MOD DESTINATION* F ENV→OSC 2 WAVE, *MOD AMOUNT* 10:00 : l'impulsion s'élargit à l'attaque."
+  - "2P LOW PASS, *CUTOFF* 11:00, *RESONANCE* 11:30, *EG AMOUNT* 3:30 (+70 %), *KB TRACKING* OFF, *RES BASS* OFF, *FB/EXT IN* 9:30."
+  - "Une seule enveloppe sur l'Odyssey : les deux à l'identique, *ATTACK* 7:45, *DECAY* 9:30, *SUSTAIN* midi, *RELEASE* 9:00. *MULTI-TRIG* OFF."
 tweaks:
-  - "Pas assez « pouet » : *RESONANCE* vers 2:00 et *DECAY* filtre plus court."
-  - "Trop sourd et boomy : *CUTOFF* un peu plus haut ou *OSC 2* plus bas ; l'original est plus sec que la plupart des reprises."
-  - "Attaque qui claque trop : *ATTACK* filtre vers 7:30-8:00 (moins de clic, note plus « soufflée »)."
-  - "Trop propre : *FB / EXT IN* vers 12:00 ; trop sale : le ramener à 9:00."
+  - "L'impulsion s'affine à l'attaque au lieu de grossir : *MOD AMOUNT* à 2:00."
+  - "Trop sourd : *CUTOFF* vers midi ; trop « couac » : *RESONANCE* 10:30."
+  - "Pas assez de grain : *FB/EXT IN* vers 11:00, ou un préampli qui sature après le synthé."
 playing:
-  - Jouer détaché, sans legato ni glide ; le groove vient des silences entre les notes.
-  - "Frapper plus fort les notes d'appui : avec *F ENV VEL* elles s'ouvrent davantage."
-  - Rester dans le grave (clavier à l'octave basse) ; le riff tient dans une octave.
+  - "Détaché, notes séparées : en déclenchement simple, deux notes liées ne relancent pas l'enveloppe [1]."
+  - "Doubles croches droites dans l'intro, un peu swinguées dès l'entrée de la batterie [4]."
+
 analysis:
-  - title: "Les oscillateurs : deux scies qui battent"
+  - title: "Les oscillateurs : deux impulsions"
     text: >-
-      Deux *scies* en 16', le *OSC 2* très légèrement désaccordé : les deux ondes se
-      décalent sans cesse et créent un battement lent qui épaissit la note. Le
-      *FB / EXT IN* réinjecte un peu de signal dans le filtre : un grain de saturation
-      qui rappelle le côté « baveux » de l'Odyssey.
-  - title: "Le filtre : 2 pôles, plus ouvert"
+      Deux VCO à l'unisson, en impulsion très fine, l'une un peu plus large [1].
+      L'enveloppe élargit l'impulsion à chaque attaque, de fine à carrée :
+      le « wah » nasal du début de note [1]. Le Messenger ne module ainsi que
+      l'*OSC 2*.
+  - title: "Le filtre : ouvert par l'enveloppe"
     text: >-
-      Le 2 pôles (12 dB/oct) coupe plus doucement que le 4 pôles : il laisse passer plus
-      d'harmoniques, le son est moins rond, plus nasal, comme l'Odyssey des débuts. La
-      *RESONANCE* (1:30) donne le « pouet » quand l'enveloppe balaie le filtre.
-  - title: "Les enveloppes : le pouet funk"
+      Passe-bas 2 pôles, rugueux, sur le premier Odyssey [2]. Coupure fermée,
+      enveloppe qui ouvre tout, résonance à mi-course, pas de suivi du clavier [1].
+      Le ladder du Messenger creuse plus le grave : *CUTOFF* à 11:00.
+  - title: "Les enveloppes : une seule ADSR"
     text: >-
-      Enveloppe de filtre sans sustain et à *DECAY* court : chaque note s'ouvre puis
-      se ferme vite, d'où le côté percussif. *MULTI-TRIG* relance l'enveloppe à chaque
-      note même en legato, et *F ENV VEL* ouvre plus les notes frappées fort. L'ampli
-      reste plein, avec un *RELEASE* court pour garder le riff net.
-  - title: "Le jeu : le groove dans les silences"
+      Une ADSR pour filtre et ampli : attaque à peine décalée, decay court,
+      sustain à mi-course, release bref [1]. En déclenchement simple, il faut
+      détacher les notes pour relancer l'enveloppe [1].
+  - title: "Le jeu : douze notes, un préampli"
     text: >-
-      Le riff de 12 notes tient par les silences : jouer détaché, sans glide. Les
-      notes d'appui frappées plus fort s'ouvrent davantage grâce à la vélocité, ce qui
-      donne la dynamique du funk.
+      Si bémol m7 puis Mi bémol 7 : fondamentale, septième, octave, puis montée
+      chromatique [3][4]. Le son passe dans un préampli Great River poussé au
+      bord de la saturation sur les attaques [1].
+
 traceability:
-  - "Documenté [1][2] : riff joué par Herbie Hancock sur ARP Odyssey (Head Hunters, 1973)."
-  - "Documenté [3][4] : base en scie, filtre résonant, enveloppe de filtre descendante rapide, sustain nul ; deux scies légèrement désaccordées [4]."
-  - "Hypothèse [5][6] : Odyssey des débuts à filtre 2 pôles 12 dB ; grain venant d'une distorsion, d'où *FB / EXT IN*."
-  - "Reconstitué : toutes les positions Messenger (traduction des valeurs Syntorial et MusicRadar)."
+  - "Documenté [1] : patch de l'Odyssey de 1972 (impulsions fines, PWM par l'ADSR, coupure fermée, résonance et enveloppe, ADSR, déclenchement simple, préampli), relevé par l'utilisateur dans la vidéo, non visionnée ici."
+  - "Documenté [2] : filtre 12 dB/octave. [3][4] : notes et rythme ; 99 BPM selon Hooktheory (le morceau accélère)."
+  - "Reconstitué : positions converties sans calibration, PWM sur l'*OSC 2* seul, *FB/EXT IN* pour le préampli, grille une octave au-dessus du son (16')."
+
 sources:
-  - title: "Chameleon (composition)"
-    site: Wikipédia (en)
-    url: https://en.wikipedia.org/wiki/Chameleon_(composition)
-  - title: "The Gear of Classic Herbie Hancock Albums"
-    site: Reverb News
-    url: https://reverb.com/news/the-gear-of-classic-herbie-hancock-albums
-  - title: "Herbie Hancock, Chameleon bass"
-    site: Syntorial, preset recipe
-    url: https://www.syntorial.com/preset-recipe/herbie-hancock-chameleon-bass/
-  - title: "How to recreate the Chameleon bass sound on the Korg ARP Odyssey"
-    site: MusicRadar
-    note: lien exact non retrouvé
-  - title: "Bass Sound from the Head Hunters' Chameleon"
-    site: Moog Music, forum
-    url: https://forum.moogmusic.com/t/6266
-  - title: "Recreating Herbie Hancock's Chameleon Bassline"
-    site: Synthtopia
+  - title: "Vidéo d'Anthony Marinelli sur la basse de Chameleon (ARP Odyssey de 1972)"
+    site: YouTube, Anthony Marinelli
     date: avril 2024
-    url: https://www.synthtopia.com/content/2024/04/05/recreating-herbie-hancocks-chameleon-bassline/
-    note: vidéo d'Anthony Marinelli sur Odyssey 1972
+    url: https://www.youtube.com/watch?v=p7q3xX2Adxs
+    note: "relevé de l'utilisateur ; titre exact non lu"
+  - title: "ARP Odyssey : features (filtres TYPE I, II, III)"
+    site: Korg
+    url: https://www.korg.com/us/products/synthesizers/arpodyssey/features.php
+    note: "TYPE I (premier modèle) : 12 dB/octave (résumé du moteur de recherche)"
+  - title: "Die besten Bass Riffs in Noten und Tabs : Herbie Hancock, Chameleon"
+    site: bonedo.de (Thomas Meinlschmidt)
+    date: juin 2023
+    url: https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-herbie-hancock-chameleon/
+    note: "PDF notes et TAB de la ligne"
+  - title: "Deconstructing the bassline in Herbie Hancock's Chameleon"
+    site: Ethan Hein
+    date: février 2017
+    url: https://ethanhein.substack.com/p/deconstructing-the-bassline-in-herbie-hancocks-chameleon
+    note: "mêmes notes, swing après l'intro"
