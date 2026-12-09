@@ -54,7 +54,7 @@ Départs, à ajuster à l'oreille ; une fiche part du blueprint le plus proche p
 | **B6 Basse épaisse / Taurus** (Nick Magnus [4] : ±7 cents + sinus) | 2 scies 16' (OSC 2 FREQ ≈ 12:05-12:10) | OSC 1 MAX, OSC 2 ≈ 3:00, SUB triangle ≈ 1:00 | 4P, CUTOFF 1:30-2:30, RESO MIN, EG +10 %, KB ON | A ≈ 9:00, D ≈ 2:00, S ≈ 2:00 | A MIN, S MAX, R ≈ 11:00 | si le volume « pompe » : rapprocher OSC 2 FREQ de midi |
 | **B7 Basse séquencée** (octaves, doubles croches) | scie 16' + carré 16' | OSC 1 MAX, OSC 2 ≈ 2:00 | 4P, CUTOFF 1:00, RESO 9:30-10:00 (+ RES BASS), EG +20-30 %, KB ON | A MIN, D ≈ 10:00, S MIN | A MIN, D ≈ 11:00, S MIN-9:00 | MULTI-TRIG ON, GATE 50-70 % |
 
-Basse jouée au clavier sur un Moog des années 70 (Superstition, retour de l'utilisateur, 2026-12-09) : MULTI-TRIG OFF (déclenchement simple, comme le Minimoog) et un soupçon de GLIDE (≈ 9:00, Legato Glide OFF) ; garder MULTI-TRIG ON pour les basses séquencées. Mesure de la piste isolée : « bwow » rond (spectre jusque vers 900 Hz à l'attaque seulement), pas de sub, scie à l'octave du dessus, hauteur qui s'affaisse un peu pendant la note.
+Basse jouée au clavier sur un Moog des années 70 (Superstition, retour de l'utilisateur, 2026-12-09) : MULTI-TRIG OFF (déclenchement simple, comme le Minimoog) et un soupçon de GLIDE (≈ 9:00, Legato Glide OFF) ; garder MULTI-TRIG ON pour les basses séquencées. Mesure de la piste isolée : « bwow » rond (spectre jusque vers 900 Hz à l'attaque seulement), pas de sub, scie à l'octave du dessus, hauteur qui s'affaisse un peu pendant la note. Son d'époque : *RES BASS* OFF (compensation moderne) ; 32' à 39 Hz s'entend à peine, l'utilisateur préfère 16'.
 
 ## 4. Diagnostic à l'oreille (basses)
 
