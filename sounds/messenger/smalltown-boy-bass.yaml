@@ -27,7 +27,7 @@ params:
     cutoff: 13.5
     eg_amount: 12.5
     resonance: 10
-    res_bass: true
+    res_bass: false
   fenv: {a: 7, d: 10, s: 8, r: 9}
   aenv: {a: 7, d: 12, s: 17, r: 8.5}
 
@@ -41,7 +41,7 @@ steps:
   - Maintenir *PANEL* 1 s (init), puis *ARP* + *PANEL* pour initialiser l'arpégiateur.
   - "*OCTAVE 1* sur 16', *WAVESHAPE 1* à midi (scie). *SUB WAVE* ≈ 10:45 (carré)."
   - "*MIXER* : *OSC 1* à fond, *SUB* ≈ 1:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30, *RESONANCE* ≈ 10:00, *RES BASS* ON, *EG AMOUNT* ≈ 12:30 (+10 %)."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30, *RESONANCE* ≈ 10:00, *RES BASS* OFF (son d'époque), *EG AMOUNT* ≈ 12:30 (+10 %)."
   - "Enveloppe filtre : *DECAY* ≈ 10:00, *SUSTAIN* presque nul. Ampli : orgue, *RELEASE* court."
   - "*SETTINGS* : régler l'arpégiateur comme dans le cadre ci-contre."
   - "*DIRECTION* sur PAT, *PLAY*, *HOLD* ; caler *TEMPO* sur le disque."

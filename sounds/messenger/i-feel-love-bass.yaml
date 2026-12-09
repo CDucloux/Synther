@@ -36,7 +36,7 @@ params:
     cutoff: 12
     eg_amount: 14
     resonance: 11
-    res_bass: true
+    res_bass: false
     kb_tracking: true
   fenv: {a: 7, d: 10.25, s: 7, r: 9.5}
   aenv: {a: 8, d: 11.5, s: 7, r: 9.5}
@@ -56,7 +56,7 @@ steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* sur 16', *OCTAVE 2* sur 32' (Do3 et Do2), *WAVESHAPE 1* et *2* à midi (deux scies)."
   - "*OSC 2 FREQ* à peine à droite de midi (léger battement). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 2:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* à midi, *RESONANCE* ≈ 11:00, *RES BASS* ON, *KB TRACKING* ON."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* à midi, *RESONANCE* ≈ 11:00, *RES BASS* OFF (son d'époque), *KB TRACKING* ON."
   - "*EG AMOUNT* ≈ 2:00 (+40 %). Enveloppe filtre : *DECAY* ≈ 10:15, *SUSTAIN* à 0. Enveloppe ampli : *ATTACK* ≈ 8:00, *DECAY* ≈ 11:30, *SUSTAIN* à 0."
   - "*MULTI-TRIG* ON. *LFO 1* : TRI vers CUTOFF, *RATE* ≈ 8:00, *DEPTH* ≈ 12:30 (le filtre respire)."
 tweaks:

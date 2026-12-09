@@ -35,7 +35,7 @@ params:
     cutoff: 13.5
     eg_amount: 12.5
     resonance: 12
-    res_bass: true
+    res_bass: false
   fenv: {a: 7, d: 10, s: 9, r: 9}
   aenv: {a: 7, d: 12, s: 17, r: 8.5}
   env:
@@ -46,7 +46,7 @@ steps:
   - "*OCTAVE 1* et *OCTAVE 2* sur 16'. *WAVESHAPE 1* ≈ 1:30 (carré), *WAVESHAPE 2* à midi (scie)."
   - "*OSC 2 FREQ* à peine à droite de midi (battement lent). *MIXER* : *OSC 1* à fond, *OSC 2* ≈ 3:00."
   - "*LFO 1* : TRI vers OSC 1 WAVE, *RATE* ≈ 9:30 (lent), *DEPTH* ≈ 12:45 (PWM léger)."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30 (le corps), *RESONANCE* à midi, *RES BASS* ON."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:30 (le corps), *RESONANCE* à midi, *RES BASS* OFF (son d'époque)."
   - "*EG AMOUNT* ≈ 12:30 (+10 %) ; enveloppe filtre : *DECAY* ≈ 10:00 (court), *SUSTAIN* ≈ 9:00. *F ENV VEL* ON."
   - "Enveloppe ampli : orgue (*SUSTAIN* à fond), *RELEASE* court ≈ 8:30."
 tweaks:
@@ -70,7 +70,7 @@ analysis:
     text: >-
       Le Tonus de Marinelli [2] a un filtre de type Moog [3], comme le 4 pôles du
       Messenger. *CUTOFF* bas (150 Hz selon [4]) ; sur le Messenger, 1:30 garde le corps de la note.
-      La *RESONANCE* à mi-course donne le mordant [4], *RES BASS* garde le bas.
+      La *RESONANCE* à mi-course donne le mordant [4], *RES BASS* OFF : les synthés de 1982 n'en avaient pas.
   - title: "Les enveloppes : ouvrir puis refermer"
     text: >-
       Tout le caractère vient de l'enveloppe de filtre [4] : à chaque note elle ouvre
