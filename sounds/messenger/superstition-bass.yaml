@@ -33,7 +33,7 @@ params:
     res_bass: false
   fenv: {a: 7, d: 10, s: 7, r: 9}
   aenv: {a: 8, d: 11, s: 10, r: 8.5}
-  perf: {glide: 9.5}
+  perf: {glide: 8.5}
 
 sequence:
   tempo: 100
@@ -60,7 +60,7 @@ steps:
   - "Scies : *OCTAVE 1* et *2* sur 16', *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 4:30, pas de *SUB OSC*."
   - "4P LOW PASS, *CUTOFF* 11:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 2:30 (+50 %)."
   - "Filtre : *DECAY* 10:00, *SUSTAIN* MIN. Ampli : *ATTACK* 8:00, *DECAY* 11:00, *SUSTAIN* 10:00, *RELEASE* 8:30."
-  - "*MULTI-TRIG* OFF, *GLIDE* 9:30."
+  - "*MULTI-TRIG* OFF, *GLIDE* 8:30 (à peine)."
 tweaks:
   - "Trop brillant ou nasillard : *EG AMOUNT* vers 2:00."
   - "Plus grave, comme le disque : *OCTAVE 1* sur 32', *OCTAVE 2* reste en 16'."
@@ -90,7 +90,7 @@ analysis:
       sonne environ 330 ms sur 600, baisse de 14 dB en route, puis s'éteint net.
       La hauteur s'affaisse d'un quart à un demi-ton pendant la note : pas
       imité, la modulation d'un seul oscillateur brouillait le son. Déclenchement simple : les notes liées
-      glissent (environ 100 ms) sans nouvelle attaque.
+      glissent à peine, sans nouvelle attaque.
   - title: "Le jeu : une basse jouée, pas séquencée"
     text: >-
       Stevie Wonder enregistre d'abord la batterie, sans métronome, puis joue
