@@ -123,3 +123,4 @@ Format :
 - Suite (Superstition) : « le glide est trop fort aussi ». *GLIDE* 9:30 → 8:30. Leçon : un glide mesuré vers 100 ms sur l'enregistrement se règle plus bas qu'attendu ; sur une basse jouée, partir de 8:30.
 - Suite (Superstition) : « remets le premier osc à 32' aussi ». *OCTAVE 1* 32', *OCTAVE 2* 16' : retour à la superposition d'octaves mesurée sur la piste isolée.
 - Suite (Superstition) : « cutoff encore trop fermé ». *CUTOFF* 11:30 → 12:30. Leçon : la coupure au repos mesurée « près de la note » est trop sombre en pratique ; avec 32' et 16' superposés, laisser passer l'octave (environ midi et demi).
+- Règle (utilisateur, 2026-12-09) : un son d'époque (années 70, 80, 90…) a *RES BASS* OFF par définition, quelle que soit la RESONANCE : c'est une compensation moderne du Messenger. Critère mis à jour dans `knowledge/machines/messenger.md`, `synthesis/08-basses.md` et le skill sound-sheet.

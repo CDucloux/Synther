@@ -63,6 +63,8 @@ Exception : basse « plop » ou acid voulue (303, Moog funk très pincé) : CUTO
 
 ### Critère RES BASS
 
+**OFF par définition pour un son d'époque** (disque des années 70, 80, 90…) : RES BASS est une compensation moderne propre au Messenger, que n'avaient pas les synthés de ces disques ; la mettre trahit le son d'origine (règle de l'utilisateur, 2026-12-09). Les conditions ci-dessous ne valent que pour un son récent fait sur un synthé qui compense le grave, ou pour un son original.
+
 **ON** si les trois conditions sont réunies :
 1. la partie porte le grave du morceau (basse, sub, séquence grave) ;
 2. RESONANCE ≥ 9:30 (en dessous, la perte de grave est négligeable : laisser OFF) ;
@@ -73,7 +75,7 @@ Exception : basse « plop » ou acid voulue (303, Moog funk très pincé) : CUTO
 - lead, arpège, séquence aiguë, nappe : perdre du grave dégage la place de la basse dans le mix ;
 - reproduction d'un son de ladder classique dont la maigreur est entendue sur le disque.
 
-Test à l'oreille en cas de doute : jouer la note la plus grave de la partie avec RES BASS OFF puis ON. Si elle paraît plus faible que les autres ou disparaît sous le kick : ON.
+Test à l'oreille en cas de doute (son récent seulement) : jouer la note la plus grave de la partie avec RES BASS OFF puis ON. Si elle paraît plus faible que les autres ou disparaît sous le kick : ON.
 
 ### Envelopes (`fenv`, `aenv`, `env`)
 - `fenv` / `aenv` : `a`, `d`, `s`, `r`.
