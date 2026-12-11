@@ -99,7 +99,7 @@ function flanger(ctx: AudioContext, input: AudioNode, output: AudioNode, seconds
   const feedback = ctx.createGain();
   feedback.gain.value = 0.6;
   const mix = ctx.createGain();
-  mix.gain.value = 0.6;
+  mix.gain.value = 1;
   const panner = ctx.createStereoPanner();
   const sweep = ctx.createGain();
   sweep.gain.value = -0.9;

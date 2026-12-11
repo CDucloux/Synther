@@ -26,7 +26,7 @@ params:
     osc2: 15
   filter:
     mode: lp4
-    cutoff: 12
+    cutoff: 11.5
     eg_amount: 12.5
     resonance: 8
     kb_tracking: true
@@ -47,10 +47,10 @@ steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* sur 11:00 (triangle), *WAVESHAPE 2* sur 11:30 (entre triangle et scie)."
   - "*OSC 2 FREQ* ≈ 12:05 (battement lent). *MIXER* : *OSC 1* et *2* sur 3:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* midi, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 11:30, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
   - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* 9:00, *RELEASE* 10:00. Ampli : *ATTACK* 9:00, *DECAY* et *SUSTAIN* midi, *RELEASE* 11:00. *MULTI-TRIG* ON."
 tweaks:
-  - "Trop sourd : *CUTOFF* vers 12:30 ; ça pince encore : *EG AMOUNT* vers midi."
+  - "Trop sourd : *CUTOFF* vers midi ; ça pince encore : *EG AMOUNT* vers midi."
   - "Notes qui bavent : *RELEASE* ampli vers 10:00 ; trop sec : *ATTACK* vers 9:30."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 notes, *RECORD*, *PLAY*."
@@ -68,7 +68,7 @@ analysis:
       de la couche résonante.
   - title: "Le filtre : fermé, sans pic"
     text: >-
-      Le 4 pôles à midi ôte le peu d'harmoniques qui reste : il ne garde que le
+      Le 4 pôles à 11:30 ôte le peu d'harmoniques qui reste : il ne garde que le
       corps rond de la note. Pas de résonance, très peu d'*EG AMOUNT* : la note
       ne claque pas, elle siffle. *KB TRACKING* garde la même douceur du grave
       à l'aigu. Le « squelch » est laissé à l'autre couche.

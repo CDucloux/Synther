@@ -13,14 +13,14 @@ reference:
 summary: >-
   La deuxième couche de l'arpège : les mêmes doubles croches dans un filtre
   très résonant, à la manière d'une TB-303, dont on tourne le *CUTOFF* et la
-  *RESONANCE* pendant que la séquence tourne. Couche 2 de 2, plus discrète.
+  *RESONANCE* pendant que la séquence tourne. Couche 2 de 2.
 
 params:
   osc:
     oct1: 16
     wave1: 12
   mixer:
-    osc1: 14
+    osc1: 17
   filter:
     mode: lp4
     cutoff: 12.5
@@ -35,7 +35,7 @@ params:
 sequence:
   tempo: 113
   gate: 50
-  flanger: 64
+  flanger: 16
   steps: >-
     A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
     A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
@@ -51,7 +51,7 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* sur 16', *WAVESHAPE 1* à midi (scie). *MIXER* : *OSC 1* ≈ 2:00 seul."
+  - "*OCTAVE 1* sur 16', *WAVESHAPE 1* à midi (scie). *MIXER* : *OSC 1* à fond, seul."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 12:30, *RESONANCE* ≈ 2:00, *KB TRACKING* OFF, *RES BASS* OFF."
   - "*EG AMOUNT* ≈ 1:30 (+30 %). Enveloppe filtre : *DECAY* ≈ 9:30, *SUSTAIN* ≈ 7:30."
   - "Enveloppe ampli : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00, *RELEASE* ≈ 9:00. *MULTI-TRIG* ON."
@@ -90,7 +90,7 @@ analysis:
 traceability:
   - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques)."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : bosse de résonance vers 1,1 à 1,5 kHz qui ne suit pas les notes, sur les mêmes pas que l'arpège ; extrait sans grave sous 250 Hz."
-  - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour par tour de grille, vitesse reconstituée)."
+  - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour par mesure, vitesse reconstituée à l'oreille)."
   - "Reconstitué : couche résonante décrite par l'utilisateur (« style TB 303 ») ; aucun document sur le synthé qui la joue. Réglages, positions et gestes à la main à l'oreille et d'après la mesure."
 
 sources:
