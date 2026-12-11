@@ -10,7 +10,7 @@
   import PianoRoll from './PianoRoll.svelte';
   import SheetEditor from './SheetEditor.svelte';
   import { exclusive } from '../lib/audio';
-  import { playSheet, type SheetPlayback } from '../lib/sheet-player';
+  import { playSheet, playSheetKey, type SheetKey, type SheetPlayback } from '../lib/sheet-player';
   import { sheetSound, type Machine, type Params, type SheetSetting, type SheetSound } from '../lib/sheet-sound';
   import { withValue, type EditSection } from '../lib/sheet-edit';
   import { t, type Lang } from '../lib/i18n';
@@ -86,7 +86,24 @@
     if (voice) frame = requestAnimationFrame(animate);
   }
 
+  /** Notes tenues sur le clavier du piano roll (une par couche écoutée). */
+  let keys: SheetKey[] = [];
+
+  /** Touche du piano roll : la note jouée avec le son de la fiche (par-dessus la boucle si elle tourne). */
+  function keyDown(note: number): void {
+    keyUp();
+    solo.claim();
+    const chosen = layer < 0 ? sounds : [sounds[layer]];
+    keys = chosen.map((item) => playSheetKey($state.snapshot(item) as SheetSound, note)).filter((key): key is SheetKey => key !== null);
+  }
+
+  function keyUp(): void {
+    for (const key of keys) key.stop();
+    keys = [];
+  }
+
   function halt(): void {
+    keyUp();
     if (frame) cancelAnimationFrame(frame);
     if (voice) voice.onEnd = null;
     voice?.stop();
@@ -211,7 +228,7 @@
       {/each}
     </div>
   {/if}
-  <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} />
+  <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} onkey={(note) => (note === null ? keyUp() : keyDown(note))} />
   <button class="toggle-pill sheet-player__edit" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
     <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
   </button>

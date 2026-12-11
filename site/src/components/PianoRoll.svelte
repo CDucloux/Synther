@@ -7,6 +7,7 @@
   //   current      : index du pas qui sonne, -1 sinon
   //   stepsPerBeat : pas par noire (barres de temps et de mesure, mesure à 4 temps)
   //   label        : texte lu par les lecteurs d'écran
+  //   onkey        : touche du clavier tenue (note MIDI) ou relâchée (null) ; sans lui, clavier inerte
   import { isBlack } from '../lib/music';
   import { sheetNoteName, type SheetStep } from '../lib/sheet-sound';
   import type { Lang } from '../lib/i18n';
@@ -17,8 +18,9 @@
     stepsPerBeat: number;
     lang: Lang;
     label: string;
+    onkey?: (note: number | null) => void;
   }
-  let { steps, current, stepsPerBeat, lang, label }: Props = $props();
+  let { steps, current, stepsPerBeat, lang, label, onkey }: Props = $props();
 
   const KEYS = 56;
   const HEAD = 16;
@@ -48,6 +50,37 @@
   });
 
   const rowY = (note: number): number => HEAD + (range.high - note) * rowHeight;
+
+  /** Touche tenue au doigt (ou à la souris), null sinon. */
+  let pressed: number | null = $state(null);
+
+  /** Note de la rangée sous le doigt, ou null au-dessus du clavier. */
+  const noteAt = (event: PointerEvent): number | null => {
+    const row = Math.floor((event.offsetY - HEAD) / rowHeight);
+    return row < 0 || row >= rows ? null : range.high - row;
+  };
+
+  function press(event: PointerEvent & { currentTarget: SVGSVGElement }): void {
+    const note = noteAt(event);
+    if (!onkey || note === null) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    pressed = note;
+    onkey(note);
+  }
+
+  /** Glisser le doigt d'une touche à l'autre joue la nouvelle note. */
+  function slide(event: PointerEvent): void {
+    const note = noteAt(event);
+    if (pressed === null || note === null || note === pressed) return;
+    pressed = note;
+    onkey?.(note);
+  }
+
+  function lift(): void {
+    if (pressed === null) return;
+    pressed = null;
+    onkey?.(null);
+  }
 
   /**
    * Barres : début et durée en pas. Nom affiché quand la note change, sauf si elle revient après un
@@ -95,7 +128,19 @@
 </script>
 
 <div class="roll" role="img" aria-label={label}>
-  <svg class="roll__keys" width={KEYS} {height} viewBox="0 0 {KEYS} {height}" aria-hidden="true">
+  <svg
+    class="roll__keys"
+    class:roll__keys--live={onkey}
+    width={KEYS}
+    {height}
+    viewBox="0 0 {KEYS} {height}"
+    aria-hidden="true"
+    onpointerdown={press}
+    onpointermove={slide}
+    onpointerup={lift}
+    onpointercancel={lift}
+    onlostpointercapture={lift}
+  >
     {#each Array.from({ length: rows }, (_, index) => range.high - index) as note (note)}
       {@const black = isBlack(note)}
       {@const name = names.get(note)}
@@ -108,10 +153,10 @@
         class="roll__key"
         class:roll__key--black={black}
         class:roll__key--used={name}
-        class:roll__key--on={playing.has(note)}
+        class:roll__key--on={playing.has(note) || pressed === note}
       />
       {#if name}
-        <text x={KEYS - 4} y={rowY(note) + rowHeight / 2} class="roll__key-name" class:roll__key-name--on={playing.has(note)}>{name}</text>
+        <text x={KEYS - 4} y={rowY(note) + rowHeight / 2} class="roll__key-name" class:roll__key-name--on={playing.has(note) || pressed === note}>{name}</text>
       {/if}
     {/each}
   </svg>
@@ -162,6 +207,11 @@
     flex: none;
     border-right: 1px solid var(--border);
   }
+  .roll__keys--live {
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
   .roll__key {
     fill: var(--ink-2);
     opacity: 0.55;
@@ -179,6 +229,7 @@
     opacity: 1;
   }
   .roll__key-name {
+    pointer-events: none;
     font: 600 9px var(--font-mono);
     fill: var(--ink-inverse);
     text-anchor: end;

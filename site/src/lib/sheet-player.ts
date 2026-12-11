@@ -277,15 +277,46 @@ export class SheetPlayback {
   stop(): void {
     for (const timer of this.timers) window.clearInterval(timer);
     for (const player of this.players) player.stop();
-    const nodes = this.nodes;
-    window.setTimeout(() => {
-      for (const node of nodes) {
-        if (node instanceof OscillatorNode) node.stop();
-        node.disconnect();
-      }
-    }, 3000);
+    dispose(this.nodes, 3);
     this.onEnd?.();
   }
+}
+
+/** Débranche les effets `after` secondes plus tard (le temps que la traîne s'éteigne). */
+function dispose(nodes: AudioNode[], after: number): void {
+  window.setTimeout(() => {
+    for (const node of nodes) {
+      if (node instanceof OscillatorNode) node.stop();
+      node.disconnect();
+    }
+  }, after * 1000);
+}
+
+/** Une touche du piano roll tenue : la note avec le son et les effets de la fiche, jusqu'au relâché. */
+export class SheetKey {
+  private readonly va: VaNode;
+  private readonly nodes: AudioNode[];
+  private readonly tail: number;
+
+  constructor(ctx: AudioContext, sound: SheetSound, midi: number) {
+    const chain = effects(ctx, sound.fx);
+    this.nodes = chain.nodes;
+    this.va = new VaNode(ctx, sound.voice, chain.input);
+    this.va.note(midiHz(midi + sound.shift), ctx.currentTime + 0.01);
+    // Release en charge de condensateur : cinq constantes de temps pour s'éteindre.
+    this.tail = Math.min(10, 5 * (sound.voice.amp?.[3] ?? 0.1) + 0.2);
+  }
+
+  stop(): void {
+    this.va.end(this.tail);
+    dispose(this.nodes, this.tail + 3);
+  }
+}
+
+/** Joue la note `midi` (hauteur écrite de la fiche) tant qu'on tient la touche. */
+export function playSheetKey(sound: SheetSound, midi: number): SheetKey | null {
+  const ctx = audioContext();
+  return ctx ? new SheetKey(ctx, sound, midi) : null;
 }
 
 /** La fiche (ou ses couches superposées) en boucle, pour la carte. */

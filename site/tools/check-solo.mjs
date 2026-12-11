@@ -48,6 +48,7 @@ const STARTERS = [
   'playSync',
   'playSyncs',
   'playSheet',
+  'playSheetKey',
   'startLfo',
   'playPriority',
   'playPriorities',
