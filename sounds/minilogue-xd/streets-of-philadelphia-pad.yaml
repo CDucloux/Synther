@@ -33,7 +33,7 @@ sequence:
   gate: 100
   title: Intro
   steps: >-
-    F3+F4+A4+C5 _ _ _ _ _ _ _ E3+E4+A4+C5 _ _ _ _ _ _ _
+    F3+F4+A4+C5 _ _ _ _ _ _ _ E3+A3+E4+C5~ _ _ _ _ _ _ _
   parts:
     - title: Couplet
       steps: >-
@@ -83,7 +83,7 @@ analysis:
 traceability:
   - "Documenté [1] : accords et voicings de l'intro (clavier arrangé pour guitare), quintes aiguës des couplets, tempo 96, en Fa."
   - "Documenté [2] : Springsteen seul dans « un petit studio », « un tout petit beat et une piste »."
-  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; vibrato (LFO sur PITCH) ajouté à sa demande (« pas assez de mouvement ») ; basses des accords de l'intro (Fa3, Mi3) d'après l'utilisateur."
+  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; vibrato (LFO sur PITCH) ajouté à sa demande (« pas assez de mouvement ») ; accords de l'intro (Fa3 en bas, puis Mi3 La3 Mi4 avec Do5 tenu) d'après l'utilisateur."
 
 sources:
   - title: "Streets of Philadelphia, Guitar TAB Transcription (Bruce Springsteen)"

@@ -20,6 +20,10 @@
 /// La numérotation des octaves est celle du YAML (voir
 /// knowledge/machines/<machine>.md). Un jeton inconnu est affiché tel quel.
 #let french-note(note, size: font-size.note) = {
+  // « C5~ » : note tenue depuis l'accord précédent, écrite en gris suivie de « ~ ».
+  if str(note).ends-with("~") {
+    return text(fill: grey.label, french-note(str(note).slice(0, -1), size: size) + text(size: size * 0.8, "~"))
+  }
   let parsed = str(note).match(regex("^([A-G])([b#]?)(-?\\d)$"))
   if parsed == none { return text(weight: "extrabold", str(note)) }
   let (letter, accidental, octave) = parsed.captures

@@ -238,9 +238,11 @@ export class SheetPlayback {
       const vas: VaNode[] = [];
       for (let index = 0; index < voices; index++) {
         const va = new VaNode(ctx, sound.voice, chain.input);
-        const steps: Step[] = sound.steps.map((step) => {
+        const steps: Step[] = sound.steps.map((step, position) => {
           const note = step.notes[index];
-          return { freq: note === undefined ? null : midiHz(note + sound.shift), length: step.length };
+          // Note tenue au pas suivant (`C5~`) : la porte reste ouverte, pas de nouvelle attaque.
+          const slide = Boolean(sound.steps[(position + 1) % sound.steps.length].held[index]);
+          return { freq: note === undefined ? null : midiHz(note + sound.shift), length: step.length, slide };
         });
         const options = { step: () => sound.stepSeconds, gate: () => sound.gate, loop: true, ahead: AHEAD, start };
         this.players.push(new StepPlayer(ctx, va, steps, options));

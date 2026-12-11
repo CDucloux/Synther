@@ -96,7 +96,9 @@ export class StepPlayer {
       this.va.param('frequency', (param) => param.setValueAtTime(freq, at));
       if (!this.slidIn) this.va.param('gate', (param) => param.setValueAtTime(1, at));
       if (!step.slide) {
-        const close = at + span * this.options.gate();
+        // Porte refermée au moins 6 ms avant le pas suivant (plus de deux blocs du processeur) : même à
+        // gate 100 %, une nouvelle note redéclenche les enveloppes ; seule une liaison (`slide`) les tient.
+        const close = Math.min(at + span * this.options.gate(), at + span - 0.006);
         this.va.param('gate', (param) => param.setValueAtTime(0, close));
       }
       this.slidIn = Boolean(step.slide);

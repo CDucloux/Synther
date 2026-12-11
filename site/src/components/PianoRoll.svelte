@@ -62,7 +62,7 @@
       step.notes.forEach((note, voice) => {
         const changed = previous.length !== step.notes.length || previous[voice] !== note;
         const alternating = before.length === step.notes.length && before[voice] === note;
-        const shown = start % perBar === 0 || (changed && !alternating);
+        const shown = !step.held?.[voice] && (start % perBar === 0 || (changed && !alternating));
         out.push({ step: index, start, length: step.length, note, name: shown ? sheetNoteName(step.names[voice] ?? '', lang) : null });
       });
       before = previous;

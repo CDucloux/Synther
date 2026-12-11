@@ -35,6 +35,8 @@ export interface SheetStep {
   names: string[];
   /** Durée en pas (liaisons `_` comprises). */
   length: number;
+  /** Note tenue depuis le pas précédent (`C5~`) : même voix, pas de nouvelle attaque. */
+  held: boolean[];
 }
 
 /**
@@ -250,13 +252,18 @@ export function noteMidi(name: string): number {
   return 12 * (Number(octave) + 1) + STEPS[NAMES.indexOf(letter)] + (accidental === '#' ? 1 : accidental === 'b' ? -1 : 0);
 }
 
-/** Jetons de la grille : note ou accord (« G3+Bb3 »), « . » silence, « _ » liaison, « | » ignoré. */
+/** Jetons de la grille : note ou accord (« G3+Bb3 »), « . » silence, « _ » liaison, « | » ignoré ;
+ *  dans un accord, « C5~ » = note tenue depuis l'accord précédent (même place dans l'accord). */
 export function parseSteps(text: string): SheetStep[] {
   const steps: SheetStep[] = [];
   for (const token of text.split(/\s+/).filter((item) => item && item !== '|')) {
     if (token === '_' && steps.length) steps[steps.length - 1].length += 1;
-    else if (token === '.' || token === '_') steps.push({ notes: [], names: [], length: 1 });
-    else steps.push({ notes: token.split('+').map(noteMidi), names: token.split('+'), length: 1 });
+    else if (token === '.' || token === '_') steps.push({ notes: [], names: [], length: 1, held: [] });
+    else {
+      const parts = token.split('+');
+      const names = parts.map((part) => part.replace(/~$/, ''));
+      steps.push({ notes: names.map(noteMidi), names, length: 1, held: parts.map((part) => part.endsWith('~')) });
+    }
   }
   return steps;
 }
@@ -300,7 +307,7 @@ export function sheetSound(
     : [];
   // Sans grille : une note répétée (Do), juste pour entendre le son de la fiche.
   const demo = steps.length === 0;
-  const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], names: ['C3'], length: 2 }));
+  const demoSteps: SheetStep[] = [0, 1, 2, 3].map(() => ({ notes: [48], names: ['C3'], length: 2, held: [false] }));
   const stepsPerBeat = demo ? 4 : division(machine, sequence, settings);
   const stepSeconds = 60 / tempo / stepsPerBeat;
   // Écho externe écrit dans la grille (`sequence.echo`, en pas) : une seule répétition, à droite.

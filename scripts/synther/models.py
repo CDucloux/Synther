@@ -36,7 +36,7 @@ from .schema import (
     schema_path,
 )
 
-SEQ_NOTE = re.compile(r"^[A-G][b#]?-?\d$")
+SEQ_NOTE = re.compile(r"^[A-G][b#]?-?\d~?$")
 CITATION = re.compile(r"\[(\d+)\](?!\()")  # [n], pas un lien [texte](url)
 
 
@@ -322,17 +322,30 @@ def _hand_validator(max_steps: int) -> Any:
 def _step_problems(
     steps: str, max_steps: int, max_notes: int
 ) -> Iterator[str]:
-    """Jetons : note (Bb4), accord (G3+Bb3), « . » silence, « _ » liaison."""
+    """Jetons : note (Bb4), accord (G3+Bb3), « . » silence, « _ » liaison,
+    C5~ note tenue depuis l'accord précédent (même place)."""
     tokens = [token for token in steps.split() if token != "|"]
     if not tokens:
         yield "ne doit pas être vide"
     if len(tokens) > max_steps:
         yield f"{len(tokens)} pas, maximum {max_steps}"
     chord = ", accord G3+Bb3+D4" if max_notes > 1 else ""
+    previous: list[str] = []
     for step, token in enumerate(tokens, 1):
+        if token == ".":
+            previous = []
         if token in (".", "_"):
             continue
         notes = token.split("+")
+        for place, note in enumerate(notes):
+            if note.endswith("~") and (
+                place >= len(previous) or previous[place] != note[:-1]
+            ):
+                yield (
+                    f"pas {step} « {token} » : {note} tenue, mais l'accord "
+                    "précédent n'a pas cette note à la même place"
+                )
+        previous = [note.rstrip("~") for note in notes]
         if not all(SEQ_NOTE.match(note) for note in notes):
             yield (
                 f"pas {step} « {token} » invalide (note comme Bb4 / C5 / F#3"
