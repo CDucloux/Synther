@@ -1,80 +1,77 @@
 # Filtres : sculpter le timbre
 
-## Types
+Réécrit le 2026-12-11 d'après le texte intégral des articles Synth Secrets [1-6] et les manuels [7][8]. Marques : **(déduit)** = notre traduction, non publiée ; **(non sourcé)** = usage courant, à vérifier. Positions de potard en Hz : aucune mesure sur les machines (`knowledge/calibration/README.md`).
 
-| Mode | Effet | Quand |
+## 1. Ce que fait un filtre
+
+- **Le cutoff n'est pas le point où le filtre « commence »** : le signal y est déjà à −3 dB, ce qui s'entend [2].
+- **6 dB/oct** (un pôle) : un simple correcteur de tonalité, plus terne mais de timbre inchangé ; insuffisant pour la synthèse [2].
+- Mettre des étages RC en cascade ne suffit pas à faire un bon filtre : le coude reste arrondi [2]. « Pôle » vient de la transformée de Laplace [2].
+- Un **4 pôles** tend vers 24 dB/oct mais passe par des zones à 6, 12 et 18 dB/oct. Deux « 24 dB » (Minimoog, ARP tardifs) ne sonnent pas pareil, deux « 12 dB » (MS-20, Oberheim SEM) non plus [2].
+- Un filtre **déphase** les harmoniques : la forme d'onde change en plus d'être atténuée [1].
+- Passe-bande = passe-bas et passe-haut **en série** ; réjecteur (notch) = les deux **en parallèle** [3].
+- **Le filtre fait le caractère du synthé** : un oscillateur Moog dans un filtre Korg sonne Korg [3].
+
+## 2. Les filtres de nos deux machines
+
+| | Moog Messenger [7] | Korg minilogue XD [8] |
 |---|---|---|
-| **Passe-bas 24 dB/oct (4 pôles)** | coupe net au-dessus du cutoff | Moog, basse ronde, pads chauds |
-| **Passe-bas 12 dB/oct (2 pôles)** | coupe douce, garde de l'air et des aigus | Oberheim SEM, sons plus ouverts, cuivres |
-| **Passe-haut** | retire le grave | nappes aériennes, cymbales, éclaircir une couche |
-| **Passe-bande** | ne garde qu'une zone | sons nasaux, téléphoniques, « wah », voix |
+| Structure | échelle à transistors Moog revisitée ; passe-haut et passe-bande obtenus en mêlant les sorties des pôles | passe-bas analogique, un seul mode ; pente non donnée par le manuel |
+| Modes | 4P LP 24 dB/oct (réponse Moog classique), 2P LP 12 dB/oct (un peu plus brillant), BP 4 pôles (la résonance resserre la bande), HP 2 pôles | passe-bas seulement |
+| Résonance | auto-oscille au maximum et donne un sinus | accentue les harmoniques au cutoff ; peut saturer selon le cutoff et l'entrée ; auto-oscillation non mentionnée |
+| Grave et résonance | échelle classique : le grave baisse quand la résonance monte ; *RES BASS* le préserve | |
+| Suivi de clavier | *KB TRACKING* = 1 V/oct ; autres taux par [KB ASSIGN] | *KEYTRACK* 0, 50, 100 % (100 % = une octave de cutoff par octave, centré sur C4) |
+| Modulation audio | *OSC 2 → CUTOFF* (« filter FM » accordée) | |
+| Saturation | *FB/EXT IN* réinjecte le mixer (le mixer lui-même ne sature pas, gain unitaire) | *DRIVE* 0, 50, 100 % |
 
-## Résonance
+Pages des manuels : Messenger p. 16 (mixer), 17-18 (filtre) ; minilogue XD p. 21. Règle de choix du *RES BASS* pour les basses : `machines/messenger.md` (critère issu des essais).
 
-- Accentue la zone du cutoff → caractère « liquide », « squelchy », « wah ».
-- Haute résonance + enveloppe = **acid**. Haute résonance + LFO = **wobble/wah**.
-- Au maximum : auto-oscillation (un sinus pur) → percussions accordées, sifflets, kicks.
-- **Ladder Moog** : le grave diminue quand la résonance monte. Le Messenger peut compenser avec *RES BASS*.
+## 3. Usages de la résonance [3]
 
-## Cutoff : ordres de grandeur (passe-bas, note grave)
-
-| Ressenti | Cutoff approx. |
+| Réglage | Usage |
 |---|---|
-| sourd, « dans une boîte » | 100-300 Hz |
-| rond, chaud, basse sub | 300-800 Hz |
-| présent, voix | 800 Hz-3 kHz |
-| brillant | 3-8 kHz |
-| ouvert, « crispy » | > 8 kHz |
+| filtre **statique**, résonance moyenne | faire ressortir une zone, faire passer un son dans un mix chargé |
+| deux filtres statiques ou plus | formants : voix, caisses d'instruments (§ 5) |
+| résonance moyenne + **suivi de clavier** | même qualité accentuée sur tout le clavier |
+| au bord de l'auto-oscillation | le filtre sonne avec certains harmoniques : sons « non naturels » propres au synthé |
+| maximum + suivi de clavier | sinus jouable comme un oscillateur ; vibrato en modulant le cutoff |
 
-> Correspondance position de bouton → Hz : **non documentée** ; à mesurer (voir `knowledge/calibration/`).
+Acid, wah, balayages : voir les blueprints `08-basses.md`, `11-sweeps-mouvement.md` (sources propres).
 
-## Suivi de clavier (key tracking)
+## 4. Suivi de clavier
 
-- OFF : les notes aiguës deviennent plus sombres → basse, son homogène en bas.
-- 50 % : compromis naturel pour les leads.
-- 100 % / ON : timbre constant sur tout le clavier ; indispensable si résonance auto-oscillante jouée mélodiquement.
+- Un son acoustique aigu a moins d'harmoniques qu'un grave : le cutoff doit monter **moins vite** que la note, suivi un peu inférieur à 100 % [4].
+- Pour son cuivre, Reid vise environ 95 % (un cutoff qui s'ouvre d'un facteur un peu inférieur à 2 par octave) ; le Minimoog n'offrant que 0, 33, 67 ou 100 %, il prend 100 % : la bosse de résonance reste à la même place par rapport à la note [5].
+- Messenger : *KB TRACKING* ON = 100 % ; un taux plus faible demande [KB ASSIGN] [7]. Suivi OFF : les notes aiguës deviennent plus sombres (non sourcé, conséquence directe).
 
-## Familles de filtres (pour traduire un son)
+## 5. Formants [6]
 
-| Filtre | Synthés | Caractère | Approche Messenger |
+- Un formant est un **pic fixe** du spectre : il ne suit pas la note. Une octave plus haut, ce ne sont plus les mêmes harmoniques qui sont accentués, d'où le changement de caractère selon le registre.
+- Un égaliseur graphique ne convient pas : ses bandes sont trop larges et régulières, alors que les formants sont répartis sans ordre.
+- Trois formants suffisent à imiter une voyelle ; dans la parole, c'est souvent le **deuxième** qui bouge le plus.
+
+| Voyelle (anglais, voix d'homme) | F1 | F2 | F3 |
 |---|---|---|---|
-| Moog ladder 24 dB | Minimoog, Moog modulaire, Sub 37 | gras, rond, perte de grave en résonance | natif (4P LP) |
-| Diode / 303 (~18 dB) | TB-303 | fin, « squelchy », résonance criarde | 4P LP, RES BASS OFF, résonance haute |
-| Roland IR3109 24 dB | Juno, Jupiter, SH-101 | lisse, précis | 4P LP, résonance modérée |
-| SEM 12 dB multimode | Oberheim | ouvert, « brassy » | 2P LP |
-| Korg MS-20 (Sallen-Key) | MS-20 | agressif, crie | M : 2P LP + résonance + FB/EXT IN ; XD : DRIVE 100 % + résonance |
-| CEM / SSM | Prophet-5 | punchy, défini | 4P LP |
-
-## Approfondir (Synth Secrets, index `knowledge/sources/synth-secrets.md`)
-
-- **Le cutoff n'est pas l'endroit où le filtre « commence »** : le signal y est déjà atténué de 3 dB, ce qui s'entend [SS5].
-- **6 dB/oct** = simple correcteur de tonalité (plus terne, timbre inchangé) : insuffisant pour la synthèse [SS5].
-- Un **4 pôles** tend vers 24 dB/oct mais traverse des zones à 6, 12 et 18 dB/oct : deux « 24 dB » (Minimoog, ARP) ne sonnent pas pareil, deux « 12 dB » (MS-20, SEM) non plus [SS5].
-- Un filtre **déphase** chaque harmonique : la forme d'onde est déformée en plus d'être atténuée [SS4].
-- Le **filtre fait le caractère du synthé** : un oscillateur Moog dans un filtre Korg sonne Korg [SS6].
-- Passe-bande = passe-bas + passe-haut en série ; réjecteur (notch) = les deux en parallèle [SS6].
-
-### Usages de la résonance [SS6]
-
-| Résonance | Usage |
-|---|---|
-| filtre **statique**, résonance moyenne | faire ressortir une zone, faire « passer » un son dans le mix |
-| moyenne + **keytrack 100 %** | qualité « accentuée » identique sur tout le clavier |
-| au bord de l'auto-oscillation | le filtre « chante » avec certains harmoniques : distorsion typique, sons bizarres |
-| max + keytrack | sinus jouable comme un oscillateur ; vibrato en modulant le cutoff |
-
-### Formants (voix, caisses d'instrument) [SS23]
-
-- Un formant est un **pic fixe** : il ne suit pas la note. En montant d'une octave, ce ne sont plus les mêmes harmoniques qui sont accentués, d'où le changement de caractère selon le registre (contrairement à un filtre qui suit le clavier).
-- Trois formants suffisent pour reconnaître une voyelle ; le **2e formant** est celui qui bouge le plus quand on parle. Source riche (scie).
-
-| Voyelle (voix d'homme) | F1 | F2 | F3 |
-|---|---|---|---|
-| « i » (*leap*) | 270 | 2300 | 3000 |
-| « ou » (*loop*) | 300 | 870 | 2250 |
-| « i » ouvert (*lip*) | 400 | 2000 | 2550 |
-| « è » (*let*) | 530 | 1850 | 2500 |
-| ≈ « eu » (*lug*) | 640 | 1200 | 2400 |
+| « ee » (*leap*) | 270 | 2300 | 3000 |
+| « oo » (*loop*) | 300 | 870 | 2250 |
+| « i » (*lip*) | 400 | 2000 | 2550 |
+| « e » (*let*) | 530 | 1850 | 2500 |
+| « u » (*lug*) | 640 | 1200 | 2400 |
 | « a » (*lap*) | 660 | 1700 | 2400 |
 
-Avec un seul filtre (Messenger, XD), on n'obtient qu'**un** formant : *BP* résonant (Messenger) placé vers F1 ou F2 donne une couleur « voyelle » approximative ; balayer le cutoff entre deux valeurs = « wah » parlant. Le reste se fait à l'EQ externe.
+Nos machines n'ont qu'un filtre, donc **un** formant au mieux (déduit) : Messenger en *BAND PASS* résonant placé vers F1 ou F2 donne une couleur de voyelle ; balayer le cutoff entre deux valeurs = « wah » parlant. Le reste demande un égaliseur externe.
+
+## 6. Ordres de grandeur (non sourcé)
+
+Faute de calibration, aucune table « position → Hz » ni « ressenti → Hz » n'est fiable ici. Pour placer un filtre, se fier aux réglages des blueprints 08-12 (calés à l'oreille sur les machines) et aux mesures de `scripts/analyze.py` sur un extrait.
+
+## Sources
+
+1. Gordon Reid, « Of Filters & Phase Relationships », Synth Secrets 4, Sound On Sound, août 1999, https://www.soundonsound.com/techniques/filters-phase-relationships
+2. Gordon Reid, « Further With Filters », Synth Secrets 5, Sound On Sound, septembre 1999, https://www.soundonsound.com/techniques/further-filters
+3. Gordon Reid, « Of Responses & Resonance », Synth Secrets 6, Sound On Sound, octobre 1999, https://www.soundonsound.com/techniques/responses-resonance
+4. Gordon Reid, « Synthesizing Wind Instruments », Synth Secrets 24, Sound On Sound, avril 2001, https://www.soundonsound.com/techniques/synthesizing-wind-instruments
+5. Gordon Reid, « Brass Synthesis On A Minimoog », Synth Secrets 26, Sound On Sound, juin 2001, https://www.soundonsound.com/techniques/brass-synthesis-minimoog
+6. Gordon Reid, « Formant Synthesis », Synth Secrets 23, Sound On Sound, mars 2001, https://www.soundonsound.com/techniques/formant-synthesis
+7. Moog Music, *Messenger User Manual*, `manuals/` (p. 16 mixer, p. 17-18 filtre)
+8. Korg, *minilogue xd Owner's Manual*, `manuals/` (p. 21 section FILTER)

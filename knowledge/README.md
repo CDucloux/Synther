@@ -5,9 +5,9 @@
 | Fichier | Contenu | Quand le lire |
 |---|---|---|
 | `synthesis/01-oscillateurs.md` | formes d'onde, harmoniques, detune, sync, FM, sub | choisir la source sonore |
-| `synthesis/02-filtres.md` | types, résonance, ordres de grandeur, familles de filtres | brillance, caractère |
-| `synthesis/03-enveloppes.md` | ADSR et profils types | articulation |
-| `synthesis/04-modulation.md` | LFO, vibrato, glide, sources expressives | mouvement, phrasé |
+| `synthesis/02-filtres.md` | ce que fait un filtre (SS4-6), filtres des deux machines (manuels), résonance, suivi de clavier, formants | brillance, caractère |
+| `synthesis/03-enveloppes.md` | ADSR, contours de référence, limites de l'ADSR, déclenchement, VCA | articulation |
+| `synthesis/04-modulation.md` | LFO, vibrato réaliste, growl, sample and hold, priorités de note, glide, sources expressives | mouvement, phrasé |
 | `synthesis/05-effets.md` | effets et alternatives sans effet | son de référence avec FX |
 | `synthesis/06-vocabulaire-ecoute.md` | adjectif → paramètre, questions de diagnostic | interpréter une description, écrire « Ajuster à l'oreille » |
 | `synthesis/07-imitation-instruments.md` | imiter cuivres, bois, cordes pincées, guitares ; méthode, physique, traductions Messenger / XD | son « réaliste » ou preset qui imite un instrument |

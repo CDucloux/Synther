@@ -1,63 +1,92 @@
 # Oscillateurs : la matière première
 
-## Formes d'onde et contenu harmonique
+Réécrit le 2026-12-11 d'après le texte intégral des articles Synth Secrets cités [n] (relus pour chaque affirmation). Marques : **(déduit)** = notre traduction sur le Messenger ou le minilogue XD, non publiée ; **(non sourcé)** = usage courant gardé faute de mieux, à vérifier avant de le présenter comme un fait. Faits machine : `knowledge/machines/`.
 
-| Forme | Harmoniques | Pente | À l'oreille | Usages typiques |
-|---|---|---|---|---|
-| **Sinus** | fondamentale seule | - | pur, flûté, « sub » | sub-basse, sifflets, FM |
-| **Triangle** | impairs seulement | −12 dB/oct (1/n²) | doux, creux, flûte/ocarina | leads doux, basses rondes, base pour FM / wavefold |
-| **Dent de scie (saw)** | tous (pairs + impairs) | −6 dB/oct (1/n) | brillant, cuivré, « buzzy » | cordes, cuivres, basses, supersaw, acid |
-| **Carré (50 %)** | impairs seulement | −6 dB/oct | creux, boisé, clarinette | basses house, leads 8-bit, clarinette, Lucky Man |
-| **Pulse (< 50 %)** | tous sauf multiples de 1/largeur | −6 dB/oct | nasal, fin, « hautbois » à 10-25 % | leads nasaux, clavecin, Juno |
-| **Bruit blanc** | spectre plat | - | souffle | percussions, vent, attaque, FX |
-| **Wavefold** | ajoute des harmoniques hautes non monotones | - | métallique, « West Coast », vocal | leads agressifs, basses modernes |
+## 1. Forme d'onde = recette d'harmoniques
 
-**Règle d'or** : impairs seuls = creux (carré, triangle) ; tous les harmoniques = plein (scie).
-Le *nasal* vient d'un pulse étroit ou d'un passe-bande.
+- Une corde ne vibre qu'à certaines fréquences, multiples entiers de la plus basse : ce sont les harmoniques. Toute forme d'onde périodique se décrit aussi bien par sa forme que par la liste de ses harmoniques (Fourier) : c'est la même information [1].
+- La synthèse soustractive part d'une onde riche et retire des harmoniques par filtrage [1].
 
-## Combiner deux oscillateurs
+| Onde | Harmoniques | Amplitudes | Source |
+|---|---|---|---|
+| Scie | tous | 1/n | [1] |
+| Carré (50 %) | impairs seulement | 1/n | [2][3] |
+| Triangle | impairs seulement | 1/n² (s'éteignent vite : son doux) | [4] |
+| Impulsion 1:n | ceux de la scie, sauf chaque n-ième | voir § 2 | [2] |
+| Sinus | fondamentale seule | | [1] |
 
-- **Désaccord fin** (detune) : 2-10 cents = chorus/épaississement. 15-25 cents = « fat », vintage, désaccordé assumé.
-  Fréquence de battement ≈ f × (2^(cents/1200) − 1) → à 440 Hz, 5 cents ≈ 1,3 battement/s.
-- **Intervalles** : quinte (+7) = lead « organ/brass » (Minimoog), octave (+12) = épaisseur, quarte (+5) = son « hook » des années 90.
-- **Sync** (hard sync) : l'OSC 2 redémarre à chaque cycle de l'OSC 1. Monter la hauteur de l'OSC 2 → résonance balayée, son « déchirant » (*Cars*, Gary Numan ; leads 80s). Le sync se joue en modulant la hauteur de l'OSC 2 (enveloppe ou LFO).
-- **FM** (1→2 FM sur le Messenger, CROSS MOD sur le minilogue XD) : peu = enrichissement, beaucoup = cloches, métal, inharmonique. Rapports entiers = harmonique ; non entiers = cloche/métal.
-- **Ring mod** : produit somme/différence, cloches, robot.
-- **Sub-oscillateur** : 1 octave sous l'OSC 1 ; donne du poids sans ajouter de brillance (sub en triangle/sinus) ou du grain (sub carré).
+**Onde de départ selon l'instrument** [5] : scie pour la plupart des cuivres et des cordes, carré pour les sons boisés (clarinette), impulsions étroites pour les anches (hautbois, basson). Détails et pourquoi : `07-imitation-instruments.md`.
 
-## Octaves (pieds d'orgue)
+## 2. Impulsion et PWM [2]
 
-32' = −2 oct · 16' = −1 oct · 8' = référence · 4' = +1 oct · 2' = +2 oct.
-Basses : 16'/32'. Leads : 8'/4'. Le réglage dépend aussi de *KB OCTAVE* : noter les deux sur la fiche.
+- Une impulsion de rapport **1:n** a le spectre d'une scie **privée de chaque n-ième harmonique** : 50 % = carré (pas de pairs) ; 33 % = sans 3, 6, 9… ; 25 % = sans 4, 8, 12…
+- Entre deux rapports entiers (Reid prend 28,5 %), ces harmoniques sont atténués sans disparaître.
+- 5 à 10 % : fin, nasal (hautbois). En allant vers 50 % le son s'épaissit ; 50 % exact : creux (clarinette).
+- Une largeur de (50 + X) % sonne comme (50 − X) % : même spectre, phase inversée.
+- **PWM** (largeur modulée par un LFO) : chorus riche, idéal pour ensembles de cordes et leads épais. Ce n'est pas un effet chorus : la modulation agit sur les harmoniques à la source.
+- Pourquoi ça épaissit [6] : une PWM par triangle équivaut à deux composantes qui montent et descendent en hauteur ; deux oscillateurs en PWM désaccordés en donnent quatre.
 
-## Pièges
+## 3. Deux oscillateurs
 
-- Une basse « grosse » vient souvent du **sub + filtre**, pas d'un oscillateur plus grave.
-- Les sons de piano/cordes réels sont **riches en harmoniques puis filtrés** : partir de la scie.
-- Le carré à 50 % exact sonne « jeu vidéo » ; un pulse à 40-45 % plus vivant.
+- **Désaccord** [6] : deux ondes proches battent à la **différence** de leurs fréquences. Deux scies désaccordées épaississent ; trop de désaccord sonne faux. Mieux : désaccord minimal plus un léger vibrato triangle sur **un seul** oscillateur, à une vitesse différente du battement. Le résultat reste trop régulier pour un vrai ensemble.
+- Ordres de grandeur publiés [7] : JX10, DCO2 désaccordé de 4 cents ; Korg T2, désaccord autour de 10 (unités de l'appareil).
+- Battement à 440 Hz pour d cents : 440 × (2^(d/1200) − 1), soit environ 1,3 Hz pour 5 cents (calcul).
+- **Intervalles** (non sourcé) : quinte ou octave entre les deux oscillateurs pour un son d'orgue ou de cuivre plus épais. Pour un cuivre réaliste Reid n'utilise au contraire **qu'un** oscillateur, parce que plusieurs oscillateurs qui dérivent ne ressemblent pas à l'instrument [8].
+- **Sous-oscillateur** (déduit) : une octave sous l'oscillateur 1, du poids sans brillance en plus. Reid note que le *Tuba* d'usine du SH-101 gagne en corps grâce au mélange scie + sub [9].
 
-## Approfondir (Synth Secrets, index `knowledge/sources/synth-secrets.md`)
+## 4. Synchro dure [10]
 
-### Pulse : quelle largeur pour quel timbre [SS10]
+- Règle 1 : la hauteur entendue est celle du **maître**.
+- Règle 2 : si le maître est plus grave que l'esclave, changer la hauteur de l'esclave change le **timbre**, pas la note.
+- Esclave à un multiple entier du maître : la sortie reste une rampe ; sinon, formes exotiques.
+- Seul le maître suit le clavier : le timbre change selon la note jouée. Un contour qui balaie la hauteur de l'esclave donne les balayages spectaculaires de la synchro.
+- Messenger : *SYNC* de l'OSC 2 ; minilogue XD : *SYNC* (`machines/`).
 
-- Règle exacte : une pulse de rapport **1:n** a le spectre d'une scie **sans chaque n-ième harmonique**. 50 % → pas de pairs (carré) ; 33 % → pas de 3, 6, 9… ; 25 % → pas de 4, 8, 12…
-- Entre deux rapports entiers (ex. 28 %), les harmoniques concernés sont atténués sans disparaître.
-- 5-10 % = fin, nasal (hautbois) ; vers 50 % le son s'épaissit ; 50 % exact = creux, boisé (clarinette).
-- Une largeur > 50 % sonne comme son symétrique (60 % = 40 %).
-- **PWM** par LFO lent = chorus « à la source » (cordes ensemble, leads riches). Ce n'est pas un chorus d'effet : la PWM fait varier les harmoniques eux-mêmes.
+## 5. Modulations à fréquence audio
 
-### Modulations audio : AM, ring, FM
+### AM et modulateur en anneau [11]
 
-- **AM** (oscillateur audio sur le volume) : on entend la porteuse + la **somme** + la **différence** des fréquences, le modulateur disparaît [SS11].
-  Modulateur fixe = timbre inharmonique qui change selon la note (agressif). Modulateur qui suit le clavier = timbre stable (rapport 2:1 → composantes à 50/100/150 %, musical).
-- **Ring mod** = AM sans la porteuse : seulement somme et différence → cloches, métal, robot [SS11]. Minilogue XD : *RING* sur le VCO 2.
-- **Oscillateur audio sur le cutoff** = chaque harmonique est modulé en amplitude : c'est le « growl » à fréquence audio [SS11]. Messenger : *OSC 2 → CUTOFF*.
-- **FM** : bandes latérales à porteuse ± n × modulateur [SS12]. La **quantité** de modulation fixe la brillance (peu = proche de l'AM ; beaucoup = spectre large, la fondamentale s'affaiblit) ; la **fréquence** du modulateur fixe la position des partiels.
-- **Rapports porteuse:modulateur** [SS13] : 1:1 ≈ scie filtrée ; 1:2 ≈ carré filtré ; 1:3 ≈ pulse 33 % ; non entier = inharmonique, métallique (la porteuse n'est plus la composante la plus grave).
-- En pratique sur deux VCO : même hauteur, puis doser la FM (Messenger *MOD AMOUNT* en `fm`, XD *CROSS MOD*) ; une **enveloppe sur la quantité de FM** donne des changements de timbre radicaux, « sci-fi » [SS13].
-- Rapports non entiers + enveloppe d'ampli percussive = très bonnes percussions [SS13].
-- En jouant sur tout le clavier, la FM analogique change de couleur (l'indice baisse quand le modulateur monte) : la régler pour le registre joué [SS12].
+- AM : la sortie contient la porteuse, la **somme** et la **différence** des fréquences ; le modulateur lui-même disparaît. Bandes latérales à la moitié de l'amplitude du modulateur.
+- Exemples de Reid : 100/100 Hz et 200/100 Hz musicaux, 371/100 Hz « clangorous » (inharmonique).
+- Modulateur fixe : son agressif qui change d'une touche à l'autre. Modulateur qui suit le clavier : timbre constant. Le niveau du modulateur dose l'inharmonicité.
+- Ondes complexes = beaucoup plus de bandes latérales.
+- **Anneau** : les deux entrées en alternatif, la porteuse disparaît aussi (somme et différence seules). minilogue XD : *RING*.
+- Un signal audio sur la **coupure du filtre** module en amplitude chaque harmonique : « growl » à fréquence audio. Messenger : OSC 2 vers *CUTOFF* (déduit).
 
-### Additif simple [SS14]
+### FM [12][13]
 
-Deux oscillateurs accordés en quinte ou en octave, c'est déjà de l'additif. Un Hammond est un additif à 9 tirettes : il sonne « orgue » parce que son timbre ne change pas dans le temps.
+- Découverte par accident par Chowning à Stanford (vibrato poussé dans l'audio) [12].
+- Bandes latérales à **C ± n·M** ; indice β = excursion / fréquence du modulateur. β faible (≤ 0,1) ≈ AM ; β ≈ 5 = spectre large. Largeur de bande ≈ 2·M·(1 + β) [12].
+- En analogique, jouer plus haut divise β si l'amplitude du modulateur ne suit pas : le timbre change selon le registre, d'où l'intérêt du numérique [12]. Régler la FM pour le registre joué (déduit).
+- Une enveloppe sur l'amplitude du modulateur fait varier la largeur de bande : pas besoin de filtre [12].
+- **Rapports C:M** [13] : 1:1 = tous les harmoniques (≈ scie filtrée) ; 1:2 = impairs (≈ carré) ; 1:3 ≈ impulsion 33 % ; non entier = inharmonique, la porteuse n'est plus la composante la plus grave. Les bandes « négatives » se replient avec phase inversée.
+- 1:1 avec une enveloppe d'orgue ≈ scie ; enveloppe sur le VCA du modulateur = changements de timbre « sci-fi » ; fréquences sans rapport + porteuse enveloppée = bonnes percussions [13].
+- Opérateurs et algorithmes (DX7 : 32) ; la réinjection d'un opérateur sur lui-même transforme le sinus en scie [13].
+- Messenger : *1→2 FM* ; minilogue XD : *CROSS MOD* (`machines/`).
+
+## 6. Additif [14]
+
+- Un orgue Hammond à tirettes est un synthé additif (91 roues phoniques, sorties presque sinusoïdales).
+- Règle de Reid : quelle que soit la méthode et la richesse de l'onde, **un timbre qui ne change pas dans le temps sonne « orgue »**. Les effets (phaser, flanger, écho) n'y changent pas grand-chose.
+
+## 7. Pièges (non sourcé, issus des essais : `retours.md`)
+
+- Une basse « grosse » vient souvent du sub et du filtre, pas d'un oscillateur plus grave.
+- Octaves : 32' = −2 oct, 16' = −1, 8' = référence, 4' = +1, 2' = +2. Calculer la hauteur réelle (Messenger 8' : Do le plus grave = Do4, `machines/messenger.md`).
+
+## Sources
+
+1. Gordon Reid, « What's In A Sound? », Synth Secrets 1, Sound On Sound, mai 1999, https://www.soundonsound.com/techniques/whats-sound
+2. Gordon Reid, « Modulation », Synth Secrets 10, Sound On Sound, février 2000, https://www.soundonsound.com/techniques/modulation
+3. Gordon Reid, « Synthesizing Wind Instruments », Synth Secrets 24, Sound On Sound, avril 2001, https://www.soundonsound.com/techniques/synthesizing-wind-instruments
+4. Gordon Reid, « Practical Percussion Synthesis: Timpani », Synth Secrets 32, Sound On Sound, décembre 2001, https://www.soundonsound.com/techniques/practical-percussion-synthesis-timpani
+5. Gordon Reid, « The Physics Of Percussion », Synth Secrets 2, Sound On Sound, juin 1999, https://www.soundonsound.com/techniques/physics-percussion
+6. Gordon Reid, « Synthesizing Strings: String Machines », Synth Secrets 46, Sound On Sound, février 2003, https://www.soundonsound.com/techniques/synthesizing-strings-string-machines
+7. Gordon Reid, « Synthesizing Strings: PWM & String Sounds », Synth Secrets 47, Sound On Sound, mars 2003, https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds
+8. Gordon Reid, « Brass Synthesis On A Minimoog », Synth Secrets 26, Sound On Sound, juin 2001, https://www.soundonsound.com/techniques/brass-synthesis-minimoog
+9. Gordon Reid, « Roland SH101 & ARP Axxe Brass Synthesis », Synth Secrets 27, Sound On Sound, juillet 2001, https://www.soundonsound.com/techniques/roland-sh101-arp-axxe-brass-synthesis
+10. Gordon Reid, « Synthesizing Acoustic Pianos On The Roland JX10 [Part 1] », Synth Secrets 43, Sound On Sound, novembre 2002, https://www.soundonsound.com/techniques/synthesizing-acoustic-pianos-roland-jx10-1102
+11. Gordon Reid, « Amplitude Modulation », Synth Secrets 11, Sound On Sound, mars 2000, https://www.soundonsound.com/techniques/amplitude-modulation
+12. Gordon Reid, « An Introduction To Frequency Modulation », Synth Secrets 12, Sound On Sound, avril 2000, https://www.soundonsound.com/techniques/introduction-frequency-modulation
+13. Gordon Reid, « More On Frequency Modulation », Synth Secrets 13, Sound On Sound, mai 2000, https://www.soundonsound.com/techniques/more-frequency-modulation
+14. Gordon Reid, « An Introduction To Additive Synthesis », Synth Secrets 14, Sound On Sound, juin 2000, https://www.soundonsound.com/techniques/introduction-additive-synthesis

@@ -15,8 +15,9 @@ Synth Secrets documente des **principes et des patchs d'imitation**, presque jam
 
 ## État de lecture
 
-- **Lus et intégrés : n°1 à 30** (2026-10-14).
-- **À lire : n°31 à 63** (percussions, cloches, pianos, cordes, flûtes, orgues, effets). Reprendre à 31 lors d'une prochaine session.
+- **Texte intégral des 63 articles** disponible depuis le 2026-11-29 (`original-sources/sos/`, hors git).
+- **Fichiers `synthesis/01` à `07` réécrits le 2026-12-11** d'après le texte intégral (chaque affirmation relue, citations numérotées et section Sources) ; les n°31 à 63 y sont cités quand ils servent (timbales, pianos JX10, cordes, flûte, delays).
+- Les notes d'étude détaillées (`synth-secrets-01.md`…) restent limitées aux n°1 à 3 (périmètre fixé par l'utilisateur).
 
 ## Index
 
@@ -52,39 +53,39 @@ Synth Secrets documente des **principes et des patchs d'imitation**, presque jam
 | 28 | août 2001 | Synthesizing Plucked Strings | `/techniques/synthesizing-plucked-strings` | 07-imitation |
 | 29 | sept. 2001 | The Theoretical Acoustic Guitar Patch | `/techniques/theoretical-acoustic-guitar-patch` | 07-imitation |
 | 30 | oct. 2001 | A Final Attempt To Synthesize Guitars | `/techniques/final-attempt-synthesize-guitars` | 07-imitation |
-| 31 | nov. 2001 | Synthesizing Percussion | `/techniques/synthesizing-percussion` | à lire |
-| 32 | déc. 2001 | Practical Percussion Synthesis: Timpani | `/techniques/practical-percussion-synthesis-timpani` | à lire |
-| 33 | janv. 2002 | Synthesizing Drums: The Bass Drum | `/techniques/synthesizing-drums-bass-drum` | à lire |
-| 34 | févr. 2002 | Practical Bass Drum Synthesis | `/techniques/practical-bass-drum-synthesis` | à lire |
-| 35 | mars 2002 | Synthesizing Drums: The Snare Drum | `/techniques/synthesizing-drums-snare-drum` | à lire |
-| 36 | avr. 2002 | Practical Snare Drum Synthesis | `/techniques/practical-snare-drum-synthesis` | à lire |
-| 37 | mai 2002 | Analysing Metallic Percussion | `/techniques/analysing-metallic-percussion` | à lire |
-| 38 | juin 2002 | Synthesizing Realistic Cymbals | `/techniques/synthesizing-realistic-cymbals` | à lire |
-| 39 | juil. 2002 | Practical Cymbal Synthesis | `/techniques/practical-cymbal-synthesis` | à lire |
-| 40 | août 2002 | Synthesizing Bells | `/techniques/synthesizing-bells` | à lire |
-| 41 | sept. 2002 | Synthesizing Cowbells & Claves | `/techniques/synthesizing-cowbells-claves` | à lire |
-| 42 | oct. 2002 | Synthesizing Pianos | `/techniques/synthesizing-pianos` | à lire |
-| 43 | nov. 2002 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 1] | `/techniques/synthesizing-acoustic-pianos-roland-jx10-1102` | à lire |
-| 44 | déc. 2002 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 2] | `/techniques/synthesizing-acoustic-piano-roland-jx10` | à lire |
-| 45 | janv. 2003 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 3] | `/techniques/synthesizing-acoustic-pianos-roland-jx10-part-3` | à lire |
-| 46 | févr. 2003 | Synthesizing Strings: String Machines | `/techniques/synthesizing-strings-string-machines` | à lire |
-| 47 | mars 2003 | Synthesizing Strings: PWM & String Sounds | `/techniques/synthesizing-strings-pwm-string-sounds` | à lire |
-| 48 | avr. 2003 | Synthesizing Bowed Strings: The Violin Family | `/techniques/synthesizing-bowed-strings-violin-family` | à lire |
-| 49 | mai 2003 | Practical Bowed-string Synthesis | `/techniques/practical-bowed-string-synthesis` | à lire |
-| 50 | juin 2003 | Practical Bowed-string Synthesis (continued) | `/techniques/practical-bowed-string-synthesis-continued` | à lire |
-| 51 | juil. 2003 | Articulation & Bowed-string Synthesis | `/techniques/articulation-bowed-string-synthesis` | à lire |
-| 52 | août 2003 | Synthesizing Pan Pipes | `/techniques/synthesizing-pan-pipes` | à lire |
-| 53 | sept. 2003 | Synthesizing Simple Flutes | `/techniques/synthesizing-simple-flutes` | à lire |
-| 54 | oct. 2003 | Practical Flute Synthesis | `/techniques/practical-flute-synthesis` | à lire |
-| 55 | nov. 2003 | Synthesizing Tonewheel Organs: Part 1 | `/techniques/synthesizing-tonewheel-organs-part-1` | à lire |
-| 56 | déc. 2003 | Synthesizing Tonewheel Organs: Part 2 | `/techniques/synthesizing-tonewheel-organs-part-2` | à lire |
-| 57 | janv. 2004 | Synthesizing Hammond Organ Effects | `/techniques/synthesizing-hammond-organ-effects` | à lire |
-| 58 | févr. 2004 | Synthesizing The Rest Of The Hammond Organ: Part 1 | `/techniques/synthesizing-rest-hammond-organ-part-1` | à lire |
-| 59 | mars 2004 | Synthesizing The Rest Of The Hammond Organ: Part 2 | `/techniques/synthesizing-rest-hammond-organ-part-2` | à lire |
-| 60 | avr. 2004 | From Analogue To Digital Effects | `/techniques/analogue-digital-effects` | à lire |
-| 61 | mai 2004 | Creative Synthesis With Delays | `/techniques/creative-synthesis-delays` | à lire |
-| 62 | juin 2004 | More Creative Synthesis With Delays | `/techniques/more-creative-synthesis-delays` | à lire |
-| 63 | juil. 2004 | The Secret Of The Big Red Button | `/techniques/secret-big-red-button` | à lire |
+| 31 | nov. 2001 | Synthesizing Percussion | `/techniques/synthesizing-percussion` | pas encore intégré |
+| 32 | déc. 2001 | Practical Percussion Synthesis: Timpani | `/techniques/practical-percussion-synthesis-timpani` | 01-oscillateurs, 06 |
+| 33 | janv. 2002 | Synthesizing Drums: The Bass Drum | `/techniques/synthesizing-drums-bass-drum` | pas encore intégré |
+| 34 | févr. 2002 | Practical Bass Drum Synthesis | `/techniques/practical-bass-drum-synthesis` | pas encore intégré |
+| 35 | mars 2002 | Synthesizing Drums: The Snare Drum | `/techniques/synthesizing-drums-snare-drum` | pas encore intégré |
+| 36 | avr. 2002 | Practical Snare Drum Synthesis | `/techniques/practical-snare-drum-synthesis` | pas encore intégré |
+| 37 | mai 2002 | Analysing Metallic Percussion | `/techniques/analysing-metallic-percussion` | pas encore intégré |
+| 38 | juin 2002 | Synthesizing Realistic Cymbals | `/techniques/synthesizing-realistic-cymbals` | pas encore intégré |
+| 39 | juil. 2002 | Practical Cymbal Synthesis | `/techniques/practical-cymbal-synthesis` | pas encore intégré |
+| 40 | août 2002 | Synthesizing Bells | `/techniques/synthesizing-bells` | pas encore intégré |
+| 41 | sept. 2002 | Synthesizing Cowbells & Claves | `/techniques/synthesizing-cowbells-claves` | pas encore intégré |
+| 42 | oct. 2002 | Synthesizing Pianos | `/techniques/synthesizing-pianos` | pas encore intégré |
+| 43 | nov. 2002 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 1] | `/techniques/synthesizing-acoustic-pianos-roland-jx10-1102` | 01-oscillateurs |
+| 44 | déc. 2002 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 2] | `/techniques/synthesizing-acoustic-piano-roland-jx10` | pas encore intégré |
+| 45 | janv. 2003 | Synthesizing Acoustic Pianos On The Roland JX10 [Part 3] | `/techniques/synthesizing-acoustic-pianos-roland-jx10-part-3` | pas encore intégré |
+| 46 | févr. 2003 | Synthesizing Strings: String Machines | `/techniques/synthesizing-strings-string-machines` | 01-oscillateurs, 04-modulation, 06 |
+| 47 | mars 2003 | Synthesizing Strings: PWM & String Sounds | `/techniques/synthesizing-strings-pwm-string-sounds` | 01-oscillateurs |
+| 48 | avr. 2003 | Synthesizing Bowed Strings: The Violin Family | `/techniques/synthesizing-bowed-strings-violin-family` | pas encore intégré |
+| 49 | mai 2003 | Practical Bowed-string Synthesis | `/techniques/practical-bowed-string-synthesis` | 04-modulation, 06 |
+| 50 | juin 2003 | Practical Bowed-string Synthesis (continued) | `/techniques/practical-bowed-string-synthesis-continued` | pas encore intégré |
+| 51 | juil. 2003 | Articulation & Bowed-string Synthesis | `/techniques/articulation-bowed-string-synthesis` | pas encore intégré |
+| 52 | août 2003 | Synthesizing Pan Pipes | `/techniques/synthesizing-pan-pipes` | pas encore intégré |
+| 53 | sept. 2003 | Synthesizing Simple Flutes | `/techniques/synthesizing-simple-flutes` | pas encore intégré |
+| 54 | oct. 2003 | Practical Flute Synthesis | `/techniques/practical-flute-synthesis` | 04-modulation, 07-imitation |
+| 55 | nov. 2003 | Synthesizing Tonewheel Organs: Part 1 | `/techniques/synthesizing-tonewheel-organs-part-1` | pas encore intégré |
+| 56 | déc. 2003 | Synthesizing Tonewheel Organs: Part 2 | `/techniques/synthesizing-tonewheel-organs-part-2` | pas encore intégré |
+| 57 | janv. 2004 | Synthesizing Hammond Organ Effects | `/techniques/synthesizing-hammond-organ-effects` | pas encore intégré |
+| 58 | févr. 2004 | Synthesizing The Rest Of The Hammond Organ: Part 1 | `/techniques/synthesizing-rest-hammond-organ-part-1` | pas encore intégré |
+| 59 | mars 2004 | Synthesizing The Rest Of The Hammond Organ: Part 2 | `/techniques/synthesizing-rest-hammond-organ-part-2` | pas encore intégré |
+| 60 | avr. 2004 | From Analogue To Digital Effects | `/techniques/analogue-digital-effects` | pas encore intégré |
+| 61 | mai 2004 | Creative Synthesis With Delays | `/techniques/creative-synthesis-delays` | 05-effets |
+| 62 | juin 2004 | More Creative Synthesis With Delays | `/techniques/more-creative-synthesis-delays` | 05-effets, 06 |
+| 63 | juil. 2004 | The Secret Of The Big Red Button | `/techniques/secret-big-red-button` | pas encore intégré |
 
 ## L'essentiel des n°1-30, en une ligne chacun
 
