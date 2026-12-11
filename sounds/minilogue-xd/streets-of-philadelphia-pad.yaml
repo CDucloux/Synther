@@ -16,13 +16,14 @@ summary: >-
   bas, attaque et release longs, ensemble et grande reverb.
 
 params:
-  voice: {mode: poly, tempo: 96}
+  voice: {mode: poly, tempo: 96, octave: -1}
   vco1: {wave: saw, octave: 8}
   vco2: {wave: saw, octave: 8, pitch: 7}
   mixer: {vco1: 1023, vco2: 900}
   filter: {cutoff: 430, resonance: 60, keytrack: 50}
   amp_eg: {a: 380, d: 700, s: 980, r: 560}
   eg: {a: 380, d: 900, int: 12, target: cutoff}
+  lfo: {wave: tri, rate: 270, int: 90, target: cutoff}
   mod_fx: {on: true, type: Ensemble, subtype: Stereo, time: 300, depth: 60}
   reverb: {on: true, type: Hall, time: 760, depth: 40}
 
@@ -38,11 +39,11 @@ sequence:
       steps: >-
         F5+C6 _ _ _ _ _ _ _ E5+B5 _ _ _ _ _ _ _
 steps:
-  - "Programme init (201 à 500), *VOICE MODE* POLY, *OCTAVE* 0, *TEMPO* 96."
+  - "Programme init (201 à 500), *VOICE MODE* POLY, *OCTAVE* -1, *TEMPO* 96."
   - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +7 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 900, *MULTI* 0."
   - "*FILTER* : *CUTOFF* 430, *RESONANCE* 60, *KEY TRACK* 50 %."
-  - "*EG* sur CUTOFF : *ATTACK* 380, *DECAY* 900, *EG INT* +12 %."
+  - "*EG* sur CUTOFF : *ATTACK* 380, *DECAY* 900, *EG INT* +12 %. *LFO* TRI sur CUTOFF, *RATE* 270, *INT* +90 : le filtre respire."
   - "*AMP EG* : *ATTACK* 380, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 560."
   - "*EFFECTS* : MOD FX Ensemble Stereo (*TIME* 300, 60 %), REVERB Hall (*TIME* 760, 40 %)."
 tweaks:
@@ -65,6 +66,8 @@ analysis:
       *CUTOFF* bas : on ne garde que le corps des scies, sans leur grain
       aigu. La nappe laisse ainsi la place à la voix. L'*EG*, lente, ouvre
       un peu le filtre pendant que l'accord monte : il s'éclaire en entrant.
+      Puis le *LFO*, lent (une respiration toutes les 4 s environ), ouvre et
+      referme le filtre : l'accord tenu ne reste pas figé.
   - title: "Les enveloppes : des accords qui gonflent"
     text: >-
       Attaque d'une demi-seconde environ : chaque accord gonfle vite, sans frapper.
@@ -80,7 +83,7 @@ analysis:
 traceability:
   - "Documenté [1] : accords et voicings de l'intro (clavier arrangé pour guitare), quintes aiguës des couplets, tempo 96, en Fa."
   - "Documenté [2] : Springsteen seul dans « un petit studio », « un tout petit beat et une piste »."
-  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* 0 : d'abord montées d'une octave à l'oreille, puis redescendues à l'écrit sur un nouveau retour de l'utilisateur ; Fa grave de l'accord laissé à la basse (4 voix)."
+  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; LFO sur le filtre ajouté à sa demande (« pas assez de mouvement ») ; Fa grave de l'accord laissé à la basse (4 voix)."
 
 sources:
   - title: "Streets of Philadelphia, Guitar TAB Transcription (Bruce Springsteen)"

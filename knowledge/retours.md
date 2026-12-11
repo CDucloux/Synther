@@ -155,3 +155,4 @@ Format :
 ## 2026-12-11 : Bruce Springsteen, Streets of Philadelphia (nappe)
 
 - « Les nappes sont une octave plus basses » : *OCTAVE* +1 retiré (0), notes à la hauteur écrite. Leçon : une octave fixée à l'oreille peut se discuter ; garder la hauteur de la transcription par défaut et le dire.
+- Suite : « pas assez de mouvement une fois les accords joués, une octave plus bas encore » : *OCTAVE* -1 (une octave sous l'écrit) et *LFO* TRI sur CUTOFF, *RATE* 270 (environ 0,27 Hz), *INT* +90 (environ 0,7 octave sur le moteur du site). Leçon : une nappe tenue deux mesures a besoin d'un mouvement lent du filtre, pas seulement de l'ensemble.
