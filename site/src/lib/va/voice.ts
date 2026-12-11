@@ -146,6 +146,8 @@ export class VaVoice {
   private readonly drift1: Drift;
   private readonly drift2: Drift;
   private lfoPhase = 0;
+  /** Rapport de hauteur du vibrato, recalculé tous les `CONTROL` échantillons. */
+  private vibrato = 1;
   /** Dérive et écart du second oscillateur, recalculés tous les `CONTROL` échantillons (ils bougent lentement). */
   private controlCount = 0;
   private ratio1 = 1;
@@ -214,15 +216,17 @@ export class VaVoice {
     }
     const [fa, fd, fs, fr] = set.filter;
     const sweep = set.stages ? this.filterStages.next(set.stages) : this.filterEnv.next(fa, fd, fs, fr);
-    const bend = set.lfoPitch * lfo + set.envPitch * sweep;
-    const base = bend ? this.freq * Math.pow(2, bend / 12) : this.freq;
     if (this.controlCount <= 0) {
       this.controlCount = CONTROL;
+      // Vibrato au pas de contrôle (moins de 1 ms) : inaudible, et une puissance de moins par échantillon.
+      this.vibrato = set.lfoPitch ? Math.pow(2, (set.lfoPitch * lfo) / 12) : 1;
       this.ratio1 = Math.pow(2, this.drift1.next() / 1200);
       this.ratio2 = Math.pow(2, this.drift2.next() / 1200);
       this.interval2 = Math.pow(2, set.interval / 12);
     }
     this.controlCount -= 1;
+    const bend = set.envPitch * sweep;
+    const base = (bend ? this.freq * Math.pow(2, bend / 12) : this.freq) * this.vibrato;
     const interval2 = set.envPitch2 ? Math.pow(2, (set.interval + set.envPitch2 * sweep) / 12) : this.interval2;
     const pitch1 = base * this.ratio1;
     let pitch2 = (base * interval2 + set.detuneHz) * this.ratio2;
