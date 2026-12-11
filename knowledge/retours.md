@@ -161,3 +161,4 @@ Format :
 - 2026-12-11 (suite) : attaque trop courte : *ATTACK* de l'AMP EG et de l'EG portée de 380 à 470 (environ 1 s au lieu d'une demi-seconde).
 - 2026-12-11 (suite) : deuxième accord de l'intro avec Mi3 en bas au lieu de La3 (d'après l'utilisateur) ; vibrato encore un peu plus rapide (*RATE* 770, environ 6 Hz).
 - 2026-12-11 (suite) : deuxième accord Mi3 La3 Mi4 avec Do5 tenu (pas rejoué). Nouvelle notation de grille `C5~` (note tenue depuis l'accord précédent, même place). L'enveloppe ne repartait pas au deuxième accord : à gate 100 %, la porte se refermait à l'instant exact où la note suivante la rouvrait, donc rien ne la redéclenchait ; le lecteur du site la referme désormais 6 ms avant le pas suivant, sauf liaison.
+- 2026-12-11 (suite) : deuxième accord La3 Mi4 La4 (Do5 tenu) : le Mi3 remplacé par La4, d'après l'utilisateur.
