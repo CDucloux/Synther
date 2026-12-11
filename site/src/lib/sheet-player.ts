@@ -127,11 +127,8 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     nodes.push(panner);
     return panner;
   };
-  if (fx.flanger) {
-    flanger(ctx, input, output, fx.flanger, nodes);
-    return { input, nodes };
-  }
-  input.connect(fx.split ? side(-0.8) : output);
+  if (fx.flanger) flanger(ctx, input, output, fx.flanger, nodes);
+  else input.connect(fx.split ? side(-0.8) : output);
   if (fx.chorus > 0) {
     // Deux lignes à retard courtes, modulées en sens contraire par un LFO lent, l'une à gauche, l'autre
     // à droite : le son s'élargit en stéréo (Chorus Stereo du XD).

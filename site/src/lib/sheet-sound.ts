@@ -309,6 +309,9 @@ export function sheetSound(
   // Flanger externe (`sequence.flanger`, en pas) : le son flangé balaie de gauche à droite, puis revient.
   const flanger = Number(sequence?.flanger ?? 0);
   if (flanger > 0) fx.flanger = flanger * stepSeconds;
+  // Reverb externe (`sequence.reverb`, part envoyée en %) : la ligne ressort du mix.
+  const room = Number(sequence?.reverb ?? 0);
+  if (machine === 'messenger' && room > 0) Object.assign(fx, { reverb: room / 100, reverbTime: 1.6 });
   const convert: Convert = machine === 'messenger' ? messenger : minilogue;
   const loop = steps.reduce((sum, step) => sum + step.length, 0);
   const rides = Array.isArray(sequence?.ride) && loop

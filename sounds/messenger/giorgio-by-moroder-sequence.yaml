@@ -22,8 +22,8 @@ params:
     wave2: 11.5
     osc2_freq: 12.1
   mixer:
-    osc1: 15
-    osc2: 15
+    osc1: 17
+    osc2: 17
   filter:
     mode: lp4
     cutoff: 10.75
@@ -37,6 +37,7 @@ params:
 sequence:
   tempo: 113
   gate: 80
+  reverb: 25
   title: "Am, Em"
   steps: >-
     A4 . C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
@@ -54,13 +55,13 @@ sequence:
 steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* sur 11:00 (triangle), *WAVESHAPE 2* sur 11:30 (entre triangle et scie)."
-  - "*OSC 2 FREQ* ≈ 12:05 (battement lent). *MIXER* : *OSC 1* et *2* sur 3:00."
+  - "*OSC 2 FREQ* ≈ 12:05 (battement lent). *MIXER* : *OSC 1* et *2* à fond."
   - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 10:45, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
   - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* 9:00, *RELEASE* 10:00. Ampli : *ATTACK* 8:00, *SUSTAIN* MAX, *RELEASE* 9:30. *MULTI-TRIG* ON."
 tweaks:
   - "Trop sourd : *CUTOFF* vers 11:30 ; notes qui bavent : *RELEASE* ampli vers 9:00."
 playing:
-  - "Une partie par patch : *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY* ; la Séquence résonante par-dessus."
+  - "Une partie par patch : *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY* ; la Séquence résonante par-dessus ; un peu de reverb externe."
 
 analysis:
   - title: "Les oscillateurs : un sifflement, pas une scie"
@@ -97,6 +98,7 @@ traceability:
   - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM : La mineur puis Mi mineur, 2 mesures chacun ; mesures 63 à 66 d'après une capture de la tablature fournie par l'utilisateur : Fa, Sol, Ré mineur, Mi mineur, même dessin), pistes « Modular Synth » et « Phaser Modular Synth » identiques, différentes de la basse."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante. La mesure plaçait la ligne grave de La2 à Mi4 ; à l'écoute, l'utilisateur entend la couche douce une octave plus haut (« gentle whistle »)."
   - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, réglages d'ampli et *CUTOFF* corrigés par l'utilisateur sur la carte du site, puis monté d'une octave (8', Mi4 à Mi5) ; notes graves de l'arpège retirées à l'écoute de l'utilisateur (cette couche ne joue que les notes du haut)."
+  - "Effet externe (demande de l'utilisateur) : un peu de reverb pour que la couche ressorte du mix ; absente du Messenger, jouée par la carte du site (25 %, 1,6 s)."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"

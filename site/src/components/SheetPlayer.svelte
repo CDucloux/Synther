@@ -65,6 +65,7 @@
     } as Record<Lang, Record<number, string>>,
     echo: { fr: 'écho à droite', en: 'echo on the right' },
     flanger: { fr: 'flanger, de gauche à droite', en: 'flanger, left to right' },
+    reverb: { fr: 'reverb', en: 'reverb' },
     parts: { fr: 'Partie du morceau', en: 'Part of the song' },
     layers: { fr: 'Couches écoutées', en: 'Layers heard' },
     edit: { fr: 'Modifier le son', en: 'Tweak the sound' },
@@ -75,7 +76,7 @@
       lang === 'en' ? ({ Intro: 'Intro', Refrain: 'Chorus', Couplet: 'Verse', Pont: 'Bridge' }[title] ?? title) : title,
   };
   const meta = $derived(
-    [`${sound.tempo} BPM`, ui.step[lang][sound.stepsPerBeat * 4] ?? '', sound.fx.split ? ui.echo[lang] : '', layers.some((item) => item.sound.fx.flanger) ? ui.flanger[lang] : '']
+    [`${sound.tempo} BPM`, ui.step[lang][sound.stepsPerBeat * 4] ?? '', sound.fx.split ? ui.echo[lang] : '', layers.some((item) => item.sound.fx.flanger) ? ui.flanger[lang] : '', sound.machine === 'messenger' && layers.some((item) => item.sound.fx.reverb > 0) ? ui.reverb[lang] : '']
       .filter(Boolean)
       .join(' · '),
   );
