@@ -23,7 +23,7 @@ params:
   filter: {cutoff: 430, resonance: 60, keytrack: 50}
   amp_eg: {a: 470, d: 700, s: 980, r: 560}
   eg: {a: 470, d: 900, int: 12, target: cutoff}
-  lfo: {wave: tri, rate: 750, int: 16, target: pitch}
+  lfo: {wave: tri, rate: 770, int: 16, target: pitch}
   mod_fx: {on: true, type: Ensemble, subtype: Stereo, time: 300, depth: 60}
   reverb: {on: true, type: Hall, time: 760, depth: 40}
 
@@ -33,7 +33,7 @@ sequence:
   gate: 100
   title: Intro
   steps: >-
-    F3+F4+A4+C5 _ _ _ _ _ _ _ A3+E4+A4+C5 _ _ _ _ _ _ _
+    F3+F4+A4+C5 _ _ _ _ _ _ _ E3+E4+A4+C5 _ _ _ _ _ _ _
   parts:
     - title: Couplet
       steps: >-
@@ -43,7 +43,7 @@ steps:
   - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +7 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 900, *MULTI* 0."
   - "*FILTER* : *CUTOFF* 430, *RESONANCE* 60, *KEY TRACK* 50 %."
-  - "*EG* sur CUTOFF : *ATTACK* 470, *DECAY* 900, *EG INT* +12 %. *LFO* TRI sur PITCH, *RATE* 750, *INT* +16 : vibrato léger."
+  - "*EG* sur CUTOFF : *ATTACK* 470, *DECAY* 900, *EG INT* +12 %. *LFO* TRI sur PITCH, *RATE* 770, *INT* +16 : vibrato léger."
   - "*AMP EG* : *ATTACK* 470, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 560."
   - "*EFFECTS* : MOD FX Ensemble Stereo (*TIME* 300, 60 %), REVERB Hall (*TIME* 760, 40 %)."
 tweaks:
@@ -66,7 +66,7 @@ analysis:
       *CUTOFF* bas : on ne garde que le corps des scies, sans leur grain
       aigu. La nappe laisse ainsi la place à la voix. L'*EG*, lente, ouvre
       un peu le filtre pendant que l'accord monte : il s'éclaire en entrant.
-      Le *LFO* sur PITCH ajoute un vibrato léger (environ 5 Hz, une
+      Le *LFO* sur PITCH ajoute un vibrato léger (environ 6 Hz, une
       douzaine de cents) : l'accord tenu ne reste pas figé.
   - title: "Les enveloppes : des accords qui gonflent"
     text: >-
@@ -83,7 +83,7 @@ analysis:
 traceability:
   - "Documenté [1] : accords et voicings de l'intro (clavier arrangé pour guitare), quintes aiguës des couplets, tempo 96, en Fa."
   - "Documenté [2] : Springsteen seul dans « un petit studio », « un tout petit beat et une piste »."
-  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; vibrato (LFO sur PITCH) ajouté à sa demande (« pas assez de mouvement ») ; premier accord avec le Fa grave (Fa3), à la demande de l'utilisateur."
+  - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; vibrato (LFO sur PITCH) ajouté à sa demande (« pas assez de mouvement ») ; basses des accords de l'intro (Fa3, Mi3) d'après l'utilisateur."
 
 sources:
   - title: "Streets of Philadelphia, Guitar TAB Transcription (Bruce Springsteen)"
