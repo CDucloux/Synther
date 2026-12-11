@@ -89,6 +89,8 @@ extra:
       swing: {type: number, min: 0, max: 100, default: 50, label: Swing, unit: " %", hide: true}
       # Écho externe (pédale ou effet de la console) : retard en pas, son direct à gauche, écho à droite.
       echo: {type: number, min: 0, max: 16, default: 0, label: Écho externe, unit: " pas", hide: true}
+      # Flanger externe : durée d'un aller-retour gauche, droite, gauche, en pas (le son balaie la stéréo).
+      flanger: {type: number, min: 0, max: 256, default: 0, label: Flanger externe, unit: " pas", hide: true}
     # Transposition par touche tenue pendant la lecture (manuel p. 24).
     transpose: {key: str, text: str}
     transpose_hint: "touche tenue ; Do5 = 2e Do du clavier"

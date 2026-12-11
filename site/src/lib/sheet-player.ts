@@ -82,6 +82,37 @@ function reverb(
   }
 }
 
+/**
+ * Flanger externe (pédale ou console, Giorgio by Moroder) : retard très court (1 à 7 ms) réinjecté et
+ * mélangé au direct, qui creuse des crans qui glissent ; le même LFO lent (cosinus) promène le tout
+ * dans la stéréo, en partant de la gauche.
+ *   input, output : entrée sèche et sortie commune ; seconds : durée d'un aller-retour.
+ */
+function flanger(ctx: AudioContext, input: AudioNode, output: AudioNode, seconds: number, nodes: AudioNode[]): void {
+  const lfo = ctx.createOscillator();
+  lfo.setPeriodicWave(ctx.createPeriodicWave(new Float32Array([0, 1]), new Float32Array([0, 0])));
+  lfo.frequency.value = 1 / seconds;
+  const delay = ctx.createDelay(0.02);
+  delay.delayTime.value = 0.004;
+  const depth = ctx.createGain();
+  depth.gain.value = 0.003;
+  const feedback = ctx.createGain();
+  feedback.gain.value = 0.6;
+  const mix = ctx.createGain();
+  mix.gain.value = 0.6;
+  const panner = ctx.createStereoPanner();
+  const sweep = ctx.createGain();
+  sweep.gain.value = -0.9;
+  input.connect(mix);
+  input.connect(delay).connect(feedback).connect(delay);
+  delay.connect(mix);
+  lfo.connect(depth).connect(delay.delayTime);
+  lfo.connect(sweep).connect(panner.pan);
+  mix.connect(panner).connect(output);
+  lfo.start();
+  nodes.push(lfo, delay, depth, feedback, mix, panner, sweep);
+}
+
 /** Chaîne d'effets : entrée → (son direct, chorus, écho, réverbération) → sortie commune. */
 function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: AudioNode[] } {
   // Sans la réverbération commune du site : la fiche sonne comme la machine, effets de la fiche seuls.
@@ -96,6 +127,10 @@ function effects(ctx: AudioContext, fx: SheetFx): { input: GainNode; nodes: Audi
     nodes.push(panner);
     return panner;
   };
+  if (fx.flanger) {
+    flanger(ctx, input, output, fx.flanger, nodes);
+    return { input, nodes };
+  }
   input.connect(fx.split ? side(-0.8) : output);
   if (fx.chorus > 0) {
     // Deux lignes à retard courtes, modulées en sens contraire par un LFO lent, l'une à gauche, l'autre

@@ -24,6 +24,8 @@ export interface SheetFx {
   doublingTime?: number;
   /** Écho externe d'une fiche Messenger : son direct à gauche, écho seul à droite, même niveau. */
   split?: boolean;
+  /** Flanger externe d'une fiche Messenger : durée d'un aller-retour gauche, droite, gauche, en secondes. */
+  flanger?: number;
 }
 
 export interface SheetStep {
@@ -304,6 +306,9 @@ export function sheetSound(
   // Écho externe écrit dans la grille (`sequence.echo`, en pas) : une seule répétition, à droite.
   const echo = Number(sequence?.echo ?? 0);
   if (echo > 0) Object.assign(fx, { delayTime: echo * stepSeconds, delayFeedback: 0, split: true });
+  // Flanger externe (`sequence.flanger`, en pas) : le son flangé balaie de gauche à droite, puis revient.
+  const flanger = Number(sequence?.flanger ?? 0);
+  if (flanger > 0) fx.flanger = flanger * stepSeconds;
   const convert: Convert = machine === 'messenger' ? messenger : minilogue;
   const loop = steps.reduce((sum, step) => sum + step.length, 0);
   const rides = Array.isArray(sequence?.ride) && loop

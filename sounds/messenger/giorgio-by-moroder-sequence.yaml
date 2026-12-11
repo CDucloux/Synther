@@ -7,43 +7,36 @@ reference:
   artist: Daft Punk
   song: Giorgio by Moroder
   year: 2013
-  part: "arpège en doubles croches qui démarre après le monologue (« click »), couche claire"
+  part: "arpège après le monologue (« click »), couche douce"
   original_synth: "plusieurs synthés superposés, joués en MIDI (modèles non précisés)"
   original_synth_short: synthés superposés
 summary: >-
-  L'arpège qui démarre quand Moroder parle du « click » : des doubles croches
-  qui sautent entre la fondamentale grave et l'accord de La mineur, puis de Mi
-  mineur. Couche 1 de 2 : la voix claire et pincée, à superposer à la
-  Séquence résonante.
+  L'arpège du « click », couche 1 de 2 : un sifflement doux et rond, à
+  superposer à la Séquence résonante.
 
 params:
-  lfo1:
-    rate: 9
-    depth: 12.5
-    wave: tri
-    dest: cutoff
   osc:
-    oct1: 16
-    oct2: 16
-    wave1: 12
-    wave2: 13.5
-    osc2_freq: 12.25
+    oct1: 8
+    oct2: 8
+    wave1: 11
+    wave2: 11.5
+    osc2_freq: 12.1
   mixer:
     osc1: 15
-    osc2: 17
+    osc2: 15
   filter:
     mode: lp4
-    cutoff: 13
-    eg_amount: 13.5
-    resonance: 10
+    cutoff: 12
+    eg_amount: 12.5
+    resonance: 8
     kb_tracking: true
-  fenv: {a: 7, d: 10.5, s: 8, r: 10}
-  aenv: {a: 8.25, d: 12, s: 9, r: 10.5}
+  fenv: {a: 7.5, d: 10.5, s: 9, r: 10}
+  aenv: {a: 9, d: 12, s: 12, r: 11}
   env: {multi_trig: true}
 
 sequence:
   tempo: 113
-  gate: 50
+  gate: 80
   steps: >-
     A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
     A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
@@ -52,53 +45,52 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 16'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* ≈ 1:30 (carré)."
-  - "*OSC 2 FREQ* ≈ 12:15 (battement). *MIXER* : *OSC 2* à fond, *OSC 1* ≈ 3:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 1:00, *RESONANCE* ≈ 10:00, *KB TRACKING* ON."
-  - "*EG AMOUNT* ≈ 1:30 (+30 %). Enveloppe filtre : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00."
-  - "Enveloppe ampli : *ATTACK* ≈ 8:15, *DECAY* midi, *SUSTAIN* ≈ 9:00, *RELEASE* ≈ 10:30. *MULTI-TRIG* ON."
-  - "*LFO 1* : TRI vers CUTOFF, *RATE* ≈ 9:00, *DEPTH* ≈ 12:30 (le filtre respire)."
+  - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* sur 11:00 (triangle), *WAVESHAPE 2* sur 11:30 (entre triangle et scie)."
+  - "*OSC 2 FREQ* ≈ 12:05 (battement lent). *MIXER* : *OSC 1* et *2* sur 3:00."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* midi, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
+  - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* 9:00, *RELEASE* 10:00. Ampli : *ATTACK* 9:00, *DECAY* et *SUSTAIN* midi, *RELEASE* 11:00. *MULTI-TRIG* ON."
 tweaks:
-  - "Trop « scie », trop brillant : *OSC 1* vers 1:00, *CUTOFF* vers midi."
-  - "Note qui claque trop : *ATTACK* ampli vers 8:30."
+  - "Trop sourd : *CUTOFF* vers 12:30 ; ça pince encore : *EG AMOUNT* vers midi."
+  - "Notes qui bavent : *RELEASE* ampli vers 10:00 ; trop sec : *ATTACK* vers 9:30."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 notes, *RECORD*, *PLAY*."
   - "Une passe enregistrée par fiche, puis la Séquence résonante par-dessus, même grille."
 
 analysis:
-  - title: "Les oscillateurs : deux ondes pour des couches de synthés"
+  - title: "Les oscillateurs : un sifflement, pas une scie"
     text: >-
       L'arpège a été joué en MIDI à travers plusieurs synthés superposés [1]
       (Prophet 5, Jupiter 6, Juno 106, CS80 étaient dans la pièce, sans savoir
-      lesquels ont servi). Une *scie* et un *carré* légèrement
-      désaccordés^[Les deux ondes « battent » : le son s'épaissit comme deux
-      instruments qui jouent ensemble.] font la couche claire, en 16' : les
-      notes sonnent de La2 à Mi4, comme sur la transcription [3].
-  - title: "Le filtre : clair, il suit les notes"
+      lesquels ont servi). Cette couche est la plus douce : un *triangle*,
+      presque sans harmoniques, et une onde à mi-chemin du triangle et de la
+      scie, à peine désaccordée^[Les deux ondes « battent » lentement : le
+      sifflement ondule comme un souffle.]. En 8', le sifflement passe au-dessus
+      de la couche résonante.
+  - title: "Le filtre : fermé, sans pic"
     text: >-
-      Un *CUTOFF* moyen garde le corps de la scie sans grésiller ; l'*EG
-      AMOUNT* ouvre le filtre à chaque double croche puis il retombe vite : le
-      « pic » qui détache les notes. *KB TRACKING* garde la même couleur du La
-      grave au Mi aigu. La résonance est laissée à l'autre couche.
-  - title: "Les enveloppes : pincé, avec un peu de corps"
+      Le 4 pôles à midi ôte le peu d'harmoniques qui reste : il ne garde que le
+      corps rond de la note. Pas de résonance, très peu d'*EG AMOUNT* : la note
+      ne claque pas, elle siffle. *KB TRACKING* garde la même douceur du grave
+      à l'aigu. Le « squelch » est laissé à l'autre couche.
+  - title: "Les enveloppes : arrondies et liées"
     text: >-
-      Une attaque de 15 à 20 ms, mesurée sur le disque : la note ne claque pas,
-      elle s'arrondit. Le filtre retombe vite, le volume tient un peu : à 113
-      BPM, une double croche dure 133 ms. *MULTI-TRIG* relance les enveloppes
-      à chaque pas.
+      L'attaque est lente pour une double croche (le son « gonfle » au lieu de
+      frapper), le sustain tient à mi-course et les notes sont presque liées
+      (*GATE* 80 %). À 113 BPM, une double croche dure 133 ms : le sifflement
+      reste continu, seule la hauteur saute.
   - title: "Le mouvement : deux couches, un seul dessin"
     text: >-
-      Le motif alterne la fondamentale grave et les notes de l'accord (La, Do,
-      Si, Mi) [3], puis le même dessin sur Mi mineur. Sur le disque, deux
-      couches jouent ces notes [3] : celle-ci, claire, et une couche résonante
-      qui « squelche » derrière (fiche Séquence résonante). Le phaser de
-      l'original manque ici.
+      Le motif alterne la fondamentale et les notes de l'accord (La, Do, Si,
+      Mi) [3], puis le même dessin sur Mi mineur. Sur le disque, deux couches
+      jouent ces notes [3] : ce sifflement doux devant, et une couche
+      résonante qui « squelche » derrière, dans un flanger (fiche Séquence
+      résonante).
 
 traceability:
   - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
   - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM, La mineur 2 mesures, Mi mineur 2 mesures, même dessin), pistes « Modular Synth » et « Phaser Modular Synth » identiques, différentes de la basse."
-  - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, octave de la transcription (harmoniques 7 et 15 à 17 des notes graves présentes), tempo 113,6, attaque 16 ms, scie ou scie et carré, deux couches dont une résonante."
-  - "Reconstitué : réglages et positions Messenger ; grille saisie une octave plus haut (La3 à Mi5), jouée en 16'. Phaser absent."
+  - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante. La mesure plaçait la ligne grave de La2 à Mi4 ; à l'écoute, l'utilisateur entend la couche douce une octave plus haut (« gentle whistle »)."
+  - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, puis monté d'une octave (8', La3 à Mi5)."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"
