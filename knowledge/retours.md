@@ -156,3 +156,4 @@ Format :
 
 - « Les nappes sont une octave plus basses » : *OCTAVE* +1 retiré (0), notes à la hauteur écrite. Leçon : une octave fixée à l'oreille peut se discuter ; garder la hauteur de la transcription par défaut et le dire.
 - Suite : « pas assez de mouvement une fois les accords joués, une octave plus bas encore » : *OCTAVE* -1 (une octave sous l'écrit) et *LFO* TRI sur CUTOFF, *RATE* 270 (environ 0,27 Hz), *INT* +90 (environ 0,7 octave sur le moteur du site). Leçon : une nappe tenue deux mesures a besoin d'un mouvement lent du filtre, pas seulement de l'ensemble.
+- Suite : « plutôt un vibrato que jouer sur le cutoff » : *LFO* TRI sur PITCH, *RATE* 720 (environ 4,5 Hz), *INT* +16 (une douzaine de cents) à la place du LFO sur le filtre. Leçon : pour faire vivre une nappe de cordes, le vibrato d'abord (comme un pupitre de cordes), pas une respiration du filtre.
