@@ -26,35 +26,41 @@ params:
     osc2: 15
   filter:
     mode: lp4
-    cutoff: 11.5
+    cutoff: 10.75
     eg_amount: 12.5
     resonance: 8
     kb_tracking: true
   fenv: {a: 7.5, d: 10.5, s: 9, r: 10}
-  aenv: {a: 9, d: 12, s: 12, r: 11}
+  aenv: {a: 8, d: 12, s: 17, r: 9.5}
   env: {multi_trig: true}
 
 sequence:
   tempo: 113
   gate: 80
+  title: "Am, Em"
   steps: >-
     A4 . C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
     . A4 C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
     E4 . G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4 |
     . E4 G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4
+  parts:
+    - title: "F, G, Dm, Em"
+      steps: >-
+        F4 . A4 . G4 . A4 C5 . F4 A4 . G4 . A4 F4 |
+        G4 . B4 . A4 . B4 D5 . G4 B4 . A4 . B4 G4 |
+        D4 . F4 . E4 . F4 A4 . D4 F4 . E4 . F4 D4 |
+        E4 . G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 .
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
   - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* sur 11:00 (triangle), *WAVESHAPE 2* sur 11:30 (entre triangle et scie)."
   - "*OSC 2 FREQ* ≈ 12:05 (battement lent). *MIXER* : *OSC 1* et *2* sur 3:00."
-  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 11:30, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
-  - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* 9:00, *RELEASE* 10:00. Ampli : *ATTACK* 9:00, *DECAY* et *SUSTAIN* midi, *RELEASE* 11:00. *MULTI-TRIG* ON."
+  - "*FILTER* : 4P LOW PASS, *CUTOFF* ≈ 10:45, *RESONANCE* ≈ 8:00, *KB TRACKING* ON. *EG AMOUNT* ≈ 12:30 (+10 %)."
+  - "Filtre : *ATTACK* 7:30, *DECAY* 10:30, *SUSTAIN* 9:00, *RELEASE* 10:00. Ampli : *ATTACK* 8:00, *SUSTAIN* MAX, *RELEASE* 9:30. *MULTI-TRIG* ON."
 tweaks:
-  - "Trop sourd : *CUTOFF* vers midi ; ça pince encore : *EG AMOUNT* vers midi."
-  - "Notes qui bavent : *RELEASE* ampli vers 10:00 ; trop sec : *ATTACK* vers 9:30."
+  - "Trop sourd : *CUTOFF* vers 11:30 ; notes qui bavent : *RELEASE* ampli vers 9:00."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY*."
-  - "Une passe enregistrée par fiche, puis la Séquence résonante par-dessus, même tempo."
+  - "Une partie par patch : *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY* ; la Séquence résonante par-dessus."
 
 analysis:
   - title: "Les oscillateurs : un sifflement, pas une scie"
@@ -68,15 +74,15 @@ analysis:
       de la couche résonante.
   - title: "Le filtre : fermé, sans pic"
     text: >-
-      Le 4 pôles à 11:30 ôte le peu d'harmoniques qui reste : il ne garde que le
+      Le 4 pôles à 10:45 ôte le peu d'harmoniques qui reste : il ne garde que le
       corps rond de la note. Pas de résonance, très peu d'*EG AMOUNT* : la note
       ne claque pas, elle siffle. *KB TRACKING* garde la même douceur du grave
       à l'aigu. Le « squelch » est laissé à l'autre couche.
   - title: "Les enveloppes : arrondies et liées"
     text: >-
-      L'attaque est lente pour une double croche (le son « gonfle » au lieu de
-      frapper), le sustain tient à mi-course et les notes sont presque liées
-      (*GATE* 80 %). À 113 BPM, une double croche dure 133 ms : le sifflement
+      Une attaque brève mais pas sèche, un sustain au maximum : la note garde
+      tout son volume tant que la gate est ouverte (*GATE* 80 %), puis un
+      release court la ferme sans bavure. À 113 BPM, une double croche dure 133 ms : le sifflement
       saute de note en note, avec un trou à la place de chaque grave.
   - title: "Le mouvement : deux couches, un seul dessin"
     text: >-
@@ -88,9 +94,9 @@ analysis:
 
 traceability:
   - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
-  - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM, La mineur 2 mesures, Mi mineur 2 mesures, même dessin), pistes « Modular Synth » et « Phaser Modular Synth » identiques, différentes de la basse."
+  - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM : La mineur puis Mi mineur, 2 mesures chacun ; mesures 63 à 66 d'après une capture de la tablature fournie par l'utilisateur : Fa, Sol, Ré mineur, Mi mineur, même dessin), pistes « Modular Synth » et « Phaser Modular Synth » identiques, différentes de la basse."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante. La mesure plaçait la ligne grave de La2 à Mi4 ; à l'écoute, l'utilisateur entend la couche douce une octave plus haut (« gentle whistle »)."
-  - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, puis monté d'une octave (8', Mi4 à Mi5) ; notes graves de l'arpège retirées à l'écoute de l'utilisateur (cette couche ne joue que les notes du haut)."
+  - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, réglages d'ampli et *CUTOFF* corrigés par l'utilisateur sur la carte du site, puis monté d'une octave (8', Mi4 à Mi5) ; notes graves de l'arpège retirées à l'écoute de l'utilisateur (cette couche ne joue que les notes du haut)."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"
@@ -106,4 +112,4 @@ sources:
     site: Songsterr, tablature de contributeur
     date: septembre 2026
     url: https://www.songsterr.com/a/wsa/daft-punk-giorgio-by-moroder-tab-s405392
-    note: mesures 55 à 62, comparées à la piste basse (Nathan East)
+    note: mesures 55 à 66, comparées à la piste basse (Nathan East)

@@ -36,18 +36,26 @@ sequence:
   tempo: 113
   gate: 50
   flanger: 32
+  title: "Am, Em"
   steps: >-
     A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
     A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
     E4 E3 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4 |
     E3 E4 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4
+  parts:
+    - title: "F, G, Dm, Em"
+      steps: >-
+        F4 F3 A4 F3 G4 F3 A4 C5 F3 F4 A4 F3 G4 F3 A4 F4 |
+        G4 G3 B4 G3 A4 G3 B4 D5 G3 G4 B4 G3 A4 G3 B4 G4 |
+        D4 D3 F4 D3 E4 D3 F4 A4 D3 D4 F4 D3 E4 D3 F4 D4 |
+        E4 E3 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E3
   ride:
     - control: filter.cutoff
       path: "12 13.5 12.5 14 12"
-      text: "*CUTOFF* entre midi et 2:00"
+      text: "*CUTOFF* midi à 2:00"
     - control: filter.resonance
       path: "13.5 15 14 15.5 13.5"
-      text: "*RESONANCE* entre 1:30 et 3:30, lentement"
+      text: "*RESONANCE* 1:30 à 3:30"
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
@@ -58,7 +66,7 @@ steps:
 tweaks:
   - "Ça siffle : *RESONANCE* vers 1:00. Couvre la couche claire : *OSC 1* vers 1:00."
 playing:
-  - "Deuxième passe, tout l'arpège, par-dessus la couche claire, dans un flanger externe."
+  - "Tout l'arpège, par-dessus la couche claire, dans un flanger externe."
 
 analysis:
   - title: "L'oscillateur : une scie seule"
@@ -88,7 +96,7 @@ analysis:
       pas, la carte du site le joue.
 
 traceability:
-  - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques)."
+  - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques), mesures 55 à 66 (deux parties)."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : bosse de résonance vers 1,1 à 1,5 kHz qui ne suit pas les notes, sur les mêmes pas que l'arpège ; extrait sans grave sous 250 Hz."
   - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour toutes les deux mesures, vitesse reconstituée à l'oreille)."
   - "Reconstitué : couche résonante décrite par l'utilisateur (« style TB 303 ») ; aucun document sur le synthé qui la joue. Réglages, positions et gestes à la main à l'oreille et d'après la mesure."
@@ -107,4 +115,4 @@ sources:
     site: Songsterr, tablature de contributeur
     date: septembre 2026
     url: https://www.songsterr.com/a/wsa/daft-punk-giorgio-by-moroder-tab-s405392
-    note: mesures 55 à 62, comparées à la piste basse (Nathan East)
+    note: mesures 55 à 66, comparées à la piste basse (Nathan East)
