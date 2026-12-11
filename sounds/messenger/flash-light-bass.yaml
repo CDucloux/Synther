@@ -1,0 +1,114 @@
+synth: messenger
+title: Flash Light Bass
+category: basse
+tags: [funk, p-funk, "1970s", minimoog, sequence]
+confidence: 2
+reference:
+  artist: Parliament
+  song: Flash Light
+  year: 1977
+  part: basse de synthé de tout le morceau, jouée au clavier par Bernie Worrell
+  original_synth: "Minimoog Model D (trois, peut-être quatre, reliés)"
+  original_synth_short: Minimoog Model D
+summary: >-
+  La basse de synthé qui a fait basculer le funk : une descente chromatique
+  Do, Si bémol, Sol, Fa dièse, Fa jouée en croches, deux scies à l'octave,
+  un filtre plutôt fermé et un son tenu, gras, qui glisse un peu.
+
+params:
+  osc:
+    oct1: 32
+    oct2: 16
+    wave1: 12
+    wave2: 12
+    osc2_freq: 12.1
+  mixer:
+    osc1: 17
+    osc2: 15
+  filter:
+    mode: lp2
+    fb_ext: 11
+    cutoff: 13.5
+    eg_amount: 13
+    resonance: 9.5
+    kb_tracking: true
+    res_bass: false
+  fenv: {a: 7, d: 9.5, s: 9.5, r: 9}
+  aenv: {a: 7.5, d: 12, s: 16.5, r: 8.5}
+  perf: {glide: 8.5}
+
+sequence:
+  tempo: 105
+  gate: 75
+  steps: >-
+    C4 _ C4 _ Bb3 _ Bb3 _ G3 _ G3 _ F#3 _ F#3 _ |
+    F3 _ . . . . . . F3 _ A3 _ Bb3 _ B3 _
+
+settings:
+  - {name: "Glide Config (CONFIG 1.3)", value: "PGM 1 *Legato Glide* OFF : glisse à chaque note, comme un vieux Moog"}
+
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "Scies : *OCTAVE 1* 32', *OCTAVE 2* 16', *OSC 2 FREQ* à peine à droite. *MIXER* : *OSC 1* à fond, *OSC 2* 3:00, *FB/EXT IN* 11:00, pas de *SUB OSC*."
+  - "2P LOW PASS, *CUTOFF* 1:30, *RESONANCE* 9:30, *KB TRACKING* ON, *RES BASS* OFF, *EG AMOUNT* 1:00 (+20 %)."
+  - "Filtre : *DECAY* 9:30, *SUSTAIN* 9:30. Ampli : *ATTACK* 7:30, *SUSTAIN* 4:30, *RELEASE* 8:30."
+  - "*MULTI-TRIG* OFF, *GLIDE* 8:30 (à peine)."
+tweaks:
+  - "Trop brillant : *CUTOFF* vers 12:30 ; trop sourd : *FB/EXT IN* vers midi."
+  - "Trop « wah » : *EG AMOUNT* vers 12:30."
+  - "Pas assez rond sous les doigts : *GLIDE* 9:00."
+playing:
+  - "Croches un peu traînées, jamais au métronome [3]."
+
+analysis:
+  - title: "Les oscillateurs : deux scies à l'octave"
+    text: >-
+      Sur la basse isolée, presque toutes les notes ont le spectre d'une scie,
+      avec des harmoniques paires un peu plus fortes que les impaires : une
+      seconde scie une octave au-dessus de la première (32' et 16').
+      Le Do sonne à
+      65 Hz, dans le registre d'une basse électrique.
+  - title: "Le filtre : fermé, presque immobile"
+    text: >-
+      La coupure reste basse, environ deux octaves au-dessus de la note, et
+      ne s'ouvre que d'à peu près une octave à l'attaque, très brièvement : le
+      son est gras plutôt que « wah ». Syntorial dose aussi l'enveloppe de
+      filtre à 10 % seulement, avec un peu de résonance et de saturation [4].
+      Le calage préfère la pente douce du 2 pôles, qui garde un peu de grain
+      pendant la note. *KB TRACKING* garde la même couleur du Fa grave au Do.
+  - title: "Les enveloppes : une note tenue"
+    text: >-
+      L'ampli tient la note à pleine puissance (sustain mesuré à 95 %) et la
+      coupe en 25 ms environ : pas de « pop » qui retombe, une basse d'orgue,
+      épaisse. Le filtre fait seulement une petite bouffée au début de chaque
+      note. Déclenchement simple, comme le Minimoog.
+  - title: "Le jeu : une basse jouée, pas programmée"
+    text: >-
+      Bootsy Collins a refusé la ligne ; Bernie Worrell l'a jouée sur au moins
+      trois Minimoog reliés [1][2]. Elle n'est pas « sur la grille » : Attack
+      conseille un swing de doubles croches [3]. Le glide de chaque note (environ
+      100 ms mesurés) et les variations de fin de mesure font le reste.
+
+traceability:
+  - "Documenté [1][2] : Worrell sur au moins trois Minimoog. Documenté [3] : 105 BPM, jeu swingué. Documenté [5] : notes du riff. Recette [4] : enveloppe de filtre 10 %, drive 32 %."
+  - "Mesuré sur la basse isolée de l'extrait Deezer : 105,5 BPM, notes de [5], Do 2 à 65 Hz ; scie, paires un peu plus fortes ; ouverture du filtre d'environ 0,9 octave ; sustain 0,95 ; glide d'environ 110 ms."
+  - "Calé (scripts/fit.py, 30 notes) : 2P, *CUTOFF* 1:30, *SUSTAIN* filtre 9:30 ; écart de 19,9 à 9,6 dB. Reconstitué : positions, *RES BASS* OFF (1977). Rien chez Marinelli ni Imaginando."
+
+sources:
+  - title: "Flash Light (song)"
+    site: Wikipedia
+    url: https://en.wikipedia.org/wiki/Flash_Light_(song)
+  - title: "The Minute You Think You Know It All, You're In Trouble : An Interview with Bernie Worrell"
+    site: Passion of the Weiss (Peter Holslin)
+    date: 18 novembre 2015
+    url: https://www.powmag.net/p/the-minute-you-think-you-know-it-all-youre-in-trouble-an-interview-with-bernie-worrell
+  - title: "How To Remake Flash Light By Parliament"
+    site: Attack Magazine (Nate Edwards)
+    date: 12 septembre 2022
+    url: https://www.attackmagazine.com/technique/synth-secrets/how-to-remake-flash-light-by-parliament/
+  - title: "Parliament-Funkadelic Flashlight Bass (preset recipe)"
+    site: Syntorial (Vighnesh Kapadia)
+    url: https://syntorial.com/preset-recipe/parliament-funkadelic-flashlight-bass
+  - title: "Parliament, Flashlight bass tabs"
+    site: Big Bass Tabs (Nonex, d'après Matt Clark)
+    url: https://www.bigbasstabs.com/parliament_bass_tabs/flashlight.html

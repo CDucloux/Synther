@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>40 fiches</b> · 🎤 20 groupes · 🎹 22 pour le Moog Messenger · 18 pour le Korg minilogue XD
+📄 <b>41 fiches</b> · 🎤 21 groupes · 🎹 23 pour le Moog Messenger · 18 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -73,6 +73,7 @@
 | **New Order** | The Perfect Kiss | 1985 | Pad (strings) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BNew%20Order%5D%20The%20Perfect%20Kiss%20%28Strings%29.pdf) |
 | **Nine Inch Nails** | Closer | 1994 | Basse | Moog Messenger | Sampler Akai (source inconnue) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BNine%20Inch%20Nails%5D%20Closer%20%28Bass%29.pdf) |
 | **Nine Inch Nails** | Into the Void | 1999 | Basse | Moog Messenger | Inconnu (Nord Lead, Minimoog ?) | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BNine%20Inch%20Nails%5D%20Into%20the%20Void%20%28Bass%29.pdf) |
+| **Parliament** | Flash Light | 1977 | Basse | Moog Messenger | Minimoog Model D | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BParliament%5D%20Flash%20Light%20%28Bass%29.pdf) |
 | **The Prodigy** | Omen | 2009 | Basse | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Bass%29.pdf) |
 | **The Prodigy** | Omen | 2009 | Lead | Moog Messenger | Access Virus TI Polar | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BThe%20Prodigy%5D%20Omen%20%28Lead%29.pdf) |
 | **Rammstein** | Du Hast | 1997 | Effet (phone) | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BRammstein%5D%20Du%20Hast%20%28Phone%29.pdf) |
