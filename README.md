@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>40 fiches</b> · 🎤 20 groupes · 🎹 23 pour le Moog Messenger · 17 pour le Korg minilogue XD
+📄 <b>40 fiches</b> · 🎤 20 groupes · 🎹 22 pour le Moog Messenger · 18 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -48,8 +48,8 @@
 | **Cerrone** | Supernature | 1977 | Pad (nappe) | Korg minilogue XD | Polymoog ? | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BCerrone%5D%20Supernature%20%28Nappe%29.pdf) |
 | **College & Electric Youth** | A Real Hero | 2010 | Basse | Moog Messenger | Non documenté | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BCollege%20%26%20Electric%20Youth%5D%20A%20Real%20Hero%20%28Bass%29.pdf) |
 | **College & Electric Youth** | A Real Hero | 2010 | Lead (strings) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BCollege%20%26%20Electric%20Youth%5D%20A%20Real%20Hero%20%28Strings%29.pdf) |
+| **Daft Punk** | Giorgio by Moroder | 2013 | Arpège (séquence douce) | Korg minilogue XD | Synthés superposés | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BDaft%20Punk%5D%20Giorgio%20by%20Moroder%20%28S%C3%A9quence%20douce%29.pdf) |
 | **Daft Punk** | Giorgio by Moroder | 2013 | Arpège (séquence résonante) | Moog Messenger | Synthés superposés | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BDaft%20Punk%5D%20Giorgio%20by%20Moroder%20%28S%C3%A9quence%20r%C3%A9sonante%29.pdf) |
-| **Daft Punk** | Giorgio by Moroder | 2013 | Arpège (séquence) | Moog Messenger | Synthés superposés | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BDaft%20Punk%5D%20Giorgio%20by%20Moroder%20%28S%C3%A9quence%29.pdf) |
 | **Daft Punk** | The Son of Flynn | 2010 | Arpège (arpeggio) | Korg minilogue XD | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/minilogue-xd/%5BDaft%20Punk%5D%20The%20Son%20of%20Flynn%20%28Arpeggio%29.pdf) |
 | **Daft Punk** | Veridis Quo | 2001 | Arpège (arpeggio) | Moog Messenger | Non documenté | ⚫⚪⚪ approximation | [PDF](sheets/messenger/%5BDaft%20Punk%5D%20Veridis%20Quo%20%28Arpeggio%29.pdf) |
 | **Daft Punk** | Veridis Quo | 2001 | Basse | Moog Messenger | Minimoog (supposé) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BDaft%20Punk%5D%20Veridis%20Quo%20%28Bass%29.pdf) |

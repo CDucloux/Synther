@@ -46,7 +46,7 @@ const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 // Rôles écrits en français dans quelques titres de fiche : leur nom anglais.
-const roleIn = (role: string): string => (lang === 'en' ? role.replace(/^Séquence résonante/, 'Resonant sequence').replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role);
+const roleIn = (role: string): string => (lang === 'en' ? role.replace(/^Séquence résonante/, 'Resonant sequence').replace(/^Séquence douce/, 'Soft sequence').replace(/^Séquence/, 'Sequence').replace(/^Nappe/, 'Pad') : role);
 
 /** Une fiche : son joué, réglages à recopier, lien vers le PDF. */
 async function load(id: string) {
@@ -79,11 +79,12 @@ const sheets = [await load(sheet), ...(layer ? [await load(layer)] : [])];
 const [main] = sheets;
 const { data, sound } = main;
 const { artist, song, year } = data.reference;
-const machineName = main.schema.name.replace(/^(Moog|Korg) /, '');
+// Couches jouées sur deux synthés : « le minilogue XD et le Messenger ».
+const machineNames = [...new Set(sheets.map((item) => item.schema.name.replace(/^(Moog|Korg) /, '')))];
 const layered = sheets.length > 1;
 
 const ui = {
-  title: { fr: `Sur le ${machineName}`, en: `On the ${machineName}` },
+  title: { fr: `Sur le ${machineNames.join(' et le ')}`, en: `On the ${machineNames.join(' and the ')}` },
   settings: { fr: 'Réglages de la fiche', en: 'Sheet settings' },
   confidence: {
     fr: ['', 'approximation', 'déduit', 'documenté'],
@@ -99,21 +100,33 @@ const ui = {
       : 'Played by the site’s engine with the sheet’s step grid and settings. Positions converted without calibration: an approximation of the synth.',
   },
   missing: { fr: 'Non joué ici', en: 'Not played here' },
-  layered: {
-    fr: 'Deux programmes superposés : sur le synthé, enregistre une passe par fiche, sur la même grille.',
-    en: 'Two layered programs: on the synth, record one pass per sheet, on the same grid.',
-  },
+  layered:
+    machineNames.length > 1
+      ? {
+          fr: 'Deux synthés joués ensemble, au même tempo : une fiche par synthé.',
+          en: 'Two synths played together, at the same tempo: one sheet per synth.',
+        }
+      : {
+          fr: 'Deux programmes superposés : sur le synthé, enregistre une passe par fiche, sur la même grille.',
+          en: 'Two layered programs: on the synth, record one pass per sheet, on the same grid.',
+        },
   open: { fr: 'Ouvrir la fiche', en: 'Open the sheet' },
 };
 const shownRole = sheets.map((item) => item.role).join(' + ');
 const title = `${ui.title[lang]}${lang === 'fr' ? ' :' : ':'} ${shownRole || song}`;
 // Volume commun des cartes du Messenger, d'après la première couche (les couches gardent leur équilibre).
-const gain = data.synth === 'messenger' ? loudnessGain(sound) : 1;
-const layers = sheets.map((item) => ({
-  name: item.role || song,
-  sound: { ...item.sound, voice: { ...item.sound.voice, level: (item.sound.voice.level ?? 0.32) * gain } },
-  edit: { ...item.edit, gain },
-}));
+// Couches de deux machines : chaque couche ramenée au niveau de base de la première (les niveaux de
+// base du moteur diffèrent d'une machine à l'autre), pour garder l'équilibre voulu par les fiches.
+const gain = sheets.some((item) => item.data.synth === 'messenger') ? loudnessGain(sound) : 1;
+const base = (item: (typeof sheets)[number]): number => item.sound.voice.level ?? 0.32;
+const layers = sheets.map((item) => {
+  const layerGain = gain * (base(main) / base(item));
+  return {
+    name: item.role || song,
+    sound: { ...item.sound, voice: { ...item.sound.voice, level: base(item) * layerGain } },
+    edit: { ...item.edit, gain: layerGain },
+  };
+});
 ---
 
 <div class="sheet-sound">

@@ -7,7 +7,7 @@ reference:
   artist: Daft Punk
   song: Giorgio by Moroder
   year: 2013
-  part: "même arpège, couche résonante derrière la couche claire"
+  part: "même arpège, couche résonante (avec la couche douce du XD)"
   original_synth: "plusieurs synthés superposés, joués en MIDI (modèles non précisés)"
   original_synth_short: synthés superposés
 summary: >-
@@ -64,16 +64,16 @@ steps:
   - "*EG AMOUNT* ≈ 1:30 (+30 %). Enveloppe filtre : *DECAY* ≈ 9:30, *SUSTAIN* ≈ 7:30."
   - "Enveloppe ampli : *DECAY* ≈ 10:30, *SUSTAIN* ≈ 8:00, *RELEASE* ≈ 9:00. *MULTI-TRIG* ON."
 tweaks:
-  - "Ça siffle : *RESONANCE* vers 1:00. Couvre la couche claire : *OSC 1* vers 1:00."
+  - "Ça siffle : *RESONANCE* vers 1:00. Trop fort : *OSC 1* vers 1:00."
 playing:
-  - "Tout l'arpège, par-dessus la couche claire, dans un flanger externe."
+  - "Tout l'arpège, dans un flanger externe."
 
 analysis:
   - title: "L'oscillateur : une scie seule"
     text: >-
       Une seule *scie*, riche en harmoniques : c'est la matière que la
-      résonance va creuser. En 16', une octave sous la couche claire, même
-      grille : sur le disque, deux pistes de synthé jouent les mêmes notes [3].
+      résonance va creuser. En 16', une octave sous la couche douce, même
+      arpège : sur le disque, deux pistes de synthé jouent les mêmes notes [3].
   - title: "Le filtre : la résonance qui chante"
     text: >-
       Mesuré sur l'extrait : une bosse de résonance vers 1,1 à 1,5 kHz qui
@@ -85,7 +85,7 @@ analysis:
     text: >-
       L'enveloppe de filtre s'ouvre à chaque pas et retombe en moins d'une
       double croche : le « wouip » acide. Le volume reste court pour ne pas
-      couvrir la couche claire, qui porte la note.
+      couvrir la couche douce, qui porte la note.
   - title: "Le mouvement : on tourne les potards"
     text: >-
       La séquence boucle, la résonance bouge : *CUTOFF* et *RESONANCE* se
@@ -96,7 +96,7 @@ analysis:
       pas, la carte du site le joue.
 
 traceability:
-  - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques), mesures 55 à 66 (deux parties)."
+  - "Transcrit [3] : tout l'arpège, dont la couche douce ne garde que le haut (pistes « Modular Synth » et « Phaser Modular Synth » identiques), mesures 55 à 66 (deux parties)."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : bosse de résonance vers 1,1 à 1,5 kHz qui ne suit pas les notes, sur les mêmes pas que l'arpège ; extrait sans grave sous 250 Hz."
   - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour toutes les deux mesures, vitesse reconstituée à l'oreille)."
   - "Reconstitué : couche résonante décrite par l'utilisateur (« style TB 303 ») ; aucun document sur le synthé qui la joue. Réglages, positions et gestes à la main à l'oreille et d'après la mesure."

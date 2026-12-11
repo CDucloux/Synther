@@ -1,0 +1,107 @@
+synth: minilogue-xd
+title: Giorgio by Moroder Séquence douce
+category: arp
+tags: [disco, "2010s", sequence, arpeggio]
+confidence: 2
+reference:
+  artist: Daft Punk
+  song: Giorgio by Moroder
+  year: 2013
+  part: "arpège après le monologue (« click »), couche douce"
+  original_synth: "plusieurs synthés superposés, joués en MIDI (modèles non précisés)"
+  original_synth_short: synthés superposés
+summary: >-
+  L'arpège du « click », couche 1 de 2 : un sifflement doux et rond, avec un
+  peu de reverb, à superposer à la Séquence résonante du Messenger.
+
+params:
+  voice: {mode: poly, tempo: 113}
+  vco1: {wave: tri, octave: 8}
+  vco2: {wave: saw, octave: 8, pitch: 14}
+  mixer: {vco1: 1023, vco2: 1023}
+  filter: {cutoff: 400, resonance: 110, keytrack: 100}
+  amp_eg: {a: 100, s: 1023, r: 260}
+  eg: {a: 50, d: 360, int: 10, target: cutoff}
+  reverb: {on: true, type: Smooth, time: 410, depth: 25}
+
+sequence:
+  hand: true
+  tempo: 113
+  gate: 80
+  title: "Am, Em"
+  steps: >-
+    A4 . C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
+    . A4 C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
+    E4 . G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4 |
+    . E4 G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4
+  parts:
+    - title: "F, G, Dm, Em"
+      steps: >-
+        F4 . A4 . G4 . A4 C5 . F4 A4 . G4 . A4 F4 |
+        G4 . B4 . A4 . B4 D5 . G4 B4 . A4 . B4 G4 |
+        D4 . F4 . E4 . F4 A4 . D4 F4 . E4 . F4 D4 |
+        E4 . G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 .
+
+steps:
+  - "Programme init, *VOICE MODE* POLY, *TEMPO* 113."
+  - "*VCO 1* : TRI 8'. *VCO 2* : SAW 8', *PITCH* +14 cents (battement lent)."
+  - "*MIXER* : *VCO 1* et *VCO 2* à fond (1023), *MULTI* 0."
+  - "*FILTER* : *CUTOFF* 400, *RESONANCE* 110, *KEY TRACK* 100 %."
+  - "*EG* sur CUTOFF : *ATTACK* 50, *DECAY* 360, *EG INT* +10 %."
+  - "*AMP EG* : *ATTACK* 100, *SUSTAIN* 1023 (à fond), *RELEASE* 260."
+  - "*EFFECTS* : REVERB Smooth, *TIME* 410, *DEPTH* 25 %."
+tweaks:
+  - "Trop brillant (le filtre du XD est un 2 pôles) : *CUTOFF* vers 330 ; trop sourd : vers 480."
+  - "Pas assez présent dans le mix : *DEPTH* de la reverb vers 35 %."
+playing:
+  - "64 doubles croches par partie : trop long pour le séquenceur (16 pas), à jouer au clavier, notes du haut seulement ; ou un programme par mesure."
+
+analysis:
+  - title: "Les oscillateurs : un sifflement, pas une scie"
+    text: >-
+      L'arpège a été joué en MIDI à travers plusieurs synthés superposés [1]
+      (Prophet 5, Jupiter 6, Juno 106, CS80 étaient dans la pièce, sans savoir
+      lesquels ont servi). Cette couche est la plus douce : un *triangle*,
+      presque sans harmoniques, et une *scie* à peine désaccordée^[Les deux
+      ondes « battent » lentement : le sifflement ondule comme un souffle.]
+      que le filtre arrondit.
+  - title: "Le filtre : fermé, sans pic"
+    text: >-
+      *CUTOFF* bas : il ne reste que le corps rond de la note et un peu de la
+      scie. Pas de résonance, très peu d'*EG INT* : la note ne claque pas,
+      elle siffle. *KEY TRACK* à 100 % garde la même douceur du grave à
+      l'aigu. Le « squelch » est laissé à la couche du Messenger.
+  - title: "Les enveloppes : pleines et liées"
+    text: >-
+      Une attaque brève mais pas sèche, un *SUSTAIN* à fond : la note garde
+      tout son volume tant que la gate est ouverte (*GATE* 80 %), puis un
+      release court la ferme sans bavure. À 113 BPM, une double croche dure
+      133 ms.
+  - title: "L'espace : la reverb intégrée"
+    text: >-
+      L'arpège alterne la fondamentale grave et les notes de l'accord [3] ;
+      cette couche ne joue que les notes du haut, la couche résonante tout
+      l'arpège. La reverb Smooth, courte et claire, la fait ressortir du mix
+      sans la noyer : c'est pour elle que la couche passe sur le XD.
+
+traceability:
+  - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
+  - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM : La mineur puis Mi mineur ; mesures 63 à 66 d'après une capture de la tablature fournie par l'utilisateur : Fa, Sol, Ré mineur, Mi mineur, même dessin) ; notes graves retirées à l'écoute de l'utilisateur."
+  - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante ; l'utilisateur entend la couche douce une octave au-dessus de la mesure (« gentle whistle »)."
+  - "Reconstitué : timbre réglé à l'oreille sur le Messenger avec l'utilisateur, puis passé sur le XD pour sa reverb intégrée (choix de l'utilisateur) ; valeurs écran converties par les lois du moteur du site, sans calibration."
+
+sources:
+  - title: "Recording Random Access Memories: Daft Punk"
+    site: Sound On Sound (Paul Tingen)
+    date: juillet 2013
+    url: https://www.soundonsound.com/people/recording-random-access-memories-daft-punk
+    note: récit de Peter Franco sur l'arpège et les synthés des premières séances
+  - title: "Giorgio by Moroder"
+    site: Wikipédia (anglais)
+    url: https://en.wikipedia.org/wiki/Giorgio_by_Moroder
+    note: 113 BPM, La mineur, crédits (synthé modulaire Daft Punk)
+  - title: "Giorgio by Moroder, pistes Modular Synth et Phaser Modular Synth"
+    site: Songsterr, tablature de contributeur
+    date: septembre 2026
+    url: https://www.songsterr.com/a/wsa/daft-punk-giorgio-by-moroder-tab-s405392
+    note: mesures 55 à 66, comparées à la piste basse (Nathan East)

@@ -301,13 +301,19 @@ def _hand_validator(max_steps: int) -> Any:
     """Au-delà du séquenceur, la grille se joue au clavier : `hand: true`."""
 
     def check(sequence: Any) -> Any:
-        tokens = [t for t in str(sequence.steps).split() if t != "|"]
-        if len(tokens) > max_steps and not getattr(sequence, "hand", False):
-            raise ValueError(
-                f"{len(tokens)} pas, maximum {max_steps} pour le "
-                "séquenceur ; au-delà, « hand: true » (grille à jouer "
-                "au clavier)"
-            )
+        grids = [sequence.steps] + [
+            part.steps for part in getattr(sequence, "parts", None) or []
+        ]
+        for grid in grids:
+            tokens = [t for t in str(grid).split() if t != "|"]
+            if len(tokens) > max_steps and not getattr(
+                sequence, "hand", False
+            ):
+                raise ValueError(
+                    f"{len(tokens)} pas, maximum {max_steps} pour le "
+                    "séquenceur ; au-delà, « hand: true » (grille à jouer "
+                    "au clavier)"
+                )
         return sequence
 
     return model_validator(mode="after")(check)
@@ -414,17 +420,19 @@ def _sequence_model(
     }
     if "transpose" in fields:
         part_fields["transpose"] = fields["transpose"]
+    # Une partie peut aussi se jouer au clavier (`hand: true` de la
+    # séquence) : même longueur maximale que la grille principale.
+    longest = max(spec.max_steps, spec.hand_steps or 0)
     part = create_model(
         "SequencePart",
         __base__=StrictModel,
         __validators__={
-            "steps_tokens": _steps_validator(spec.max_steps, spec.max_notes)
+            "steps_tokens": _steps_validator(longest, spec.max_notes)
         },
         **part_fields,
     )
     fields["title"] = (Label | None, None)
     fields["parts"] = (list[part] | None, None)
-    longest = max(spec.max_steps, spec.hand_steps or 0)
     validators: dict[str, Any] = {
         "steps_tokens": _steps_validator(longest, spec.max_notes)
     }
