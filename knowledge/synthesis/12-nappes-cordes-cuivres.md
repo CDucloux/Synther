@@ -27,6 +27,14 @@ Point de départ de tout son polyphonique (minilogue XD). Sources lues en entier
 - Stab : filtre 12 dB très fermé, enveloppe forte et brève, accord fixe joué partout (mode CHORD du XD) [11][12].
 - Partie rythmique : raccourcir les notes plutôt que soutenir [5].
 
+**Méthode d'oreille pour une nappe jouée au clavier** (tirée des réglages de l'utilisateur sur Streets of Philadelphia, 2026-12-11 ; à suivre dans cet ordre, un réglage à la fois, à petits pas, en comparant au disque)
+1. **Registre d'abord.** Une nappe d'accompagnement est grave et chaude : la basse de l'accord vers Fa2-La2 sonnants. Partir de la hauteur **sonnante** de la transcription (une partie « arrangée pour guitare » sonne une octave sous l'écrit) et ne pas la déplacer avant d'avoir réglé le reste : sur Philadelphia, quatre changements d'octave ont ramené au point de départ.
+2. **Voicing pris sur l'instrument de la transcription**, pas un accord serré générique : la **fondamentale en bas** (Fa3 et non Do4 sous l'accord de Fa), puis les notes que jouent les cordes du milieu de la guitare (ré, sol, si) ; 4 notes au plus sur le XD. Si une forme sort du registre de l'intro (barré haut), prendre les trois cordes voisines qui gardent le même registre.
+3. **Conduite des voix** : d'un accord à l'autre, chaque voix bouge le moins possible ; une **note commune reste tenue** (pas rejouée, notation `C5~`), les autres repartent.
+4. **Articulation d'un jeu à la main** : chaque nouvel accord refait son attaque (les doigts se lèvent), sauf les notes tenues. Attaque d'environ 1 s (0,5 s trop sec, 2,4 s trop mou), sustain presque plein, release qui tuile sans trou.
+5. **Mouvement par un vibrato**, comme un pupitre de cordes : LFO TRI sur PITCH, une douzaine de cents, vers 6 Hz (4,3 Hz paraissait lent). Pas de LFO sur le filtre (« respiration » rejetée) ; l'espace vient de l'ensemble et de la reverb.
+6. **Structure réelle** : enchaîner les accords relevés sur une transcription ou une tablature fournie (Fa, La mineur, puis Si bémol, Fa, Do) ; retirer une partie douteuse plutôt que la garder.
+
 ## 2. Traduction minilogue XD (contrôles)
 
 - Désaccord : VCO 2 *PITCH* en cents, ou *VOICE MODE* UNISON (4 voix sur une note, *V.M. DEPTH* 0-1023 = 0-50 cents), ou POLY avec *V.M. DEPTH* > 0 (DUO : 2 voix empilées) [12].
