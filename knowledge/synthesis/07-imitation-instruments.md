@@ -106,6 +106,7 @@ Patchs « guitare » historiques analysés par Reid [15] :
 - **Paraphonie** (Roland RS-505, qui a donné le nom en 1979, RS-202, Korg Polyphonic Ensembles, ARP Omni, Solina) : les oscillateurs jouent toutes les notes, mais filtre et ampli sont partagés. L'articulation de chaque note n'est donc pas indépendante.
 - Pour imiter fidèlement un string ensemble, ce comportement fait partie du son ; le minilogue XD est **vraiment polyphonique** (filtre et enveloppes par voix) et ne le reproduit pas (déduit).
 - Ensembles de cordes, PWM, désaccord : `01-oscillateurs.md` et `12-nappes-cordes-cuivres.md`.
+- Pianos et pianos électriques : `13-pianos.md` ; orgue Hammond : `14-orgues.md`.
 
 ## Sources
 

@@ -39,7 +39,7 @@ Point de départ de tout son polyphonique (minilogue XD). Sources lues en entier
 
 - Désaccord : VCO 2 *PITCH* en cents, ou *VOICE MODE* UNISON (4 voix sur une note, *V.M. DEPTH* 0-1023 = 0-50 cents), ou POLY avec *V.M. DEPTH* > 0 (DUO : 2 voix empilées) [12].
 - PWM : VCO en SQR + *LFO* TARGET SHAPE (le *SHAPE* d'un carré règle la largeur).
-- Filtre 2 pôles seulement : pas de 24 dB ; *DRIVE* 0/50/100 % ; *KEY TRACK* 0/50/100 % [12].
+- Filtre passe-bas seulement, pente non précisée par le manuel (p. 21), pas de choix 2/4 pôles ; *DRIVE* 0/50/100 % ; *KEY TRACK* 0/50/100 % [12].
 - Une seule enveloppe de modulation (*EG*, A/D seulement) : pas de sustain de filtre. Pour un « souffle » tenu, monter le *CUTOFF* et garder l'*EG* comme une bouffée.
 - *MOD FX* CHORUS ou ENSEMBLE (Stereo, Light, Mono) [12] ; REVERB et DELAY.
 

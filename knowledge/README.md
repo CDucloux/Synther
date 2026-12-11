@@ -16,6 +16,8 @@
 | `synthesis/10-sequences-arpeges.md` | séquences, ostinatos, arpèges : son de la note, gate, accents, delay, 8 blueprints (Q1-Q8) | **toute séquence ou arpège** |
 | `synthesis/11-sweeps-mouvement.md` | balayages, risers, chutes, sirènes, wobble, auto-oscillation, enveloppes en boucle, 10 blueprints (W1-W10) | sweep, effet sonore, mouvement |
 | `synthesis/12-nappes-cordes-cuivres.md` | nappes, cordes, cuivres, keys, stabs sur le minilogue XD, 8 blueprints, diagnostic | **tout son polyphonique** |
+| `synthesis/13-pianos.md` | pianos et pianos électriques : physique, patchs JX10 de Reid, 3 blueprints XD, version Messenger, diagnostic | piano, piano électrique, keys |
+| `synthesis/14-orgues.md` | orgue Hammond : tirettes, percussion, scanner, Leslie, patchs Juno, Prophet 10, K3, blueprints XD et Messenger | orgue |
 | `sources/synth-secrets.md` | index des 63 Synth Secrets (SOS, 1999-2004), état de lecture, comment citer | chercher une référence de principe ou de patch |
 | `recherche-sources.md` | hiérarchie des sources (Marinelli, Imaginando, interviews d'abord), requêtes obligatoires, lire YouTube / projets Ableton | avant toute recherche pour une fiche |
 | `archetypes.md` | recettes de départ par famille de sons | toujours, comme point de départ |
