@@ -21,8 +21,8 @@ params:
   vco2: {wave: saw, octave: 8, pitch: 7}
   mixer: {vco1: 1023, vco2: 900}
   filter: {cutoff: 430, resonance: 60, keytrack: 50}
-  amp_eg: {a: 380, d: 700, s: 980, r: 560}
-  eg: {a: 380, d: 900, int: 12, target: cutoff}
+  amp_eg: {a: 470, d: 700, s: 980, r: 560}
+  eg: {a: 470, d: 900, int: 12, target: cutoff}
   lfo: {wave: tri, rate: 750, int: 16, target: pitch}
   mod_fx: {on: true, type: Ensemble, subtype: Stereo, time: 300, depth: 60}
   reverb: {on: true, type: Hall, time: 760, depth: 40}
@@ -43,8 +43,8 @@ steps:
   - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +7 cents."
   - "*MIXER* : *VCO 1* 1023, *VCO 2* 900, *MULTI* 0."
   - "*FILTER* : *CUTOFF* 430, *RESONANCE* 60, *KEY TRACK* 50 %."
-  - "*EG* sur CUTOFF : *ATTACK* 380, *DECAY* 900, *EG INT* +12 %. *LFO* TRI sur PITCH, *RATE* 750, *INT* +16 : vibrato léger."
-  - "*AMP EG* : *ATTACK* 380, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 560."
+  - "*EG* sur CUTOFF : *ATTACK* 470, *DECAY* 900, *EG INT* +12 %. *LFO* TRI sur PITCH, *RATE* 750, *INT* +16 : vibrato léger."
+  - "*AMP EG* : *ATTACK* 470, *DECAY* 700, *SUSTAIN* 980, *RELEASE* 560."
   - "*EFFECTS* : MOD FX Ensemble Stereo (*TIME* 300, 60 %), REVERB Hall (*TIME* 760, 40 %)."
 tweaks:
   - "Trop sourd sous la voix : *CUTOFF* vers 520."
@@ -70,7 +70,7 @@ analysis:
       douzaine de cents) : l'accord tenu ne reste pas figé.
   - title: "Les enveloppes : des accords qui gonflent"
     text: >-
-      Attaque d'une demi-seconde environ : chaque accord gonfle vite, sans frapper.
+      Attaque d'une seconde environ : chaque accord gonfle lentement, sans frapper.
       *SUSTAIN* presque plein, puisqu'un accord tient deux mesures, et
       *RELEASE* long pour que Fa et La mineur se tuilent sans trou.
   - title: "L'espace : l'ensemble et la salle"
