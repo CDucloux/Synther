@@ -12,6 +12,7 @@ import Icon from '../Icon.svelte';
 import SheetPlayer from '../SheetPlayer.svelte';
 import { panelSections, rideRow, type MachineSchema } from '../../lib/sheet-panel';
 import { editSections } from '../../lib/sheet-edit';
+import { neutralParams } from '../../lib/messenger-midi';
 import { loudnessGain } from '../../lib/sheet-render';
 import { sheetSound, type Machine, type Params, type SheetSetting } from '../../lib/sheet-sound';
 import { langHref } from '../../lib/paths';
@@ -65,7 +66,7 @@ async function load(id: string) {
     role: roleIn(role),
     href: langHref(lang, `sheets/${slugify(`${artist}-${song}-${role}-${data.synth}`)}`),
     sound,
-    edit: { id, machine: data.synth, params: data.params, sequence: data.sequence, settings: data.settings, sections: editSections(data.synth, schema) },
+    edit: { id, machine: data.synth, params: data.params, sequence: data.sequence, settings: data.settings, sections: editSections(data.synth, schema), neutral: neutralParams(schema) },
     sections: [
       ...panelSections(data.synth, schema, data.params),
       ...(sound.rides.length

@@ -9,6 +9,7 @@
   import PlayIcon from './PlayIcon.svelte';
   import PianoRoll from './PianoRoll.svelte';
   import SheetEditor from './SheetEditor.svelte';
+  import SendToSynth from './SendToSynth.svelte';
   import { exclusive } from '../lib/audio';
   import { playSheet, playSheetKey, type SheetKey, type SheetPlayback } from '../lib/sheet-player';
   import { sheetSound, type Machine, type Params, type SheetSetting, type SheetSound } from '../lib/sheet-sound';
@@ -23,6 +24,8 @@
     sequence?: Record<string, unknown>;
     settings?: SheetSetting[];
     sections: EditSection[];
+    /** Valeurs neutres de toute la façade (envoi au synthé par MIDI). */
+    neutral: Params;
     /** Facteur de volume commun appliqué au niveau de la voix (lib/sheet-render.ts). */
     gain: number;
   }
@@ -54,6 +57,8 @@
   const gridOf = (item: SheetSound): SheetSound['steps'] => (item.parts.length ? item.parts[Math.min(part, item.parts.length - 1)].steps : item.steps);
   const steps = $derived(gridOf(sound));
   let current = $state(-1);
+  // Couche du Messenger envoyée au synthé : celle qu'on règle si c'en est une, sinon la première.
+  const midiLayer = $derived(layers[target]?.edit.machine === 'messenger' ? target : layers.findIndex((item) => item.edit.machine === 'messenger'));
   let voice: SheetPlayback | null = null;
   let frame = 0;
 
@@ -229,9 +234,14 @@
     </div>
   {/if}
   <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} onkey={(note) => (note === null ? keyUp() : keyDown(note))} />
-  <button class="toggle-pill sheet-player__edit" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
-    <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
-  </button>
+  <div class="sheet-player__actions">
+    <button class="toggle-pill" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
+      <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
+    </button>
+    {#if midiLayer >= 0}
+      <SendToSynth {lang} params={edits[midiLayer]} neutral={layers[midiLayer].edit.neutral} tempo={layers[midiLayer].sound.demo ? undefined : layers[midiLayer].sound.tempo} />
+    {/if}
+  </div>
   {#if editing}
     {#if layers.length > 1}
       <div class="seg sheet-player__parts" role="group" aria-label={ui.target[lang]} style="--seg-count: {layers.length}; --seg-index: {target}">
@@ -252,10 +262,15 @@
   .sheet-player__parts {
     margin-top: var(--space-2);
   }
-  .sheet-player__edit {
-    justify-self: start;
-    align-self: flex-start;
+  .sheet-player__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
     margin-top: var(--space-3);
+  }
+  .sheet-player__actions > :global(.send-synth) {
+    flex-basis: 100%;
+    margin-top: 0;
   }
   .sheet-player__meta {
     margin: var(--space-2) 0 0;
