@@ -26,6 +26,15 @@ Vérifié le 2026-10-29 dans le manuel du Messenger (texte intégral, CONFIG, MI
 
 Conclusion : la correspondance position → Hz du CUTOFF et position → ms des enveloppes **n'existe nulle part chez Moog** ; même publiée, elle ne donnerait pas la courbe du potard ni l'écart d'un exemplaire à l'autre (analogique). D'où la mesure ci-dessous.
 
+## Calibration pilotée par MIDI (Messenger, 2026-12-11)
+
+Carte « Calibrer ton Messenger » de l'onglet Fiches du site (`site/src/islands/MidiCalibration.svelte`, plan dans `site/src/lib/calibration.ts`) : le site envoie un patch complet avant chaque mesure (CC du manuel p. 35-37, potards en 14 bits, position exacte), joue la note de test par USB MIDI, et l'utilisateur enregistre AUDIO OUT d'une traite avec sa carte son (l'USB-C du Messenger ne transporte que le MIDI). Durée : 8 min 21 s.
+- **Repère** : trois bips Do6 de 0,1 s, toutes les 0,5 s ; le temps 0 = attaque du premier bip.
+- **Découpage** : `messenger-plan.json` (version du plan, chaque mesure : réglage, position, note, début, relâchement, fin, en secondes depuis le premier bip). À régénérer si `calibration.ts` change (`PLAN_VERSION`).
+- **Patch de base** : OSC 1 seul en scie (WAVE 12), 8', filtre LP4 ouvert, RESONANCE 7, EG AMOUNT midi, KB TRACKING OFF, ampli en orgue (A 7, D 12, S 17, R 7), MULTI TRIG ON, rien ne module.
+- **Mesures** : CUTOFF (Do2 = 65 Hz, 9 positions) · RESONANCE (CUTOFF 12, avec et sans oscillateur : seuil d'auto-oscillation) · WAVESHAPE 1 · OSC 2 FREQ (13 positions, serrées autour de midi) · ATTACK, DECAY (SUSTAIN 7), RELEASE de l'ampli · LFO 1 RATE (vers OSC 2 FREQ, OSC 2 seul) · LFO 2 RATE (vers la hauteur, molette 50 %) · GLIDE (Do3 puis Do4 lié).
+- **Hypothèse à vérifier** : valeur CC proportionnelle à l'angle du potard ; contrôler deux ou trois points réglés à la main (CUTOFF midi et 14:00).
+
 ## Protocole (Messenger)
 
 1. Laisser chauffer 15 min. Patch init (PANEL 1 s), note **C3 tenue** (KB OCTAVE 0, OCTAVE 8'), enregistrement WAV direct, sans effet.

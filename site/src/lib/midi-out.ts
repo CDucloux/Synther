@@ -29,3 +29,58 @@ export function sendControlChanges(output: MIDIOutput, messages: ControlChange[]
   messages.forEach(([cc, value], index) => output.send([status, cc, value], start + index * 2));
   return messages.length * 2;
 }
+
+/** Événement MIDI daté (secondes depuis le départ) : note ou Control Change, sans le canal. */
+export type TimedMidi = { at: number } & ({ kind: 'cc'; cc: number; value: number } | { kind: 'on' | 'off'; note: number });
+
+/**
+ * Envoie une suite d'événements datés, une demi-seconde à l'avance (horodatage Web MIDI, précis à la
+ * milliseconde même si la page est occupée). `progress` reçoit le temps écoulé en secondes.
+ * Rend la fonction d'arrêt : coupe les notes (All Notes Off, CC 123) et le reste de l'envoi.
+ */
+export function sendTimeline(output: MIDIOutput, events: TimedMidi[], channel: number, progress: (seconds: number) => void): () => void {
+  const index = Math.min(15, Math.max(0, channel - 1));
+  const start = performance.now() + 100;
+  let next = 0;
+  const pump = (): void => {
+    const elapsed = (performance.now() - start) / 1000;
+    while (next < events.length && events[next].at < elapsed + 0.5) {
+      const event = events[next];
+      const time = start + event.at * 1000;
+      if (event.kind === 'cc') output.send([0xb0 + index, event.cc, event.value], time);
+      else output.send([(event.kind === 'on' ? 0x90 : 0x80) + index, event.note, event.kind === 'on' ? 100 : 0], time);
+      next += 1;
+    }
+    progress(Math.max(0, elapsed));
+    if (next >= events.length && elapsed > events[events.length - 1].at + 0.5) clearInterval(timer);
+  };
+  const timer = setInterval(pump, 100);
+  pump();
+  return () => {
+    clearInterval(timer);
+    // Les messages déjà horodatés (une demi-seconde d'avance) partent quand même : coupure après eux aussi.
+    output.send([0xb0 + index, 123, 0]);
+    output.send([0xb0 + index, 123, 0], performance.now() + 700);
+  };
+}
+
+const CHANNEL_KEY = 'synther:midi-channel';
+
+/** Canal MIDI choisi la dernière fois (1 par défaut). */
+export function savedChannel(): number {
+  try {
+    const saved = Number(localStorage.getItem(CHANNEL_KEY));
+    return saved >= 1 && saved <= 16 ? saved : 1;
+  } catch {
+    return 1;
+  }
+}
+
+/** Garde le canal choisi (stockage indisponible : il vaut pour cette page seulement). */
+export function saveChannel(channel: number): void {
+  try {
+    localStorage.setItem(CHANNEL_KEY, String(channel));
+  } catch {
+    // Rien à faire.
+  }
+}

@@ -4,7 +4,7 @@
   // Ne joue aucun son : la règle « un seul son à la fois » ne le concerne pas.
   import Icon from './Icon.svelte';
   import { fullParams, messengerMessages } from '../lib/messenger-midi';
-  import { midiOutputs, midiSupported, preferredOutput, sendControlChanges } from '../lib/midi-out';
+  import { midiOutputs, midiSupported, preferredOutput, saveChannel, savedChannel, sendControlChanges } from '../lib/midi-out';
   import type { Params } from '../lib/sheet-sound';
   import type { Lang } from '../lib/i18n';
 
@@ -18,16 +18,6 @@
     tempo?: number;
   }
   let { lang, params, neutral, tempo }: Props = $props();
-
-  const CHANNEL_KEY = 'synther:midi-channel';
-  const readChannel = (): number => {
-    try {
-      const saved = Number(localStorage.getItem(CHANNEL_KEY));
-      return saved >= 1 && saved <= 16 ? saved : 1;
-    } catch {
-      return 1;
-    }
-  };
 
   let open = $state(false);
   let channel = $state(1);
@@ -62,7 +52,7 @@
   async function toggle(): Promise<void> {
     open = !open;
     if (!open) return;
-    channel = readChannel();
+    channel = savedChannel();
     await scan();
   }
 
@@ -84,11 +74,7 @@
 
   function step(delta: number): void {
     channel = Math.min(16, Math.max(1, channel + delta));
-    try {
-      localStorage.setItem(CHANNEL_KEY, String(channel));
-    } catch {
-      // Stockage indisponible : le canal vaut pour cette page seulement.
-    }
+    saveChannel(channel);
   }
 
   async function send(): Promise<void> {

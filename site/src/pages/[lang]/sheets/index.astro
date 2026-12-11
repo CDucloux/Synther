@@ -6,6 +6,10 @@ import Icon from '../../../components/Icon.svelte';
 import { listSheets, MACHINES } from '../../../../integrations/sheets-list.mjs';
 import { languages, t, type Lang } from '../../../lib/i18n';
 import { langHref } from '../../../lib/paths';
+import { getEntry } from 'astro:content';
+import MidiCalibration from '../../../islands/MidiCalibration.svelte';
+import { neutralParams } from '../../../lib/messenger-midi';
+import type { MachineSchema } from '../../../lib/sheet-panel';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -13,6 +17,9 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const sheets = listSheets();
 const groups = MACHINES.map((machine) => ({ ...machine, sheets: sheets.filter((sheet) => sheet.machine === machine.id) })).filter((group) => group.sheets.length);
+const messenger = await getEntry('machines', 'messenger');
+if (!messenger) throw new Error('Schéma introuvable : template/schema/messenger.yaml');
+const neutral = neutralParams(messenger.data as unknown as MachineSchema);
 const intro =
   lang === 'fr'
     ? 'Les réglages pour refaire un son sur ton synthé : façade, étapes, puis l’anatomie du son.'
@@ -51,6 +58,10 @@ const intro =
       </section>
     ))
   }
+  <section class="group">
+    <h2 class="eyebrow">{lang === 'fr' ? 'Calibration' : 'Calibration'}</h2>
+    <MidiCalibration client:visible={{ rootMargin: '600px' }} lang={lang} neutral={neutral} />
+  </section>
   <p class="credit">
     {lang === 'fr' ? 'Visionneuse :' : 'Viewer:'}
     <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>, Mozilla (Apache 2.0).
