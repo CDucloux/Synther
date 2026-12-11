@@ -16,8 +16,8 @@ summary: >-
 
 params:
   osc:
-    oct1: 8
-    oct2: 8
+    oct1: 16
+    oct2: 16
     wave1: 12
     wave2: 11
     osc2_freq: 12
@@ -47,14 +47,14 @@ sequence:
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
-  - "*OCTAVE 1* et *2* sur 8'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* sur 11:00 (triangle)."
+  - "*OCTAVE 1* et *2* sur 16'. *WAVESHAPE 1* à midi (scie), *WAVESHAPE 2* sur 11:00 (triangle)."
   - "*MOD DESTINATION* sur 1+2 FM, *MOD AMOUNT* ≈ 1:45 : le reflet métallique."
   - "*MIXER* : *OSC 2* à fond, *OSC 1* ≈ 1:00."
   - "*FILTER* : 2P LOW PASS, *CUTOFF* ≈ 2:30, *RESONANCE* ≈ 10:30, *KB TRACKING* ON, *EG AMOUNT* ≈ 12:30 (+10 %)."
   - "Enveloppes sans sustain : filtre *DECAY* ≈ 9:45, ampli *DECAY* ≈ 10:30. *MULTI-TRIG* ON."
 tweaks:
   - "Pas assez métallique : *MOD AMOUNT* vers 2:30 ; trop « cloche » : 1:00."
-  - "Notes collées : *DECAY* ampli vers 10:00. Trop fin : *OCTAVE 1* sur 16'."
+  - "Notes collées : *DECAY* ampli vers 10:00. Trop grave : *OCTAVE 2* sur 8'."
 playing:
   - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY*."
 
@@ -87,7 +87,7 @@ analysis:
 traceability:
   - "Documenté [1] : pour Low-Life, séquences jouées par le système Prophet-5 et Polysequencer (Peter Hook, 1985) ; sans détail sur le patch de ce morceau."
   - "Transcrit [2][3] : notes et rythme (mesures 28 à 31, 130 BPM), deux relevés de contributeurs qui concordent ; le 3e pas est un silence sur [2] (version studio), un Do sur [3] (version live) : on suit le studio."
-  - "Hypothèse [4] : son « métallique » (un musicien l'a refait au DX7). Reconstitué : FM, filtre, enveloppes et positions Messenger à l'oreille ; notes une octave plus haut (étendue du clavier)."
+  - "Hypothèse [4] : son « métallique » (un musicien l'a refait au DX7). Reconstitué : FM, filtre, enveloppes et positions Messenger à l'oreille ; grille saisie une octave plus haut (étendue du clavier), jouée en 16' : hauteur de la transcription (La3 à Mi4)."
 
 sources:
   - title: "In and Out of Order"
