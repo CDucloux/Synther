@@ -7,12 +7,12 @@ reference:
   artist: Bruce Springsteen
   song: Streets of Philadelphia
   year: 1993
-  part: "nappe de l'intro (Fa, puis La mineur), puis quintes aiguës des couplets"
+  part: "nappe de l'intro (Fa, La mineur), puis Si bémol, Fa, Do"
   original_synth: "non documenté (« un petit studio », Springsteen seul aux claviers)"
   original_synth_short: non documenté
 summary: >-
-  La nappe qui porte tout le morceau : deux accords tenus, Fa puis La mineur,
-  qui gonflent lentement sur un rythme lent. Deux scies douces, filtre
+  La nappe qui porte tout le morceau : Fa et La mineur tenus, puis Si bémol,
+  Fa, Do, des accords qui gonflent lentement sur un rythme lent. Deux scies douces, filtre
   bas, attaque et release longs, ensemble et grande reverb.
 
 params:
@@ -31,13 +31,10 @@ sequence:
   tempo: 96
   resolution: 1/4
   gate: 100
-  title: Intro
+  hand: true
   steps: >-
     F3+F4+A4+C5 _ _ _ _ _ _ _ A3+E4+A4+C5~ _ _ _ _ _ _ _
-  parts:
-    - title: Couplet
-      steps: >-
-        F5+C6 _ _ _ _ _ _ _ E5+B5 _ _ _ _ _ _ _
+    Bb3+F4+Bb4+D5 _ _ _ F3+F4+A4+C5 _ _ _ C4+E4+G4+C5~ _ _ _
 steps:
   - "Programme init (201 à 500), *VOICE MODE* POLY, *OCTAVE* -1, *TEMPO* 96."
   - "*VCO 1* et *VCO 2* : SAW 8'. *VCO 2* *PITCH* +7 cents."
@@ -51,8 +48,8 @@ tweaks:
   - "Les accords se mélangent au changement : *RELEASE* vers 450."
   - "Pas assez large : *DEPTH* de l'Ensemble vers 75 %."
 playing:
-  - "Intro : Fa deux mesures, La mineur deux mesures, en boucle [1]."
-  - "Couplet : quintes aiguës (Fa Do, puis Mi Si), de mp à mf [1]."
+  - "Intro : Fa deux mesures, La mineur deux mesures [1]."
+  - "Puis Si bémol, Fa, Do, une mesure chacun, Do5 tenu de Fa à Do."
 
 analysis:
   - title: "Les oscillateurs : deux scies, rien de plus"
@@ -71,7 +68,7 @@ analysis:
   - title: "Les enveloppes : des accords qui gonflent"
     text: >-
       Attaque d'une seconde environ : chaque accord gonfle lentement, sans frapper.
-      *SUSTAIN* presque plein, puisqu'un accord tient deux mesures, et
+      *SUSTAIN* presque plein, puisqu'un accord tient une à deux mesures, et
       *RELEASE* long pour que Fa et La mineur se tuilent sans trou.
   - title: "L'espace : l'ensemble et la salle"
     text: >-
@@ -84,6 +81,7 @@ traceability:
   - "Documenté [1] : accords et voicings de l'intro (clavier arrangé pour guitare), quintes aiguës des couplets, tempo 96, en Fa."
   - "Documenté [2] : Springsteen seul dans « un petit studio », « un tout petit beat et une piste »."
   - "Reconstitué : synthé et réglages ; notes à la hauteur écrite (la guitare sonne une octave plus bas), jouées avec *OCTAVE* -1 : octave fixée par l'utilisateur, une octave sous l'écrit ; vibrato (LFO sur PITCH) ajouté à sa demande (« pas assez de mouvement ») ; accords de l'intro (Fa3 en bas, puis La3 Mi4 La4 avec Do5 tenu) d'après l'utilisateur."
+  - "Tablature fournie par l'utilisateur : mesures 24 à 26 (Si bémol, Fa, Do), accords de six cordes réduits à 4 notes comme l'intro (basse et trois cordes du milieu, voix qui bougent peu) ; liaison du Do vers la mesure 27 non jouée ; partie couplet retirée à sa demande."
 
 sources:
   - title: "Streets of Philadelphia, Guitar TAB Transcription (Bruce Springsteen)"
