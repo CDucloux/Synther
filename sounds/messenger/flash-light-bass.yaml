@@ -42,8 +42,9 @@ sequence:
   gate: 75
   steps: >-
     C4 _ C4 _ Bb3 _ Bb3 _ G3 _ G3 _ F#3 _ F#3 _ |
-    F3 _ . . . . . . F3 _ A3 _ Bb3 _ B3 _
-
+    F3 _ . . . . . . . F3 A3 _ Bb3 _ B3 _ |
+    C4 F4 C4 _ Bb3 _ Bb3 _ G3 _ G3 _ F#3 _ F#3 _ |
+    F3 _ . . . . . . . F3 A3 _ Bb3 _ B3 _
 settings:
   - {name: "Glide Config (CONFIG 1.3)", value: "PGM 1 *Legato Glide* OFF : glisse à chaque note, comme un vieux Moog"}
 
@@ -58,7 +59,7 @@ tweaks:
   - "Trop « wah » : *EG AMOUNT* vers 12:30."
   - "Pas assez rond sous les doigts : *GLIDE* 9:00."
 playing:
-  - "Croches un peu traînées, jamais au métronome [3]."
+  - "Grille = mesures 7, 8, 9, 6. Entrée : Sol, Si bémol en levée (mes. 4). Croches un peu traînées [3]."
 
 analysis:
   - title: "Les oscillateurs : deux scies à l'octave"
@@ -90,7 +91,7 @@ analysis:
       100 ms mesurés) et les variations de fin de mesure font le reste.
 
 traceability:
-  - "Documenté [1][2] : Worrell sur au moins trois Minimoog. Documenté [3] : 105 BPM, jeu swingué. Documenté [5] : notes du riff. Recette [4] : enveloppe de filtre 10 %, drive 32 %."
+  - "Documenté [1][2] : Worrell sur au moins trois Minimoog. Documenté [3] : 105 BPM, jeu swingué. Notes et rythme : tablature fournie par l'utilisateur (mes. 4 à 9), mêmes notes que [5]. Recette [4] : enveloppe de filtre 10 %, drive 32 %."
   - "Mesuré sur la basse isolée de l'extrait Deezer : 105,5 BPM, notes de [5], Do 2 à 65 Hz ; scie, paires un peu plus fortes ; ouverture du filtre d'environ 0,9 octave ; sustain 0,95 ; glide d'environ 110 ms."
   - "Calé (scripts/fit.py, 30 notes) : 2P, *CUTOFF* 1:30, *SUSTAIN* filtre 9:30 ; écart de 19,9 à 9,6 dB. Reconstitué : positions, *RES BASS* OFF (1977). Rien chez Marinelli ni Imaginando."
 
