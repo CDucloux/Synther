@@ -35,7 +35,7 @@ params:
 sequence:
   tempo: 113
   gate: 50
-  flanger: 16
+  flanger: 32
   steps: >-
     A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
     A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
@@ -58,7 +58,7 @@ steps:
 tweaks:
   - "Ça siffle : *RESONANCE* vers 1:00. Couvre la couche claire : *OSC 1* vers 1:00."
 playing:
-  - "Deuxième passe, par-dessus la couche claire, même grille, dans un flanger externe."
+  - "Deuxième passe, tout l'arpège, par-dessus la couche claire, dans un flanger externe."
 
 analysis:
   - title: "L'oscillateur : une scie seule"
@@ -90,7 +90,7 @@ analysis:
 traceability:
   - "Transcrit [3] : mêmes notes que la couche claire (pistes « Modular Synth » et « Phaser Modular Synth » identiques)."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : bosse de résonance vers 1,1 à 1,5 kHz qui ne suit pas les notes, sur les mêmes pas que l'arpège ; extrait sans grave sous 250 Hz."
-  - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour par mesure, vitesse reconstituée à l'oreille)."
+  - "Effet externe (retour d'écoute de l'utilisateur) : flanger qui balaie de gauche à droite ; absent du Messenger, joué par la carte du site (un aller-retour toutes les deux mesures, vitesse reconstituée à l'oreille)."
   - "Reconstitué : couche résonante décrite par l'utilisateur (« style TB 303 ») ; aucun document sur le synthé qui la joue. Réglages, positions et gestes à la main à l'oreille et d'après la mesure."
 
 sources:

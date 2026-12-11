@@ -38,10 +38,10 @@ sequence:
   tempo: 113
   gate: 80
   steps: >-
-    A4 A3 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
-    A3 A4 C5 A3 B4 A3 C5 E5 A3 A4 C5 A3 B4 A3 C5 A4 |
-    E4 E3 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4 |
-    E3 E4 G4 E3 F#4 E3 G4 B4 E3 E4 G4 E3 F#4 E3 G4 E4
+    A4 . C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
+    . A4 C5 . B4 . C5 E5 . A4 C5 . B4 . C5 A4 |
+    E4 . G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4 |
+    . E4 G4 . F#4 . G4 B4 . E4 G4 . F#4 . G4 E4
 
 steps:
   - "Maintenir *PANEL* 1 s (init)."
@@ -53,8 +53,8 @@ tweaks:
   - "Trop sourd : *CUTOFF* vers midi ; ça pince encore : *EG AMOUNT* vers midi."
   - "Notes qui bavent : *RELEASE* ampli vers 10:00 ; trop sec : *ATTACK* vers 9:30."
 playing:
-  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, les 64 notes, *RECORD*, *PLAY*."
-  - "Une passe enregistrée par fiche, puis la Séquence résonante par-dessus, même grille."
+  - "Saisie : *DIRECTION* sur SEQ, *RECORD*, 64 pas (*ADV* = silence), *RECORD*, *PLAY*."
+  - "Une passe enregistrée par fiche, puis la Séquence résonante par-dessus, même tempo."
 
 analysis:
   - title: "Les oscillateurs : un sifflement, pas une scie"
@@ -77,20 +77,20 @@ analysis:
       L'attaque est lente pour une double croche (le son « gonfle » au lieu de
       frapper), le sustain tient à mi-course et les notes sont presque liées
       (*GATE* 80 %). À 113 BPM, une double croche dure 133 ms : le sifflement
-      reste continu, seule la hauteur saute.
+      saute de note en note, avec un trou à la place de chaque grave.
   - title: "Le mouvement : deux couches, un seul dessin"
     text: >-
-      Le motif alterne la fondamentale et les notes de l'accord (La, Do, Si,
-      Mi) [3], puis le même dessin sur Mi mineur. Sur le disque, deux couches
-      jouent ces notes [3] : ce sifflement doux devant, et une couche
-      résonante qui « squelche » derrière, dans un flanger (fiche Séquence
+      L'arpège alterne la fondamentale grave et les notes de l'accord (La, Do,
+      Si, Mi) [3], puis le même dessin sur Mi mineur. Ce sifflement ne joue
+      que les notes du haut, avec un silence à la place des graves ; la couche
+      résonante, dans un flanger, joue tout l'arpège (fiche Séquence
       résonante).
 
 traceability:
   - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
   - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM, La mineur 2 mesures, Mi mineur 2 mesures, même dessin), pistes « Modular Synth » et « Phaser Modular Synth » identiques, différentes de la basse."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante. La mesure plaçait la ligne grave de La2 à Mi4 ; à l'écoute, l'utilisateur entend la couche douce une octave plus haut (« gentle whistle »)."
-  - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, puis monté d'une octave (8', La3 à Mi5)."
+  - "Reconstitué : timbre refait de zéro à l'oreille, choisi par l'utilisateur parmi trois essais, puis monté d'une octave (8', Mi4 à Mi5) ; notes graves de l'arpège retirées à l'écoute de l'utilisateur (cette couche ne joue que les notes du haut)."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"
