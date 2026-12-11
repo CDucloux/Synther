@@ -22,6 +22,7 @@ params:
   filter: {cutoff: 400, resonance: 110, keytrack: 100}
   amp_eg: {a: 100, s: 1023, r: 260}
   eg: {a: 50, d: 360, int: 10, target: cutoff}
+  mod_fx: {on: true, type: Chorus, subtype: Stereo, time: 400, depth: 20}
   reverb: {on: true, type: Smooth, time: 410, depth: 25}
 
 sequence:
@@ -49,12 +50,12 @@ steps:
   - "*FILTER* : *CUTOFF* 400, *RESONANCE* 110, *KEY TRACK* 100 %."
   - "*EG* sur CUTOFF : *ATTACK* 50, *DECAY* 360, *EG INT* +10 %."
   - "*AMP EG* : *ATTACK* 100, *SUSTAIN* 1023 (à fond), *RELEASE* 260."
-  - "*EFFECTS* : REVERB Smooth, *TIME* 410, *DEPTH* 25 %."
+  - "*EFFECTS* : Chorus Stereo 400, 20 % ; REVERB Smooth 410, 25 %."
 tweaks:
   - "Trop brillant (le filtre du XD est un 2 pôles) : *CUTOFF* vers 330 ; trop sourd : vers 480."
-  - "Pas assez présent dans le mix : *DEPTH* de la reverb vers 35 %."
+  - "Pas assez présent : *DEPTH* de la reverb vers 35 % ; trop ondulant : chorus vers 12 %."
 playing:
-  - "64 doubles croches par partie : trop long pour le séquenceur (16 pas), à jouer au clavier, notes du haut seulement ; ou un programme par mesure."
+  - "64 pas par partie : au clavier (séquenceur de 16 pas), ou un programme par mesure."
 
 analysis:
   - title: "Les oscillateurs : un sifflement, pas une scie"
@@ -77,18 +78,19 @@ analysis:
       tout son volume tant que la gate est ouverte (*GATE* 80 %), puis un
       release court la ferme sans bavure. À 113 BPM, une double croche dure
       133 ms.
-  - title: "L'espace : la reverb intégrée"
+  - title: "L'espace : chorus et reverb intégrés"
     text: >-
       L'arpège alterne la fondamentale grave et les notes de l'accord [3] ;
       cette couche ne joue que les notes du haut, la couche résonante tout
       l'arpège. La reverb Smooth, courte et claire, la fait ressortir du mix
-      sans la noyer : c'est pour elle que la couche passe sur le XD.
+      sans la noyer ; un chorus léger l'épaissit et l'élargit en stéréo.
+      C'est pour ces effets que la couche passe sur le XD.
 
 traceability:
   - "Documenté [1] : arpège enregistré dès les premières séances, en couches jouées en MIDI à travers plusieurs synthés ; synthés présents cités, sans dire lesquels jouent l'arpège."
   - "Transcrit [3] : notes et rythme (mesures 55 à 62, 113 BPM : La mineur puis Mi mineur ; mesures 63 à 66 d'après une capture de la tablature fournie par l'utilisateur : Fa, Sol, Ré mineur, Mi mineur, même dessin) ; notes graves retirées à l'écoute de l'utilisateur."
   - "Mesuré sur l'enregistrement (extrait de 34 s fourni par l'utilisateur) : notes confirmées, tempo 113,6, deux couches dont une résonante ; l'utilisateur entend la couche douce une octave au-dessus de la mesure (« gentle whistle »)."
-  - "Reconstitué : timbre réglé à l'oreille sur le Messenger avec l'utilisateur, puis passé sur le XD pour sa reverb intégrée (choix de l'utilisateur) ; valeurs écran converties par les lois du moteur du site, sans calibration."
+  - "Reconstitué : timbre réglé à l'oreille sur le Messenger avec l'utilisateur, puis passé sur le XD pour sa reverb intégrée, chorus léger ajouté pour le corps (choix de l'utilisateur) ; valeurs écran converties par les lois du moteur du site, sans calibration."
 
 sources:
   - title: "Recording Random Access Memories: Daft Punk"
