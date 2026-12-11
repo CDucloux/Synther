@@ -1,7 +1,12 @@
 # Calibration : position de bouton → valeur réelle
 
 But : passer de « cutoff assez fermé » à « CUTOFF ≈ 10:00 » avec des chiffres mesurés sur **ces** machines.
-Statut : **aucune mesure pour l'instant** (l'analyse audio est mise de côté).
+Statut (2026-12-11) : **aucune mesure faite sur les machines**. Le protocole ci-dessous attend des enregistrements du Messenger et du minilogue XD.
+
+Ce qui existe en attendant, et ce que ça vaut :
+- **Outils prêts** : `scripts/analyze.py` (notes, enveloppe, filtre, désaccord, glide, stéréo d'un extrait) et `scripts/fit.py` (calage des potards d'une fiche sur un extrait). Ils mesurent un enregistrement et règlent le **moteur du site**, pas la machine réelle (`analyse-audio.md`). La calibration devra se faire avec les mêmes outils.
+- **Conversions du moteur du site** (`site/src/lib/sheet-sound.ts`) : hypothèses, **non mesurées** sur les machines. CUTOFF : 20 × 1000^x Hz (x = course du potard de 0 à 1) ; temps d'enveloppe : 0,001 + 10·x³ s (sur le XD, 470 ≈ 1 s) ; LFO : 0,05 × 240^x Hz (Messenger), 0,05 × 560^x Hz (XD). Une durée ou une fréquence citée d'après elles se dit « sur le moteur du site ».
+- **Repères tirés des essais de l'utilisateur** (à l'oreille, pas des mesures) : corps d'une basse ronde du Messenger en 4P LOW PASS vers CUTOFF 1:00-2:00 ; basse pincée CUTOFF 11:30-12:30 avec EG AMOUNT +50 à +80 % ; nappe du XD, attaque *AMP EG* ≈ 470 (`retours.md`, `machines/messenger.md`).
 
 ## Ce que Moog documente (et ce qui manque)
 

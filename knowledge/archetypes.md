@@ -9,12 +9,12 @@ Les valeurs sont des **départs raisonnables**, pas des vérités : toujours aju
 
 **Pour une basse, partir d'abord des blueprints de `synthesis/08-basses.md`** (sourcés et calés à l'essai). Le tableau ci-dessous reste comme mémoire des familles.
 
-Messenger : régler le corps au CUTOFF et l'attaque à l'EG AMOUNT, critère RES BASS : voir `machines/messenger.md` (« Régler le filtre d'une basse »). **Calibration à l'essai (2026-10-17) : sur le Messenger, ajouter ≈ 3 h aux cutoff de ce tableau** (corps d'une basse vers 1:00-2:00) et retirer ≈ 1 h 30 à l'EG.
+**Valeurs de filtre de ce tableau antérieures aux essais : ne pas les recopier.** Sur le Messenger, régler CUTOFF et EG AMOUNT d'après `machines/messenger.md` (« Régler le filtre d'une basse ») : basse ronde, CUTOFF ≈ 1:00-2:00 et EG AMOUNT +10 à +30 % ; basse pincée, séquencée ou qui claque, CUTOFF ≈ 11:30-12:30 et EG AMOUNT +50 à +80 % (corrigé le 2026-12-03 ; l'ancienne consigne « +3 h au cutoff, -1 h 30 à l'EG » du 2026-10-17 donnait des basses plates). RES BASS : OFF pour tout son des années 70-80 (règle de l'utilisateur, 2026-12-09), sinon critère de `machines/messenger.md`.
 
 | Archétype | Oscillateurs | Filtre | Env. filtre | Env. ampli | Divers |
 |---|---|---|---|---|---|
 | **Moog funk / pluck** | scie 16', sub carré | 4P, cutoff 9-10, EG 14-15, réso 9-10 | A 7, D 10-11, S 8, R 10 | A 7, D 12, S 17, R 9 | - |
-| **House carrée** (manuel p.10-12) | carré 32', sub carré | 4P, cutoff 9, EG 15, réso 12, RES BASS | A 7, D 12, S 9, R 12 | A 7, D 9, S 17, R 12 | - |
+| **House carrée** (manuel p.10-12) | carré 32', sub carré | 4P, cutoff 9, EG 15, réso 12, RES BASS (années 90 et après seulement) | A 7, D 12, S 9, R 12 | A 7, D 9, S 17, R 12 | - |
 | **Acid 303** | scie (ou carré) 16' seule | 4P, cutoff 10, EG 14, réso 14-15, RES BASS off | A 7, D 10-11, S 7 | A 7, D 13, S 15, R 8.5 | F ENV VEL, legato glide temps constant |
 | **Sub-basse** | triangle 32' + sub triangle | 4P, cutoff 10-11, peu d'EG | - | A 7.5, S 17, R 9.5 | KB TRACKING off |
 | **Reese** (DnB) | 2 scies 16' désaccordées (OSC 2 FREQ ~12.2) | 4P, cutoff 11, réso faible | lente ou nulle | S 17 | LFO lent sur OSC 2 FREQ |
@@ -36,7 +36,7 @@ Messenger : régler le corps au CUTOFF et l'attaque à l'EG AMOUNT, critère RES
 
 | Archétype | Recette |
 |---|---|
-| **Pad analogique** | 2 scies désaccordées, cutoff moyen, A/R ampli lents, env. filtre lente, chorus + reverb |
+| **Pad analogique** | 2 scies désaccordées, cutoff moyen, A/R ampli lents, env. filtre lente, chorus + reverb ; nappe jouée au clavier : suivre la « Méthode d'oreille » de `synthesis/12-nappes-cordes-cuivres.md` (registre, voicing, notes communes tenues, attaque ≈ 1 s, vibrato) |
 | **Strings 70s** (Solina-like) | scie + pulse, passe-bas moyen, attaque 100-300 ms, ensemble (MOD FX) |
 | **Brass « Jump »** | 2 scies désaccordées, env. filtre A ~80 ms, D moyen, S moyen, unison léger |
 | **Juno pad / chord** | pulse + PWM via LFO, chorus Juno, release moyen |
