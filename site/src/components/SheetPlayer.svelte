@@ -239,7 +239,21 @@
       <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
     </button>
     {#if midiLayer >= 0}
-      <SendToSynth {lang} params={edits[midiLayer]} neutral={layers[midiLayer].edit.neutral} tempo={layers[midiLayer].sound.demo ? undefined : layers[midiLayer].sound.tempo} />
+      <SendToSynth
+        {lang}
+        params={edits[midiLayer]}
+        neutral={layers[midiLayer].edit.neutral}
+        tempo={layers[midiLayer].sound.demo ? undefined : layers[midiLayer].sound.tempo}
+        grid={layers[midiLayer].sound.demo
+          ? undefined
+          : {
+              steps: gridOf(layers[midiLayer].sound),
+              stepSeconds: layers[midiLayer].sound.stepSeconds,
+              gate: layers[midiLayer].sound.gate,
+              rides: layers[midiLayer].sound.rides.map((ride) => ({ control: ride.control, path: ride.path })),
+            }}
+        onplay={halt}
+      />
     {/if}
   </div>
   {#if editing}

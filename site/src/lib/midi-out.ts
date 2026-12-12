@@ -58,23 +58,32 @@ export type TimedMidi = { at: number } & ({ kind: 'cc'; cc: number; value: numbe
 /**
  * Envoie une suite d'événements datés, une demi-seconde à l'avance (horodatage Web MIDI, précis à la
  * milliseconde même si la page est occupée). `progress` reçoit le temps écoulé en secondes.
+ * `loop` (secondes) : la suite recommence sans fin, décalée d'autant à chaque tour.
  * Rend la fonction d'arrêt : coupe les notes (All Notes Off, CC 123) et le reste de l'envoi.
  */
-export function sendTimeline(output: MIDIOutput, events: TimedMidi[], channel: number, progress: (seconds: number) => void): () => void {
+export function sendTimeline(output: MIDIOutput, events: TimedMidi[], channel: number, progress: (seconds: number) => void, loop?: number): () => void {
   const index = Math.min(15, Math.max(0, channel - 1));
   const start = performance.now() + 100;
   let next = 0;
+  let turn = 0;
   const pump = (): void => {
     const elapsed = (performance.now() - start) / 1000;
-    while (next < events.length && events[next].at < elapsed + 0.5) {
+    for (;;) {
+      if (next >= events.length) {
+        if (!loop) break;
+        next = 0;
+        turn += 1;
+      }
       const event = events[next];
-      const time = start + event.at * 1000;
+      const at = event.at + turn * (loop ?? 0);
+      if (at >= elapsed + 0.5) break;
+      const time = start + at * 1000;
       if (event.kind === 'cc') output.send([0xb0 + index, event.cc, event.value], time);
       else output.send([(event.kind === 'on' ? 0x90 : 0x80) + index, event.note, event.kind === 'on' ? 100 : 0], time);
       next += 1;
     }
     progress(Math.max(0, elapsed));
-    if (next >= events.length && elapsed > events[events.length - 1].at + 0.5) clearInterval(timer);
+    if (!loop && next >= events.length && elapsed > events[events.length - 1].at + 0.5) clearInterval(timer);
   };
   const timer = setInterval(pump, 100);
   pump();

@@ -7,7 +7,8 @@
 // Quick Assign, notes de la séquence, volume général.
 
 import type { MachineSchema } from './sheet-panel';
-import type { Params } from './sheet-sound';
+import type { TimedMidi } from './midi-out';
+import type { Params, SheetStep } from './sheet-sound';
 
 /** Un message MIDI de canal sans l'octet d'état : numéro de CC et valeur 0 à 127. */
 export type ControlChange = [number, number];
@@ -196,4 +197,62 @@ export function incomingDecoder(labelOf: (path: string) => string, noteName: (mi
     if (lfo2) return { channel, label: `LFO 2 → ${lfo2.toUpperCase()}`, value: second >= 64 ? 'ON' : 'OFF' };
     return { channel, label: EXTRA[first] ?? `CC ${first}`, value: String(second) };
   };
+}
+
+/** Geste à la main d'une fiche (`sequence.ride`) : un potard et ses positions réparties sur la grille. */
+export interface RidePath {
+  control: string;
+  path: number[];
+}
+
+/**
+ * Notes d'une grille de fiche en messages MIDI datés (un tour de boucle), pour que le Messenger la joue :
+ * note la plus haute d'un accord (synthé monophonique), liaisons `_` et notes tenues `~` sans nouvelle
+ * attaque, gate de la fiche (à 100 % les notes se chevauchent : jeu lié, glide en mode legato), potards
+ * « à la main » envoyés à chaque pas (CC 14 bits, position interpolée comme sur le site).
+ * Rend les événements et la durée du tour en secondes.
+ */
+export function gridEvents(steps: SheetStep[], stepSeconds: number, gate: number, rides: RidePath[] = []): { events: TimedMidi[]; loop: number } {
+  const events: TimedMidi[] = [];
+  const total = steps.reduce((sum, step) => sum + step.length, 0);
+  let position = 0;
+  let sounding: { note: number; end: number } | null = null;
+  const release = (): void => {
+    if (sounding) events.push({ kind: 'off', at: sounding.end, note: sounding.note });
+    sounding = null;
+  };
+  steps.forEach((step, index) => {
+    const at = position * stepSeconds;
+    const note = step.notes.length ? Math.max(...step.notes) : undefined;
+    const tiedNext = Boolean(steps[(index + 1) % steps.length].held[0]) && index + 1 < steps.length;
+    // Fin de la note : gate de la fiche sur le dernier pas ; à 100 %, juste après l'attaque suivante.
+    const end = (position + step.length - 1 + Math.min(gate, 1)) * stepSeconds + (gate >= 1 ? 0.002 : 0);
+    if (note !== undefined && step.held[0] && sounding) {
+      sounding.end = end;
+    } else if (note !== undefined) {
+      if (sounding && gate < 1) release();
+      events.push({ kind: 'on', at, note });
+      if (sounding) release();
+      sounding = { note, end };
+    } else {
+      release();
+    }
+    if (!tiedNext) release();
+    for (const ride of rides) {
+      const [msb, lsb] = KNOBS[ride.control] ?? [];
+      if (msb === undefined || ride.path.length === 0) continue;
+      for (let offset = 0; offset < step.length; offset++) {
+        const along = ((position + offset) / total) * (ride.path.length - 1);
+        const low = Math.floor(along);
+        const value = ride.path[low] + (ride.path[Math.min(low + 1, ride.path.length - 1)] - ride.path[low]) * (along - low);
+        for (const [cc, data] of fine(msb, lsb, clockTo14(value))) events.push({ kind: 'cc', at: (position + offset) * stepSeconds, cc, value: data });
+      }
+    }
+    position += step.length;
+  });
+  release();
+  // Ordre d'envoi : par date ; à date égale, le relâchement d'une note passe avant l'attaque suivante
+  // sauf en jeu lié (gate 100 %), où le relâchement a été décalé juste après.
+  events.sort((left, right) => left.at - right.at || (left.kind === 'off' ? -1 : right.kind === 'off' ? 1 : 0));
+  return { events, loop: total * stepSeconds };
 }
