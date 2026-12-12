@@ -11,7 +11,7 @@
   let { lang, neutral }: { lang: Lang; neutral: Params } = $props();
 
   const plan = $derived(calibrationPlan(neutral));
-  let outputs = $state<MIDIOutput[]>([]);
+  let outputs = $state.raw<MIDIOutput[]>([]);
   let chosen = $state('');
   let channel = $state(1);
   let status = $state('');
@@ -37,14 +37,14 @@
       fr: [
         'Laisse chauffer le Messenger 15 minutes.',
         'AUDIO OUT (jack 6,35) vers l’entrée de ta carte son, en entrée ligne ou instrument ; VOLUME du Messenger vers midi, gain de la carte sans saturer.',
-        'USB-C du Messenger vers l’ordinateur (ou le téléphone) qui ouvre cette page dans Chrome. CONFIG : MIDI In par l’USB (PGM 3 ou 4, manuel p. 31) ; canal MIDI de SETTINGS 15 (p. 29).',
+        'USB-C du Messenger vers l’ordinateur (ou le téléphone) qui ouvre cette page dans Chrome, réglé comme dans « Brancher le Messenger » ci-dessus.',
         'Lance l’enregistrement (WAV, 44,1 ou 48 kHz, mono suffit), puis « Lancer ». Ne touche à rien jusqu’à la fin.',
         'Envoie-moi le fichier : je le découpe et je mesure chaque position.',
       ],
       en: [
         'Let the Messenger warm up for 15 minutes.',
         'AUDIO OUT (¼″ jack) into your audio interface, line or instrument input; Messenger VOLUME around noon, interface gain without clipping.',
-        'Messenger USB-C to the computer (or phone) that opens this page in Chrome. CONFIG: MIDI In over USB (PGM 3 or 4, manual p. 31); MIDI channel in SETTINGS 15 (p. 29).',
+        'Messenger USB-C to the computer (or phone) that opens this page in Chrome, set up as in “Connect the Messenger” above.',
         'Start recording (WAV, 44.1 or 48 kHz, mono is enough), then “Start”. Touch nothing until the end.',
         'Send me the file: I cut it up and measure each position.',
       ],

@@ -8,15 +8,37 @@ export function midiSupported(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.requestMIDIAccess === 'function';
 }
 
-/** Sorties MIDI visibles (synthés branchés), après autorisation. */
-export async function midiOutputs(): Promise<MIDIOutput[]> {
-  const access = await navigator.requestMIDIAccess({ sysex: false });
-  return [...access.outputs.values()];
+let access: Promise<MIDIAccess> | null = null;
+
+/** Accès MIDI du navigateur, demandé une seule fois (refus : on redemande la fois suivante). */
+export function midiAccess(): Promise<MIDIAccess> {
+  access ??= navigator.requestMIDIAccess({ sysex: false }).catch((error: unknown) => {
+    access = null;
+    throw error;
+  });
+  return access;
 }
 
-/** Sortie à proposer d'abord : celle dont le nom contient `hint` (« Messenger »), sinon la première. */
-export function preferredOutput(outputs: MIDIOutput[], hint: string): MIDIOutput | undefined {
-  return outputs.find((output) => (output.name ?? '').toLowerCase().includes(hint.toLowerCase())) ?? outputs[0];
+/** Sorties MIDI visibles (synthés branchés), après autorisation. */
+export async function midiOutputs(): Promise<MIDIOutput[]> {
+  return [...(await midiAccess()).outputs.values()];
+}
+
+/** Entrées MIDI visibles (ce que les synthés envoient), après autorisation. */
+export async function midiInputs(): Promise<MIDIInput[]> {
+  return [...(await midiAccess()).inputs.values()];
+}
+
+/** Joue une note courte sur un canal (test de liaison) : Do4 par défaut, une demi-seconde. */
+export function sendTestNote(output: MIDIOutput, channel: number, note = 60): void {
+  const index = Math.min(15, Math.max(0, channel - 1));
+  output.send([0x90 + index, note, 100]);
+  output.send([0x80 + index, note, 0], performance.now() + 500);
+}
+
+/** Port à proposer d'abord : celui dont le nom contient `hint` (« Messenger »), sinon le premier. */
+export function preferredOutput<Port extends MIDIPort>(ports: Port[], hint: string): Port | undefined {
+  return ports.find((port) => (port.name ?? '').toLowerCase().includes(hint.toLowerCase())) ?? ports[0];
 }
 
 /**

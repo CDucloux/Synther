@@ -7,6 +7,7 @@
   import { midiOutputs, midiSupported, preferredOutput, saveChannel, savedChannel, sendControlChanges } from '../lib/midi-out';
   import type { Params } from '../lib/sheet-sound';
   import type { Lang } from '../lib/i18n';
+  import { langHref } from '../lib/paths';
 
   interface Props {
     lang: Lang;
@@ -21,7 +22,7 @@
 
   let open = $state(false);
   let channel = $state(1);
-  let outputs = $state<MIDIOutput[]>([]);
+  let outputs = $state.raw<MIDIOutput[]>([]);
   let chosen = $state('');
   let status = $state('');
   let busy = $state(false);
@@ -42,9 +43,10 @@
     },
     sent: (count: number, name: string, lang: Lang): string =>
       lang === 'fr' ? `${count} messages envoyés à ${name}.` : `${count} messages sent to ${name}.`,
+    guide: { fr: 'Branchement pas à pas et test.', en: 'Step-by-step connection and test.' },
     how: {
-      fr: 'Le Messenger doit écouter le MIDI par l’USB (CONFIG, MIDI In : USB, manuel p. 31) sur le canal choisi (SETTINGS 15, p. 29). Non transmis : les réglages SETTINGS de la fiche (Glide Config…), les notes de la grille et les modulations ; à faire à la main.',
-      en: 'The Messenger must listen to MIDI over USB (CONFIG, MIDI In: USB, manual p. 31) on the chosen channel (SETTINGS 15, p. 29). Not sent: the sheet’s SETTINGS (Glide Config…), the grid’s notes and the modulations; set them by hand.',
+      fr: 'Le Messenger doit écouter le MIDI par l’USB, sur le canal choisi. Non transmis : les réglages SETTINGS de la fiche (Glide Config…), les notes de la grille et les modulations ; à faire à la main.',
+      en: 'The Messenger must listen to MIDI over USB, on the chosen channel. Not sent: the sheet’s SETTINGS (Glide Config…), the grid’s notes and the modulations; set them by hand.',
     },
   };
 
@@ -111,7 +113,7 @@
       <Icon name="outbound" size={18} stroke={2} />{ui.go[lang]}
     </button>
     {#if status}<p class="send-synth__status" role="status">{status}</p>{/if}
-    <p class="hint"><Icon name="alert" size={16} stroke={2} /><span>{ui.how[lang]}</span></p>
+    <p class="hint"><Icon name="alert" size={16} stroke={2} /><span>{ui.how[lang]} <a href={langHref(lang, 'connect/')}>{ui.guide[lang]}</a></span></p>
   </div>
 {/if}
 

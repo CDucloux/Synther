@@ -59,7 +59,16 @@ const intro =
     ))
   }
   <section class="group">
-    <h2 class="eyebrow">{lang === 'fr' ? 'Calibration' : 'Calibration'}</h2>
+    <h2 class="eyebrow">{lang === 'fr' ? 'Ton Messenger en USB' : 'Your Messenger over USB'}</h2>
+    <a class="row" href={langHref(lang, 'connect/')}>
+      <span class="row__icon">
+        <Icon name="keys" />
+      </span>
+      <span class="row__body">
+        <span class="row__title">{lang === 'fr' ? 'Brancher le Messenger' : 'Connect the Messenger'}</span>
+        <span class="row__sub">{lang === 'fr' ? 'Réglages pas à pas et test MIDI' : 'Step-by-step settings and MIDI test'}</span>
+      </span>
+    </a>
     <MidiCalibration client:visible={{ rootMargin: '600px' }} lang={lang} neutral={neutral} />
   </section>
   <p class="credit">

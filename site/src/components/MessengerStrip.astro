@@ -1,0 +1,188 @@
+---
+// Bande du bas du Moog Messenger, dessinée d'après la vue d'ensemble du manuel (p. 6) : PAGE et ses
+// LED 16 · 32 · 48 · 64, les seize boutons PGM avec leur nom de SETTINGS, puis SETTINGS. Une étape de
+// réglage y montre quoi toucher (pastille numérotée dans l'ordre), quelles LED sont allumées, ce qui
+// clignote. Sans JS ; la bande défile seule jusqu'au premier élément à toucher (script de la page).
+//   press : éléments à toucher, dans l'ordre : 'settings', 'page', ou un numéro de PGM (1 à 16)
+//   lit   : PGM allumés (valeur choisie) ; pageLed : LED de PAGE allumée (16, 32, 48 ou 64)
+//   slow, fast : PGM qui clignotent lentement ou vite
+interface Props {
+  press?: (number | 'settings' | 'page')[];
+  lit?: number[];
+  pageLed?: 16 | 32 | 48 | 64;
+  slow?: number[];
+  fast?: number[];
+  label: string;
+}
+const { press = [], lit = [], pageLed, slow = [], fast = [], label } = Astro.props;
+
+const NAMES = ['ARP PATTERN', 'ARP OCT', 'GATE LENGTH', 'NOTE PROB', 'NOTE POOL', 'GATE PROB', 'LENGTH', 'SWING', 'CLOCK DIV', 'LFO 1 FADE', 'KB S+H', 'VELOCITY', 'AFTERTOUCH', 'EXPRESSION', 'MIDI CHANNEL', 'CONFIG'];
+const PITCH = 54; // écart entre deux boutons PGM
+const FIRST = 150; // abscisse du PGM 1
+const WIDTH = 42;
+const pgmX = (index: number): number => FIRST + (index - 1) * PITCH;
+const SETTINGS_X = pgmX(16) + PITCH + 34;
+const VIEW = SETTINGS_X + 70;
+const order = (id: number | 'settings' | 'page'): number => press.indexOf(id) + 1;
+// Premier élément à toucher, en fraction de la largeur : la bande défile jusqu'à lui sur téléphone.
+const focusX = press.length ? (press[0] === 'settings' ? SETTINGS_X + 25 : press[0] === 'page' ? 55 : pgmX(press[0]) + WIDTH / 2) : 0;
+---
+
+<figure class="strip" aria-label={label}>
+  <div class="strip__scroll" data-focus={(focusX / VIEW).toFixed(3)}>
+    <svg viewBox={`0 0 ${VIEW} 118`} role="img" aria-label={label}>
+      <!-- PAGE : quatre LED, bouton double, nom dessous -->
+      {[16, 32, 48, 64].map((led, index) => (
+        <g>
+          <text class="strip__tiny" x={14 + index * 24} y="14" text-anchor="middle">{led}</text>
+          <circle class:list={['strip__led', { 'strip__led--on': pageLed === led }]} cx={14 + index * 24} cy="26" r="5" />
+        </g>
+      ))}
+      <rect class:list={['strip__btn', { 'strip__btn--press': order('page') }]} x="4" y="40" width="100" height="30" rx="8" />
+      <path class="strip__glyph" d="M34 47 l-10 8 10 8 z M74 47 l10 8 -10 8 z" />
+      <line class="strip__rule" x1="54" y1="44" x2="54" y2="66" />
+      <text class="strip__name" x="54" y="92" text-anchor="middle">PAGE</text>
+      {order('page') > 0 && (
+        <g class="strip__badge">
+          <circle cx="104" cy="40" r="12" />
+          <text x="104" y="45" text-anchor="middle">{order('page')}</text>
+        </g>
+      )}
+
+      <!-- PGM 1 à 16 -->
+      {NAMES.map((name, index) => {
+        const number = index + 1;
+        const x = pgmX(number);
+        const step = order(number);
+        return (
+          <g>
+            <text class:list={['strip__tiny', { 'strip__tiny--strong': number >= 15 }]} x={x + WIDTH / 2} y="30" text-anchor="middle">{name}</text>
+            <rect
+              class:list={[
+                'strip__btn',
+                { 'strip__btn--lit': lit.includes(number), 'strip__btn--press': step, 'strip__blink--slow': slow.includes(number), 'strip__blink--fast': fast.includes(number) },
+              ]}
+              x={x}
+              y="40"
+              width={WIDTH}
+              height="30"
+              rx="8"
+            />
+            <text class:list={['strip__number', { 'strip__number--press': step }]} x={x + WIDTH / 2} y="92" text-anchor="middle">{number}</text>
+            {step > 0 && (
+              <g class="strip__badge">
+                <circle cx={x + WIDTH} cy="40" r="12" />
+                <text x={x + WIDTH} y="45" text-anchor="middle">{step}</text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+
+      <!-- CONFIG relié à SETTINGS, comme sur le panneau -->
+      <path class="strip__rule" d={`M${pgmX(16) + WIDTH / 2 + 26} 27 H${SETTINGS_X - 14} L${SETTINGS_X - 4} 37`} />
+      <rect class:list={['strip__btn', { 'strip__btn--press': order('settings') }]} x={SETTINGS_X} y="40" width="50" height="30" rx="8" />
+      <text class="strip__name" x={SETTINGS_X + 25} y="92" text-anchor="middle">SETTINGS</text>
+      {order('settings') > 0 && (
+        <g class="strip__badge">
+          <circle cx={SETTINGS_X + 50} cy="40" r="12" />
+          <text x={SETTINGS_X + 50} y="45" text-anchor="middle">{order('settings')}</text>
+        </g>
+      )}
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .strip {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .strip__scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .strip svg {
+    display: block;
+    width: 100%;
+    min-width: 820px;
+    height: auto;
+    padding: var(--space-2) var(--space-3);
+    box-sizing: border-box;
+  }
+  .strip__btn {
+    fill: var(--surface-1);
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    transition:
+      fill var(--dur-base) var(--ease-out),
+      stroke var(--dur-base) var(--ease-out);
+  }
+  .strip__btn--lit {
+    fill: var(--accent-deep);
+  }
+  .strip__btn--press {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .strip__led {
+    fill: var(--surface-1);
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  .strip__led--on {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .strip__glyph {
+    fill: var(--ink-2);
+  }
+  .strip__rule {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.2;
+  }
+  .strip__tiny {
+    font: 600 8px var(--font-sans);
+    fill: var(--muted);
+  }
+  .strip__tiny--strong {
+    fill: var(--ink-2);
+  }
+  .strip__name,
+  .strip__number {
+    font: 700 13px var(--font-sans);
+    fill: var(--ink-2);
+  }
+  .strip__number--press {
+    fill: var(--accent);
+  }
+  .strip__badge circle {
+    fill: var(--accent);
+  }
+  .strip__badge text {
+    font: 800 14px var(--font-sans);
+    fill: var(--accent-ink);
+  }
+  .strip__blink--slow {
+    animation: strip-blink calc(var(--dur-slow) * 3) steps(1) infinite;
+  }
+  .strip__blink--fast {
+    animation: strip-blink var(--dur-slide) steps(1) infinite;
+  }
+  @keyframes strip-blink {
+    50% {
+      fill: var(--accent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip__blink--slow,
+    .strip__blink--fast {
+      animation: none;
+      fill: var(--accent);
+    }
+  }
+</style>

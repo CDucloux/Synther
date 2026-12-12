@@ -131,3 +131,69 @@ export function messengerMessages(params: Params, tempo?: number): ControlChange
   if (tempo) messages.push(...fine(2, 34, ((tempo - 30) / 270) * MAX14));
   return messages;
 }
+
+/** Un message reçu du Messenger, lisible : canal, nom du réglage sur le panneau, valeur. */
+export interface Incoming {
+  channel: number;
+  label: string;
+  value: string;
+}
+
+const KNOB_BY_CC = new Map<number, [string, 'msb' | 'lsb']>(
+  Object.entries(KNOBS).flatMap(([path, [msb, lsb]]) => [
+    [msb, [path, 'msb']],
+    [lsb, [path, 'lsb']],
+  ]),
+);
+const SWITCH_BY_CC = new Map(Object.entries(SWITCHES).map(([path, cc]) => [cc, path]));
+const SELECTOR_BY_CC = new Map(Object.entries(SELECTORS).map(([path, [cc, positions]]) => [cc, [path, positions] as const]));
+const LFO2_BY_CC = new Map(Object.entries(LFO2).map(([dest, cc]) => [cc, dest]));
+const EXTRA: Record<number, string> = { 1: 'MOD', 2: 'TEMPO', 7: 'VOLUME', 64: 'SUSTAIN', 71: 'SUB WAVE', 73: 'HOLD', 123: 'ALL NOTES OFF' };
+
+/** Position d'horloge en « 12:30 ». */
+function clock(position: number): string {
+  const hours = Math.floor(position);
+  const minutes = Math.round((position - hours) * 12) * 5;
+  return `${hours > 12 ? hours - 12 : hours}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Décodeur des messages du Messenger (notes, CC 7 et 14 bits). Garde le dernier MSB de chaque potard
+ * pour lui ajouter son LSB. `labelOf` donne le nom du panneau d'un réglage (« filter.cutoff » → CUTOFF),
+ * `noteName` le nom d'une note MIDI dans la langue de la page.
+ */
+export function incomingDecoder(labelOf: (path: string) => string, noteName: (midi: number) => string): (data: Uint8Array) => Incoming | null {
+  const msbs = new Map<string, number>();
+  return (data) => {
+    const [status, first, second] = data;
+    const kind = status & 0xf0;
+    const channel = (status & 0x0f) + 1;
+    if (kind === 0x90 || kind === 0x80) {
+      const on = kind === 0x90 && second > 0;
+      return { channel, label: on ? 'NOTE ON' : 'NOTE OFF', value: `${noteName(first)}${on ? ` · ${second}` : ''}` };
+    }
+    if (kind === 0xe0) return { channel, label: 'PITCH', value: String(((second << 7) | first) - 8192) };
+    if (kind === 0xd0) return { channel, label: 'AFTERTOUCH', value: String(first) };
+    if (kind === 0xc0) return { channel, label: 'PROGRAM', value: String(first + 1) };
+    if (kind !== 0xb0) return null;
+    const knob = KNOB_BY_CC.get(first);
+    if (knob) {
+      const [path, part] = knob;
+      if (part === 'msb') msbs.set(path, second);
+      const raw = ((msbs.get(path) ?? 0) << 7) | (part === 'lsb' ? second : 0);
+      return { channel, label: labelOf(path), value: clock(7 + (raw / MAX14) * 10) };
+    }
+    const toggle = SWITCH_BY_CC.get(first);
+    if (toggle) return { channel, label: labelOf(toggle), value: second >= 64 ? 'ON' : 'OFF' };
+    const selector = SELECTOR_BY_CC.get(first);
+    if (selector) {
+      const [path, positions] = selector;
+      // Position la plus proche de la valeur reçue (les plages du manuel entourent ces valeurs).
+      const [option] = Object.entries(positions).reduce((best, entry) => (Math.abs(entry[1] - second) < Math.abs(best[1] - second) ? entry : best));
+      return { channel, label: labelOf(path), value: option };
+    }
+    const lfo2 = LFO2_BY_CC.get(first);
+    if (lfo2) return { channel, label: `LFO 2 → ${lfo2.toUpperCase()}`, value: second >= 64 ? 'ON' : 'OFF' };
+    return { channel, label: EXTRA[first] ?? `CC ${first}`, value: String(second) };
+  };
+}

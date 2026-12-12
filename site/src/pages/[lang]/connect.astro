@@ -1,0 +1,229 @@
+---
+// Brancher le Messenger au site par USB (Web MIDI) : les réglages à faire une fois sur le synthé, étape
+// par étape, chacun montré sur la bande du panneau (`MessengerStrip`), puis le test de la liaison dans
+// les deux sens (`MidiCheck`). D'après le manuel du Messenger : SETTINGS 15 (p. 29), CONFIG 3.4 et 3.5
+// (p. 31).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.svelte';
+import LangSwitch from '../../components/LangSwitch.astro';
+import MessengerStrip from '../../components/MessengerStrip.astro';
+import MidiCheck from '../../islands/MidiCheck.svelte';
+import { languages, t, type Lang } from '../../lib/i18n';
+import { langHref } from '../../lib/paths';
+import type { ComponentProps } from 'astro/types';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const fr = lang === 'fr';
+
+type Strip = Omit<ComponentProps<typeof MessengerStrip>, 'label'>;
+interface Step {
+  title: string;
+  text: string;
+  result: string;
+  strip: Strip;
+}
+const steps: Step[] = fr
+  ? [
+      { title: 'Ouvrir CONFIG', text: 'Appuie sur SETTINGS, puis sur le bouton 16.', result: 'Le 16 clignote lentement : tu es dans CONFIG.', strip: { press: ['settings', 16], slow: [16] } },
+      { title: 'Aller page 3', text: 'Pousse PAGE à gauche ou à droite jusqu’à allumer la LED 48.', result: 'LED 48 allumée : page 3 des réglages.', strip: { press: ['page'], pageLed: 48, slow: [16] } },
+      { title: 'Choisir MIDI I/O', text: 'Appuie sur le bouton 4.', result: 'Le 4 clignote vite : réglage 3.4, entrées et sorties MIDI.', strip: { press: [4], pageLed: 48, slow: [16], fast: [4] } },
+      {
+        title: 'USB dans les deux sens',
+        text: 'Appuie sur 3 (entrée par l’USB), puis sur 7 (sortie par l’USB). Les boutons 1 à 4 règlent l’entrée, 5 à 8 la sortie.',
+        result: 'Le 3 et le 7 restent allumés.',
+        strip: { press: [3, 7], lit: [3, 7], pageLed: 48, slow: [16], fast: [4] },
+      },
+      { title: 'Valider', text: 'Appuie sur SETTINGS.', result: 'Tu sors de CONFIG, le réglage est gardé.', strip: { press: ['settings'] } },
+      {
+        title: 'Canal MIDI 1',
+        text: 'Appuie sur SETTINGS, puis 15 : le bouton allumé est le canal. Appuie sur 1, puis SETTINGS pour sortir.',
+        result: 'Canal 1, comme le site par défaut.',
+        strip: { press: ['settings', 15, 1], lit: [1], slow: [15] },
+      },
+      {
+        title: 'Si les potards n’arrivent pas',
+        text: 'Seulement si le test ne montre pas les potards : dans CONFIG page 3 (étapes 1 et 2), appuie sur 5 (filtre de sortie), puis 1 (tout envoyer), puis SETTINGS.',
+        result: 'Le Messenger envoie aussi ses potards.',
+        strip: { press: [5, 1], lit: [1], pageLed: 48, slow: [16], fast: [5] },
+      },
+    ]
+  : [
+      { title: 'Open CONFIG', text: 'Press SETTINGS, then button 16.', result: '16 blinks slowly: you are in CONFIG.', strip: { press: ['settings', 16], slow: [16] } },
+      { title: 'Go to page 3', text: 'Push PAGE left or right until LED 48 lights up.', result: 'LED 48 on: settings page 3.', strip: { press: ['page'], pageLed: 48, slow: [16] } },
+      { title: 'Pick MIDI I/O', text: 'Press button 4.', result: '4 blinks fast: setting 3.4, MIDI inputs and outputs.', strip: { press: [4], pageLed: 48, slow: [16], fast: [4] } },
+      {
+        title: 'USB both ways',
+        text: 'Press 3 (input over USB), then 7 (output over USB). Buttons 1 to 4 set the input, 5 to 8 the output.',
+        result: '3 and 7 stay lit.',
+        strip: { press: [3, 7], lit: [3, 7], pageLed: 48, slow: [16], fast: [4] },
+      },
+      { title: 'Confirm', text: 'Press SETTINGS.', result: 'You leave CONFIG, the setting is kept.', strip: { press: ['settings'] } },
+      {
+        title: 'MIDI channel 1',
+        text: 'Press SETTINGS, then 15: the lit button is the channel. Press 1, then SETTINGS to leave.',
+        result: 'Channel 1, like the site by default.',
+        strip: { press: ['settings', 15, 1], lit: [1], slow: [15] },
+      },
+      {
+        title: 'If the knobs do not show up',
+        text: 'Only if the test does not show the knobs: in CONFIG page 3 (steps 1 and 2), press 5 (output filter), then 1 (send everything), then SETTINGS.',
+        result: 'The Messenger also sends its knobs.',
+        strip: { press: [5, 1], lit: [1], pageLed: 48, slow: [16], fast: [5] },
+      },
+    ];
+
+const ui = {
+  title: fr ? 'Brancher le Messenger' : 'Connect the Messenger',
+  intro: fr
+    ? 'Le site règle ton Messenger et l’écoute par l’USB. Ces réglages se font une seule fois : ce sont des réglages globaux, que le Messenger garde d’un son à l’autre (manuel p. 29 et 31).'
+    : 'The site sets your Messenger and listens to it over USB. You do this once: these are global settings, kept by the Messenger from one sound to the next (manual p. 29 and 31).',
+  need: fr ? 'Il te faut' : 'You need',
+  needs: fr
+    ? ['Le Messenger allumé sur son alimentation 12 V : l’USB ne l’alimente pas.', 'Un câble USB-C qui transmet les données (pas seulement la charge).', 'Chrome, sur Android ou sur ordinateur. Pas Safari ni iPhone.']
+    : ['The Messenger on its 12 V power supply: USB does not power it.', 'A USB-C cable that carries data (not charge-only).', 'Chrome, on Android or a computer. Not Safari nor iPhone.'],
+  legend: fr ? 'Pastille = bouton à toucher, dans l’ordre. Violet plein = allumé.' : 'Badge = button to press, in order. Solid purple = lit.',
+  steps: fr ? 'Sur le Messenger' : 'On the Messenger',
+  check: fr ? 'Vérifier' : 'Check',
+  then: fr ? 'Ensuite, sur une carte jouable : « Envoyer au Messenger ».' : 'Then, on a playable card: “Send to the Messenger”.',
+  example: fr ? 'Les basses légendaires' : 'Legendary basses',
+};
+---
+
+<Base lang={lang} title={ui.title}>
+  <header class="topbar">
+    <a class="icon-btn icon-btn--flat" href={langHref(lang, 'sheets')} aria-label={t(lang, 'tabSheets')}>
+      <Icon name="back" />
+    </a>
+    <h1 class="title">{ui.title}</h1>
+    <LangSwitch lang={lang} />
+  </header>
+  <p class="intro">{ui.intro}</p>
+
+  <section class="block">
+    <h2 class="eyebrow">{ui.need}</h2>
+    <ul class="needs">
+      {ui.needs.map((need) => (
+        <li>
+          <Icon name="check" size={16} stroke={2.2} />
+          <span>{need}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2 class="eyebrow">{ui.steps}</h2>
+    <p class="legend">{ui.legend}</p>
+    <ol class="steps">
+      {steps.map((step, index) => (
+        <li class="step">
+          <div class="step__head">
+            <span class="step__number">{index + 1}</span>
+            <span class="step__title">{step.title}</span>
+          </div>
+          <p class="step__text">{step.text}</p>
+          <MessengerStrip {...step.strip} label={`${step.title} : ${step.text}`} />
+          <p class="step__result">
+            <Icon name="check" size={15} stroke={2.2} />
+            {step.result}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2 class="eyebrow">{ui.check}</h2>
+    <MidiCheck client:visible={{ rootMargin: '600px' }} lang={lang} />
+    <a class="row" href={langHref(lang, 'lesson/bass-sounds/')}>
+      <span class="row__icon"><Icon name="sheet" /></span>
+      <span class="row__body">
+        <span class="row__title">{ui.example}</span>
+        <span class="row__sub">{ui.then}</span>
+      </span>
+    </a>
+  </section>
+</Base>
+
+<script>
+  // Bandes du panneau trop larges pour un téléphone : chacune défile jusqu'au premier bouton à toucher.
+  for (const scroller of document.querySelectorAll<HTMLElement>('.strip__scroll[data-focus]')) {
+    const focus = Number(scroller.dataset.focus);
+    scroller.scrollLeft = Math.max(0, focus * scroller.scrollWidth - scroller.clientWidth / 2);
+  }
+</script>
+
+<style>
+  .intro,
+  .legend {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .needs,
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .needs li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+  .needs :global(svg),
+  .step__result :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--surface-1);
+  }
+  .step__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .step__number {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 800;
+  }
+  .step__title {
+    font-weight: 700;
+  }
+  .step__text,
+  .step__result {
+    margin: 0;
+  }
+  .step__result {
+    display: flex;
+    gap: var(--space-2);
+    color: var(--muted);
+  }
+</style>
