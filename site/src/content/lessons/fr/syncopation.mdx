@@ -1,0 +1,87 @@
+---
+lesson: syncopation
+lang: fr
+sections: [drum, stairs, loop, list]
+description: "Une syncope place une attaque là où on ne l'attend pas : entre les temps. Le rock et la pop mêlent sans cesse rythmes droits et syncopés ; trois motifs reviennent partout : la note décalée, le 3+3+2 et le 3+3+3+3+2+2."
+sources:
+  - title: "Syncopation"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Définition (un motif d'habitude sur les temps forts tombe sur les temps faibles ou entre eux), la pop mêle droit et syncopé, syncope « droite » (première note raccourcie de moitié, la suite avancée), faux triolets 3+3+2 plus courants que les vrais, faux sextolets 3+3+3+3+2+2"
+    url: "https://openmusictheory.github.io/syncopation.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 14.6 : The 3+3+2 rhythm"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "3+3+2 en doubles croches = tresillo ; en croches dans « Eye of the Tiger » (intro) ; 3+3+3+3+2+2 dans « Beautiful Day » (U2, 2000)"
+    url: "https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html"
+---
+
+import GrooveLab from '../../../islands/GrooveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+La pulsation ne bouge pas : c'est ce qui permet de la bousculer. Une note qui tombe entre les temps crée une petite surprise, et le corps la remarque. Cette leçon donne les trois motifs syncopés les plus courants en rock et en pop.
+
+## Attaquer entre les temps
+
+<Term lang="fr" term="Syncope (syncopation)">
+  Un motif rythmique qu'on attendrait sur les temps forts tombe sur les temps faibles, ou entre les temps.
+</Term>
+
+Open Music Theory note que la plupart des morceaux pop et rock mêlent rythmes droits et syncopés. Les rythmes syncopés suivent aussi mieux la parole : on ne parle pas sur une grille de noires.
+
+<GrooveLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Contre le métronome" />
+
+Joue « Droit » puis « Décalé ». Le métronome reste sur les temps ; le motif, lui, se met à tomber à côté. Les notes hors des temps sonnent plus aigu pour les repérer. Touche les cases pour inventer ton propre motif.
+
+## Décaler, puis grouper par trois
+
+La syncope la plus simple prend un motif droit et l'avance. Raccourcis la première note de moitié : toutes les suivantes arrivent une croche plus tôt, entre les temps. Open Music Theory l'appelle syncope « droite ».
+
+<Table title="Trois groupements de la mesure à 4/4" icon="stairs">
+
+| Motif | Unité | Attaques (sur 16 doubles croches) |
+| --- | --- | --- |
+| 3+3+2 | croche | 1, 7, 13 |
+| 3+3+2 deux fois (tresillo) | double croche | 1, 4, 7, 9, 12, 15 |
+| 3+3+3+3+2+2 | double croche | 1, 4, 7, 10, 13, 15 |
+
+</Table>
+
+Le 3+3+2 découpe huit croches en groupes inégaux. Open Music Theory l'appelle « faux triolet » : il frôle trois notes égales sans en être, et il est plus courant en pop que le vrai triolet. Hutchinson nomme tresillo sa version en doubles croches.
+
+<Callout lang="fr" kind="tip">
+  Compte les doubles croches à voix haute, « 1 2 3 1 2 3 1 2 », et frappe sur chaque 1. Le 3+3+2 apparaît tout seul.
+</Callout>
+
+## Le motif qui revient
+
+Le 3+3+3+3+2+2 étire la même idée sur toute la mesure : quatre groupes de trois, puis deux groupes de deux pour retomber sur le temps. Open Music Theory l'appelle « faux sextolet ».
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Dans 3+3+2 en croches, où tombe la deuxième attaque ?" options={['Sur le temps 2', 'Entre les temps 2 et 3', 'Sur le temps 3']} answer={1} explain="Trois croches après la première : temps 1, 1 et, 2, puis la quatrième croche, le « et » du temps 2." />
+
+Dans les deux cas, la fin du motif (le 2) recale tout sur le premier temps suivant. C'est ce retour qui rend la boucle si entraînante.
+
+## Dans les morceaux
+
+Hutchinson repère le 3+3+2 en croches dans l'intro de « Eye of the Tiger ». Les accords tombent sur 1, le « et » du 2, puis le 4.
+
+<SongRef lang="fr" artist="Survivor" title="Eye of the Tiger" year={1982} at="intro" spotify="2HHtWyy5CgaQbC7XSoOb0e">Le 3+3+2 en croches, d'après Hutchinson.</SongRef>
+
+Le même auteur donne « Beautiful Day » comme exemple de 3+3+3+3+2+2.
+
+<SongRef lang="fr" artist="U2" title="Beautiful Day" year={2000} spotify="1VuBmEauSZywQVtqbxNqka">Le 3+3+3+3+2+2, d'après Hutchinson.</SongRef>
+
+<Takeaway lang="fr">
+
+- Une **syncope** place une attaque entre les temps, contre une pulsation qui ne bouge pas.
+- Le **3+3+2** (faux triolet) et le **3+3+3+3+2+2** groupent les divisions par trois, puis par deux pour retomber sur le temps.
+- Le rock et la pop **mêlent** rythmes droits et syncopés.
+
+</Takeaway>

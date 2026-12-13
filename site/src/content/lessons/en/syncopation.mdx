@@ -1,0 +1,87 @@
+---
+lesson: syncopation
+lang: en
+sections: [drum, stairs, loop, list]
+description: "Syncopation puts an attack where you don't expect it: between the beats. Rock and pop keep mixing straight and syncopated rhythms; three patterns come back everywhere: the shifted note, 3+3+2 and 3+3+3+3+2+2."
+sources:
+  - title: "Syncopation"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Definition (a pattern usually on strong beats falls on weak beats or between them), pop mixes straight and syncopated, « straight syncopation » (first note cut in half, the rest moved earlier), fake triplets 3+3+2 more common than real ones, fake sextuplets 3+3+3+3+2+2"
+    url: "https://openmusictheory.github.io/syncopation.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 14.6: The 3+3+2 rhythm"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "3+3+2 in sixteenths = tresillo; in eighths in « Eye of the Tiger » (intro); 3+3+3+3+2+2 in « Beautiful Day » (U2, 2000)"
+    url: "https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html"
+---
+
+import GrooveLab from '../../../islands/GrooveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+The pulse doesn't move: that's what lets you push against it. A note between the beats is a small surprise, and your body notices. This lesson gives the three most common syncopated patterns in rock and pop.
+
+## Attacking between the beats
+
+<Term lang="en" term="Syncopation">
+  A rhythmic pattern you'd expect on strong beats falls on weak beats, or between the beats.
+</Term>
+
+Open Music Theory notes that most pop and rock songs mix straight and syncopated rhythms. Syncopated rhythms also follow speech better: nobody talks on a grid of quarter notes.
+
+<GrooveLab client:visible={{ rootMargin: '600px' }} lang="en" title="Against the metronome" />
+
+Play « Straight » then « Shifted ». The metronome stays on the beats; the pattern starts landing beside them. Notes off the beat sound higher so you can spot them. Tap the cells to make your own pattern.
+
+## Shifting, then grouping in threes
+
+The simplest syncopation takes a straight pattern and moves it earlier. Cut the first note in half: every following note arrives an eighth early, between the beats. Open Music Theory calls this « straight syncopation ».
+
+<Table title="Three groupings of a 4/4 bar" icon="stairs">
+
+| Pattern | Unit | Attacks (out of 16 sixteenths) |
+| --- | --- | --- |
+| 3+3+2 | eighth | 1, 7, 13 |
+| 3+3+2 twice (tresillo) | sixteenth | 1, 4, 7, 9, 12, 15 |
+| 3+3+3+3+2+2 | sixteenth | 1, 4, 7, 10, 13, 15 |
+
+</Table>
+
+3+3+2 splits eight eighths into uneven groups. Open Music Theory calls it a « fake triplet »: it brushes against three equal notes without being one, and it is more common in pop than the real triplet. Hutchinson names its sixteenth-note version the tresillo.
+
+<Callout lang="en" kind="tip">
+  Count sixteenths out loud, « 1 2 3 1 2 3 1 2 », and hit every 1. The 3+3+2 appears on its own.
+</Callout>
+
+## The pattern that comes back
+
+3+3+3+3+2+2 stretches the same idea over the whole bar: four groups of three, then two groups of two to land back on the beat. Open Music Theory calls it a « fake sextuplet ».
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In 3+3+2 eighths, where does the second attack fall?" options={['On beat 2', 'Between beats 2 and 3', 'On beat 3']} answer={1} explain="Three eighths after the first: beat 1, 1-and, 2, then the fourth eighth, the « and » of beat 2." />
+
+Either way, the end of the pattern (the 2) snaps everything back onto the next downbeat. That return is what makes the loop so catchy.
+
+## In the songs
+
+Hutchinson spots 3+3+2 in eighths in the intro of « Eye of the Tiger ». The chords fall on 1, the « and » of 2, then 4.
+
+<SongRef lang="en" artist="Survivor" title="Eye of the Tiger" year={1982} at="intro" spotify="2HHtWyy5CgaQbC7XSoOb0e">3+3+2 in eighths, according to Hutchinson.</SongRef>
+
+The same author gives « Beautiful Day » as an example of 3+3+3+3+2+2.
+
+<SongRef lang="en" artist="U2" title="Beautiful Day" year={2000} spotify="1VuBmEauSZywQVtqbxNqka">3+3+3+3+2+2, according to Hutchinson.</SongRef>
+
+<Takeaway lang="en">
+
+- **Syncopation** puts an attack between the beats, against a pulse that doesn't move.
+- **3+3+2** (fake triplet) and **3+3+3+3+2+2** group the divisions in threes, then in twos to land back on the beat.
+- Rock and pop **mix** straight and syncopated rhythms.
+
+</Takeaway>

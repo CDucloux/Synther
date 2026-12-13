@@ -100,7 +100,7 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
           ? PIANO
           : { wave, decay: 1.2, level: 0.14, cutoff: wave === 'sawtooth' ? 1200 : undefined };
     const stopNotes = playSequence(
-      sequence.map((note) => ({ freq: note, gate })),
+      sequence.map((note) => (note > 0 ? { freq: note, gate } : null)),
       seconds / sequence.length,
       sound,
       undefined,

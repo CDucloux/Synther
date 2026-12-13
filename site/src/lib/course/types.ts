@@ -49,7 +49,7 @@ export interface EarQuestion {
   pulse?: number;
   /** Second oscillateur à `freq + detuneHz` hertz. */
   detuneHz?: number;
-  /** Notes jouées l'une après l'autre (fréquences en hertz), au lieu de `freq` seule. */
+  /** Notes jouées l'une après l'autre (fréquences en hertz, à intervalles égaux ; 0 = silence d'un pas), au lieu de `freq` seule. */
   sequence?: number[];
   /** Part de chaque note de `sequence` tenue (0,9 = lié, 0,3 = piqué). */
   gate?: number;
