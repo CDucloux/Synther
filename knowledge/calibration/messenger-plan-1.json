@@ -1,6 +1,7 @@
 {
- "version": 1,
- "duration": 501.467,
+ "version": 2,
+ "pass": 1,
+ "duration": 659.467,
  "origine": "temps en secondes depuis l attaque du premier des trois bips (Do6)",
  "measures": [
   {
@@ -835,6 +836,622 @@
    "start": 488.167,
    "release": 500.167,
    "end": 500.467
+  },
+  {
+   "param": "aenv.s",
+   "position": 7,
+   "note": 48,
+   "start": 500.867,
+   "release": 502.367,
+   "end": 502.667
+  },
+  {
+   "param": "aenv.s",
+   "position": 8.5,
+   "note": 48,
+   "start": 503.067,
+   "release": 504.567,
+   "end": 504.867
+  },
+  {
+   "param": "aenv.s",
+   "position": 10,
+   "note": 48,
+   "start": 505.267,
+   "release": 506.767,
+   "end": 507.067
+  },
+  {
+   "param": "aenv.s",
+   "position": 11,
+   "note": 48,
+   "start": 507.467,
+   "release": 508.967,
+   "end": 509.267
+  },
+  {
+   "param": "aenv.s",
+   "position": 12,
+   "note": 48,
+   "start": 509.667,
+   "release": 511.167,
+   "end": 511.467
+  },
+  {
+   "param": "aenv.s",
+   "position": 13,
+   "note": 48,
+   "start": 511.867,
+   "release": 513.367,
+   "end": 513.667
+  },
+  {
+   "param": "aenv.s",
+   "position": 14,
+   "note": 48,
+   "start": 514.067,
+   "release": 515.567,
+   "end": 515.867
+  },
+  {
+   "param": "aenv.s",
+   "position": 15.5,
+   "note": 48,
+   "start": 516.267,
+   "release": 517.767,
+   "end": 518.067
+  },
+  {
+   "param": "aenv.s",
+   "position": 17,
+   "note": 48,
+   "start": 518.467,
+   "release": 519.967,
+   "end": 520.267
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 7,
+   "note": 48,
+   "start": 520.667,
+   "release": 521.667,
+   "end": 521.867
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 8.5,
+   "note": 48,
+   "start": 522.267,
+   "release": 523.267,
+   "end": 523.467
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 10,
+   "note": 48,
+   "start": 523.867,
+   "release": 524.867,
+   "end": 525.067
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 11,
+   "note": 48,
+   "start": 525.467,
+   "release": 526.467,
+   "end": 526.667
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 12,
+   "note": 48,
+   "start": 527.067,
+   "release": 528.067,
+   "end": 528.267
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 13,
+   "note": 48,
+   "start": 528.667,
+   "release": 529.667,
+   "end": 529.867
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 14,
+   "note": 48,
+   "start": 530.267,
+   "release": 531.267,
+   "end": 531.467
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 15.5,
+   "note": 48,
+   "start": 531.867,
+   "release": 532.867,
+   "end": 533.067
+  },
+  {
+   "param": "mixer.osc1",
+   "position": 17,
+   "note": 48,
+   "start": 533.467,
+   "release": 534.467,
+   "end": 534.667
+  },
+  {
+   "param": "mixer.sub",
+   "position": 7,
+   "note": 48,
+   "start": 535.067,
+   "release": 536.067,
+   "end": 536.267
+  },
+  {
+   "param": "mixer.sub",
+   "position": 8.5,
+   "note": 48,
+   "start": 536.667,
+   "release": 537.667,
+   "end": 537.867
+  },
+  {
+   "param": "mixer.sub",
+   "position": 10,
+   "note": 48,
+   "start": 538.267,
+   "release": 539.267,
+   "end": 539.467
+  },
+  {
+   "param": "mixer.sub",
+   "position": 11,
+   "note": 48,
+   "start": 539.867,
+   "release": 540.867,
+   "end": 541.067
+  },
+  {
+   "param": "mixer.sub",
+   "position": 12,
+   "note": 48,
+   "start": 541.467,
+   "release": 542.467,
+   "end": 542.667
+  },
+  {
+   "param": "mixer.sub",
+   "position": 13,
+   "note": 48,
+   "start": 543.067,
+   "release": 544.067,
+   "end": 544.267
+  },
+  {
+   "param": "mixer.sub",
+   "position": 14,
+   "note": 48,
+   "start": 544.667,
+   "release": 545.667,
+   "end": 545.867
+  },
+  {
+   "param": "mixer.sub",
+   "position": 15.5,
+   "note": 48,
+   "start": 546.267,
+   "release": 547.267,
+   "end": 547.467
+  },
+  {
+   "param": "mixer.sub",
+   "position": 17,
+   "note": 48,
+   "start": 547.867,
+   "release": 548.867,
+   "end": 549.067
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 7,
+   "note": 48,
+   "start": 549.467,
+   "release": 550.467,
+   "end": 550.667
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 8.5,
+   "note": 48,
+   "start": 551.067,
+   "release": 552.067,
+   "end": 552.267
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 10,
+   "note": 48,
+   "start": 552.667,
+   "release": 553.667,
+   "end": 553.867
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 11,
+   "note": 48,
+   "start": 554.267,
+   "release": 555.267,
+   "end": 555.467
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 12,
+   "note": 48,
+   "start": 555.867,
+   "release": 556.867,
+   "end": 557.067
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 13,
+   "note": 48,
+   "start": 557.467,
+   "release": 558.467,
+   "end": 558.667
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 14,
+   "note": 48,
+   "start": 559.067,
+   "release": 560.067,
+   "end": 560.267
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 15.5,
+   "note": 48,
+   "start": 560.667,
+   "release": 561.667,
+   "end": 561.867
+  },
+  {
+   "param": "osc.sub_wave",
+   "position": 17,
+   "note": 48,
+   "start": 562.267,
+   "release": 563.267,
+   "end": 563.467
+  },
+  {
+   "param": "mixer.noise",
+   "position": 7,
+   "note": 48,
+   "start": 563.867,
+   "release": 564.867,
+   "end": 565.067
+  },
+  {
+   "param": "mixer.noise",
+   "position": 8.5,
+   "note": 48,
+   "start": 565.467,
+   "release": 566.467,
+   "end": 566.667
+  },
+  {
+   "param": "mixer.noise",
+   "position": 10,
+   "note": 48,
+   "start": 567.067,
+   "release": 568.067,
+   "end": 568.267
+  },
+  {
+   "param": "mixer.noise",
+   "position": 11,
+   "note": 48,
+   "start": 568.667,
+   "release": 569.667,
+   "end": 569.867
+  },
+  {
+   "param": "mixer.noise",
+   "position": 12,
+   "note": 48,
+   "start": 570.267,
+   "release": 571.267,
+   "end": 571.467
+  },
+  {
+   "param": "mixer.noise",
+   "position": 13,
+   "note": 48,
+   "start": 571.867,
+   "release": 572.867,
+   "end": 573.067
+  },
+  {
+   "param": "mixer.noise",
+   "position": 14,
+   "note": 48,
+   "start": 573.467,
+   "release": 574.467,
+   "end": 574.667
+  },
+  {
+   "param": "mixer.noise",
+   "position": 15.5,
+   "note": 48,
+   "start": 575.067,
+   "release": 576.067,
+   "end": 576.267
+  },
+  {
+   "param": "mixer.noise",
+   "position": 17,
+   "note": 48,
+   "start": 576.667,
+   "release": 577.667,
+   "end": 577.867
+  },
+  {
+   "param": "osc.wave2",
+   "position": 7,
+   "note": 48,
+   "start": 578.267,
+   "release": 579.267,
+   "end": 579.467
+  },
+  {
+   "param": "osc.wave2",
+   "position": 8.5,
+   "note": 48,
+   "start": 579.867,
+   "release": 580.867,
+   "end": 581.067
+  },
+  {
+   "param": "osc.wave2",
+   "position": 10,
+   "note": 48,
+   "start": 581.467,
+   "release": 582.467,
+   "end": 582.667
+  },
+  {
+   "param": "osc.wave2",
+   "position": 11,
+   "note": 48,
+   "start": 583.067,
+   "release": 584.067,
+   "end": 584.267
+  },
+  {
+   "param": "osc.wave2",
+   "position": 12,
+   "note": 48,
+   "start": 584.667,
+   "release": 585.667,
+   "end": 585.867
+  },
+  {
+   "param": "osc.wave2",
+   "position": 13,
+   "note": 48,
+   "start": 586.267,
+   "release": 587.267,
+   "end": 587.467
+  },
+  {
+   "param": "osc.wave2",
+   "position": 14,
+   "note": 48,
+   "start": 587.867,
+   "release": 588.867,
+   "end": 589.067
+  },
+  {
+   "param": "osc.wave2",
+   "position": 15.5,
+   "note": 48,
+   "start": 589.467,
+   "release": 590.467,
+   "end": 590.667
+  },
+  {
+   "param": "osc.wave2",
+   "position": 17,
+   "note": 48,
+   "start": 591.067,
+   "release": 592.067,
+   "end": 592.267
+  },
+  {
+   "param": "osc.tune",
+   "position": 7,
+   "note": 48,
+   "start": 592.667,
+   "release": 593.667,
+   "end": 593.867
+  },
+  {
+   "param": "osc.tune",
+   "position": 8.5,
+   "note": 48,
+   "start": 594.267,
+   "release": 595.267,
+   "end": 595.467
+  },
+  {
+   "param": "osc.tune",
+   "position": 10,
+   "note": 48,
+   "start": 595.867,
+   "release": 596.867,
+   "end": 597.067
+  },
+  {
+   "param": "osc.tune",
+   "position": 11,
+   "note": 48,
+   "start": 597.467,
+   "release": 598.467,
+   "end": 598.667
+  },
+  {
+   "param": "osc.tune",
+   "position": 12,
+   "note": 48,
+   "start": 599.067,
+   "release": 600.067,
+   "end": 600.267
+  },
+  {
+   "param": "osc.tune",
+   "position": 13,
+   "note": 48,
+   "start": 600.667,
+   "release": 601.667,
+   "end": 601.867
+  },
+  {
+   "param": "osc.tune",
+   "position": 14,
+   "note": 48,
+   "start": 602.267,
+   "release": 603.267,
+   "end": 603.467
+  },
+  {
+   "param": "osc.tune",
+   "position": 15.5,
+   "note": 48,
+   "start": 603.867,
+   "release": 604.867,
+   "end": 605.067
+  },
+  {
+   "param": "osc.tune",
+   "position": 17,
+   "note": 48,
+   "start": 605.467,
+   "release": 606.467,
+   "end": 606.667
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 7,
+   "note": 60,
+   "start": 607.067,
+   "release": 610.067,
+   "end": 610.367
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 8.5,
+   "note": 60,
+   "start": 610.767,
+   "release": 613.767,
+   "end": 614.067
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 10,
+   "note": 60,
+   "start": 614.467,
+   "release": 617.467,
+   "end": 617.767
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 11,
+   "note": 60,
+   "start": 618.167,
+   "release": 621.167,
+   "end": 621.467
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 12,
+   "note": 60,
+   "start": 621.867,
+   "release": 624.867,
+   "end": 625.167
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 13,
+   "note": 60,
+   "start": 625.567,
+   "release": 628.567,
+   "end": 628.867
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 14,
+   "note": 60,
+   "start": 629.267,
+   "release": 632.267,
+   "end": 632.567
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 15.5,
+   "note": 60,
+   "start": 632.967,
+   "release": 635.967,
+   "end": 636.267
+  },
+  {
+   "param": "lfo1.depth",
+   "position": 17,
+   "note": 60,
+   "start": 636.667,
+   "release": 639.667,
+   "end": 639.967
+  },
+  {
+   "param": "perf.mod_wheel",
+   "position": 0,
+   "note": 60,
+   "start": 640.367,
+   "release": 643.367,
+   "end": 643.667
+  },
+  {
+   "param": "perf.mod_wheel",
+   "position": 25,
+   "note": 60,
+   "start": 644.067,
+   "release": 647.067,
+   "end": 647.367
+  },
+  {
+   "param": "perf.mod_wheel",
+   "position": 50,
+   "note": 60,
+   "start": 647.767,
+   "release": 650.767,
+   "end": 651.067
+  },
+  {
+   "param": "perf.mod_wheel",
+   "position": 75,
+   "note": 60,
+   "start": 651.467,
+   "release": 654.467,
+   "end": 654.767
+  },
+  {
+   "param": "perf.mod_wheel",
+   "position": 100,
+   "note": 60,
+   "start": 655.167,
+   "release": 658.167,
+   "end": 658.467
   }
  ]
 }

@@ -2,7 +2,7 @@
 // le site place un seul réglage à la fois sur des positions exactes, joue la note de test, et l'utilisateur
 // enregistre la sortie AUDIO OUT d'une traite. Le plan est déterministe : chaque mesure a son début et sa
 // fin, à la milliseconde, comptés depuis le premier des trois bips de repère ; l'analyse découpe
-// l'enregistrement avec ces temps (plan exporté dans knowledge/calibration/messenger-plan.json).
+// l'enregistrement avec ces temps (plans exportés dans knowledge/calibration/messenger-plan-<passe>.json).
 // Calcul pur, sans navigateur.
 
 import { fullParams, messengerMessages, type ControlChange } from './messenger-midi';
@@ -10,9 +10,7 @@ import type { TimedMidi } from './midi-out';
 import type { Params } from './sheet-sound';
 
 /** Version du plan : à changer à chaque modification, l'analyse la vérifie. */
-export const PLAN_VERSION = 1;
-
-
+export const PLAN_VERSION = 2;
 
 /** Une mesure : quel réglage, à quelle position, où la trouver dans l'enregistrement (secondes). */
 export interface Measure {
@@ -29,6 +27,7 @@ export interface Measure {
 
 export interface CalibrationPlan {
   version: number;
+  pass: number;
   events: TimedMidi[];
   measures: Measure[];
   /** Durée totale en secondes. */
@@ -58,7 +57,8 @@ interface Test {
   positions: number[];
   /** Réglages du test, la position du réglage mesuré en plus. */
   patch: (position: number) => Params;
-  note: number;
+  /** Note jouée, fixe ou selon la position (suivi du clavier). */
+  note: number | ((position: number) => number);
   to?: number;
   /** Temps de touche tenue et de silence après, en secondes, selon la position. */
   hold: (position: number) => number;
@@ -71,8 +71,15 @@ const envTime = (position: number): number => 1 + 10 * travel(position) ** 2;
 // LFO : 0,05 à 12 Hz (manuel p. 7, 21) ; au moins trois périodes, 30 s au plus.
 const lfoTime = (position: number): number => Math.min(30, Math.max(3, 3 / (0.05 * 240 ** travel(position))));
 const LOW = 36; // Do grave : 65 Hz en 8', harmoniques serrées pour lire la coupure.
+const short = { hold: () => 1, tail: () => 0.2 };
+const steady = { hold: () => 1.5, tail: () => 0.3 };
+const only = (source: string, extra: Params = {}): Params => ({ ...extra, mixer: { osc1: 7, osc2: 7, sub: 7, noise: 7, ...extra.mixer, [source]: 17 } });
+/** Positions par demi-heure, de 7 à 17 (21 positions). */
+const HALVES = Array.from({ length: 21 }, (_, index) => 7 + index / 2);
+const FOUR = [7, 11, 14, 16];
 
-const TESTS: Test[] = [
+// Passe 1 : sortie du Messenger seule (oscillateurs, filtre sur la scie, enveloppe d'ampli, LFO, glide).
+const PASS1: Test[] = [
   { param: 'filter.cutoff', positions: POSITIONS, patch: (pos) => set('filter', 'cutoff', pos), note: LOW, hold: () => 1.5, tail: () => 0.3 },
   {
     param: 'filter.resonance',
@@ -131,7 +138,84 @@ const TESTS: Test[] = [
     hold: (pos) => 1 + envTime(pos),
     tail: () => 0.3,
   },
+  { param: 'aenv.s', positions: POSITIONS, patch: (pos) => set('aenv', 's', pos, set('aenv', 'd', 7)), note: 48, ...steady },
+  { param: 'mixer.osc1', positions: POSITIONS, patch: (pos) => set('mixer', 'osc1', pos), note: 48, ...short },
+  { param: 'mixer.sub', positions: POSITIONS, patch: (pos) => set('mixer', 'sub', pos, set('mixer', 'osc1', 7)), note: 48, ...short },
+  { param: 'osc.sub_wave', positions: POSITIONS, patch: (pos) => set('osc', 'sub_wave', pos, only('sub')), note: 48, ...short },
+  { param: 'mixer.noise', positions: POSITIONS, patch: (pos) => set('mixer', 'noise', pos, set('mixer', 'osc1', 7)), note: 48, ...short },
+  { param: 'osc.wave2', positions: POSITIONS, patch: (pos) => set('osc', 'wave2', pos, only('osc2')), note: 48, ...short },
+  { param: 'osc.tune', positions: POSITIONS, patch: (pos) => set('osc', 'tune', pos), note: 48, ...short },
+  {
+    // Profondeur du LFO 1 (vitesse fixe, vers la hauteur de l'oscillateur 2 seul) : écart du vibrato.
+    param: 'lfo1.depth',
+    positions: POSITIONS,
+    patch: (pos) => ({ ...only('osc2'), lfo1: { rate: 14, depth: pos, dest: 'osc2_freq', wave: 'tri' } }),
+    note: 60,
+    hold: () => 3,
+    tail: () => 0.3,
+  },
+  {
+    // Molette (0 à 100 %) : profondeur du LFO 2 vers la hauteur, vitesse au milieu.
+    param: 'perf.mod_wheel',
+    positions: [0, 25, 50, 75, 100],
+    patch: (pos) => ({ perf: { glide: 7, lfo2_rate: 12, lfo2_dest: ['pitch'], mod_wheel: pos, kb_octave: 0 } }),
+    note: 60,
+    hold: () => 3,
+    tail: () => 0.3,
+  },
 ];
+
+// Passe 2 : le filtre seul, nourri par un bruit blanc joué par l'ordinateur dans EXT IN (oscillateurs
+// coupés, FB / EXT à 11, touche tenue pour ouvrir le VCA). Le spectre du bruit est plat : la courbe du
+// filtre se lit directement, coupure, pente et résonance comprises.
+const EXT = 11;
+const ext = (filter: Params[string] = {}, extra: Params = {}): Params => ({
+  ...extra,
+  mixer: { osc1: 7, osc2: 7, sub: 7, noise: 7 },
+  filter: { cutoff: 17, resonance: 7, eg_amount: 12, kb_tracking: false, res_bass: false, mode: 'lp4', fb_ext: EXT, ...filter },
+});
+const MODES = ['lp2', 'bp', 'hp'];
+const fenvTest = (stage: string, sustain: number): Test => ({
+  param: `fenv.${stage}`,
+  positions: POSITIONS,
+  patch: (pos) => ext({ cutoff: 7, eg_amount: 17 }, { fenv: { a: 7, d: 12, s: sustain, r: 7, [stage]: pos }, aenv: { a: 7, d: 12, s: 17, r: 15.5 } }),
+  note: LOW,
+  hold: (pos) => (stage === 'r' ? 0.8 : envTime(pos) + 0.5),
+  tail: (pos) => (stage === 'r' ? envTime(pos) + 0.5 : 0.3),
+});
+
+const PASS2: Test[] = [
+  { param: 'ext.reference', positions: [EXT], patch: () => ext(), note: LOW, ...steady },
+  { param: 'ext.silence', positions: [7], patch: () => ext({ fb_ext: 7 }), note: LOW, ...steady },
+  { param: 'filter.cutoff:lp4', positions: HALVES, patch: (pos) => ext({ cutoff: pos }), note: LOW, ...steady },
+  ...MODES.map((mode): Test => ({ param: `filter.cutoff:${mode}`, positions: POSITIONS, patch: (pos) => ext({ cutoff: pos, mode }), note: LOW, ...steady })),
+  { param: 'filter.resonance:lp4', positions: POSITIONS, patch: (pos) => ext({ cutoff: 12, resonance: pos }), note: LOW, ...steady },
+  { param: 'filter.resonance:lp4+bass', positions: POSITIONS, patch: (pos) => ext({ cutoff: 12, resonance: pos, res_bass: true }), note: LOW, ...steady },
+  ...MODES.map((mode): Test => ({ param: `filter.resonance:${mode}`, positions: FOUR, patch: (pos) => ext({ cutoff: 12, resonance: pos, mode }), note: LOW, ...steady })),
+  {
+    // Suivi du clavier : même coupure, quatre notes ; la « position » est la note jouée.
+    param: 'filter.kb_tracking',
+    positions: [36, 48, 60, 72],
+    patch: () => ext({ cutoff: 11, kb_tracking: true }),
+    note: (pos) => pos,
+    ...steady,
+  },
+  {
+    param: 'filter.eg_amount',
+    positions: POSITIONS,
+    patch: (pos) => ext({ cutoff: 10, eg_amount: pos }, { fenv: { a: 7, d: 12, s: 17, r: 7 } }),
+    note: LOW,
+    ...steady,
+  },
+  fenvTest('a', 17),
+  fenvTest('d', 7),
+  fenvTest('r', 17),
+  { param: 'filter.fb_ext', positions: POSITIONS, patch: (pos) => ext({ fb_ext: pos }), note: LOW, ...steady },
+];
+
+/** Passes du protocole : 1 = Messenger seul, 2 = filtre par EXT IN (bruit blanc de l'ordinateur). */
+export const PASSES = { 1: PASS1, 2: PASS2 } as const;
+export type Pass = keyof typeof PASSES;
 
 /** Réglages complets du test : base, puis le test. */
 function patchOf(neutral: Params, extra: Params): Params {
@@ -148,7 +232,7 @@ const BEEP = 84;
  * premier), puis chaque test, position par position.
  * - `neutral` : valeurs neutres de la façade (schéma du Messenger).
  */
-export function calibrationPlan(neutral: Params): CalibrationPlan {
+export function calibrationPlan(neutral: Params, pass: Pass = 1): CalibrationPlan {
   const events: TimedMidi[] = [];
   const measures: Measure[] = [];
   const sendPatch = (at: number, params: Params): void => {
@@ -159,27 +243,28 @@ export function calibrationPlan(neutral: Params): CalibrationPlan {
     events.push({ kind: 'on', at: beep * 0.5, note: BEEP }, { kind: 'off', at: beep * 0.5 + 0.1, note: BEEP });
   }
   let clock = 2;
-  for (const test of TESTS) {
+  for (const test of PASSES[pass]) {
     for (const position of test.positions) {
+      const note = typeof test.note === 'number' ? test.note : test.note(position);
       sendPatch(clock, patchOf(neutral, test.patch(position)));
       const start = clock + PATCH_GAP;
       const release = start + test.hold(position);
-      events.push({ kind: 'on', at: start, note: test.note });
+      events.push({ kind: 'on', at: start, note });
       if (test.to !== undefined) {
         const second = start + 1;
-        events.push({ kind: 'on', at: second, note: test.to }, { kind: 'off', at: second + 0.05, note: test.note }, { kind: 'off', at: release, note: test.to });
+        events.push({ kind: 'on', at: second, note: test.to }, { kind: 'off', at: second + 0.05, note }, { kind: 'off', at: release, note: test.to });
       } else {
-        events.push({ kind: 'off', at: release, note: test.note });
+        events.push({ kind: 'off', at: release, note });
       }
       const end = release + test.tail(position);
-      measures.push({ param: test.param, position, note: test.note, ...(test.to !== undefined ? { to: test.to } : {}), start: round(start), release: round(release), end: round(end) });
+      measures.push({ param: test.param, position, note, ...(test.to !== undefined ? { to: test.to } : {}), start: round(start), release: round(release), end: round(end) });
       clock = end;
     }
   }
   const shifted = events.map((event) => ({ ...event, at: round(event.at + 1) })).sort((left, right) => left.at - right.at);
   // Temps des événements comptés depuis le début de l'envoi (façade initiale 1 s avant le premier bip) ;
   // temps des mesures comptés depuis le premier bip.
-  return { version: PLAN_VERSION, events: shifted, measures, duration: round(clock + 1) };
+  return { version: PLAN_VERSION, pass, events: shifted, measures, duration: round(clock + 1) };
 }
 
 const round = (seconds: number): number => Math.round(seconds * 1000) / 1000;

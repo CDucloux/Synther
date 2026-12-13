@@ -3,14 +3,16 @@
   // test (plan de `lib/calibration.ts`) ; l'utilisateur enregistre AUDIO OUT avec sa carte son, d'une traite,
   // et envoie le fichier pour l'analyse. Aucun son joué par le navigateur : seulement des messages MIDI.
   import Icon from '../components/Icon.svelte';
-  import { calibrationPlan } from '../lib/calibration';
+  import { calibrationPlan, type Pass } from '../lib/calibration';
+  import { LABELS } from '../lib/sheet-panel';
   import { midiOutputs, midiSupported, preferredOutput, saveChannel, savedChannel, sendTimeline } from '../lib/midi-out';
   import type { Params } from '../lib/sheet-sound';
   import type { Lang } from '../lib/i18n';
 
   let { lang, neutral }: { lang: Lang; neutral: Params } = $props();
 
-  const plan = $derived(calibrationPlan(neutral));
+  let pass = $state<Pass>(1);
+  const plan = $derived(calibrationPlan(neutral, pass));
   let outputs = $state.raw<MIDIOutput[]>([]);
   let chosen = $state('');
   let channel = $state(1);
@@ -18,36 +20,55 @@
   let elapsed = $state(-1);
   let stop: (() => void) | null = null;
 
-  const NAMES: Record<string, { fr: string; en: string }> = {
-    'filter.cutoff': { fr: 'CUTOFF', en: 'CUTOFF' },
-    'filter.resonance': { fr: 'RESONANCE', en: 'RESONANCE' },
-    'filter.resonance:self': { fr: 'RESONANCE, filtre seul', en: 'RESONANCE, filter alone' },
-    'osc.wave1': { fr: 'WAVESHAPE 1', en: 'WAVESHAPE 1' },
-    'osc.osc2_freq': { fr: 'OSC 2 FREQ', en: 'OSC 2 FREQ' },
-    'aenv.a': { fr: 'ATTACK (ampli)', en: 'ATTACK (amp)' },
-    'aenv.d': { fr: 'DECAY (ampli)', en: 'DECAY (amp)' },
-    'aenv.r': { fr: 'RELEASE (ampli)', en: 'RELEASE (amp)' },
-    'lfo1.rate': { fr: 'LFO 1 RATE', en: 'LFO 1 RATE' },
-    'perf.lfo2_rate': { fr: 'LFO 2 RATE', en: 'LFO 2 RATE' },
-    'perf.glide': { fr: 'GLIDE', en: 'GLIDE' },
+  const EXTRA: Record<string, { fr: string; en: string }> = {
+    'ext.reference': { fr: 'EXT IN, filtre ouvert', en: 'EXT IN, filter open' },
+    'ext.silence': { fr: 'Silence (FB/EXT IN fermé)', en: 'Silence (FB/EXT IN closed)' },
+    'resonance:self': { fr: 'filtre seul', en: 'filter alone' },
+  };
+  /** Nom du panneau d'une mesure : « filter.cutoff:lp2 » → CUTOFF · lp2. */
+  const nameOf = (param: string): string => {
+    if (EXTRA[param]) return EXTRA[param][lang];
+    const [path, variant] = param.split(':');
+    const [section, key] = path.split('.');
+    const [title, names] = LABELS.messenger[section] ?? ['', {}];
+    const name = names[key] ?? path;
+    const full = ['ATTACK', 'DECAY', 'SUSTAIN', 'RELEASE'].includes(name) ? `${title} ${name}` : name;
+    return variant ? `${full} · ${EXTRA[`${key}:${variant}`]?.[lang] ?? variant}` : full;
   };
   const ui = {
     title: { fr: 'Calibrer ton Messenger', en: 'Calibrate your Messenger' },
+    passes: { fr: ['Passe 1 · seul', 'Passe 2 · EXT IN'], en: ['Pass 1 · alone', 'Pass 2 · EXT IN'] },
     steps: {
-      fr: [
-        'Laisse chauffer le Messenger 15 minutes.',
-        'AUDIO OUT (jack 6,35) vers l’entrée de ta carte son, en entrée ligne ou instrument ; VOLUME du Messenger vers midi, gain de la carte sans saturer.',
-        'USB-C du Messenger vers l’ordinateur (ou le téléphone) qui ouvre cette page dans Chrome, réglé comme dans « Brancher le Messenger » ci-dessus.',
-        'Lance l’enregistrement (WAV, 44,1 ou 48 kHz, mono suffit), puis « Lancer ». Ne touche à rien jusqu’à la fin.',
-        'Envoie-moi le fichier : je le découpe et je mesure chaque position.',
-      ],
-      en: [
-        'Let the Messenger warm up for 15 minutes.',
-        'AUDIO OUT (¼″ jack) into your audio interface, line or instrument input; Messenger VOLUME around noon, interface gain without clipping.',
-        'Messenger USB-C to the computer (or phone) that opens this page in Chrome, set up as in “Connect the Messenger” above.',
-        'Start recording (WAV, 44.1 or 48 kHz, mono is enough), then “Start”. Touch nothing until the end.',
-        'Send me the file: I cut it up and measure each position.',
-      ],
+      1: {
+        fr: [
+          'Laisse chauffer le Messenger 15 minutes.',
+          'AUDIO OUT (jack 6,35) vers l’entrée 1 de ta carte son ; VOLUME du Messenger vers midi, gain de la carte sans saturer.',
+          'USB-C du Messenger vers l’ordinateur qui ouvre cette page dans Chrome, réglé comme dans « Brancher le Messenger » ci-dessus.',
+          'Lance l’enregistrement (WAV, 48 kHz, mono), puis « Lancer ». Ne touche à rien jusqu’à la fin.',
+          'Envoie-moi le fichier : je le découpe et je mesure chaque position.',
+        ],
+        en: [
+          'Let the Messenger warm up for 15 minutes.',
+          'AUDIO OUT (¼″ jack) into input 1 of your audio interface; Messenger VOLUME around noon, interface gain without clipping.',
+          'Messenger USB-C to the computer that opens this page in Chrome, set up as in “Connect the Messenger” above.',
+          'Start recording (WAV, 48 kHz, mono), then “Start”. Touch nothing until the end.',
+          'Send me the file: I cut it up and measure each position.',
+        ],
+      },
+      2: {
+        fr: [
+          'Branchements de la passe 1, plus : sortie de la carte son vers EXT IN du Messenger. Monitoring direct de la carte coupé (sinon larsen).',
+          'Dans Audacity : une piste de bruit blanc de 10 minutes (Générer › Bruit, amplitude 0,5), lue vers la carte son pendant que tu enregistres AUDIO OUT.',
+          'Lance l’enregistrement (le bruit part en même temps), puis « Lancer » ici. Ne touche à rien jusqu’à la fin.',
+          'Envoie-moi le fichier.',
+        ],
+        en: [
+          'Pass 1 connections, plus: audio interface output into the Messenger EXT IN. Interface direct monitoring off (or it feeds back).',
+          'In Audacity: a 10-minute white noise track (Generate › Noise, amplitude 0.5), played to the interface while you record AUDIO OUT.',
+          'Start recording (the noise starts with it), then “Start” here. Touch nothing until the end.',
+          'Send me the file.',
+        ],
+      },
     },
     channel: { fr: 'Canal MIDI', en: 'MIDI channel' },
     start: { fr: 'Lancer', en: 'Start' },
@@ -123,8 +144,14 @@
     <span class="data-card__title">{ui.title[lang]}</span>
     <span class="mono calibration__length">{minutes} min</span>
   </header>
+  <div class="seg" role="group" aria-label={ui.title[lang]} style="--seg-count: 2; --seg-index: {pass - 1}">
+    <span class="seg__thumb" aria-hidden="true"></span>
+    {#each [1, 2] as const as value (value)}
+      <button class="seg__item" aria-pressed={pass === value} disabled={running} onclick={() => (pass = value)}>{ui.passes[lang][value - 1]}</button>
+    {/each}
+  </div>
   <ol class="calibration__steps">
-    {#each ui.steps[lang] as text, index (index)}<li>{text}</li>{/each}
+    {#each ui.steps[pass][lang] as text, index (index)}<li>{text}</li>{/each}
   </ol>
   {#if outputs.length > 1}
     <div class="calibration__row">
@@ -146,7 +173,7 @@
     <div class="calibration__progress" role="status">
       <span class="calibration__bar"><span class="calibration__fill" style="transform: scaleX({elapsed / plan.duration})"></span></span>
       <span class="mono">
-        {elapsed < 1.5 ? ui.beeps[lang] : current ? `${NAMES[current.param][lang]} · ${current.position}` : ''} · {clock(elapsed)} / {clock(plan.duration)}
+        {elapsed < 1.5 ? ui.beeps[lang] : current ? `${nameOf(current.param)} · ${current.position}` : ''} · {clock(elapsed)} / {clock(plan.duration)}
       </span>
     </div>
   {/if}

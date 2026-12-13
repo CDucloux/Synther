@@ -1,0 +1,1040 @@
+{
+ "version": 2,
+ "pass": 2,
+ "duration": 384.15,
+ "origine": "temps en secondes depuis l attaque du premier des trois bips (Do6)",
+ "measures": [
+  {
+   "param": "ext.reference",
+   "position": 11,
+   "note": 36,
+   "start": 2.4,
+   "release": 3.9,
+   "end": 4.2
+  },
+  {
+   "param": "ext.silence",
+   "position": 7,
+   "note": 36,
+   "start": 4.6,
+   "release": 6.1,
+   "end": 6.4
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 7,
+   "note": 36,
+   "start": 6.8,
+   "release": 8.3,
+   "end": 8.6
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 7.5,
+   "note": 36,
+   "start": 9,
+   "release": 10.5,
+   "end": 10.8
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 8,
+   "note": 36,
+   "start": 11.2,
+   "release": 12.7,
+   "end": 13
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 8.5,
+   "note": 36,
+   "start": 13.4,
+   "release": 14.9,
+   "end": 15.2
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 9,
+   "note": 36,
+   "start": 15.6,
+   "release": 17.1,
+   "end": 17.4
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 9.5,
+   "note": 36,
+   "start": 17.8,
+   "release": 19.3,
+   "end": 19.6
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 10,
+   "note": 36,
+   "start": 20,
+   "release": 21.5,
+   "end": 21.8
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 10.5,
+   "note": 36,
+   "start": 22.2,
+   "release": 23.7,
+   "end": 24
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 11,
+   "note": 36,
+   "start": 24.4,
+   "release": 25.9,
+   "end": 26.2
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 11.5,
+   "note": 36,
+   "start": 26.6,
+   "release": 28.1,
+   "end": 28.4
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 12,
+   "note": 36,
+   "start": 28.8,
+   "release": 30.3,
+   "end": 30.6
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 12.5,
+   "note": 36,
+   "start": 31,
+   "release": 32.5,
+   "end": 32.8
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 13,
+   "note": 36,
+   "start": 33.2,
+   "release": 34.7,
+   "end": 35
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 13.5,
+   "note": 36,
+   "start": 35.4,
+   "release": 36.9,
+   "end": 37.2
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 14,
+   "note": 36,
+   "start": 37.6,
+   "release": 39.1,
+   "end": 39.4
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 14.5,
+   "note": 36,
+   "start": 39.8,
+   "release": 41.3,
+   "end": 41.6
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 15,
+   "note": 36,
+   "start": 42,
+   "release": 43.5,
+   "end": 43.8
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 15.5,
+   "note": 36,
+   "start": 44.2,
+   "release": 45.7,
+   "end": 46
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 16,
+   "note": 36,
+   "start": 46.4,
+   "release": 47.9,
+   "end": 48.2
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 16.5,
+   "note": 36,
+   "start": 48.6,
+   "release": 50.1,
+   "end": 50.4
+  },
+  {
+   "param": "filter.cutoff:lp4",
+   "position": 17,
+   "note": 36,
+   "start": 50.8,
+   "release": 52.3,
+   "end": 52.6
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 7,
+   "note": 36,
+   "start": 53,
+   "release": 54.5,
+   "end": 54.8
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 8.5,
+   "note": 36,
+   "start": 55.2,
+   "release": 56.7,
+   "end": 57
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 10,
+   "note": 36,
+   "start": 57.4,
+   "release": 58.9,
+   "end": 59.2
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 11,
+   "note": 36,
+   "start": 59.6,
+   "release": 61.1,
+   "end": 61.4
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 12,
+   "note": 36,
+   "start": 61.8,
+   "release": 63.3,
+   "end": 63.6
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 13,
+   "note": 36,
+   "start": 64,
+   "release": 65.5,
+   "end": 65.8
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 14,
+   "note": 36,
+   "start": 66.2,
+   "release": 67.7,
+   "end": 68
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 15.5,
+   "note": 36,
+   "start": 68.4,
+   "release": 69.9,
+   "end": 70.2
+  },
+  {
+   "param": "filter.cutoff:lp2",
+   "position": 17,
+   "note": 36,
+   "start": 70.6,
+   "release": 72.1,
+   "end": 72.4
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 7,
+   "note": 36,
+   "start": 72.8,
+   "release": 74.3,
+   "end": 74.6
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 8.5,
+   "note": 36,
+   "start": 75,
+   "release": 76.5,
+   "end": 76.8
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 10,
+   "note": 36,
+   "start": 77.2,
+   "release": 78.7,
+   "end": 79
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 11,
+   "note": 36,
+   "start": 79.4,
+   "release": 80.9,
+   "end": 81.2
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 12,
+   "note": 36,
+   "start": 81.6,
+   "release": 83.1,
+   "end": 83.4
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 13,
+   "note": 36,
+   "start": 83.8,
+   "release": 85.3,
+   "end": 85.6
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 14,
+   "note": 36,
+   "start": 86,
+   "release": 87.5,
+   "end": 87.8
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 15.5,
+   "note": 36,
+   "start": 88.2,
+   "release": 89.7,
+   "end": 90
+  },
+  {
+   "param": "filter.cutoff:bp",
+   "position": 17,
+   "note": 36,
+   "start": 90.4,
+   "release": 91.9,
+   "end": 92.2
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 7,
+   "note": 36,
+   "start": 92.6,
+   "release": 94.1,
+   "end": 94.4
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 8.5,
+   "note": 36,
+   "start": 94.8,
+   "release": 96.3,
+   "end": 96.6
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 10,
+   "note": 36,
+   "start": 97,
+   "release": 98.5,
+   "end": 98.8
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 11,
+   "note": 36,
+   "start": 99.2,
+   "release": 100.7,
+   "end": 101
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 12,
+   "note": 36,
+   "start": 101.4,
+   "release": 102.9,
+   "end": 103.2
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 13,
+   "note": 36,
+   "start": 103.6,
+   "release": 105.1,
+   "end": 105.4
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 14,
+   "note": 36,
+   "start": 105.8,
+   "release": 107.3,
+   "end": 107.6
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 15.5,
+   "note": 36,
+   "start": 108,
+   "release": 109.5,
+   "end": 109.8
+  },
+  {
+   "param": "filter.cutoff:hp",
+   "position": 17,
+   "note": 36,
+   "start": 110.2,
+   "release": 111.7,
+   "end": 112
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 7,
+   "note": 36,
+   "start": 112.4,
+   "release": 113.9,
+   "end": 114.2
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 8.5,
+   "note": 36,
+   "start": 114.6,
+   "release": 116.1,
+   "end": 116.4
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 10,
+   "note": 36,
+   "start": 116.8,
+   "release": 118.3,
+   "end": 118.6
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 11,
+   "note": 36,
+   "start": 119,
+   "release": 120.5,
+   "end": 120.8
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 12,
+   "note": 36,
+   "start": 121.2,
+   "release": 122.7,
+   "end": 123
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 13,
+   "note": 36,
+   "start": 123.4,
+   "release": 124.9,
+   "end": 125.2
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 14,
+   "note": 36,
+   "start": 125.6,
+   "release": 127.1,
+   "end": 127.4
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 15.5,
+   "note": 36,
+   "start": 127.8,
+   "release": 129.3,
+   "end": 129.6
+  },
+  {
+   "param": "filter.resonance:lp4",
+   "position": 17,
+   "note": 36,
+   "start": 130,
+   "release": 131.5,
+   "end": 131.8
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 7,
+   "note": 36,
+   "start": 132.2,
+   "release": 133.7,
+   "end": 134
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 8.5,
+   "note": 36,
+   "start": 134.4,
+   "release": 135.9,
+   "end": 136.2
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 10,
+   "note": 36,
+   "start": 136.6,
+   "release": 138.1,
+   "end": 138.4
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 11,
+   "note": 36,
+   "start": 138.8,
+   "release": 140.3,
+   "end": 140.6
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 12,
+   "note": 36,
+   "start": 141,
+   "release": 142.5,
+   "end": 142.8
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 13,
+   "note": 36,
+   "start": 143.2,
+   "release": 144.7,
+   "end": 145
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 14,
+   "note": 36,
+   "start": 145.4,
+   "release": 146.9,
+   "end": 147.2
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 15.5,
+   "note": 36,
+   "start": 147.6,
+   "release": 149.1,
+   "end": 149.4
+  },
+  {
+   "param": "filter.resonance:lp4+bass",
+   "position": 17,
+   "note": 36,
+   "start": 149.8,
+   "release": 151.3,
+   "end": 151.6
+  },
+  {
+   "param": "filter.resonance:lp2",
+   "position": 7,
+   "note": 36,
+   "start": 152,
+   "release": 153.5,
+   "end": 153.8
+  },
+  {
+   "param": "filter.resonance:lp2",
+   "position": 11,
+   "note": 36,
+   "start": 154.2,
+   "release": 155.7,
+   "end": 156
+  },
+  {
+   "param": "filter.resonance:lp2",
+   "position": 14,
+   "note": 36,
+   "start": 156.4,
+   "release": 157.9,
+   "end": 158.2
+  },
+  {
+   "param": "filter.resonance:lp2",
+   "position": 16,
+   "note": 36,
+   "start": 158.6,
+   "release": 160.1,
+   "end": 160.4
+  },
+  {
+   "param": "filter.resonance:bp",
+   "position": 7,
+   "note": 36,
+   "start": 160.8,
+   "release": 162.3,
+   "end": 162.6
+  },
+  {
+   "param": "filter.resonance:bp",
+   "position": 11,
+   "note": 36,
+   "start": 163,
+   "release": 164.5,
+   "end": 164.8
+  },
+  {
+   "param": "filter.resonance:bp",
+   "position": 14,
+   "note": 36,
+   "start": 165.2,
+   "release": 166.7,
+   "end": 167
+  },
+  {
+   "param": "filter.resonance:bp",
+   "position": 16,
+   "note": 36,
+   "start": 167.4,
+   "release": 168.9,
+   "end": 169.2
+  },
+  {
+   "param": "filter.resonance:hp",
+   "position": 7,
+   "note": 36,
+   "start": 169.6,
+   "release": 171.1,
+   "end": 171.4
+  },
+  {
+   "param": "filter.resonance:hp",
+   "position": 11,
+   "note": 36,
+   "start": 171.8,
+   "release": 173.3,
+   "end": 173.6
+  },
+  {
+   "param": "filter.resonance:hp",
+   "position": 14,
+   "note": 36,
+   "start": 174,
+   "release": 175.5,
+   "end": 175.8
+  },
+  {
+   "param": "filter.resonance:hp",
+   "position": 16,
+   "note": 36,
+   "start": 176.2,
+   "release": 177.7,
+   "end": 178
+  },
+  {
+   "param": "filter.kb_tracking",
+   "position": 36,
+   "note": 36,
+   "start": 178.4,
+   "release": 179.9,
+   "end": 180.2
+  },
+  {
+   "param": "filter.kb_tracking",
+   "position": 48,
+   "note": 48,
+   "start": 180.6,
+   "release": 182.1,
+   "end": 182.4
+  },
+  {
+   "param": "filter.kb_tracking",
+   "position": 60,
+   "note": 60,
+   "start": 182.8,
+   "release": 184.3,
+   "end": 184.6
+  },
+  {
+   "param": "filter.kb_tracking",
+   "position": 72,
+   "note": 72,
+   "start": 185,
+   "release": 186.5,
+   "end": 186.8
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 7,
+   "note": 36,
+   "start": 187.2,
+   "release": 188.7,
+   "end": 189
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 8.5,
+   "note": 36,
+   "start": 189.4,
+   "release": 190.9,
+   "end": 191.2
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 10,
+   "note": 36,
+   "start": 191.6,
+   "release": 193.1,
+   "end": 193.4
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 11,
+   "note": 36,
+   "start": 193.8,
+   "release": 195.3,
+   "end": 195.6
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 12,
+   "note": 36,
+   "start": 196,
+   "release": 197.5,
+   "end": 197.8
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 13,
+   "note": 36,
+   "start": 198.2,
+   "release": 199.7,
+   "end": 200
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 14,
+   "note": 36,
+   "start": 200.4,
+   "release": 201.9,
+   "end": 202.2
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 15.5,
+   "note": 36,
+   "start": 202.6,
+   "release": 204.1,
+   "end": 204.4
+  },
+  {
+   "param": "filter.eg_amount",
+   "position": 17,
+   "note": 36,
+   "start": 204.8,
+   "release": 206.3,
+   "end": 206.6
+  },
+  {
+   "param": "fenv.a",
+   "position": 7,
+   "note": 36,
+   "start": 207,
+   "release": 208.5,
+   "end": 208.8
+  },
+  {
+   "param": "fenv.a",
+   "position": 8.5,
+   "note": 36,
+   "start": 209.2,
+   "release": 210.925,
+   "end": 211.225
+  },
+  {
+   "param": "fenv.a",
+   "position": 10,
+   "note": 36,
+   "start": 211.625,
+   "release": 214.025,
+   "end": 214.325
+  },
+  {
+   "param": "fenv.a",
+   "position": 11,
+   "note": 36,
+   "start": 214.725,
+   "release": 217.825,
+   "end": 218.125
+  },
+  {
+   "param": "fenv.a",
+   "position": 12,
+   "note": 36,
+   "start": 218.525,
+   "release": 222.525,
+   "end": 222.825
+  },
+  {
+   "param": "fenv.a",
+   "position": 13,
+   "note": 36,
+   "start": 223.225,
+   "release": 228.325,
+   "end": 228.625
+  },
+  {
+   "param": "fenv.a",
+   "position": 14,
+   "note": 36,
+   "start": 229.025,
+   "release": 235.425,
+   "end": 235.725
+  },
+  {
+   "param": "fenv.a",
+   "position": 15.5,
+   "note": 36,
+   "start": 236.125,
+   "release": 244.85,
+   "end": 245.15
+  },
+  {
+   "param": "fenv.a",
+   "position": 17,
+   "note": 36,
+   "start": 245.55,
+   "release": 257.05,
+   "end": 257.35
+  },
+  {
+   "param": "fenv.d",
+   "position": 7,
+   "note": 36,
+   "start": 257.75,
+   "release": 259.25,
+   "end": 259.55
+  },
+  {
+   "param": "fenv.d",
+   "position": 8.5,
+   "note": 36,
+   "start": 259.95,
+   "release": 261.675,
+   "end": 261.975
+  },
+  {
+   "param": "fenv.d",
+   "position": 10,
+   "note": 36,
+   "start": 262.375,
+   "release": 264.775,
+   "end": 265.075
+  },
+  {
+   "param": "fenv.d",
+   "position": 11,
+   "note": 36,
+   "start": 265.475,
+   "release": 268.575,
+   "end": 268.875
+  },
+  {
+   "param": "fenv.d",
+   "position": 12,
+   "note": 36,
+   "start": 269.275,
+   "release": 273.275,
+   "end": 273.575
+  },
+  {
+   "param": "fenv.d",
+   "position": 13,
+   "note": 36,
+   "start": 273.975,
+   "release": 279.075,
+   "end": 279.375
+  },
+  {
+   "param": "fenv.d",
+   "position": 14,
+   "note": 36,
+   "start": 279.775,
+   "release": 286.175,
+   "end": 286.475
+  },
+  {
+   "param": "fenv.d",
+   "position": 15.5,
+   "note": 36,
+   "start": 286.875,
+   "release": 295.6,
+   "end": 295.9
+  },
+  {
+   "param": "fenv.d",
+   "position": 17,
+   "note": 36,
+   "start": 296.3,
+   "release": 307.8,
+   "end": 308.1
+  },
+  {
+   "param": "fenv.r",
+   "position": 7,
+   "note": 36,
+   "start": 308.5,
+   "release": 309.3,
+   "end": 310.8
+  },
+  {
+   "param": "fenv.r",
+   "position": 8.5,
+   "note": 36,
+   "start": 311.2,
+   "release": 312,
+   "end": 313.725
+  },
+  {
+   "param": "fenv.r",
+   "position": 10,
+   "note": 36,
+   "start": 314.125,
+   "release": 314.925,
+   "end": 317.325
+  },
+  {
+   "param": "fenv.r",
+   "position": 11,
+   "note": 36,
+   "start": 317.725,
+   "release": 318.525,
+   "end": 321.625
+  },
+  {
+   "param": "fenv.r",
+   "position": 12,
+   "note": 36,
+   "start": 322.025,
+   "release": 322.825,
+   "end": 326.825
+  },
+  {
+   "param": "fenv.r",
+   "position": 13,
+   "note": 36,
+   "start": 327.225,
+   "release": 328.025,
+   "end": 333.125
+  },
+  {
+   "param": "fenv.r",
+   "position": 14,
+   "note": 36,
+   "start": 333.525,
+   "release": 334.325,
+   "end": 340.725
+  },
+  {
+   "param": "fenv.r",
+   "position": 15.5,
+   "note": 36,
+   "start": 341.125,
+   "release": 341.925,
+   "end": 350.65
+  },
+  {
+   "param": "fenv.r",
+   "position": 17,
+   "note": 36,
+   "start": 351.05,
+   "release": 351.85,
+   "end": 363.35
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 7,
+   "note": 36,
+   "start": 363.75,
+   "release": 365.25,
+   "end": 365.55
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 8.5,
+   "note": 36,
+   "start": 365.95,
+   "release": 367.45,
+   "end": 367.75
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 10,
+   "note": 36,
+   "start": 368.15,
+   "release": 369.65,
+   "end": 369.95
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 11,
+   "note": 36,
+   "start": 370.35,
+   "release": 371.85,
+   "end": 372.15
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 12,
+   "note": 36,
+   "start": 372.55,
+   "release": 374.05,
+   "end": 374.35
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 13,
+   "note": 36,
+   "start": 374.75,
+   "release": 376.25,
+   "end": 376.55
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 14,
+   "note": 36,
+   "start": 376.95,
+   "release": 378.45,
+   "end": 378.75
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 15.5,
+   "note": 36,
+   "start": 379.15,
+   "release": 380.65,
+   "end": 380.95
+  },
+  {
+   "param": "filter.fb_ext",
+   "position": 17,
+   "note": 36,
+   "start": 381.35,
+   "release": 382.85,
+   "end": 383.15
+  }
+ ]
+}
