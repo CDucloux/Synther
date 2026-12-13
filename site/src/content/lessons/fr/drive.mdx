@@ -10,6 +10,12 @@ sources:
     kind: book
     note: "Écrêteur doux x - x³/3, gain d'entrée qui règle la distorsion, toute courbe impaire ne crée que des harmoniques impaires, décalage d'entrée pour des harmoniques paires, une non-linéarité élargit la bande et peut replier (aliasing), surtout dans une boucle"
     url: "https://ccrma.stanford.edu/~jos/pasp/Soft_Clipping.html"
+  - title: "The Theory and Technique of Electronic Music, section 5.3 : Waveshaping"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007"
+    kind: book
+    note: "Fonction de transfert non linéaire, amplitude d'entrée = indice qui règle la richesse du timbre, fonction paire = harmoniques paires, impaire = harmoniques impaires"
+    url: "http://msp.ucsd.edu/techniques.htm"
   - title: "An Introduction To VCAs"
     author: "Gordon Reid"
     venue: "Synth Secrets, partie 9, Sound On Sound, janvier 2000"
@@ -63,7 +69,7 @@ Au-delà de ±1, la sortie reste à ±2/3. Le gain d'entrée choisit jusqu'où o
 
 ## Impaires ou paires
 
-Une courbe impaire traite le haut et le bas de l'onde de la même façon. Smith le résume : elle ne crée que des harmoniques impaires, comme dans un carré. Pousse un sinus dans la courbe douce : il s'arrondit en carré.
+Une courbe impaire traite le haut et le bas de l'onde de la même façon. Smith et Puckette (qui appelle ce procédé waveshaping) le disent : elle ne crée que des harmoniques impaires, comme dans un carré. Pousse un sinus dans la courbe douce : il s'arrondit en carré.
 
 Pour des harmoniques paires, il faut casser cette symétrie. Le plus simple est de décaler l'entrée avant la courbe : le haut sature plus tôt que le bas, et l'octave apparaît. Smith rapporte que ces harmoniques paires sont jugées utiles pour imiter les lampes.
 

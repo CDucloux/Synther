@@ -10,6 +10,12 @@ sources:
     kind: book
     note: "Soft clipper x - x³/3, input gain that sets the distortion, any odd curve creates only odd harmonics, input offset for even harmonics, a nonlinearity widens the bandwidth and can alias, especially inside a loop"
     url: "https://ccrma.stanford.edu/~jos/pasp/Soft_Clipping.html"
+  - title: "The Theory and Technique of Electronic Music, section 5.3: Waveshaping"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007"
+    kind: book
+    note: "Nonlinear transfer function, input amplitude = index that sets how rich the timbre is, even function = even harmonics, odd function = odd harmonics"
+    url: "http://msp.ucsd.edu/techniques.htm"
   - title: "An Introduction To VCAs"
     author: "Gordon Reid"
     venue: "Synth Secrets, part 9, Sound On Sound, January 2000"
@@ -63,7 +69,7 @@ Beyond ±1, the output stays at ±2/3. The input gain chooses how far into the c
 
 ## Odd or even
 
-An odd curve treats the top and bottom of the wave the same way. Smith sums it up: it creates only odd harmonics, as in a square wave. Push a sine into the soft curve: it rounds into a square.
+An odd curve treats the top and bottom of the wave the same way. Smith and Puckette (who calls the process waveshaping) both say it: it creates only odd harmonics, as in a square wave. Push a sine into the soft curve: it rounds into a square.
 
 For even harmonics, you have to break that symmetry. The simplest way is to offset the input before the curve: the top saturates earlier than the bottom, and the octave appears. Smith reports that these even harmonics are considered useful for imitating valves.
 
