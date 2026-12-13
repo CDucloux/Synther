@@ -1,0 +1,104 @@
+---
+lesson: rock-modes
+lang: en
+sections: [stairs, sharp, list, keys, note]
+description: "A mode is a major scale started from another degree. Each has one note that gives its colour. Rock mostly uses Mixolydian, Dorian and Aeolian, and the chord on their ♭7."
+sources:
+  - title: "Making Sense of Rock's Tonal Systems"
+    author: "Walter Everett"
+    venue: "Music Theory Online 10(4), 2004"
+    kind: paper
+    note: "Six tonal systems in rock, one of them modal; Dorian, Mixolydian and Aeolian the most frequent, Phrygian rare (Björk, « Army of Me »); « Tomorrow Never Knows » Mixolydian; ♭VII-IV-I often wrongly called modal (« I Can't Explain », 1965); « Everything in Its Right Place »: major lower half, Aeolian upper half"
+    url: "https://mtosmt.org/issues/mto.04.10.4/mto.04.10.4.w_everett.php"
+  - title: "Harmony in pop/rock music: Everett System 2 and Plagal progressions"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Dorian, Mixolydian and Aeolian all have ♭7; ♭VII acts as the dominant; Lydian possible but rare; ♭VII-IV-I = double plagal, Everett's term"
+    url: "https://openmusictheory.github.io/popRockHarmony-EverettSystem2.html"
+  - title: "Music Theory for the 21st-Century Classroom, 31.9.3: Table of Scales"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Modes as scale degrees: Lydian 1-2-3-♯4-5-6-7, Mixolydian 1-2-3-4-5-6-♭7, Dorian 1-2-♭3-4-5-6-♭7, Phrygian 1-♭2-♭3-4-5-♭6-♭7, Locrian; Ionian = major, Aeolian = natural minor"
+    url: "https://musictheory.pugetsound.edu/mt21c/JazzScales.html"
+---
+
+import ScaleView from '../../../islands/ScaleView.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+Play the white keys from D to D: it is neither C major nor A minor. The same seven notes, taken from another starting point, change colour. That is a mode.
+
+## Seven starting points
+
+<Term lang="en" term="Mode">
+  A seven-note scale that keeps the steps of the major scale but starts on another degree. From C on the white keys: Ionian; from D: Dorian; E: Phrygian; F: Lydian; G: Mixolydian; A: Aeolian; B: Locrian.
+</Term>
+
+There are two ways to see them. On the white keys, you change the starting point. To hear the difference, it is better to keep the same tonic and change the notes: that is what the card does, everything from C.
+
+## The note that gives the colour
+
+Compare each mode with major or minor: a single note changes, and that is the one you hear. It is circled in the card. Ordered from brightest to darkest, the modes lower one more note at each step.
+
+<ScaleView client:visible={{ rootMargin: '600px' }} lang="en" title="Six modes from C" kind="modes" start="mixolydian" />
+
+<Table title="The modes as scale degrees (Hutchinson)" icon="sharp">
+
+| Mode | Degrees | Compared with… |
+| --- | --- | --- |
+| Lydian | 1 2 3 ♯4 5 6 7 | major, raised fourth |
+| Ionian | 1 2 3 4 5 6 7 | the major scale |
+| Mixolydian | 1 2 3 4 5 6 ♭7 | major, lowered seventh |
+| Dorian | 1 2 ♭3 4 5 6 ♭7 | minor, raised sixth |
+| Aeolian | 1 2 ♭3 4 5 ♭6 ♭7 | the natural minor scale |
+| Phrygian | 1 ♭2 ♭3 4 5 ♭6 ♭7 | minor, lowered second |
+
+</Table>
+
+Locrian (1 ♭2 ♭3 4 ♭5 ♭6 ♭7) has no perfect fifth: its tonic chord is diminished, so it never really settles.
+
+## Rock's modes
+
+Everett describes rock's tonal systems from a study of more than 6,000 songs of the 1950s and 60s. Major dominates by far; among the modes, three come back the most.
+
+<Stats items={[{ value: '3', label: 'most frequent modes: Dorian, Mixolydian, Aeolian' }, { value: '♭7', label: 'the note they share' }, { value: 'rare', label: 'Lydian, according to Open Music Theory' }]} />
+
+All three modes have ♭7. The chord built on it, ♭VII, often plays the dominant's role there: it leads back to the tonic, in place of V. In the Beatles' « Tomorrow Never Knows », the top part only goes from I to ♭VII and back, over a held tonic. Phrygian, Everett cites only once: Björk, « Army of Me ».
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A song in G uses F natural instead of F♯. Which mode?" options={['Lydian', 'Mixolydian', 'Phrygian']} answer={1} explain="G major with a lowered seventh (F instead of F♯): that is Mixolydian, the white keys from G to G." />
+
+## ♭VII, IV, I: modal or not?
+
+Rock loves stepping down in fourths to the tonic: ♭VII, then IV, then I. It is called the double-plagal cadence (« plagal »: IV to I; « double »: ♭VII is the IV of IV).
+
+<Formula math={`hl(flat "VII") -> "IV" -> "I"`} caption="in C: B♭, F, C">♭VII → IV → I</Formula>
+
+It is often called Mixolydian. Everett disagrees: it is a chain of fourths, chromatic, that needs no mode to exist. He finds it as early as 1965 with the Who.
+
+<SongRef lang="en" artist="The Who" title="I Can't Explain" year={1965} spotify="5cJmbTg4XCm4D5QdPi2q1A">One of rock's first ♭VII-IV-I, according to Everett.</SongRef>
+
+## Modes mix
+
+<Callout lang="en" kind="tip">
+  A song does not have to pick one mode. It can borrow a few notes from another, then come back: this is called mixture (a later lesson covers it).
+</Callout>
+
+Everett gives a striking example from Radiohead: in F, the lower half of the scale is major (1 2 3 4), the upper half Aeolian (5 ♭6 ♭7). The major third brightens, the lowered sixth and seventh darken.
+
+<SongRef lang="en" artist="Radiohead" title="Everything in Its Right Place" year={2000} spotify="2kRFrWaLWiKq48YYVdGcm8">In F, half major, half Aeolian, according to Everett.</SongRef>
+
+<Takeaway lang="en">
+
+- A **mode** takes the major scale's steps from another degree; a single note sets it apart from major or minor.
+- Rock prefers **Mixolydian**, **Dorian** and **Aeolian**, all with ♭7; ♭VII often replaces the dominant there.
+- **♭VII-IV-I** is a chain of fourths, not necessarily a sign of a mode.
+
+</Takeaway>

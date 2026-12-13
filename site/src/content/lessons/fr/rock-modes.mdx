@@ -1,0 +1,104 @@
+---
+lesson: rock-modes
+lang: fr
+sections: [stairs, sharp, list, keys, note]
+description: "Un mode, c'est une gamme majeure qui repart d'un autre degré. Chacun a une note qui fait sa couleur. Le rock se sert surtout du mixolydien, du dorien et de l'éolien, et de leur accord sur le ♭7."
+sources:
+  - title: "Making Sense of Rock's Tonal Systems"
+    author: "Walter Everett"
+    venue: "Music Theory Online 10(4), 2004"
+    kind: paper
+    note: "Six systèmes tonaux du rock, dont un modal ; dorien, mixolydien et éolien les plus fréquents, phrygien rare (Björk, « Army of Me ») ; « Tomorrow Never Knows » mixolydien ; ♭VII-IV-I souvent dit modal à tort (« I Can't Explain », 1965) ; « Everything in Its Right Place » : bas de gamme majeur, haut éolien"
+    url: "https://mtosmt.org/issues/mto.04.10.4/mto.04.10.4.w_everett.php"
+  - title: "Harmony in pop/rock music : Everett System 2 et Plagal progressions"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Dorien, mixolydien et éolien ont tous le ♭7 ; le ♭VII y sert de dominante ; lydien possible mais rare ; ♭VII-IV-I = double plagale, terme d'Everett"
+    url: "https://openmusictheory.github.io/popRockHarmony-EverettSystem2.html"
+  - title: "Music Theory for the 21st-Century Classroom, 31.9.3 : Table of Scales"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Les modes en degrés : lydien 1-2-3-♯4-5-6-7, mixolydien 1-2-3-4-5-6-♭7, dorien 1-2-♭3-4-5-6-♭7, phrygien 1-♭2-♭3-4-5-♭6-♭7, locrien ; ionien = majeur, éolien = mineur naturel"
+    url: "https://musictheory.pugetsound.edu/mt21c/JazzScales.html"
+---
+
+import ScaleView from '../../../islands/ScaleView.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+Joue les touches blanches de Ré à Ré : ce n'est ni Do majeur ni La mineur. Les mêmes sept notes, prises depuis un autre point de départ, changent de couleur. C'est un mode.
+
+## Sept points de départ
+
+<Term lang="fr" term="Mode">
+  Gamme de sept notes qui garde les écarts de la gamme majeure, mais commence sur un autre degré. Depuis Do sur les touches blanches : ionien ; depuis Ré : dorien ; Mi : phrygien ; Fa : lydien ; Sol : mixolydien ; La : éolien ; Si : locrien.
+</Term>
+
+Deux façons de les voir. Sur les touches blanches, on change de point de départ. Pour entendre la différence, mieux vaut garder la même tonique et changer les notes : c'est ce que fait la carte, tout depuis Do.
+
+## La note qui fait la couleur
+
+Compare chaque mode au majeur ou au mineur : une seule note change, et c'est elle qu'on entend. Elle est cerclée dans la carte. Rangés du plus clair au plus sombre, les modes perdent une note de plus à chaque pas.
+
+<ScaleView client:visible={{ rootMargin: '600px' }} lang="fr" title="Six modes depuis Do" kind="modes" start="mixolydian" />
+
+<Table title="Les modes en degrés (Hutchinson)" icon="sharp">
+
+| Mode | Degrés | Comparé à… |
+| --- | --- | --- |
+| Lydien | 1 2 3 ♯4 5 6 7 | majeur, quarte haussée |
+| Ionien | 1 2 3 4 5 6 7 | la gamme majeure |
+| Mixolydien | 1 2 3 4 5 6 ♭7 | majeur, septième baissée |
+| Dorien | 1 2 ♭3 4 5 6 ♭7 | mineur, sixte haussée |
+| Éolien | 1 2 ♭3 4 5 ♭6 ♭7 | la gamme mineure naturelle |
+| Phrygien | 1 ♭2 ♭3 4 5 ♭6 ♭7 | mineur, seconde baissée |
+
+</Table>
+
+Le locrien (1 ♭2 ♭3 4 ♭5 ♭6 ♭7) n'a pas de quinte juste : son accord de tonique est diminué, il ne se pose jamais vraiment.
+
+## Les modes du rock
+
+Everett décrit les systèmes tonaux du rock d'après l'étude de plus de 6 000 chansons des années 50 et 60. Le majeur domine de loin ; parmi les modes, trois reviennent le plus.
+
+<Stats items={[{ value: '3', label: 'modes les plus fréquents : dorien, mixolydien, éolien' }, { value: '♭7', label: 'la note qu\'ils ont en commun' }, { value: 'rare', label: 'le lydien, selon Open Music Theory' }]} />
+
+Ces trois modes ont tous le ♭7. L'accord bâti dessus, ♭VII, y joue souvent le rôle de la dominante : c'est lui qui ramène à la tonique, à la place du V. Dans « Tomorrow Never Knows » des Beatles, la partie du haut ne fait qu'aller de I à ♭VII et revenir, sur une tonique tenue. Le phrygien, lui, Everett ne le cite qu'une fois : Björk, « Army of Me ».
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une chanson en Sol utilise Fa naturel au lieu de Fa♯. Quel mode ?" options={['Lydien', 'Mixolydien', 'Phrygien']} answer={1} explain="Sol majeur avec la septième baissée (Fa au lieu de Fa♯) : c'est le mixolydien, les touches blanches de Sol à Sol." />
+
+## ♭VII, IV, I : modal ou pas ?
+
+Le rock adore descendre de quarte en quarte jusqu'à la tonique : ♭VII, puis IV, puis I. On l'appelle la cadence double plagale (« plagale » : IV vers I ; « double » : ♭VII est le IV du IV).
+
+<Formula math={`hl(flat "VII") -> "IV" -> "I"`} caption="en Do : Si♭, Fa, Do">♭VII → IV → I</Formula>
+
+On la dit souvent mixolydienne. Everett n'est pas d'accord : c'est une chaîne de quartes, chromatique, qui n'a pas besoin d'un mode pour exister. Il la relève dès 1965 chez les Who.
+
+<SongRef lang="fr" artist="The Who" title="I Can't Explain" year={1965} spotify="5cJmbTg4XCm4D5QdPi2q1A">Un des premiers ♭VII-IV-I du rock, selon Everett.</SongRef>
+
+## Les modes se mélangent
+
+<Callout lang="fr" kind="tip">
+  Une chanson n'est pas obligée de choisir un mode. Elle peut emprunter quelques notes à un autre, puis revenir : on parle de mélange (une leçon y est consacrée plus loin).
+</Callout>
+
+Everett en donne un exemple frappant chez Radiohead : en Fa, le bas de la gamme est majeur (1 2 3 4), le haut est éolien (5 ♭6 ♭7). La tierce majeure éclaire, la sixte et la septième baissées assombrissent.
+
+<SongRef lang="fr" artist="Radiohead" title="Everything in Its Right Place" year={2000} spotify="2kRFrWaLWiKq48YYVdGcm8">En Fa, moitié majeur, moitié éolien, d'après Everett.</SongRef>
+
+<Takeaway lang="fr">
+
+- Un **mode** reprend les écarts de la gamme majeure depuis un autre degré ; une seule note le distingue du majeur ou du mineur.
+- Le rock préfère le **mixolydien**, le **dorien** et l'**éolien**, tous avec le ♭7 ; ♭VII y remplace souvent la dominante.
+- **♭VII-IV-I** est une chaîne de quartes, pas forcément un signe de mode.
+
+</Takeaway>
