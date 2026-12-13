@@ -216,7 +216,7 @@ Le site envoie les positions en MIDI 14 bits, supposées proportionnelles à l'a
 
 #steps((
   [*Niveau* : sur la page Fiches, carte « Calibrer ton Messenger », choisis *Passe 1*. Dans Audacity, clique « Démarrer la surveillance » (vu-mètre d'enregistrement). Lance la passe sur le site, regarde la première minute (bips et CUTOFF qui s'ouvre) : règle le gain de la carte pour des crêtes vers *−12 dBFS*. Puis « Arrêter » sur le site.],
-  [Dans Audacity, *nouveau projet* vide. Clique Enregistrer (R), attends 2 secondes, puis « Lancer » sur le site.],
+  [*Rien dans EXT IN* pendant la passe 1 : sans câble, FB/EXT IN réinjecte le mixer, et c'est ce qu'on mesure. Dans Audacity, *nouveau projet* vide. Clique Enregistrer (R), attends 2 secondes, puis « Lancer » sur le site.],
   [Ne touche plus à rien pendant #duration(plan-one.duration). La carte affiche la mesure en cours. Les trois *bips aigus* du début (Do6, 0,1 s, une demi-seconde d'écart) sont le repère du temps 0 : ils doivent être dans l'enregistrement.],
   [À « Terminé », attends 2 secondes, arrête l'enregistrement. Regarde la forme d'onde : aucune crête ne doit toucher le haut (saturation). La résonance poussée au maximum (mesure `filter.resonance:self`, vers #clock(plan-one.measures.find(measure => measure.param == "filter.resonance:self").start)) est souvent le passage le plus fort. Saturé : baisse le gain de 6 dB et refais la passe.],
   [Fichier › Exporter › *FLAC* (24 bits), nommé `messenger-passe-1.flac`.],
@@ -244,7 +244,29 @@ Le site envoie les positions en MIDI 14 bits, supposées proportionnelles à l'a
   "osc.sync": [spectre sans (0) et avec (1) SYNC 1→2],
   "lfo1.wave": [formes du LFO 1 : 0 triangle, 1 et 2 dents de scie, 3 carré],
   "env.a_loop": [période de l'enveloppe d'ampli en boucle (A = D)],
+  "filter.cutoff:self": [coupure lue sur le filtre qui siffle seul (RESONANCE au maximum) : recoupe la passe 2],
+  "mixer.osc1:drive": [saturation du filtre selon le niveau d'entrée],
+  "mixer.all:drive": [saturation quand les trois sources poussent ensemble],
+  "filter.fb_ext:feedback": [réinjection du mixer (rien dans EXT IN)],
 ), raw-positions: ("perf.mod_wheel", "osc.oct1", "osc.sync", "lfo1.wave"))
+
+#v(2mm)
+#tab-box("Combien de positions, et pourquoi c'est assez", {
+  set text(size: theory-size.box-body)
+  points((
+    [*Les potards sont continus, mais leurs lois sont lisses* : une coupure ou une durée d'enveloppe suit une courbe sans cassure (exponentielle ou proche). On ajuste une courbe sur les points mesurés et on lit les positions intermédiaires dessus, en échelle logarithmique pour les fréquences et les temps. Neuf points suffisent pour une courbe lisse ; l'analyse le vérifie en ôtant un point à la fois et en regardant si la courbe le retrouve (écart visé : moins de 5 % sur un temps, moins d'un demi-ton sur une coupure).],
+    [*Plus de points là où ça bouge vite* : 13 positions resserrées en début de course pour les enveloppes et le glide (de 7:00 à 10:00, une durée peut passer de quelques millisecondes à une demi-seconde), 13 positions resserrées autour de midi pour OSC 2 FREQ, 21 positions (toutes les demi-heures) pour la coupure, mesurée deux fois : sur le filtre qui siffle seul (passe 1) et sur le bruit (passe 2).],
+    [*Un point trop loin de la courbe* (cassure, potard à loi en S) : je te dirai lesquels refaire avec des positions plus serrées, par une passe courte dédiée.],
+  ))
+})
+
+#tab-box("Un seul type d'oscillateur pour le filtre ?", {
+  set text(size: theory-size.box-body)
+  points((
+    [*À faible niveau, le filtre est linéaire* : sa courbe ne dépend pas de ce qui entre. Mesurée sur le bruit blanc (toutes les fréquences à la fois), elle vaut pour la scie, le carré, le sub ou le bruit. C'est pour ça que les quatre modes (LP4, LP2, BP, HP) sont mesurés en passe 2, sur le bruit, et pas en passe 1 sur une scie qui ne montrerait que ses harmoniques.],
+    [*Ce qui dépend de la source, c'est le niveau* : un filtre en échelle sature quand on le pousse. La passe 1 mesure donc la saturation selon le niveau de l'oscillateur 1, les trois sources ensemble, et la réinjection FB/EXT IN.],
+  ))
+})
 
 #part-title(5, "Passe 2 : le filtre par EXT IN")
 

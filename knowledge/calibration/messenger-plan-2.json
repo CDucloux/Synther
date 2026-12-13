@@ -1,7 +1,7 @@
 {
- "version": 3,
+ "version": 4,
  "pass": 2,
- "duration": 466.05,
+ "duration": 497.9,
  "origine": "temps en secondes depuis l attaque du premier des trois bips (Do6)",
  "measures": [
   {
@@ -758,499 +758,595 @@
   },
   {
    "param": "fenv.a",
-   "position": 8.5,
+   "position": 7.5,
    "note": 36,
    "start": 209.2,
-   "release": 210.925,
-   "end": 211.225
+   "release": 210.725,
+   "end": 211.025
+  },
+  {
+   "param": "fenv.a",
+   "position": 8,
+   "note": 36,
+   "start": 211.425,
+   "release": 213.025,
+   "end": 213.325
+  },
+  {
+   "param": "fenv.a",
+   "position": 8.5,
+   "note": 36,
+   "start": 213.725,
+   "release": 215.45,
+   "end": 215.75
+  },
+  {
+   "param": "fenv.a",
+   "position": 9,
+   "note": 36,
+   "start": 216.15,
+   "release": 218.05,
+   "end": 218.35
+  },
+  {
+   "param": "fenv.a",
+   "position": 9.5,
+   "note": 36,
+   "start": 218.75,
+   "release": 220.875,
+   "end": 221.175
   },
   {
    "param": "fenv.a",
    "position": 10,
    "note": 36,
-   "start": 211.625,
-   "release": 214.025,
-   "end": 214.325
+   "start": 221.575,
+   "release": 223.975,
+   "end": 224.275
   },
   {
    "param": "fenv.a",
    "position": 11,
    "note": 36,
-   "start": 214.725,
-   "release": 217.825,
-   "end": 218.125
+   "start": 224.675,
+   "release": 227.775,
+   "end": 228.075
   },
   {
    "param": "fenv.a",
    "position": 12,
    "note": 36,
-   "start": 218.525,
-   "release": 222.525,
-   "end": 222.825
+   "start": 228.475,
+   "release": 232.475,
+   "end": 232.775
   },
   {
    "param": "fenv.a",
    "position": 13,
    "note": 36,
-   "start": 223.225,
-   "release": 228.325,
-   "end": 228.625
+   "start": 233.175,
+   "release": 238.275,
+   "end": 238.575
   },
   {
    "param": "fenv.a",
    "position": 14,
    "note": 36,
-   "start": 229.025,
-   "release": 235.425,
-   "end": 235.725
+   "start": 238.975,
+   "release": 245.375,
+   "end": 245.675
   },
   {
    "param": "fenv.a",
    "position": 15.5,
    "note": 36,
-   "start": 236.125,
-   "release": 244.85,
-   "end": 245.15
+   "start": 246.075,
+   "release": 254.8,
+   "end": 255.1
   },
   {
    "param": "fenv.a",
    "position": 17,
    "note": 36,
-   "start": 245.55,
-   "release": 257.05,
-   "end": 257.35
+   "start": 255.5,
+   "release": 267,
+   "end": 267.3
   },
   {
    "param": "fenv.d",
    "position": 7,
    "note": 36,
-   "start": 257.75,
-   "release": 259.25,
-   "end": 259.55
+   "start": 267.7,
+   "release": 269.2,
+   "end": 269.5
+  },
+  {
+   "param": "fenv.d",
+   "position": 7.5,
+   "note": 36,
+   "start": 269.9,
+   "release": 271.425,
+   "end": 271.725
+  },
+  {
+   "param": "fenv.d",
+   "position": 8,
+   "note": 36,
+   "start": 272.125,
+   "release": 273.725,
+   "end": 274.025
   },
   {
    "param": "fenv.d",
    "position": 8.5,
    "note": 36,
-   "start": 259.95,
-   "release": 261.675,
-   "end": 261.975
+   "start": 274.425,
+   "release": 276.15,
+   "end": 276.45
+  },
+  {
+   "param": "fenv.d",
+   "position": 9,
+   "note": 36,
+   "start": 276.85,
+   "release": 278.75,
+   "end": 279.05
+  },
+  {
+   "param": "fenv.d",
+   "position": 9.5,
+   "note": 36,
+   "start": 279.45,
+   "release": 281.575,
+   "end": 281.875
   },
   {
    "param": "fenv.d",
    "position": 10,
    "note": 36,
-   "start": 262.375,
-   "release": 264.775,
-   "end": 265.075
+   "start": 282.275,
+   "release": 284.675,
+   "end": 284.975
   },
   {
    "param": "fenv.d",
    "position": 11,
    "note": 36,
-   "start": 265.475,
-   "release": 268.575,
-   "end": 268.875
+   "start": 285.375,
+   "release": 288.475,
+   "end": 288.775
   },
   {
    "param": "fenv.d",
    "position": 12,
    "note": 36,
-   "start": 269.275,
-   "release": 273.275,
-   "end": 273.575
+   "start": 289.175,
+   "release": 293.175,
+   "end": 293.475
   },
   {
    "param": "fenv.d",
    "position": 13,
    "note": 36,
-   "start": 273.975,
-   "release": 279.075,
-   "end": 279.375
+   "start": 293.875,
+   "release": 298.975,
+   "end": 299.275
   },
   {
    "param": "fenv.d",
    "position": 14,
    "note": 36,
-   "start": 279.775,
-   "release": 286.175,
-   "end": 286.475
+   "start": 299.675,
+   "release": 306.075,
+   "end": 306.375
   },
   {
    "param": "fenv.d",
    "position": 15.5,
    "note": 36,
-   "start": 286.875,
-   "release": 295.6,
-   "end": 295.9
+   "start": 306.775,
+   "release": 315.5,
+   "end": 315.8
   },
   {
    "param": "fenv.d",
    "position": 17,
    "note": 36,
-   "start": 296.3,
-   "release": 307.8,
-   "end": 308.1
+   "start": 316.2,
+   "release": 327.7,
+   "end": 328
   },
   {
    "param": "fenv.r",
    "position": 7,
    "note": 36,
-   "start": 308.5,
-   "release": 309.3,
-   "end": 310.8
+   "start": 328.4,
+   "release": 329.2,
+   "end": 330.7
+  },
+  {
+   "param": "fenv.r",
+   "position": 7.5,
+   "note": 36,
+   "start": 331.1,
+   "release": 331.9,
+   "end": 333.425
+  },
+  {
+   "param": "fenv.r",
+   "position": 8,
+   "note": 36,
+   "start": 333.825,
+   "release": 334.625,
+   "end": 336.225
   },
   {
    "param": "fenv.r",
    "position": 8.5,
    "note": 36,
-   "start": 311.2,
-   "release": 312,
-   "end": 313.725
+   "start": 336.625,
+   "release": 337.425,
+   "end": 339.15
+  },
+  {
+   "param": "fenv.r",
+   "position": 9,
+   "note": 36,
+   "start": 339.55,
+   "release": 340.35,
+   "end": 342.25
+  },
+  {
+   "param": "fenv.r",
+   "position": 9.5,
+   "note": 36,
+   "start": 342.65,
+   "release": 343.45,
+   "end": 345.575
   },
   {
    "param": "fenv.r",
    "position": 10,
    "note": 36,
-   "start": 314.125,
-   "release": 314.925,
-   "end": 317.325
+   "start": 345.975,
+   "release": 346.775,
+   "end": 349.175
   },
   {
    "param": "fenv.r",
    "position": 11,
    "note": 36,
-   "start": 317.725,
-   "release": 318.525,
-   "end": 321.625
+   "start": 349.575,
+   "release": 350.375,
+   "end": 353.475
   },
   {
    "param": "fenv.r",
    "position": 12,
    "note": 36,
-   "start": 322.025,
-   "release": 322.825,
-   "end": 326.825
+   "start": 353.875,
+   "release": 354.675,
+   "end": 358.675
   },
   {
    "param": "fenv.r",
    "position": 13,
    "note": 36,
-   "start": 327.225,
-   "release": 328.025,
-   "end": 333.125
+   "start": 359.075,
+   "release": 359.875,
+   "end": 364.975
   },
   {
    "param": "fenv.r",
    "position": 14,
    "note": 36,
-   "start": 333.525,
-   "release": 334.325,
-   "end": 340.725
+   "start": 365.375,
+   "release": 366.175,
+   "end": 372.575
   },
   {
    "param": "fenv.r",
    "position": 15.5,
    "note": 36,
-   "start": 341.125,
-   "release": 341.925,
-   "end": 350.65
+   "start": 372.975,
+   "release": 373.775,
+   "end": 382.5
   },
   {
    "param": "fenv.r",
    "position": 17,
    "note": 36,
-   "start": 351.05,
-   "release": 351.85,
-   "end": 363.35
+   "start": 382.9,
+   "release": 383.7,
+   "end": 395.2
   },
   {
    "param": "fenv.s",
    "position": 7,
    "note": 36,
-   "start": 363.75,
-   "release": 365.25,
-   "end": 365.55
+   "start": 395.6,
+   "release": 397.1,
+   "end": 397.4
   },
   {
    "param": "fenv.s",
    "position": 8.5,
    "note": 36,
-   "start": 365.95,
-   "release": 367.45,
-   "end": 367.75
+   "start": 397.8,
+   "release": 399.3,
+   "end": 399.6
   },
   {
    "param": "fenv.s",
    "position": 10,
    "note": 36,
-   "start": 368.15,
-   "release": 369.65,
-   "end": 369.95
+   "start": 400,
+   "release": 401.5,
+   "end": 401.8
   },
   {
    "param": "fenv.s",
    "position": 11,
    "note": 36,
-   "start": 370.35,
-   "release": 371.85,
-   "end": 372.15
+   "start": 402.2,
+   "release": 403.7,
+   "end": 404
   },
   {
    "param": "fenv.s",
    "position": 12,
    "note": 36,
-   "start": 372.55,
-   "release": 374.05,
-   "end": 374.35
+   "start": 404.4,
+   "release": 405.9,
+   "end": 406.2
   },
   {
    "param": "fenv.s",
    "position": 13,
    "note": 36,
-   "start": 374.75,
-   "release": 376.25,
-   "end": 376.55
+   "start": 406.6,
+   "release": 408.1,
+   "end": 408.4
   },
   {
    "param": "fenv.s",
    "position": 14,
    "note": 36,
-   "start": 376.95,
-   "release": 378.45,
-   "end": 378.75
+   "start": 408.8,
+   "release": 410.3,
+   "end": 410.6
   },
   {
    "param": "fenv.s",
    "position": 15.5,
    "note": 36,
-   "start": 379.15,
-   "release": 380.65,
-   "end": 380.95
+   "start": 411,
+   "release": 412.5,
+   "end": 412.8
   },
   {
    "param": "fenv.s",
    "position": 17,
    "note": 36,
-   "start": 381.35,
-   "release": 382.85,
-   "end": 383.15
+   "start": 413.2,
+   "release": 414.7,
+   "end": 415
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 7,
    "note": 48,
-   "start": 383.55,
-   "release": 385.05,
-   "end": 385.35
+   "start": 415.4,
+   "release": 416.9,
+   "end": 417.2
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 8.5,
    "note": 48,
-   "start": 385.75,
-   "release": 387.25,
-   "end": 387.55
+   "start": 417.6,
+   "release": 419.1,
+   "end": 419.4
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 10,
    "note": 48,
-   "start": 387.95,
-   "release": 389.45,
-   "end": 389.75
+   "start": 419.8,
+   "release": 421.3,
+   "end": 421.6
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 11,
    "note": 48,
-   "start": 390.15,
-   "release": 391.65,
-   "end": 391.95
+   "start": 422,
+   "release": 423.5,
+   "end": 423.8
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 12,
    "note": 48,
-   "start": 392.35,
-   "release": 393.85,
-   "end": 394.15
+   "start": 424.2,
+   "release": 425.7,
+   "end": 426
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 13,
    "note": 48,
-   "start": 394.55,
-   "release": 396.05,
-   "end": 396.35
+   "start": 426.4,
+   "release": 427.9,
+   "end": 428.2
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 14,
    "note": 48,
-   "start": 396.75,
-   "release": 398.25,
-   "end": 398.55
+   "start": 428.6,
+   "release": 430.1,
+   "end": 430.4
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 15.5,
    "note": 48,
-   "start": 398.95,
-   "release": 400.45,
-   "end": 400.75
+   "start": 430.8,
+   "release": 432.3,
+   "end": 432.6
   },
   {
    "param": "filter.osc2_cutoff",
    "position": 17,
    "note": 48,
-   "start": 401.15,
-   "release": 402.65,
-   "end": 402.95
+   "start": 433,
+   "release": 434.5,
+   "end": 434.8
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 7,
    "note": 36,
-   "start": 403.35,
-   "release": 407.35,
-   "end": 407.65
+   "start": 435.2,
+   "release": 439.2,
+   "end": 439.5
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 8.5,
    "note": 36,
-   "start": 408.05,
-   "release": 412.05,
-   "end": 412.35
+   "start": 439.9,
+   "release": 443.9,
+   "end": 444.2
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 10,
    "note": 36,
-   "start": 412.75,
-   "release": 416.75,
-   "end": 417.05
+   "start": 444.6,
+   "release": 448.6,
+   "end": 448.9
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 11,
    "note": 36,
-   "start": 417.45,
-   "release": 421.45,
-   "end": 421.75
+   "start": 449.3,
+   "release": 453.3,
+   "end": 453.6
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 12,
    "note": 36,
-   "start": 422.15,
-   "release": 426.15,
-   "end": 426.45
+   "start": 454,
+   "release": 458,
+   "end": 458.3
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 13,
    "note": 36,
-   "start": 426.85,
-   "release": 430.85,
-   "end": 431.15
+   "start": 458.7,
+   "release": 462.7,
+   "end": 463
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 14,
    "note": 36,
-   "start": 431.55,
-   "release": 435.55,
-   "end": 435.85
+   "start": 463.4,
+   "release": 467.4,
+   "end": 467.7
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 15.5,
    "note": 36,
-   "start": 436.25,
-   "release": 440.25,
-   "end": 440.55
+   "start": 468.1,
+   "release": 472.1,
+   "end": 472.4
   },
   {
    "param": "lfo1.depth:cutoff",
    "position": 17,
    "note": 36,
-   "start": 440.95,
-   "release": 444.95,
-   "end": 445.25
+   "start": 472.8,
+   "release": 476.8,
+   "end": 477.1
   },
   {
    "param": "filter.fb_ext",
    "position": 7,
    "note": 36,
-   "start": 445.65,
-   "release": 447.15,
-   "end": 447.45
+   "start": 477.5,
+   "release": 479,
+   "end": 479.3
   },
   {
    "param": "filter.fb_ext",
    "position": 8.5,
    "note": 36,
-   "start": 447.85,
-   "release": 449.35,
-   "end": 449.65
+   "start": 479.7,
+   "release": 481.2,
+   "end": 481.5
   },
   {
    "param": "filter.fb_ext",
    "position": 10,
    "note": 36,
-   "start": 450.05,
-   "release": 451.55,
-   "end": 451.85
+   "start": 481.9,
+   "release": 483.4,
+   "end": 483.7
   },
   {
    "param": "filter.fb_ext",
    "position": 11,
    "note": 36,
-   "start": 452.25,
-   "release": 453.75,
-   "end": 454.05
+   "start": 484.1,
+   "release": 485.6,
+   "end": 485.9
   },
   {
    "param": "filter.fb_ext",
    "position": 12,
    "note": 36,
-   "start": 454.45,
-   "release": 455.95,
-   "end": 456.25
+   "start": 486.3,
+   "release": 487.8,
+   "end": 488.1
   },
   {
    "param": "filter.fb_ext",
    "position": 13,
    "note": 36,
-   "start": 456.65,
-   "release": 458.15,
-   "end": 458.45
+   "start": 488.5,
+   "release": 490,
+   "end": 490.3
   },
   {
    "param": "filter.fb_ext",
    "position": 14,
    "note": 36,
-   "start": 458.85,
-   "release": 460.35,
-   "end": 460.65
+   "start": 490.7,
+   "release": 492.2,
+   "end": 492.5
   },
   {
    "param": "filter.fb_ext",
    "position": 15.5,
    "note": 36,
-   "start": 461.05,
-   "release": 462.55,
-   "end": 462.85
+   "start": 492.9,
+   "release": 494.4,
+   "end": 494.7
   },
   {
    "param": "filter.fb_ext",
    "position": 17,
    "note": 36,
-   "start": 463.25,
-   "release": 464.75,
-   "end": 465.05
+   "start": 495.1,
+   "release": 496.6,
+   "end": 496.9
   }
  ]
 }

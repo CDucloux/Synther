@@ -10,7 +10,7 @@ import type { TimedMidi } from './midi-out';
 import type { Params } from './sheet-sound';
 
 /** Version du plan : à changer à chaque modification, l'analyse la vérifie. */
-export const PLAN_VERSION = 3;
+export const PLAN_VERSION = 4;
 
 /** Une mesure : quel réglage, à quelle position, où la trouver dans l'enregistrement (secondes). */
 export interface Measure {
@@ -36,6 +36,8 @@ export interface CalibrationPlan {
 
 /** Positions du protocole, en heures d'horloge (7 = MIN, 17 = MAX). */
 export const POSITIONS = [7, 8.5, 10, 11, 12, 13, 14, 15.5, 17];
+/** Temps (enveloppes, glide) : resserrés au début de course, où la durée change le plus vite. */
+const TIMES = [7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13, 14, 15.5, 17];
 
 /** Patch de base : oscillateur 1 seul en scie, filtre ouvert, enveloppe d'ampli en orgue, rien ne bouge. */
 const BASE: Params = {
@@ -108,9 +110,9 @@ const PASS1: Test[] = [
     hold: () => 1,
     tail: () => 0.2,
   },
-  { param: 'aenv.a', positions: POSITIONS, patch: (pos) => set('aenv', 'a', pos), note: 48, hold: (pos) => envTime(pos) + 0.5, tail: () => 0.3 },
-  { param: 'aenv.d', positions: POSITIONS, patch: (pos) => set('aenv', 'd', pos, set('aenv', 's', 7)), note: 48, hold: (pos) => envTime(pos) + 0.5, tail: () => 0.3 },
-  { param: 'aenv.r', positions: POSITIONS, patch: (pos) => set('aenv', 'r', pos), note: 48, hold: () => 0.6, tail: (pos) => envTime(pos) + 0.5 },
+  { param: 'aenv.a', positions: TIMES, patch: (pos) => set('aenv', 'a', pos), note: 48, hold: (pos) => envTime(pos) + 0.5, tail: () => 0.3 },
+  { param: 'aenv.d', positions: TIMES, patch: (pos) => set('aenv', 'd', pos, set('aenv', 's', 7)), note: 48, hold: (pos) => envTime(pos) + 0.5, tail: () => 0.3 },
+  { param: 'aenv.r', positions: TIMES, patch: (pos) => set('aenv', 'r', pos), note: 48, hold: () => 0.6, tail: (pos) => envTime(pos) + 0.5 },
   {
     // LFO 1 vers la hauteur de l'oscillateur 2, seul entendu : vibrato dont on lit la période.
     param: 'lfo1.rate',
@@ -132,7 +134,7 @@ const PASS1: Test[] = [
   {
     // Glide : Do3 puis Do4 lié (la deuxième touche avant le relâchement de la première), une octave à parcourir.
     param: 'perf.glide',
-    positions: POSITIONS,
+    positions: TIMES,
     patch: (pos) => ({ perf: { glide: pos, lfo2_dest: [], mod_wheel: 0, kb_octave: 0 } }),
     note: 48,
     to: 60,
@@ -163,6 +165,39 @@ const PASS1: Test[] = [
     note: 60,
     hold: () => 3,
     tail: () => 0.3,
+  },
+  {
+    // Coupure lue sur le filtre qui oscille seul (RESONANCE au maximum, oscillateurs coupés) : sa hauteur
+    // est la coupure, à quelques cents près ; recoupe la mesure sur le bruit de la passe 2.
+    param: 'filter.cutoff:self',
+    positions: HALVES,
+    patch: (pos) => ({ mixer: { osc1: 7 }, filter: { cutoff: pos, resonance: 17 } }),
+    note: 60,
+    ...short,
+  },
+  {
+    // Niveau d'entrée du filtre (saturation de l'échelle) : scie plus ou moins forte, coupure et résonance à midi.
+    param: 'mixer.osc1:drive',
+    positions: POSITIONS,
+    patch: (pos) => ({ mixer: { osc1: pos }, filter: { cutoff: 12, resonance: 12 } }),
+    note: LOW,
+    ...short,
+  },
+  {
+    // Les trois sources à fond ensemble : jusqu'où le mixer pousse le filtre.
+    param: 'mixer.all:drive',
+    positions: [12, 14.5, 17],
+    patch: (pos) => ({ mixer: { osc1: pos, osc2: pos, sub: pos, noise: 7 }, filter: { cutoff: 12, resonance: 12 } }),
+    note: LOW,
+    ...short,
+  },
+  {
+    // FB/EXT IN sans rien dans EXT IN : réinjection du mixer (grain, saturation).
+    param: 'filter.fb_ext:feedback',
+    positions: POSITIONS,
+    patch: (pos) => ({ filter: { cutoff: 12, fb_ext: pos } }),
+    note: LOW,
+    ...short,
   },
   // Pieds de l'oscillateur 1 (la « position » est le pied : 32, 16, 8, 4) : justesse des octaves.
   { param: 'osc.oct1', positions: [32, 16, 8, 4], patch: (pos) => set('osc', 'oct1', pos), note: 48, ...short },
@@ -222,7 +257,7 @@ const ext = (filter: Params[string] = {}, extra: Params = {}): Params => ({
 const MODES = ['lp2', 'bp', 'hp'];
 const fenvTest = (stage: string, sustain: number): Test => ({
   param: `fenv.${stage}`,
-  positions: POSITIONS,
+  positions: TIMES,
   patch: (pos) => ext({ cutoff: 7, eg_amount: 17 }, { fenv: { a: 7, d: 12, s: sustain, r: 7, [stage]: pos }, aenv: { a: 7, d: 12, s: 17, r: 15.5 } }),
   note: LOW,
   hold: (pos) => (stage === 'r' ? 0.8 : envTime(pos) + 0.5),
