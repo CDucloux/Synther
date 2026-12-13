@@ -101,8 +101,10 @@
   }
 
   // Les réglages valent dès l'accord suivant ; désaccord et octave, tout de suite.
+  // Lire les réglages d'abord : sinon, tant que rien ne joue, l'effet ne s'abonne à rien et ne repart jamais.
   $effect(() => {
-    voice?.set(settings);
+    const next = settings;
+    voice?.set(next);
   });
 
   const solo = exclusive(halt);

@@ -235,7 +235,8 @@
   {/if}
   <PianoRoll {steps} {current} stepsPerBeat={sound.stepsPerBeat} {lang} label={ui.grid[lang]} onkey={(note) => (note === null ? keyUp() : keyDown(note))} />
   <div class="sheet-player__actions">
-    <button class="toggle-pill" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
+    <!-- data-live="off" : ouvre la façade (ses potards, eux, s'entendent en direct) ; ne change pas le son. -->
+    <button class="toggle-pill" data-live="off" aria-pressed={editing} aria-expanded={editing} onclick={() => (editing = !editing)}>
       <Icon name="knob" size={16} stroke={2} />{ui.edit[lang]}
     </button>
     {#if midiLayer >= 0}

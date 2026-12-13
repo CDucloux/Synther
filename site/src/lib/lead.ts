@@ -9,7 +9,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
+import { midiHz, StepPlayer, type Step } from './stepper';
 
 export interface LeadSettings {
   legato: boolean;
@@ -107,7 +107,7 @@ export class Lead {
 
   set(settings: LeadSettings): void {
     this.settings = settings;
-    liveSet(this.va, this.ctx, patch(settings));
+    this.va.set(patch(settings));
   }
 
   stop(): void {

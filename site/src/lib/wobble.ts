@@ -144,8 +144,8 @@ export class Wobble {
   }
 
   set(settings: WobbleSettings): void {
-    if (settings.kind !== this.settings.kind) this.va.set(patch(settings));
-    else if (settings.resonance !== this.settings.resonance) this.va.set({ resonance: patch(settings).resonance });
+    // Le geste ne change pas en cours de lecture (l'îlot relance) ; la résonance, si.
+    if (settings.resonance !== this.settings.resonance) this.va.set({ resonance: patch(settings).resonance });
     this.settings = settings;
   }
 

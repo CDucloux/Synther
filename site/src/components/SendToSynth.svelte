@@ -127,7 +127,8 @@
   onDestroy(() => stopGrid?.());
 </script>
 
-<button class="toggle-pill" aria-pressed={open} aria-expanded={open} onclick={toggle}>
+<!-- data-live="off" : ouvre le volet MIDI, ne change pas le son du site. -->
+<button class="toggle-pill" data-live="off" aria-pressed={open} aria-expanded={open} onclick={toggle}>
   <Icon name="outbound" size={16} stroke={2} />{ui.send[lang]}
 </button>
 {#if open}

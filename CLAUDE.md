@@ -85,6 +85,7 @@ site/               site d'apprentissage (Astro + Svelte, style Console nuit, FR
 - **Périmètre actuel : n°1 à 3 seulement.** Ne pas aller plus loin sans demande de l'utilisateur.
 
 - **Site : architecture en couches** (demande de l'utilisateur) : séparation des couches, points d'entrée `lib/audio.ts` et `lib/course.ts`, pas d'import circulaire, 500 lignes au plus par fichier, briques communes réutilisées. Imposé par `site/tools/check-architecture.mjs`, qui fait échouer la compilation du site en cas d'infraction ; règles dans `site/CLAUDE.md`, section « Architecture ».
+- **Site : réglage en direct** (règle de l'utilisateur, bug déjà signalé deux fois) : quand une carte joue, tout réglage changé s'entend, tout de suite ou à la note suivante ; jamais un réglage sans effet, jamais un réglage qui coupe le son (au pire, la lecture repart avec le nouveau réglage). Imposé par `site/tools/check-effects.mjs` (compilation : un `$effect` qui lit les réglages seulement si le son existe fait échouer la compilation) et vérifié à l'écoute par `site/tools/check-live.cjs` (après tout labo nouveau ou modifié) ; détails dans `site/CLAUDE.md`.
 - **Site : un seul son à la fois** (règle de l'utilisateur) : tout bouton de lecture coupe le son qui jouait avant. Imposé par `site/tools/check-solo.mjs`, qui fait échouer la compilation du site (et donc la mise en ligne) en cas d'oubli ; détails dans `site/CLAUDE.md`.
 
 ## Choix de design validés par l'utilisateur (ne pas changer sans demander)

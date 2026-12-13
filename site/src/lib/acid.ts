@@ -8,7 +8,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
+import { midiHz, StepPlayer, type Step } from './stepper';
 
 export interface AcidSettings {
   wave: 'saw' | 'square';
@@ -115,7 +115,7 @@ export class Acid {
         step.slide = this.settings.slide && cell[2];
         const accent = Boolean(step.accent);
         // Le pas est programmé un peu en avance : on règle la voix au moment où il sonne.
-        window.setTimeout(() => liveSet(this.va, this.ctx, { ...base(this.settings), ...forStep(this.settings, accent, slidIn) }), Math.max(0, (at - ctx.currentTime) * 1000));
+        window.setTimeout(() => this.va.set({ ...base(this.settings), ...forStep(this.settings, accent, slidIn) }), Math.max(0, (at - ctx.currentTime) * 1000));
       },
     });
     this.player.onEnd = () => this.onEnd?.();
@@ -128,7 +128,7 @@ export class Acid {
 
   set(settings: AcidSettings): void {
     this.settings = settings;
-    liveSet(this.va, this.ctx, base(settings));
+    this.va.set(base(settings));
   }
 
   stop(): void {

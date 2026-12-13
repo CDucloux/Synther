@@ -8,7 +8,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
+import { midiHz, StepPlayer, type Step } from './stepper';
 
 export type BassKind = 'round' | 'plucked' | 'sub';
 
@@ -88,7 +88,7 @@ export class SynthBass {
 
   set(settings: SynthBassSettings): void {
     this.settings = settings;
-    liveSet(this.va, this.ctx, patch(settings));
+    this.va.set(patch(settings));
   }
 
   stop(): void {

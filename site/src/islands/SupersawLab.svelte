@@ -70,8 +70,10 @@
     if (voice) playing = true;
   }
 
+  // Lire les réglages d'abord : sinon, tant que rien ne joue, l'effet ne s'abonne à rien et ne repart jamais.
   $effect(() => {
-    voice?.set(settings);
+    const next = settings;
+    voice?.set(next);
   });
 
   const solo = exclusive(halt);

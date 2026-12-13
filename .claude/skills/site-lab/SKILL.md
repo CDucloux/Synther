@@ -42,6 +42,7 @@ Lire d'abord `site/CLAUDE.md` et `site/docs/design.md`. Modèles à suivre : `si
 - Pas de page de labo autonome (choix de l'utilisateur) : un îlot interactif vit **dans une leçon**.
 - Labo d'une leçon : renseigner `lab: '<nom>'` sur la leçon dans `site/src/lib/course/<module>.ts`.
 - Un seul son à la fois : `const solo = exclusive(() => { /* arrêter le son et remettre l'affichage */ })` (de `lib/audio`) et `solo.claim()` juste avant de jouer, dans la même fonction (obligatoire : `tools/check-solo.mjs` fait échouer la compilation sinon).
+- **Réglage en direct** (règle de l'utilisateur, bug déjà rencontré deux fois) : pendant la lecture, tout réglage changé s'entend, tout de suite ou à la note suivante ; jamais un réglage qui ne fait rien, ni un réglage qui coupe le son. Dans l'îlot, lire les réglages d'abord : `$effect(() => { const next = settings; voice?.set(next); })`. Écrire `voice?.set(settings)` directement ne marche pas : tant que rien ne joue, `settings` n'est pas lu, l'effet ne s'abonne à rien et ne repart jamais (`tools/check-effects.mjs` fait échouer la compilation). Côté moteur, `VaNode.set()` applique tout ce qu'on lui passe, coupure, résonance et intervalle compris. Un réglage qui ne peut pas changer en cours de son (reverb montée au départ, geste qui programme ses courbes d'avance, son joué une fois) relance la lecture avec le nouveau réglage (`untrack(restart)`), il ne l'arrête pas. Élément qui ne règle pas le son (ouvrir un volet) : `data-live="off"` avec un commentaire.
 - Écoute dans une leçon : îlot léger inséré dans le MDX avec `client:visible={{ rootMargin: '600px' }}` (prêt avant d'arriver à l'écran).
 
 ## 5. Vérifier et mettre en ligne
@@ -53,5 +54,7 @@ google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,84
   --screenshot=/tmp/lab.png "http://localhost:4321/synther/fr/lesson/<slug>/"
 LC_ALL=C.UTF-8 grep -rnP "\x{2014}|\x{2013}" src || echo ok
 ```
+
+Puis, preview lancé, `node tools/check-live.cjs <slug>` : chaque réglage de la carte est changé pendant la lecture et doit agir (ordres nouveaux au moteur, ou spectre qui change) ; corriger tout « NON » avant de pousser.
 
 Regarder la capture (tout tient, rien de coupé à 390 px de large). Dire à l'utilisateur ce qui n'a pas pu être testé ici (le son lui-même, le comportement au doigt), pour qu'il l'essaie sur son téléphone. Puis commit sur `main`, push, `gh run list --workflow site.yml --limit 1` jusqu'à `success`, et mettre à jour « À faire » dans `site/CLAUDE.md`.

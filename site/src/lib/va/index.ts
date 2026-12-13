@@ -25,6 +25,20 @@ export function loadVa(ctx: BaseAudioContext): Promise<void> {
 
 export type VaParam = 'frequency' | 'gate' | 'cutoff' | 'resonance' | 'interval';
 
+/** Réglages qui sont aussi des paramètres audio du processeur. */
+const LIVE = ['cutoff', 'resonance', 'interval'] as const;
+
+/** Fait glisser `param` vers `value` à partir de `now`, en coupant ce qui était programmé après. */
+function glideTo(param: AudioParam, value: number, now: number): void {
+  if ('cancelAndHoldAtTime' in param) param.cancelAndHoldAtTime(now);
+  else (param as AudioParam).cancelScheduledValues(now);
+  try {
+    param.setTargetAtTime(value, now, 0.01);
+  } catch {
+    // Navigateur sans cancelAndHoldAtTime : une courbe en cours garde la main jusqu'à sa fin.
+  }
+}
+
 /**
  * Une période d'onde faite d'harmoniques (coefficients de Fourier : cosinus `real`, sinus `imag`,
  * index = rang), sans celles qui dépasseraient 45 % de la fréquence d'échantillonnage à `freq` hertz.
@@ -63,7 +77,7 @@ export class VaNode {
     this.ctx = ctx;
     this.output = ctx.createGain();
     this.output.connect(output);
-    this.set(settings);
+    this.send(settings);
     this.param('cutoff', (param) => (param.value = settings.cutoff ?? 2000));
     this.param('resonance', (param) => (param.value = settings.resonance ?? 0));
     this.param('interval', (param) => (param.value = settings.interval ?? 0));
@@ -93,7 +107,20 @@ export class VaNode {
     });
   }
 
+  /**
+   * Règle la voix en direct, tout ce qu'on lui passe compris. Coupure, résonance et intervalle sont des
+   * paramètres audio du processeur (le message seul ne les change pas) : ils glissent en 10 ms vers la
+   * nouvelle valeur, et une courbe déjà programmée sur eux est coupée (le réglage gagne).
+   */
   set(settings: Partial<VaSettings>): void {
+    this.send(settings);
+    for (const name of LIVE) {
+      const value = settings[name];
+      if (value !== undefined) this.param(name, (param) => glideTo(param, value, this.ctx.currentTime));
+    }
+  }
+
+  private send(settings: Partial<VaSettings>): void {
     this.with((node) => node.port.postMessage({ type: 'set', settings }));
   }
 

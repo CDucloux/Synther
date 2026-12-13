@@ -7,7 +7,7 @@
 import { audioContext, VaNode } from './audio';
 import { DEFAULTS, type VaSettings } from './va';
 import { dryOutput } from './room';
-import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
+import { midiHz, StepPlayer, type Step } from './stepper';
 import type { SheetFx, SheetSound } from './sheet-sound';
 
 /**
@@ -191,7 +191,7 @@ function ride(ctx: AudioContext, layer: Layer, start: number): number {
     if (index < 0 || index === last || !sound.rides.length) return;
     last = index;
     const settings = Object.assign({}, ...sound.rides.map((item) => item.frames[index % item.frames.length]));
-    for (const va of vas) liveSet(va, ctx, settings);
+    for (const va of vas) va.set(settings);
   }, 25);
 }
 
@@ -264,7 +264,7 @@ export class SheetPlayback {
     if (!layer) return false;
     if (sound.shift !== layer.sound.shift || JSON.stringify(sound.fx) !== JSON.stringify(layer.sound.fx)) return false;
     const settings = voiceChanges(layer.sound.voice, sound.voice);
-    for (const va of layer.vas) liveSet(va, this.ctx, settings);
+    for (const va of layer.vas) va.set(settings);
     layer.sound = sound;
     return true;
   }

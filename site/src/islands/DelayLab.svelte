@@ -134,8 +134,10 @@
   }
 
   // Les potards changent l'effet en direct, sans relancer la source.
+  // Lire les réglages d'abord : sinon, tant que rien ne joue, l'effet ne s'abonne à rien et ne repart jamais.
   $effect(() => {
-    running?.set(settings);
+    const next = settings;
+    running?.set(next);
   });
 
   // Un seul son à la fois sur le site : un autre bouton de lecture coupe celui-ci.

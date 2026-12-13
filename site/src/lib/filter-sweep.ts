@@ -9,7 +9,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { liveSet, StepPlayer } from './stepper';
+import { StepPlayer } from './stepper';
 
 export type SweepSource = 'hand' | 'lfo' | 'envelope';
 
@@ -112,7 +112,7 @@ export class FilterSweep {
 
   set(settings: SweepSettings): void {
     this.settings = settings;
-    liveSet(this.va, this.ctx, patch(settings));
+    this.va.set(patch(settings));
   }
 
   stop(): void {

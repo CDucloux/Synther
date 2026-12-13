@@ -3,7 +3,7 @@
   // cutoff suit un LFO calé sur le tempo ; sirène = hauteur qui suit le LFO ; laser = filtre qui siffle seul
   // et dont la coupure tombe à chaque tir. Le tracé montre le mouvement (cutoff ou hauteur) sur une fenêtre,
   // avec le point qui avance pendant l'écoute. Les réglages s'entendent en direct.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Knob from '../components/Knob.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
@@ -97,6 +97,11 @@
     moment = -1;
   }
 
+  function restart(): void {
+    halt();
+    toggle();
+  }
+
   function toggle(): void {
     if (playing) {
       halt();
@@ -109,13 +114,15 @@
     frame = requestAnimationFrame(animate);
   }
 
-  // Un autre geste arrête l'écoute ; les autres réglages s'entendent en direct.
+  // Un autre geste relance l'écoute avec lui (ses courbes ne se mêlent pas à celles déjà programmées).
   $effect(() => {
     void kind;
-    if (voice) halt();
+    if (voice) untrack(restart);
   });
+  // Lire les réglages d'abord : sinon, tant que rien ne joue, l'effet ne s'abonne à rien et ne repart jamais.
   $effect(() => {
-    voice?.set(settings);
+    const next = settings;
+    voice?.set(next);
   });
 
   const solo = exclusive(halt);

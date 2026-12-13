@@ -11,7 +11,7 @@
 
 import { audioContext, VaNode } from './audio';
 import { roomOutput } from './room';
-import { liveSet, midiHz, StepPlayer, type Step } from './stepper';
+import { midiHz, StepPlayer, type Step } from './stepper';
 
 export type ArpMode = 'up' | 'down' | 'updown' | 'random';
 
@@ -134,7 +134,7 @@ export class Arpeggio {
         window.setTimeout(
           () => {
             this.sounding = counter;
-            liveSet(this.va, this.ctx, forStep(this.settings, accented));
+            this.va.set(forStep(this.settings, accented));
           },
           Math.max(0, (at - ctx.currentTime) * 1000),
         );

@@ -3,7 +3,7 @@
   // d'une seule touche (stab). Le tracé montre le cutoff de la mesure : il s'ouvre à chaque note et
   // retombe aussitôt. Decay, enveloppe et cutoff valent à la note suivante ; « Sustain à fond » montre le
   // contre-exemple ; la reverb vaut à la prochaine écoute.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Knob from '../components/Knob.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
@@ -80,6 +80,11 @@
     moment = -1;
   }
 
+  function restart(): void {
+    halt();
+    toggle();
+  }
+
   function toggle(): void {
     if (playing) {
       halt();
@@ -92,13 +97,15 @@
     frame = requestAnimationFrame(animate);
   }
 
-  // La reverb se monte au départ : la changer arrête l'écoute ; le reste vaut à la note suivante.
+  // La reverb se monte au départ : la changer relance l'écoute avec la nouvelle ; le reste vaut à la note suivante.
   $effect(() => {
     void reverb;
-    if (voice) halt();
+    if (voice) untrack(restart);
   });
+  // Lire les réglages d'abord : sinon, tant que rien ne joue, l'effet ne s'abonne à rien et ne repart jamais.
   $effect(() => {
-    voice?.set(settings);
+    const next = settings;
+    voice?.set(next);
   });
 
   const solo = exclusive(halt);

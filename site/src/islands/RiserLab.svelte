@@ -2,7 +2,7 @@
   // Labo risers : quatre gestes de transition joués une fois sur toute une montée (bruit, hauteur, wind-up,
   // chute). Le tracé montre la coupure (et la hauteur pour les scies) pendant la montée, avec le point qui
   // avance pendant l'écoute. Durée, résonance, forme de la courbe et queue de reverb se règlent.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Knob from '../components/Knob.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
@@ -94,6 +94,11 @@
     moment = -1;
   }
 
+  function restart(): void {
+    halt();
+    toggle();
+  }
+
   function toggle(): void {
     if (playing) {
       halt();
@@ -112,9 +117,10 @@
   }
 
   // Un réglage changé pendant l'écoute vaut pour la prochaine montée : on arrête celle en cours.
+  // Le son se joue une fois : un réglage changé pendant l'écoute la relance avec le nouveau réglage.
   $effect(() => {
     void settings;
-    if (voice) halt();
+    if (voice) untrack(restart);
   });
 
   const solo = exclusive(halt);
