@@ -1,0 +1,133 @@
+---
+lesson: synth-brass
+lang: en
+sections: [stack, filter, envelope, keys, knob]
+description: "Synth brass no longer imitates a trumpet: it is chords of detuned saws whose filter opens on every attack. Stab, swell or horn, it all comes down to the envelopes."
+sources:
+  - title: "Creating Analogue Sounds On Digital Synths, part 3: Recreating Analogue Brass"
+    author: "Nick Magnus"
+    venue: "Sound On Sound, March 1994"
+    kind: article
+    note: "Saw as the base, two saws detuned +6 and -6 cents, one an octave up for a section effect; cutoff at the final tone or lower; amp attack equal to the filter's or slightly faster; resonance = more “synthy”; horn: slower attack and decay, less envelope, higher filter sustain"
+    url: "https://www.soundonsound.com/techniques/creating-analogue-sounds-digital-synths-part-3"
+  - title: "Synth Secrets 25: Synthesizing Brass Instruments"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, May 2001"
+    kind: article
+    note: "OB-X, Prophet 5, Memorymoog among the synths with the greatest brass; velocity to the filter envelope amount (and shorter attack); aftertouch to brightness; delayed vibrato around 5 Hz, very shallow"
+    url: "https://www.soundonsound.com/techniques/synthesizing-brass-instruments"
+  - title: "Van Halen's Jump at 40"
+    author: "Andy Jones"
+    venue: "MusicRadar, March 2024"
+    kind: article
+    note: "Riff played on an Oberheim OB-Xa, polyphonic with 4, 6 or 8 voices; tuning differences between voices that made chords bigger; recipe: two saws at -5 and +5 cents, one an octave up, 24 dB low-pass, strong filter envelope"
+    url: "https://www.musicradar.com/news/van-halens-Jump-at-40-how-the-most-famous-keyboard-riff-of-all-time-was-created-and-how-you-can-too"
+  - title: "How to make a Van Halen Jump-style synth sound"
+    author: "Computer Music"
+    venue: "MusicRadar, July 2009"
+    kind: article
+    note: "Saws, second oscillator an octave up, 24 dB low-pass, filter attack barely raised, decay past halfway, sustain below halfway; chorus"
+    url: "https://musicradar.com/tuition/tech/how-to-make-a-van-halen-jump-style-synth-sound-213604"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE POLY, VCO 2 PITCH in cents, EG to CUTOFF (EG INT), AMP EG, velocity settings in PROGRAM EDIT"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Monophonic synth: two oscillators, OSC 2 FREQ, 4P filter, EG AMOUNT, filter and amp envelopes"
+---
+
+import SynthBrassLab from '../../../islands/SynthBrassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The “Brass” lesson chased the trumpet. Here we let it go: synth brass is a sound in its own right. Chords of detuned saws, a filter that opens on every attack, and that's it.
+
+## Chords of saws
+
+Nick Magnus starts from a saw, the wave that carries a brass instrument's harmonics. Then he doubles the oscillators: two saws, one at +6 cents, the other at -6. The beating between them thickens the sound.
+
+<Stats items={[{ value: '±6', label: 'cents of detune between the saws (Magnus)' }, { value: '+1', label: 'octave on one oscillator: section effect' }, { value: '8', label: 'voices at most on the OB-Xa of “Jump”' }]} />
+
+One oscillator an octave up, and the chord sounds like a section, almost a big band, says Magnus. On a polysynth, every note of the chord carries both saws: the mass is what makes the brass.
+
+<Term lang="en" term="Synth brass">
+  A polyphonic synth sound made of detuned saws, whose filter opens on the attack then falls back. It doesn't try to imitate real brass: it is a 70s and 80s tone in its own right.
+</Term>
+
+<SynthBrassLab client:visible={{ rootMargin: '600px' }} lang="en" title="Synth brass" />
+
+## The filter makes the brass
+
+All the character comes from the filter envelope. Magnus sets the cutoff to the final tone you want, or lower. The lower it is, the more you hear the opening on each attack. In the lab, lower the cutoff and raise the envelope: the chords start to talk.
+
+Resonance makes the sound more “synthy”. Pushed too far, it whistles: Magnus then lowers the envelope amount to compensate.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your brass is flat, lifeless. What do you do first?" options={['raise the cutoff', 'lower the cutoff and raise the filter envelope', 'add reverb']} answer={1} explain="The life comes from the gap between the base cutoff and the envelope's peak. Lower cutoff and stronger envelope: the opening on the attack stands out." />
+
+## Stab, swell or horn
+
+The two envelopes work together. Magnus gives the amp the same attack as the filter, or a touch faster, and a little release to both. The rest depends on how you play.
+
+<Table title="Three ways to play synth brass">
+
+| Playing | Attack | Filter decay and sustain | Envelope amount |
+|---|---|---|---|
+| stab | almost none | short decay, low sustain | strong |
+| swell | slow, filter and amp together | medium decay, medium sustain | strong |
+| horn (Magnus) | much slower | slow decay, higher sustain | lower |
+
+</Table>
+
+The stab is 80s rhythm brass, played in short chords. The swell grows: the chord rises instead of hitting. The horn slows everything down and softens the envelope.
+
+## Jump, on the OB-Xa
+
+Eddie Van Halen played the “Jump” riff on an Oberheim OB-Xa, a polysynth with up to eight voices. MusicRadar notes that the OB-Xa's voices weren't all tuned alike: every chord came out wider. Recipes copy that detune, with two saws at ±5 cents, one an octave up and a 24 dB low-pass.
+
+<SheetSound lang="en" sheet="minilogue-xd/jump-brass" spotify="2PfBSkCKZDXMsJogMT0wML">
+
+Oberheim OB-Xa, Eddie Van Halen (MusicRadar, 2024).
+
+</SheetSound>
+
+<Callout lang="en" kind="tip" title="Play with velocity">
+  Gordon Reid links velocity to the filter envelope amount: the harder you hit, the more the chord opens. Aftertouch varies the brightness while the note is held. Turn on “Velocity” in the lab: accented chords stand out.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Synth brass">
+  <div slot="xd">
+
+1. `VOICE MODE` `POLY`. `VCO 1` and `VCO 2` on saw, `VCO 2` `PITCH` around +9 cents.
+2. For a section: `VCO 2` `OCTAVE` one step up.
+3. `CUTOFF` around 400 to 550, `RESONANCE` around 250.
+4. `EG` to cutoff: `EG INT` around +50 %, `ATTACK` at 0 for a stab, around 200 for a swell, `DECAY` around 500, low `SUSTAIN`.
+5. `AMP EG`: same attack as the `EG` or a little less, high `SUSTAIN`, short `RELEASE`. A little `REVERB`.
+
+  </div>
+  <div slot="messenger">
+
+1. The Messenger is monophonic: no chords, but a one-voice brass line.
+2. Two saws on the `MIXER`, `OSC 2 FREQ` just off noon for the beating.
+3. `4P` filter, `CUTOFF` around 11:00, `EG AMOUNT` around 2:00.
+4. Filter envelope: short `ATTACK`, medium `DECAY`, low `SUSTAIN`; amp envelope: same attack, high `SUSTAIN`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Synth brass**: chords of saws detuned by about ±6 cents.
+- A low **cutoff** and a strong **envelope** make the opening on each attack.
+- **Stab**, swell or horn: it all lives in the attacks and the sustain.
+
+</Takeaway>

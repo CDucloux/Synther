@@ -1,0 +1,133 @@
+---
+lesson: synth-brass
+lang: fr
+sections: [stack, filter, envelope, keys, knob]
+description: "Les cuivres de synthé n'imitent plus une trompette : ce sont des accords de scies désaccordées dont le filtre s'ouvre à chaque attaque. Stab, swell ou cor, tout se joue dans les enveloppes."
+sources:
+  - title: "Creating Analogue Sounds On Digital Synths, partie 3 : Recreating Analogue Brass"
+    author: "Nick Magnus"
+    venue: "Sound On Sound, mars 1994"
+    kind: article
+    note: "Scie de base, deux scies désaccordées de +6 et -6 cents, une octave au-dessus pour l'effet de section ; cutoff au timbre final ou plus bas ; attaque de l'ampli égale à celle du filtre ou un peu plus rapide ; résonance = plus « synthé » ; cor : attaque et decay plus lents, moins d'enveloppe, sustain du filtre plus haut"
+    url: "https://www.soundonsound.com/techniques/creating-analogue-sounds-digital-synths-part-3"
+  - title: "Synth Secrets 25 : Synthesizing Brass Instruments"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, mai 2001"
+    kind: article
+    note: "OB-X, Prophet 5, Memorymoog parmi les synthés aux plus grands cuivres ; vélocité vers la quantité d'enveloppe du filtre (et attaque plus courte) ; aftertouch vers la brillance ; vibrato retardé vers 5 Hz, très faible"
+    url: "https://www.soundonsound.com/techniques/synthesizing-brass-instruments"
+  - title: "Van Halen's Jump at 40"
+    author: "Andy Jones"
+    venue: "MusicRadar, mars 2024"
+    kind: article
+    note: "Riff joué sur un Oberheim OB-Xa, polyphonique à 4, 6 ou 8 voix ; écarts d'accord entre les voix qui grossissent les accords ; recette : deux scies à -5 et +5 cents, une à l'octave, passe-bas 24 dB, enveloppe de filtre forte"
+    url: "https://www.musicradar.com/news/van-halens-Jump-at-40-how-the-most-famous-keyboard-riff-of-all-time-was-created-and-how-you-can-too"
+  - title: "How to make a Van Halen Jump-style synth sound"
+    author: "Computer Music"
+    venue: "MusicRadar, juillet 2009"
+    kind: article
+    note: "Scies, second oscillateur une octave au-dessus, passe-bas 24 dB, attaque du filtre à peine levée, decay au-delà de la moitié, sustain sous la moitié ; chorus"
+    url: "https://musicradar.com/tuition/tech/how-to-make-a-van-halen-jump-style-synth-sound-213604"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE POLY, VCO 2 PITCH en cents, EG vers CUTOFF (EG INT), AMP EG, réglages de vélocité dans PROGRAM EDIT"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Synthé monophonique : deux oscillateurs, OSC 2 FREQ, filtre 4P, EG AMOUNT, enveloppes de filtre et d'ampli"
+---
+
+import SynthBrassLab from '../../../islands/SynthBrassLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SheetSound from '../../../components/lesson/SheetSound.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+La leçon « Cuivres » cherchait la trompette. Ici, on la laisse : les cuivres de synthé sont un son à part entière. Des accords de scies désaccordées, un filtre qui s'ouvre à chaque attaque, et c'est tout.
+
+## Des accords de scies
+
+Nick Magnus part d'une scie, l'onde qui porte les harmoniques d'un cuivre. Puis il en double les oscillateurs : deux scies, l'une à +6 cents, l'autre à -6. Le battement entre elles épaissit le son.
+
+<Stats items={[{ value: '±6', label: 'cents de désaccord entre les scies (Magnus)' }, { value: '+1', label: 'octave sur un oscillateur : effet de section' }, { value: '8', label: 'voix au plus sur l’OB-Xa de « Jump »' }]} />
+
+Une octave au-dessus sur un oscillateur, et l'accord sonne comme une section, presque un big band, dit Magnus. Sur un polyphonique, chaque note de l'accord porte ces deux scies : c'est la masse qui fait le cuivre.
+
+<Term lang="fr" term="Cuivres de synthé">
+  Son de synthé polyphonique fait de scies désaccordées, dont le filtre s'ouvre à l'attaque puis retombe. Il ne cherche pas à imiter un cuivre réel : c'est un timbre des années 70 et 80 à part entière (synth brass en anglais).
+</Term>
+
+<SynthBrassLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Cuivres de synthé" />
+
+## Le filtre fait le cuivre
+
+Tout le caractère vient de l'enveloppe de filtre. Magnus règle le cutoff au timbre final voulu, ou plus bas. Plus il est bas, plus l'ouverture à chaque attaque s'entend. Dans le labo, baisse le cutoff et monte l'enveloppe : les accords se mettent à parler.
+
+La résonance rend le son plus « synthé ». Trop poussée, elle siffle : Magnus réduit alors la quantité d'enveloppe pour compenser.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tes cuivres sont plats, sans relief. Que fais-tu d'abord ?" options={['monter le cutoff', 'baisser le cutoff et monter l’enveloppe de filtre', 'ajouter de la reverb']} answer={1} explain="Le relief, c'est l'écart entre le cutoff de base et le sommet de l'enveloppe. Cutoff plus bas et enveloppe plus forte : l'ouverture à l'attaque se remarque." />
+
+## Stab, swell ou cor
+
+Les deux enveloppes travaillent ensemble. Magnus donne à l'ampli la même attaque que le filtre, ou un rien plus rapide, et un peu de release aux deux. Le reste dépend de la façon de jouer.
+
+<Table title="Trois façons de jouer les cuivres de synthé">
+
+| Jeu | Attaque | Decay et sustain du filtre | Quantité d'enveloppe |
+|---|---|---|---|
+| stab | presque nulle | decay court, sustain bas | forte |
+| swell | lente, filtre et ampli ensemble | decay moyen, sustain moyen | forte |
+| cor (Magnus) | bien plus lente | decay lent, sustain plus haut | plus faible |
+
+</Table>
+
+Le stab, c'est le cuivre rythmique des années 80, joué en accords brefs. Le swell gonfle : l'accord monte au lieu de frapper. Le cor ralentit tout et adoucit l'enveloppe.
+
+## Jump, sur l'OB-Xa
+
+Le riff de « Jump », Eddie Van Halen le joue sur un Oberheim OB-Xa, un polyphonique à huit voix au plus. MusicRadar note que les voix de l'OB-Xa n'étaient pas toutes accordées pareil : chaque accord en sortait plus large. Les recettes reprennent ce désaccord, avec deux scies à ±5 cents, une octave au-dessus et un passe-bas 24 dB.
+
+<SheetSound lang="fr" sheet="minilogue-xd/jump-brass" spotify="2PfBSkCKZDXMsJogMT0wML">
+
+Oberheim OB-Xa, Eddie Van Halen (MusicRadar, 2024).
+
+</SheetSound>
+
+<Callout lang="fr" kind="tip" title="Jouer avec la vélocité">
+  Gordon Reid relie la vélocité à la quantité d'enveloppe du filtre : plus on frappe, plus l'accord s'ouvre. L'aftertouch, lui, fait varier la brillance pendant la note tenue. Active « Vélocité » dans le labo : les accords appuyés ressortent.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Des cuivres de synthé">
+  <div slot="xd">
+
+1. `VOICE MODE` `POLY`. `VCO 1` et `VCO 2` en scie, `VCO 2` `PITCH` vers +9 cents.
+2. Pour la section : `VCO 2` `OCTAVE` un cran plus haut.
+3. `CUTOFF` vers 400 à 550, `RESONANCE` vers 250.
+4. `EG` vers le cutoff : `EG INT` vers +50 %, `ATTACK` à 0 pour un stab, vers 200 pour un swell, `DECAY` vers 500, `SUSTAIN` bas.
+5. `AMP EG` : même attaque que l'`EG` ou un peu moins, `SUSTAIN` haut, `RELEASE` court. Un peu de `REVERB`.
+
+  </div>
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : pas d'accords, mais une ligne de cuivre à une voix.
+2. Deux scies au `MIXER`, `OSC 2 FREQ` à peine décalé de midi pour le battement.
+3. Filtre `4P`, `CUTOFF` vers 11 h, `EG AMOUNT` vers 14 h.
+4. Enveloppe de filtre : `ATTACK` courte, `DECAY` moyen, `SUSTAIN` bas ; enveloppe d'ampli : même attaque, `SUSTAIN` haut.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Les **cuivres de synthé** : des accords de scies désaccordées d'environ ±6 cents.
+- Le **cutoff** bas et l'**enveloppe** forte font l'ouverture à chaque attaque.
+- **Stab**, swell ou cor : tout se règle dans les attaques et le sustain.
+
+</Takeaway>
