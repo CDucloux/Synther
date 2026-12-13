@@ -1398,7 +1398,8 @@ html {
   color: var(--accent-ink);
 }
 
-.toggle-pill:disabled {
+.toggle-pill:disabled,
+.seg__item:disabled {
   opacity: 0.4;
 }
 

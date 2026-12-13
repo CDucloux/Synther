@@ -31,6 +31,7 @@ import { playWobbles } from './wobble';
 import { playSynthBrasses } from './synth-brass';
 import { playPluckStabs } from './pluck';
 import { playSupersaws } from './supersaw';
+import { playPatches } from './patch-builder';
 import { playPads } from './pad';
 import { playChoirs } from './choir';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
@@ -181,6 +182,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.pad) {
     const voice = playPads(question.pad, seconds / question.pad.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.patch) {
+    const voice = playPatches(question.patch, seconds / question.patch.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.supersaw) {

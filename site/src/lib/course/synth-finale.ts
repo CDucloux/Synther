@@ -2,7 +2,7 @@
 // partie 7 (conclure). Après les nappes (synth-sounds.ts) ; assemblé dans course.ts.
 
 import type { Lesson } from './types';
-import { soon, part } from './helpers';
+import { part } from './helpers';
 
 const FIRST = { fr: 'Le premier', en: 'The first' };
 const SECOND = { fr: 'Le second', en: 'The second' };
@@ -155,5 +155,54 @@ export const synthFinale: Lesson[] = [
       },
     ],
   },
-  soon('patch', 'Penser un patch', 'Thinking a patch', { part: part('Conclure', 'Wrapping up'), requires: ['sources-modifiers'] }),
+  {
+    slug: 'patch',
+    part: part('Conclure', 'Wrapping up'),
+    title: { fr: 'Penser un patch', en: 'Thinking a patch' },
+    subtitle: { fr: 'Écouter, décomposer, assembler : la méthode plutôt que le gros bouton rouge', en: 'Listen, break down, assemble: a method rather than a big red button' },
+    minutes: 8,
+    available: true,
+    requires: ['sources-modifiers'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 110,
+        patch: [{ source: 'saw', modifier: 'lowpass', controller: 'pluck' }, { source: 'saw', modifier: 'lowpass', controller: 'swell' }],
+        seconds: 13,
+        prompt: { fr: 'Lequel a pour contrôleur une enveloppe lente ?', en: 'Which one has a slow envelope as its controller?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: {
+          fr: 'Même source et même filtre : seul le contrôleur change. L’enveloppe lente fait enfler chaque note, la courte la fait claquer puis s’éteindre.',
+          en: 'Same source and same filter: only the controller changes. The slow envelope makes each note swell, the short one makes it snap and die away.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 110,
+        patch: [{ source: 'filter', modifier: 'lowpass', controller: 'swell' }, { source: 'saw', modifier: 'lowpass', controller: 'swell' }],
+        seconds: 13,
+        prompt: { fr: 'Dans lequel le filtre devient-il la source ?', en: 'In which one does the filter become the source?' },
+        options: [FIRST, SECOND],
+        answer: 0,
+        explain: {
+          fr: 'Poussé jusqu’à l’auto-oscillation, le filtre sonne seul, presque comme un sinus : plus aucune harmonique de scie. Le même module a changé de rôle.',
+          en: 'Pushed into self-oscillation, the filter sounds on its own, almost like a sine: no saw harmonics left. The same module has changed role.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 110,
+        patch: [{ source: 'saw', modifier: 'open', controller: 'lfo' }, { source: 'saw', modifier: 'lowpass', controller: 'lfo' }],
+        seconds: 13,
+        prompt: { fr: 'Dans lequel le LFO agit-il sur un filtre ?', en: 'In which one does the LFO act on a filter?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: {
+          fr: 'Sur le filtre, le LFO change le timbre : le son « parle ». Sans filtre, il ne peut que faire varier le volume : un trémolo.',
+          en: 'On the filter, the LFO changes the tone: the sound “talks”. With no filter, it can only vary the volume: a tremolo.',
+        },
+      },
+    ],
+  },
 ];

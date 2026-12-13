@@ -1,0 +1,149 @@
+---
+lesson: patch
+lang: fr
+sections: [bulb, headphones, mixer, list, envelope, keys, knob]
+description: "Le dernier Synth Secrets n'a pas de recette : il donne une méthode. Écouter un son, le décomposer en sources, modificateurs et contrôleurs, puis l'assembler sur le synthé qu'on a, en connaissant ses limites."
+sources:
+  - title: "The Secret Of The Big Red Button"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 63, Sound On Sound, juillet 2004"
+    kind: article
+    note: "Fil de la leçon : pas de « meilleur synthé » ni de gros bouton rouge ; penser en modules ; un module change de rôle selon sa place ; triggers, gates, priorités, mono ou poly ; jouer avec les commandes physiques ; l'enveloppe sforzando à cinq étapes (Korg EX800 contre Prophet, Jupiter, Memorymoog) ; la recette de cuisine"
+    url: "https://www.soundonsound.com/techniques/secret-big-red-button"
+  - title: "Modifiers & Controllers"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 3, Sound On Sound, juillet 1999"
+    kind: article
+    note: "Les trois familles, déjà vues en leçon 3 : rappel seulement"
+    url: "https://www.soundonsound.com/techniques/modifiers-controllers"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "RESONANCE au maximum : le filtre auto-oscille et produit une sinusoïde ; KB TRACKING : suivi du clavier en volt par octave (FILTER, p. 18)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Sources (VCO 1, VCO 2, MULTI ENGINE dont le bruit), FILTER, AMP EG, EG et LFO avec leur TARGET ; le manuel ne dit pas si le filtre auto-oscille"
+---
+import PatchLab from '../../../islands/PatchLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+import SheetLink from '../../../components/lesson/SheetLink.astro';
+
+Tu as vu les modules un par un, puis les grands sons du synthé. Reste à savoir **construire un son toi-même**, sur n'importe quel synthé. C'est le sujet du dernier *Synth Secrets* : pas une recette de plus, une façon de penser.
+
+## Pas de gros bouton rouge
+
+Reid raconte qu'on lui demande sans cesse quel est le meilleur synthé, sans vouloir parler de ce qu'on veut en faire. Derrière la question, il voit un fantasme : un gros bouton rouge caché quelque part, qui donnerait le tube tout fait.
+
+<Callout lang="fr" kind="tip" title="La recette au hasard">
+  Jeter des ingrédients pris au hasard dans une casserole ne donne pas un plat, compare Reid. Tourner les potards au hasard donne surtout un balayage de filtre de plus, pareil à des milliers d'autres.
+</Callout>
+
+Sa réponse tient en une phrase : le meilleur synthé est celui qui te donne les sons que tu veux. Et pour les obtenir, il faut savoir les décomposer.
+
+## Écouter avant de tourner
+
+Avant de toucher un potard, écoute le son et pose-toi trois questions. Une par famille de modules : tu les connais depuis la leçon 3.
+
+<Table title="Trois questions sur un son">
+| Question | Famille | Ce qu'on cherche |
+|---|---|---|
+| Qu'est-ce qui vibre ? | source | onde riche ou douce, bruit, plusieurs oscillateurs désaccordés |
+| Qu'est-ce qui le transforme ? | modificateur | filtre (lequel, quelle résonance), VCA, effets |
+| Qu'est-ce qui le fait bouger ? | contrôleur | enveloppe courte ou lente, LFO, molette, clavier |
+</Table>
+
+Puis une quatrième, que Reid ajoute : **comment le joue-t-on ?** Trigger ou gate, déclenchement simple ou multiple, priorité de touche, mono ou poly. Une basse legato et un pad d'accords ne demandent pas le même clavier.
+
+## Assembler
+
+Essaie toi-même. Choisis une source, un modificateur et un contrôleur : la carte joue la même phrase et dit à quel son l'assemblage ressemble.
+
+<PatchLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une source, un modificateur, un contrôleur" />
+
+Choisis « Filtre » comme source. Poussé jusqu'à l'auto-oscillation, le filtre siffle seul : ce modificateur est devenu une **source**, comme Reid l'explique avec le filtre du Juno 60. L'enveloppe courte fait alors tomber sa hauteur : un laser.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Scie, aucun filtre, LFO : que reste-t-il au LFO à moduler ?" options={['le timbre', 'le volume', 'la résonance']} answer={1} explain="Sans filtre, le LFO ne peut viser que le VCA : il fait un trémolo. Le même LFO sur un passe-bas ferait un wobble." />
+
+## Les sons du parcours, en trois mots
+
+Chaque grand son des leçons précédentes se résume en une source, un modificateur et un contrôleur. Les réglages fins changent ; la structure reste.
+
+<Table title="Les grands sons, décomposés">
+| Son | Source | Modificateur | Contrôleur |
+|---|---|---|---|
+| Basse pincée | scie ou carré | passe-bas | enveloppe de filtre courte |
+| Acid | scie ou carré | passe-bas résonant | enveloppe, accents, glide |
+| Nappe | scies désaccordées | passe-bas doux, chorus | enveloppes lentes |
+| Cuivre de synthé | deux scies par note | passe-bas | enveloppe de filtre qui « crache » |
+| Wobble | scie, sous-oscillateur | passe-bas résonant | LFO calé sur le tempo |
+| Riser | bruit | passe-bas ou passe-haut | coupure qui monte, reverb |
+| Laser | filtre auto-oscillant | aucun | enveloppe vers la coupure |
+| Supersaw | sept scies désaccordées | presque rien | enveloppe d'ampli |
+</Table>
+
+Lis la colonne des contrôleurs : c'est souvent elle qui distingue deux sons faits avec la même source.
+
+## Forces et limites d'une machine
+
+Penser en modules, c'est aussi savoir ce que ta machine ne fait pas. L'exemple de Reid : le **sforzando**, un son qui frappe fort, retombe, puis enfle de nouveau pendant la note.
+
+<Term lang="fr" term="Sforzando">
+  Contour de volume en cinq étapes au moins : pic rapide, chute, puis nouvelle montée en cours de note. Un ADSR, avec ses quatre étapes, ne peut pas le dessiner.
+</Term>
+
+<Stats items={[{ value: '5', label: 'étapes au moins pour un sforzando' }, { value: '4', label: 'étapes d’un ADSR' }]} />
+
+Le Korg EX800, bon marché et souvent dénigré, a des enveloppes à cinq étapes ; les Prophet, Jupiter et Memorymoog, non. D'où la leçon de Reid : un synthé cher ne fait pas tout ce que fait un synthé modeste, et « l'analogique est meilleur que le numérique » n'est pas une vérité générale. Vrai pour un passe-bas saturé qui balaie une scie ; souvent faux pour imiter un cuivre ou un piano électrique.
+
+## Jouer, pas seulement régler
+
+Enveloppes et LFO ont une force : chaque note sonne pareil, le son reste reconnaissable. C'est aussi leur faiblesse : chaque note sonne pareil.
+
+<Callout lang="fr" kind="tip" title="Le conseil de Reid">
+  Plutôt qu'un LFO qui fait toujours le même vibrato, fais-le à la molette de pitch bend, ou dose l'attaque d'une note avec l'aftertouch. Les commandes physiques sont des contrôleurs comme les autres, et ce sont les seuls qui t'écoutent.
+</Callout>
+
+C'est la réponse aux guitaristes qui traitent les synthés de « boîtes d'interrupteurs sans âme » : l'expression ne vient pas du patch seul, elle vient aussi de ta main.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="La méthode, potard par potard">
+<div slot="messenger">
+
+1. Pars d'un son neutre. **Source** : dans le `MIXER`, ouvre seulement ce que tu as entendu (`OSC 1`, `OSC 2` désaccordé, `SUB`, `NOISE`).
+2. **Modificateur** : `CUTOFF` et `RESONANCE` du `FILTER`. Garde `KB TRACKING` allumé si la ligne couvre plus d'une octave.
+3. **Contrôleur** : enveloppe courte (`DECAY` bas, `SUSTAIN` à 7 h) ou lente (`ATTACK` vers midi), dosée par `EG AMOUNT` ; ou un LFO vers `CUTOFF`.
+4. Le filtre devient source : tous les niveaux du `MIXER` à 7 h, `RESONANCE` à 17 h (le manuel annonce une sinusoïde), `KB TRACKING` allumé pour qu'il suive le clavier. Puis `EG AMOUNT` positif et `DECAY` court sur l'enveloppe de filtre : un laser à affiner à l'oreille.
+5. **Jeu** : glide, legato, priorité de touche, puis la molette `MOD` et le pitch bend pendant que tu joues.
+
+</div>
+<div slot="xd">
+
+1. **Source** : `VCO 1`, `VCO 2` (`PITCH` pour désaccorder), ou le bruit du `MULTI ENGINE`, dosés dans le `MIXER`.
+2. **Modificateur** : `CUTOFF`, `RESONANCE`, `KEYTRACK` du `FILTER`. Le manuel ne dit pas si ce filtre auto-oscille : la recette du laser se fait plutôt sur le Messenger.
+3. **Contrôleur** : `AMP EG` pour le volume, `EG` avec `TARGET` sur `CUTOFF` et `EG INT` pour le timbre, `LFO` avec sa `TARGET`.
+4. **Jeu** : `VOICE MODE` (POLY, UNISON, CHORD, ARP/LATCH), `PORTAMENTO`, joystick.
+
+</div>
+</OnYourSynth>
+
+La fiche ci-dessous applique la méthode à un son réel : chaque réglage y est justifié, source, filtre, enveloppes et jeu.
+
+<SheetLink lang="fr" slug="donna-summer-i-feel-love-bass-messenger" title="Donna Summer, I Feel Love (Bass) · Messenger">
+  Une basse séquencée décomposée module par module.
+</SheetLink>
+
+<Takeaway lang="fr">
+
+- Il n'y a pas de **gros bouton rouge** : un son se décompose, puis se construit.
+- Trois questions, une par famille : **source**, **modificateur**, **contrôleur** ; puis comment on le joue.
+- Connais les **limites** de ta machine, et joue avec les commandes physiques.
+
+</Takeaway>

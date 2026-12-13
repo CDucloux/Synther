@@ -51,6 +51,8 @@ const STARTERS = [
   'playPluckStabs',
   'playSupersaw',
   'playSupersaws',
+  'playPatch',
+  'playPatches',
   'playChoir',
   'playChoirs',
   'playSync',
