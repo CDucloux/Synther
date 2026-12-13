@@ -1,0 +1,112 @@
+---
+lesson: supersaw
+lang: fr
+sections: [saw, detune, stack, knob]
+description: "Le supersaw empile sept scies désaccordées sur chaque note : c'est le mur de son de la trance, né sur le JP-8000 de Roland en 1997. L'unisson fait la même chose avec les voix d'un polyphonique."
+sources:
+  - title: "How to Emulate the Super Saw"
+    author: "Adam Szabo"
+    venue: "Mémoire de licence en technologie des médias, KTH (Institut royal de technologie), Stockholm, 2010"
+    kind: paper
+    note: "Sept scies : une centrale, trois plus hautes, trois plus basses ; écarts mesurés au DETUNE maximal sur un do5 (523 Hz : de 466 à 580 Hz) ; courbe du DETUNE non linéaire (17 mesures) ; MIX : centrale en baisse linéaire, latérales en parabole ; phases au hasard à chaque note ; passe-haut qui suit la note ; JP-8000 en 1997"
+    url: "https://www.adamszabo.com/internet/adam_szabo_how_to_emulate_the_super_saw.pdf"
+  - title: "Roland JP8000 : Analogue Modelling Synthesizer (Preview)"
+    author: "Brett Mitchell"
+    venue: "Sound On Sound, février 1997"
+    kind: article
+    note: "Super Saw = sept scies désaccordées les unes par rapport aux autres ; huit voix de polyphonie ; chorus et delay en sortie"
+    url: "https://www.soundonsound.com/reviews/roland-jp8000"
+  - title: "Synth Secrets 46 : Synthesizing Strings, String Machines"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, février 2003"
+    kind: article
+    note: "Deux scies légèrement désaccordées battent à la fréquence de leur écart : un peu épaissit, trop sonne faux"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Synth Secrets 21 : From Polyphony To Digital Synths"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, janvier 2001"
+    kind: article
+    note: "Mode unisson de l'Oberheim 4-Voice : toutes les voix empilées sur une note"
+    url: "https://www.soundonsound.com/techniques/polyphony-digital-synths"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE UNISON (p. 15) : les quatre voix empilées sur une note, VOICE MODE DEPTH de 0 à 50 cents de désaccord ; POLY avec DUO"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Deux oscillateurs et un sous-oscillateur, OSC 2 FREQ ; pas de mode unisson"
+---
+
+import SupersawLab from '../../../islands/SupersawLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Deux scies désaccordées épaississent une nappe. Sept, et le son devient un mur : c'est le supersaw. Il est né sur un synthé numérique, le JP-8000 de Roland, et la trance en a fait sa signature.
+
+## Sept scies sur une note
+
+Gordon Reid l'a montré pour les machines à cordes : deux scies un peu désaccordées battent à la fréquence de leur écart. Un peu, le son s'épaissit ; trop, il sonne faux. Le supersaw pousse l'idée au bout.
+
+<Term lang="fr" term="Supersaw">
+  Oscillateur du Roland JP-8000 (1997) qui joue sept scies désaccordées sur chaque note : une centrale, trois plus hautes, trois plus basses. Deux réglages : DETUNE (l'écart) et MIX (le volume des six scies latérales).
+</Term>
+
+<Stats items={[{ value: '7', label: 'scies par note' }, { value: '1997', label: 'JP-8000 de Roland' }, { value: '≈ 2', label: 'demi-tons d’écart au plus pour les scies extrêmes (Szabo)' }]} />
+
+*Sound On Sound* l'annonce dès février 1997 : sept scies désaccordées les unes par rapport aux autres, sur un synthé à huit voix. En 2010, Adam Szabo l'a mesuré à l'analyseur de spectre, dans un mémoire à l'Institut royal de technologie de Stockholm.
+
+<SupersawLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Supersaw" />
+
+## Un DETUNE qui n'est pas droit
+
+Au maximum, sur un do à 523 Hz, Szabo trouve les scies extrêmes à 466 et 580 Hz : environ deux demi-tons de part et d'autre. Les scies intérieures restent à une trentaine de cents.
+
+Le plus utile est la forme de la courbe. Sur les deux premiers tiers de la course, l'écart reste très fin : à mi-course, moins d'un dixième de l'écart maximal. Puis il s'ouvre d'un coup. Les nappes du JP-8000 vivent dans la zone fine, note Szabo.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="DETUNE à mi-course sur le JP-8000 : où en est l'écart des scies ?" options={['à la moitié de l’écart maximal', 'à moins d’un dixième', 'déjà au maximum']} answer={1} explain="Szabo mesure environ 10 % de l'écart maximal à mi-course : la courbe est très fine longtemps, puis s'ouvre d'un coup sur la fin." />
+
+Le MIX non plus n'est pas simple. Quand on le monte, la scie centrale baisse en ligne droite, et les six autres montent en courbe. Bas, la note reste nette ; haut, le nuage prend le dessus.
+
+## Phases au hasard, et unisson
+
+Szabo relève un détail qui compte : à chaque note, les sept scies repartent d'une phase tirée au hasard. Deux notes identiques ne sonnent jamais tout à fait pareil, et le son vit.
+
+Sur un synthé sans supersaw, l'unisson fait le même travail avec des voix entières. Reid le décrit déjà sur l'Oberheim 4-Voice : toutes les voix empilées sur une seule note. Le minilogue xd le fait avec ses quatre voix, désaccordées de 0 à 50 cents.
+
+<Callout lang="fr" kind="warning" title="Un mur, mais une seule note">
+  L'unisson du minilogue xd prend les quatre voix pour une note : le synthé devient monophonique. Pour des accords, garde `POLY`, avec le second oscillateur un peu désaccordé, ou le `DUO` de `VOICE MODE DEPTH`, qui empile deux voix par note.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un son large">
+  <div slot="xd">
+
+1. Lead large : `VOICE MODE` `UNISON`, `VOICE MODE DEPTH` vers 200 (environ 10 cents) ; deux scies.
+2. Accords : `VOICE MODE` `POLY`, `VOICE MODE DEPTH` vers la droite pour le `DUO` ; `VCO 2` en scie, `PITCH` vers +8 cents.
+3. `CUTOFF` assez ouvert : le mur de scies a besoin de ses aigus.
+4. `MOD FX` `CHORUS` et une `REVERB` longue élargissent encore.
+
+  </div>
+  <div slot="messenger">
+
+1. Pas d'unisson sur le Messenger : deux oscillateurs et le `SUB`.
+2. Deux scies au `MIXER`, `OSC 2 FREQ` un peu à côté de midi : le battement épaissit.
+3. Le `SUB` une octave plus bas ajoute du poids.
+4. Pour un vrai mur, enregistre la partie deux ou trois fois avec des désaccords différents.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le **supersaw** : sept scies désaccordées par note, né sur le JP-8000 en 1997.
+- Son **DETUNE** reste fin sur la plus grande partie de la course, puis s'ouvre d'un coup.
+- L'**unisson** fait pareil avec les voix d'un synthé, au prix de la polyphonie.
+
+</Takeaway>

@@ -1,0 +1,112 @@
+---
+lesson: supersaw
+lang: en
+sections: [saw, detune, stack, knob]
+description: "The supersaw stacks seven detuned saws on every note: the trance wall of sound, born on Roland's JP-8000 in 1997. Unison does the same with a polysynth's voices."
+sources:
+  - title: "How to Emulate the Super Saw"
+    author: "Adam Szabo"
+    venue: "Bachelor's thesis in media technology, KTH Royal Institute of Technology, Stockholm, 2010"
+    kind: paper
+    note: "Seven saws: one center, three higher, three lower; offsets measured at maximum DETUNE on a C5 (523 Hz: from 466 to 580 Hz); non-linear DETUNE curve (17 measurements); MIX: center falls linearly, sides rise as a parabola; random phases on every note; high-pass tracking the note; JP-8000 in 1997"
+    url: "https://www.adamszabo.com/internet/adam_szabo_how_to_emulate_the_super_saw.pdf"
+  - title: "Roland JP8000: Analogue Modelling Synthesizer (Preview)"
+    author: "Brett Mitchell"
+    venue: "Sound On Sound, February 1997"
+    kind: article
+    note: "Super Saw = seven sawtooth waves detuned against each other; eight-note polyphony; chorus and delay at the output"
+    url: "https://www.soundonsound.com/reviews/roland-jp8000"
+  - title: "Synth Secrets 46: Synthesizing Strings, String Machines"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, February 2003"
+    kind: article
+    note: "Two slightly detuned saws beat at the rate of their difference: a little thickens, too much sounds out of tune"
+    url: "https://www.soundonsound.com/techniques/synthesizing-strings-string-machines"
+  - title: "Synth Secrets 21: From Polyphony To Digital Synths"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, January 2001"
+    kind: article
+    note: "Unison mode of the Oberheim 4-Voice: all voices stacked on one note"
+    url: "https://www.soundonsound.com/techniques/polyphony-digital-synths"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE UNISON (p. 15): the four voices stacked on one note, VOICE MODE DEPTH from 0 to 50 cents of detune; POLY with DUO"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Two oscillators and a sub oscillator, OSC 2 FREQ; no unison mode"
+---
+
+import SupersawLab from '../../../islands/SupersawLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Two detuned saws thicken a pad. Seven, and the sound becomes a wall: that's the supersaw. It was born on a digital synth, Roland's JP-8000, and trance made it its signature.
+
+## Seven saws on one note
+
+Gordon Reid showed it for string machines: two slightly detuned saws beat at the rate of their difference. A little, the sound thickens; too much, it sounds out of tune. The supersaw takes the idea to the limit.
+
+<Term lang="en" term="Supersaw">
+  An oscillator on the Roland JP-8000 (1997) that plays seven detuned saws on every note: one center, three higher, three lower. Two controls: DETUNE (the spread) and MIX (the level of the six side saws).
+</Term>
+
+<Stats items={[{ value: '7', label: 'saws per note' }, { value: '1997', label: 'Roland JP-8000' }, { value: '≈ 2', label: 'semitones of spread at most for the outer saws (Szabo)' }]} />
+
+*Sound On Sound* announced it in February 1997: seven saws detuned against each other, on an eight-voice synth. In 2010, Adam Szabo measured it with a spectrum analyser, in a thesis at the KTH Royal Institute of Technology in Stockholm.
+
+<SupersawLab client:visible={{ rootMargin: '600px' }} lang="en" title="Supersaw" />
+
+## A DETUNE that isn't straight
+
+At maximum, on a C at 523 Hz, Szabo finds the outer saws at 466 and 580 Hz: about two semitones either side. The inner saws stay around thirty cents away.
+
+The most useful part is the curve's shape. Over the first two thirds of the travel, the spread stays very fine: at halfway, less than a tenth of the maximum. Then it opens at once. The JP-8000's pads live in the fine zone, Szabo notes.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="DETUNE at halfway on the JP-8000: where is the saws' spread?" options={['at half the maximum spread', 'at less than a tenth', 'already at maximum']} answer={1} explain="Szabo measures about 10 % of the maximum spread at halfway: the curve stays very fine for a long time, then opens at once near the end." />
+
+MIX isn't simple either. As you raise it, the center saw falls in a straight line, and the six others rise in a curve. Low, the note stays clear; high, the cloud takes over.
+
+## Random phases, and unison
+
+Szabo notes a detail that matters: on every note, the seven saws restart from a random phase. Two identical notes never sound quite the same, and the sound stays alive.
+
+On a synth without a supersaw, unison does the same job with whole voices. Reid already describes it on the Oberheim 4-Voice: all voices stacked on one note. The minilogue xd does it with its four voices, detuned from 0 to 50 cents.
+
+<Callout lang="en" kind="warning" title="A wall, but a single note">
+  The minilogue xd's unison uses all four voices for one note: the synth becomes monophonic. For chords, keep `POLY`, with the second oscillator slightly detuned, or the `DUO` of `VOICE MODE DEPTH`, which stacks two voices per note.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A wide sound">
+  <div slot="xd">
+
+1. Wide lead: `VOICE MODE` `UNISON`, `VOICE MODE DEPTH` around 200 (about 10 cents); two saws.
+2. Chords: `VOICE MODE` `POLY`, `VOICE MODE DEPTH` to the right for `DUO`; `VCO 2` on saw, `PITCH` around +8 cents.
+3. `CUTOFF` fairly open: the wall of saws needs its highs.
+4. `MOD FX` `CHORUS` and a long `REVERB` widen it further.
+
+  </div>
+  <div slot="messenger">
+
+1. No unison on the Messenger: two oscillators and the `SUB`.
+2. Two saws on the `MIXER`, `OSC 2 FREQ` slightly off noon: the beating thickens.
+3. The `SUB` an octave down adds weight.
+4. For a real wall, record the part two or three times with different detunes.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **supersaw**: seven detuned saws per note, born on the JP-8000 in 1997.
+- Its **DETUNE** stays fine over most of its travel, then opens at once.
+- **Unison** does the same with a synth's voices, at the cost of polyphony.
+
+</Takeaway>
