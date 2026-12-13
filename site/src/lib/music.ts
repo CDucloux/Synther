@@ -144,6 +144,8 @@ export interface NoteSet {
   id: string;
   name: Record<Lang, string>;
   semitones: number[];
+  /** Mode : demi-tons de la note caractéristique, celle qui le distingue du majeur ou du mineur. */
+  color?: number;
 }
 
 /** Gammes (Hutchinson 2.2 et 3.1 ; pentatonique mineure : Everett, Music Theory Online 10(4), 2004). */
@@ -151,6 +153,16 @@ export const SCALES: NoteSet[] = [
   { id: 'major', name: { fr: 'Majeure', en: 'Major' }, semitones: [0, 2, 4, 5, 7, 9, 11, 12] },
   { id: 'minor', name: { fr: 'Mineure', en: 'Minor' }, semitones: [0, 2, 3, 5, 7, 8, 10, 12] },
   { id: 'penta', name: { fr: 'Penta mineure', en: 'Minor penta' }, semitones: [0, 3, 5, 7, 10, 12] },
+];
+
+/** Modes depuis la même tonique, du plus clair au plus sombre (Hutchinson, Everett 2004). */
+export const MODES: NoteSet[] = [
+  { id: 'lydian', name: { fr: 'Lydien', en: 'Lydian' }, semitones: [0, 2, 4, 6, 7, 9, 11, 12], color: 6 },
+  { id: 'ionian', name: { fr: 'Ionien', en: 'Ionian' }, semitones: [0, 2, 4, 5, 7, 9, 11, 12] },
+  { id: 'mixolydian', name: { fr: 'Mixolydien', en: 'Mixolydian' }, semitones: [0, 2, 4, 5, 7, 9, 10, 12], color: 10 },
+  { id: 'dorian', name: { fr: 'Dorien', en: 'Dorian' }, semitones: [0, 2, 3, 5, 7, 9, 10, 12], color: 9 },
+  { id: 'aeolian', name: { fr: 'Éolien', en: 'Aeolian' }, semitones: [0, 2, 3, 5, 7, 8, 10, 12] },
+  { id: 'phrygian', name: { fr: 'Phrygien', en: 'Phrygian' }, semitones: [0, 1, 3, 5, 7, 8, 10, 12], color: 1 },
 ];
 
 /** Arpèges des triades (Hutchinson 6.1) : fondamentale, tierce, quinte, octave. */
@@ -163,8 +175,12 @@ export const TRIADS: NoteSet[] = [
 const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11];
 
 /** Degré d'une note à `semitones` de la tonique, comparé à la gamme majeure : « 3 », « ♭3 », « 8 ». */
-export function degreeLabel(semitones: number): string {
+export function degreeLabel(semitones: number, index?: number): string {
   if (semitones === 12) return '8';
+  if (index !== undefined && index < 7) {
+    const shift = semitones - MAJOR_STEPS[index];
+    return `${shift < 0 ? '♭' : shift > 0 ? '♯' : ''}${index + 1}`;
+  }
   const exact = MAJOR_STEPS.indexOf(semitones);
   if (exact >= 0) return String(exact + 1);
   return `♭${MAJOR_STEPS.indexOf(semitones + 1) + 1}`;

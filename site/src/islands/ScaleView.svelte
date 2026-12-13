@@ -6,15 +6,15 @@
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, PIANO, playSequence, warmPiano, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
-  import { SCALES, TRIADS, degreeLabel, handPosition, midiToFreq, pitchName, stepLabel } from '../lib/music';
+  import { MODES, SCALES, TRIADS, degreeLabel, handPosition, midiToFreq, pitchName, stepLabel } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
   import Keyboard from './Keyboard.svelte';
 
   interface Props {
     lang: Lang;
     title: string;
-    /** Gammes ou arpèges de triades. */
-    kind?: 'scales' | 'triads';
+    /** Gammes, modes depuis Do ou arpèges de triades. */
+    kind?: 'scales' | 'modes' | 'triads';
     /** Identifiant de l'ensemble choisi au départ. */
     start?: string;
     /** Son de basse pincée plutôt que triangle. */
@@ -24,7 +24,10 @@
 
   const ROOT = 48;
   const BASS_ROOT = { string: 'A' as const, fret: 3 };
-  const sets = $derived(kind === 'scales' ? SCALES : TRIADS);
+  const sets = $derived(kind === 'scales' ? SCALES : kind === 'modes' ? MODES : TRIADS);
+  const stepwise = $derived(kind !== 'triads');
+  /** Degré d'une note : rang dans le mode (♯4 du lydien) ou écart au majeur. */
+  const label = (semitones: number, index: number): string => (kind === 'modes' ? degreeLabel(semitones, index) : degreeLabel(semitones));
   let chosen = $state(start);
   let current = $state(-1);
   let stop: (() => void) | null = null;
@@ -32,7 +35,7 @@
   const set = $derived(sets.find((item) => item.id === chosen) ?? sets[0]);
   const notes = $derived(set.semitones.map((semitones) => ROOT + semitones));
   const steps = $derived(set.semitones.slice(1).map((semitones, index) => semitones - set.semitones[index]));
-  const marks = $derived(set.semitones.map((semitones) => ({ ...handPosition(BASS_ROOT.string, BASS_ROOT.fret, semitones), label: degreeLabel(semitones) })));
+  const marks = $derived(set.semitones.map((semitones, index) => ({ ...handPosition(BASS_ROOT.string, BASS_ROOT.fret, semitones), label: label(semitones, index) })));
   const playing = $derived(current >= 0);
   const ui = {
     onBass: { fr: 'Sur la basse, depuis le Do de la corde de La', en: 'On the bass, from C on the A string' },
@@ -79,27 +82,35 @@
 
 <section class="data-card">
   <header class="data-card__head">
-    <span class="chip-icon"><Icon name={kind === 'scales' ? 'stairs' : 'stack'} size={17} stroke={1.9} /></span>
+    <span class="chip-icon"><Icon name={kind === 'triads' ? 'stack' : 'stairs'} size={17} stroke={1.9} /></span>
     <span class="data-card__title">{title}</span>
     <button class="play play--small" aria-label={playing ? t(lang, 'stop') : t(lang, 'listen')} onclick={() => (playing ? halt() : play())}>
       <PlayIcon {playing} size={15} />
     </button>
   </header>
-  <div class="seg" role="group" aria-label={title} style="--seg-count: {sets.length}; --seg-index: {sets.indexOf(set)}">
-    <span class="seg__thumb" aria-hidden="true"></span>
-    {#each sets as item (item.id)}
-      <button class="seg__item" aria-pressed={item.id === chosen} onclick={() => choose(item.id)}>{item.name[lang]}</button>
-    {/each}
-  </div>
+  {#if kind === 'modes'}
+    <div class="presets" role="group" aria-label={title}>
+      {#each sets as item (item.id)}
+        <button class="preset-chip" aria-pressed={item.id === chosen} onclick={() => choose(item.id)}>{item.name[lang]}</button>
+      {/each}
+    </div>
+  {:else}
+    <div class="seg" role="group" aria-label={title} style="--seg-count: {sets.length}; --seg-index: {sets.indexOf(set)}">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      {#each sets as item (item.id)}
+        <button class="seg__item" aria-pressed={item.id === chosen} onclick={() => choose(item.id)}>{item.name[lang]}</button>
+      {/each}
+    </div>
+  {/if}
   <ol class="degrees" style="--count: {notes.length}" aria-live="polite">
     {#each notes as midi, index (index)}
-      <li class="degree" class:degree--now={index === current}>
-        <span class="degree__number mono">{degreeLabel(set.semitones[index])}</span>
+      <li class="degree" class:degree--now={index === current} class:degree--color={set.color === set.semitones[index]}>
+        <span class="degree__number mono">{label(set.semitones[index], index)}</span>
         <span class="degree__name">{pitchName(midi, lang, true)}</span>
       </li>
     {/each}
   </ol>
-  {#if kind === 'scales'}
+  {#if stepwise}
     <div class="steps" style="--count: {notes.length}" aria-label={ui.steps[lang]}>
       {#each steps as semitones, index (index)}
         <span class="step mono" class:step--half={semitones === 1}>{stepLabel(semitones, lang)}</span>
@@ -144,6 +155,10 @@
   }
   .degree--now {
     background: var(--accent);
+  }
+  /* Note caractéristique du mode : cerclée. */
+  .degree--color {
+    box-shadow: inset 0 0 0 2px var(--accent);
   }
   .degree--now .degree__number,
   .degree--now .degree__name {
