@@ -47,6 +47,8 @@ const STARTERS = [
   'playWobbles',
   'playSynthBrass',
   'playSynthBrasses',
+  'playPluckStab',
+  'playPluckStabs',
   'playChoir',
   'playChoirs',
   'playSync',

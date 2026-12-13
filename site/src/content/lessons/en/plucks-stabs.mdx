@@ -1,0 +1,124 @@
+---
+lesson: plucks-stabs
+lang: en
+sections: [envelope, filter, stack, knob]
+description: "A pluck snaps then dies away darker: no attack, a decay, no sustain, on the filter as on the volume. A stab is a whole chord played with one finger, thanks to chord memory."
+sources:
+  - title: "Synth Secrets 20: Introducing Polyphony"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, December 2000"
+    kind: article
+    note: "A percussive sound is loudest at its start and dies away; it is brighter at the start than at the end; three attributes suffice: the waveform, the change in brightness, the change in loudness"
+    url: "https://www.soundonsound.com/techniques/introducing-polyphony"
+  - title: "Synth Secrets 29 and 30: The Theoretical Acoustic Guitar Patch, A Final Attempt To Synthesize Guitars"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, September and October 2001"
+    kind: article
+    note: "Plucked string patch: AD contour (attack, decay) on filter and volume, filter tracking the keyboard"
+    url: "https://www.soundonsound.com/techniques/theoretical-acoustic-guitar-patch"
+  - title: "Korg PolySix (Retrozone)"
+    author: "Nick Magnus"
+    venue: "Sound On Sound, September 1994"
+    kind: article
+    note: "PolySix released in 1981, six voices; Chord Hold remembers any chord shape and triggers it from a single note, in any key"
+    url: "https://www.soundonsound.com/reviews/korg-polysix"
+  - title: "How to create a classic rave chord stab"
+    author: "Si Truss"
+    venue: "MusicRadar, February 2023"
+    kind: article
+    note: "Minor seventh chord triggered by a single note; second oscillator an octave up, detuned 10 cents; 12 dB low-pass closed to about 150 Hz; filter envelope with zero attack, short decay, 60 % amount; big reverb or tape delay; once sampled chords (M1, Wavestation)"
+    url: "https://musicradar.com/how-to/rave-chord-stab"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE CHORD (p. 15): the voices play a chord chosen among fourteen (5th, sus2, m, Maj, m7, 7, Maj7…); filter KEY TRACK; AMP EG and EG"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Monophonic; KB TRACKING (p. 18), filter and amp envelopes, EG AMOUNT"
+---
+
+import PluckLab from '../../../islands/PluckLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Pads hold, plucks snap. A pluck starts loud and bright, then dies away darker, whether the key stays down or not. The stab hits a whole chord with a single finger.
+
+## Loud and bright at the start
+
+Gordon Reid sums up a percussive sound in three points: it is loudest at its start, then dies away, and it is brighter at the start than at the end. So three settings are enough: a rich wave, a brightness that falls, a volume that falls.
+
+<Term lang="en" term="Pluck">
+  A short sound that evokes a plucked string without copying it: no attack, a decay, no sustain, on volume and filter. It dies away even if you keep the key down.
+</Term>
+
+For his plucked string, Reid uses a two-stage contour only, attack and decay, on the filter as on the volume. There is no sustain: nothing to hold.
+
+<PluckLab client:visible={{ rootMargin: '600px' }} lang="en" title="Plucks and stabs" />
+
+## The filter makes the snap
+
+Volume alone isn't enough: without a moving filter, the pluck sounds like an organ cut short. The filter envelope, strong and brief, gives the attack its “tchak”. The low base cutoff sets the tone at the end of the note.
+
+<Table title="What makes a pluck">
+
+| Setting | Pluck | What it does |
+|---|---|---|
+| attack (filter and volume) | zero | the note starts at once |
+| decay | short | the note dies away fast |
+| sustain | zero | nothing holds, even with the key down |
+| filter envelope | strong | the bright snap on the attack |
+| base cutoff | low | the dark end of the note |
+| keytrack | medium | high notes stay clear |
+
+</Table>
+
+Keytrack makes the cutoff follow the keyboard: a high note keeps its harmonics. Reid puts it in his plucked string patch.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your pluck holds as long as you keep the key down. What do you change?" options={['the decay', 'the sustain, to zero', 'the cutoff']} answer={1} explain="Sustain is the level held while the key is down. At zero, filter and volume fall no matter what: that's what makes a pluck." />
+
+## A chord under one finger
+
+The stab is a short, struck chord. To play it anywhere without moving your hand, polysynths gained a chord memory. On Korg's PolySix, released in 1981 with six voices, Chord Hold remembers a chord and replays it from a single key, in any key, says Nick Magnus.
+
+<Stats items={[{ value: '1981', label: 'Korg PolySix and its Chord Hold' }, { value: '6', label: 'PolySix voices' }, { value: '14', label: 'chord types in the minilogue xd CHORD mode' }]} />
+
+The chord keeps its shape and transposes as is: a whole track moves in parallel chords. Si Truss starts from a minor seventh chord triggered by a single note, as in the lab.
+
+<Callout lang="en" kind="tip" title="Truss's recipe for a rave stab">
+  Second oscillator an octave up, detuned 10 cents; 12 dB low-pass closed to about 150 Hz; filter envelope with no attack, short decay, at 60 %. Then a big reverb, or a tape delay for dub. In the 90s, stabs were often sampled chords, notably from the M1 or Wavestation.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A pluck, then a stab">
+  <div slot="xd">
+
+1. Pluck: `VOICE MODE` `POLY`, two saws, `CUTOFF` around 500, `KEY TRACK` 50 %.
+2. `EG` to cutoff: `ATTACK` 0, `DECAY` around 250, `SUSTAIN` 0, `EG INT` around +25 %.
+3. `AMP EG`: `ATTACK` 0, `DECAY` around 350, `SUSTAIN` 0, `RELEASE` around 250. A little `DELAY` and `REVERB`.
+4. Stab: `VOICE MODE` `CHORD`, `VOICE MODE DEPTH` on `m7`; `VCO 2` an octave up, shorter `EG`, longer `REVERB`.
+
+  </div>
+  <div slot="messenger">
+
+1. The Messenger is monophonic: one-voice plucks, no stabs.
+2. Saw on the `MIXER`, `4P` filter, `CUTOFF` around 10:00, `KB TRACKING` on.
+3. Filter envelope: `ATTACK` at minimum, short `DECAY`, `SUSTAIN` at minimum; `EG AMOUNT` around 2:30.
+4. Amp envelope: `ATTACK` at minimum, slightly longer `DECAY`, `SUSTAIN` at minimum.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A **pluck**: no attack, a decay, **zero sustain**, on filter and volume.
+- A strong **filter envelope** makes the snap; a low cutoff, the dark end.
+- A **stab**: a short chord played with one finger, thanks to **chord memory**.
+
+</Takeaway>

@@ -29,6 +29,7 @@ import type { SweepSettings } from '../filter-sweep';
 import type { RiserSettings } from '../riser';
 import type { WobbleSettings } from '../wobble';
 import type { SynthBrassSettings } from '../synth-brass';
+import type { PluckStabSettings } from '../pluck';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -108,6 +109,8 @@ export interface EarQuestion {
   wobble?: WobbleSettings[];
   /** Cuivres de synthé (`synth-brass.ts`) : deux mesures avec chaque réglage, l'un après l'autre. */
   synthBrass?: SynthBrassSettings[];
+  /** Plucks et stabs (`pluck.ts`) : deux mesures avec chaque réglage, l'un après l'autre. */
+  pluckStab?: PluckStabSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */

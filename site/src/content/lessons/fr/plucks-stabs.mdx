@@ -1,0 +1,124 @@
+---
+lesson: plucks-stabs
+lang: fr
+sections: [envelope, filter, stack, knob]
+description: "Un pluck claque puis s'éteint en s'assombrissant : attaque nulle, decay, pas de sustain, sur le filtre comme sur le volume. Un stab, c'est un accord entier joué d'un seul doigt, grâce à la mémoire d'accord."
+sources:
+  - title: "Synth Secrets 20 : Introducing Polyphony"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, décembre 2000"
+    kind: article
+    note: "Un son percussif est le plus fort à son départ et s'éteint ; il est plus brillant au début qu'à la fin ; trois attributs suffisent : l'onde, l'évolution de la brillance, celle du volume"
+    url: "https://www.soundonsound.com/techniques/introducing-polyphony"
+  - title: "Synth Secrets 29 et 30 : The Theoretical Acoustic Guitar Patch, A Final Attempt To Synthesize Guitars"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, septembre et octobre 2001"
+    kind: article
+    note: "Patch de corde pincée : contour AD (attaque, decay) sur le filtre et le volume, filtre qui suit le clavier"
+    url: "https://www.soundonsound.com/techniques/theoretical-acoustic-guitar-patch"
+  - title: "Korg PolySix (Retrozone)"
+    author: "Nick Magnus"
+    venue: "Sound On Sound, septembre 1994"
+    kind: article
+    note: "PolySix sorti en 1981, six voix ; Chord Hold retient n'importe quel accord et le rejoue d'une seule touche, dans n'importe quelle tonalité"
+    url: "https://www.soundonsound.com/reviews/korg-polysix"
+  - title: "How to create a classic rave chord stab"
+    author: "Si Truss"
+    venue: "MusicRadar, février 2023"
+    kind: article
+    note: "Accord mineur de septième déclenché par une seule note ; second oscillateur une octave au-dessus, désaccordé de 10 cents ; passe-bas 12 dB fermé vers 150 Hz ; enveloppe de filtre à attaque nulle, decay court, quantité 60 % ; grande reverb ou tape delay ; autrefois des accords échantillonnés (M1, Wavestation)"
+    url: "https://musicradar.com/how-to/rave-chord-stab"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "VOICE MODE CHORD (p. 15) : les voix jouent un accord choisi parmi quatorze (5th, sus2, m, Maj, m7, 7, Maj7…) ; KEY TRACK du filtre ; AMP EG et EG"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Monophonique ; KB TRACKING (p. 18), enveloppes de filtre et d'ampli, EG AMOUNT"
+---
+
+import PluckLab from '../../../islands/PluckLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Les nappes tiennent, les plucks claquent. Un pluck part fort et brillant, puis s'éteint en s'assombrissant, que la touche reste enfoncée ou non. Le stab, lui, frappe un accord entier d'un seul doigt.
+
+## Fort et brillant au départ
+
+Gordon Reid résume un son percussif en trois mots : il est le plus fort à son départ, puis s'éteint, et il est plus brillant au début qu'à la fin. Trois réglages suffisent donc : une onde riche, une brillance qui retombe, un volume qui retombe.
+
+<Term lang="fr" term="Pluck">
+  Son court qui imite une corde pincée sans la copier : attaque nulle, decay, pas de sustain, sur le volume et sur le filtre. Il s'éteint même si on garde la touche enfoncée.
+</Term>
+
+Pour sa corde pincée, Reid prend un contour à deux temps seulement, attaque et decay, sur le filtre comme sur le volume. Le sustain n'existe pas : il n'y a rien à tenir.
+
+<PluckLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Plucks et stabs" />
+
+## Le filtre fait le claquement
+
+Le volume seul ne suffit pas : sans filtre qui bouge, le pluck sonne comme un orgue qu'on coupe vite. C'est l'enveloppe de filtre, forte et brève, qui donne le « tchac » de l'attaque. Le cutoff de base, bas, fixe le timbre de la fin de note.
+
+<Table title="Ce qui fait un pluck">
+
+| Réglage | Pluck | Ce qu'il fait |
+|---|---|---|
+| attaque (filtre et volume) | nulle | la note part d'un coup |
+| decay | court | la note s'éteint vite |
+| sustain | à zéro | rien ne tient, même touche enfoncée |
+| enveloppe de filtre | forte | le claquement, brillant, à l'attaque |
+| cutoff de base | bas | la fin de note, sombre |
+| keytrack | moyen | les aigus restent clairs |
+
+</Table>
+
+Le keytrack fait suivre le clavier au cutoff : une note aiguë garde ses harmoniques. Reid le met dans son patch de corde pincée.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Ton pluck tient tant que tu gardes la touche. Que changes-tu ?" options={['le decay', 'le sustain, à zéro', 'le cutoff']} answer={1} explain="Le sustain est le niveau tenu touche enfoncée. À zéro, le filtre et le volume retombent quoi qu'il arrive : c'est ce qui fait un pluck." />
+
+## Un accord sous un seul doigt
+
+Le stab est un accord bref, frappé. Pour le jouer partout sans changer de main, les polyphoniques ont reçu une mémoire d'accord. Sur le PolySix de Korg, sorti en 1981 avec six voix, Chord Hold retient un accord et le rejoue d'une seule touche, dans n'importe quelle tonalité, raconte Nick Magnus.
+
+<Stats items={[{ value: '1981', label: 'PolySix de Korg et son Chord Hold' }, { value: '6', label: 'voix du PolySix' }, { value: '14', label: 'types d’accord du mode CHORD du minilogue xd' }]} />
+
+L'accord garde sa forme et se transpose tel quel : tout un morceau s'enchaîne en accords parallèles. Si Truss part d'un accord mineur de septième déclenché par une seule note, comme dans le labo.
+
+<Callout lang="fr" kind="tip" title="La recette de Truss pour un stab rave">
+  Second oscillateur une octave au-dessus, désaccordé de 10 cents ; passe-bas 12 dB fermé vers 150 Hz ; enveloppe de filtre sans attaque, decay court, à 60 %. Puis une grande reverb, ou un tape delay pour le dub. Dans les années 90, les stabs étaient souvent des accords échantillonnés, sur M1 ou Wavestation notamment.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un pluck, puis un stab">
+  <div slot="xd">
+
+1. Pluck : `VOICE MODE` `POLY`, deux scies, `CUTOFF` vers 500, `KEY TRACK` 50 %.
+2. `EG` vers le cutoff : `ATTACK` 0, `DECAY` vers 250, `SUSTAIN` 0, `EG INT` vers +25 %.
+3. `AMP EG` : `ATTACK` 0, `DECAY` vers 350, `SUSTAIN` 0, `RELEASE` vers 250. Un peu de `DELAY` et de `REVERB`.
+4. Stab : `VOICE MODE` `CHORD`, `VOICE MODE DEPTH` sur `m7` ; `VCO 2` une octave plus haut, `EG` plus bref, `REVERB` plus longue.
+
+  </div>
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : des plucks à une voix, pas de stabs.
+2. Scie au `MIXER`, filtre `4P`, `CUTOFF` vers 10 h, `KB TRACKING` allumé.
+3. Enveloppe de filtre : `ATTACK` au minimum, `DECAY` court, `SUSTAIN` au minimum ; `EG AMOUNT` vers 14 h 30.
+4. Enveloppe d'ampli : `ATTACK` au minimum, `DECAY` un peu plus long, `SUSTAIN` au minimum.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un **pluck** : attaque nulle, decay, **sustain à zéro**, sur le filtre et le volume.
+- L'**enveloppe de filtre** forte fait le claquement ; le cutoff bas, la fin sombre.
+- Un **stab** : un accord bref joué d'un doigt, grâce à la **mémoire d'accord**.
+
+</Takeaway>
