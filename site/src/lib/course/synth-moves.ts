@@ -2,7 +2,6 @@
 // wobble, sirènes et lasers. Entre les balayages (synth-sounds.ts) et les nappes ; assemblé dans course.ts.
 
 import type { Lesson } from './types';
-import { soon } from './helpers';
 
 const FIRST = { fr: 'Le premier', en: 'The first' };
 const SECOND = { fr: 'Le second', en: 'The second' };
@@ -66,5 +65,53 @@ export const synthMoves: Lesson[] = [
       },
     ],
   },
-  soon('wobble', 'Wobble, sirènes et lasers', 'Wobble, sirens and lasers', { requires: ['sweeps'] }),
+  {
+    slug: 'wobble',
+    title: { fr: 'Wobble, sirènes et lasers', en: 'Wobble, sirens and lasers' },
+    subtitle: { fr: 'Un LFO calé sur le tempo fait parler la basse ; sur la hauteur, il fait la sirène', en: 'A tempo-synced LFO makes the bass talk; on pitch, it makes the siren' },
+    minutes: 8,
+    available: true,
+    requires: ['sweeps'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 110,
+        wobble: [{ kind: 'wobble', speed: 2, depth: 0.7, resonance: 0.6, shape: 'triangle', retrigger: true }, { kind: 'wobble', speed: 4, depth: 0.7, resonance: 0.6, shape: 'triangle', retrigger: true }],
+        seconds: 9,
+        prompt: { fr: 'Lequel ouvre et ferme le filtre le plus vite ?', en: 'Which one opens and closes the filter faster?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: {
+          fr: 'Le premier LFO fait un cycle par croche, le second par double croche : deux fois plus de « wob » sur la même ligne.',
+          en: 'The first LFO does one cycle per eighth note, the second per sixteenth: twice as many “wobs” on the same line.',
+        },
+      },
+      {
+        wave: 'square',
+        freq: 523,
+        wobble: [{ kind: 'siren', speed: 0.35, depth: 0.8, resonance: 0.6, shape: 'down', retrigger: true }, { kind: 'siren', speed: 0.35, depth: 0.8, resonance: 0.6, shape: 'up', retrigger: true }],
+        seconds: 8,
+        prompt: { fr: 'Laquelle monte à chaque cycle, puis retombe d’un coup ?', en: 'Which one rises on each cycle, then drops at once?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: {
+          fr: 'C’est la forme du LFO qui décide : dent montante pour la seconde, descendante pour la première, qui chute puis remonte d’un coup.',
+          en: 'The LFO shape decides: a rising ramp for the second, a falling one for the first, which falls then jumps back up.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 261,
+        wobble: [{ kind: 'laser', speed: 0.4, depth: 0.4, resonance: 0.6, shape: 'triangle', retrigger: true }, { kind: 'siren', speed: 0.4, depth: 0.8, resonance: 0.6, shape: 'triangle', retrigger: true }],
+        seconds: 8,
+        prompt: { fr: 'Lequel ne joue aucun oscillateur ?', en: 'Which one uses no oscillator at all?' },
+        options: [FIRST, SECOND],
+        answer: 0,
+        explain: {
+          fr: 'Le laser, c’est le filtre qui siffle seul, résonance au bout, et dont le cutoff tombe à chaque tir. La sirène, elle, est un oscillateur dont la hauteur bouge.',
+          en: 'The laser is the filter whistling on its own, resonance at maximum, its cutoff falling on each shot. The siren is an oscillator whose pitch moves.',
+        },
+      },
+    ],
+  },
 ];

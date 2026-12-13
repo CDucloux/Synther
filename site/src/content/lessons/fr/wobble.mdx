@@ -1,0 +1,178 @@
+---
+lesson: wobble
+lang: fr
+sections: [filter, metronome, alert, wave, knob]
+description: "Un LFO calé sur le tempo ouvre et ferme le filtre d'une basse : c'est la wobble. Envoyé vers la hauteur, il fait la sirène ; un filtre qui siffle seul et tombe d'un coup fait le laser."
+sources:
+  - title: "Synth Secrets 11 : Modulation"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, février 2000"
+    kind: article
+    note: "LFO vers le cutoff selon sa vitesse : balayage lent vers 0,1 Hz, wah-wah vers 1 à 2 Hz, grognement vers 10 à 20 Hz"
+    url: "https://www.soundonsound.com/techniques/modulation"
+  - title: "Synth Secrets 6 : Of Responses & Resonance"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, octobre 1999"
+    kind: article
+    note: "Résonance poussée jusqu'à l'auto-oscillation : le filtre produit seul un sinus à la fréquence de coupure, jouable au clavier avec le keytrack"
+    url: "https://www.soundonsound.com/techniques/responses-resonance"
+  - title: "Dubstep Basics"
+    author: "Mark Jenkins"
+    venue: "Sound On Sound, juillet 2010"
+    kind: article
+    note: "Scie, triangle ou impulsion dans un passe-bas, LFO vers le cutoff ; LFO sinus plus doux que la scie ou le carré ; synchro au tempo souvent la meilleure ; sub en sinus ; mono, legato ; environ 140 BPM ; distorsion pour éclaircir"
+    url: "https://www.soundonsound.com/techniques/dubstep-basics"
+  - title: "Dubstep Secrets"
+    author: "Geoff Smith"
+    venue: "Sound On Sound, novembre 2010"
+    kind: article
+    note: "LFO vers le cutoff à pleine intensité, synchronisé à la croche, synthé mono ; variante avec passe-bande et passe-bas en parallèle, modulés tous deux"
+    url: "https://www.soundonsound.com/techniques/dubstep-secrets"
+  - title: "Auto Filter"
+    author: "Sam Sasso"
+    venue: "Sound On Sound, février 2012"
+    kind: article
+    note: "Formes de LFO, vitesses synchronisées au tempo, triangle sur un cycle d'une blanche"
+    url: "https://www.soundonsound.com/techniques/auto-filter"
+  - title: "How to make an LFO wobble bass"
+    author: "Ben Schmidt"
+    venue: "MusicRadar, juin 2024"
+    kind: article
+    note: "LFO triangle en croches de triolet vers le cutoff, délai de LFO, distorsion et compression fortes ; LFO déclenchés à la main sur des Roland du milieu des années 80"
+    url: "https://www.musicradar.com/how-to/lfo-wobble-bass"
+  - title: "A Look At Synth Modulations For Beginners"
+    author: "Douglas"
+    venue: "Attack Magazine, mars 2023"
+    kind: article
+    note: "LFO sinus en doubles croches vers le cutoff, lui-même découpé par un LFO carré en blanches"
+    url: "https://www.attackmagazine.com/technique/tutorials/a-look-at-synth-modulations-for-beginners/"
+  - title: "A brief history of the dub siren"
+    author: "Daryl Garratt-Stanley"
+    venue: "MusicRadar, septembre 2024"
+    kind: article
+    note: "Premières sirènes : générateur de sinus, bouton de déclenchement, réglages de hauteur et de vitesse ; King Tubby et Lee Perry parmi les premiers ; Jah Shaka, « Commandments of Dub » (1982)"
+    url: "https://musicradar.com/music-tech/recording/i-cant-really-say-why-it-caught-on-but-if-people-think-something-sounds-good-theyll-use-it-a-brief-history-of-the-dub-siren"
+  - title: "Make Classic Dub Sirens With Zebra2"
+    venue: "Attack Magazine, octobre 2024"
+    kind: article
+    note: "Impulsion étroite, LFO en dent montante vers la hauteur, relancé à chaque note ; passe-bas avec drive ; delay ; reverb à ressort indispensable au dub"
+    url: "https://www.attackmagazine.com/technique/synth-secrets/make-classic-dub-sirens-with-zebra2/"
+  - title: "Synth FX"
+    author: "Bruce Aisher"
+    venue: "Attack Magazine, novembre 2013"
+    kind: article
+    note: "Lasers par la hauteur (enveloppe vers la hauteur, filtre ouvert) ; LFO rapide vers la hauteur = vibrato extrême ; dub delay filtré dans la boucle de feedback"
+    url: "https://www.attackmagazine.com/technique/tutorials/synth-fx/"
+  - title: "10 classic synth FX and how to create them"
+    author: "Computer Music"
+    venue: "MusicRadar, 2022"
+    kind: article
+    note: "Filtre auto-oscillant balayé brusquement vers le bas par une enveloppe : un « zap » proche d'une grosse caisse ; sample and hold vers la hauteur pour les bulles de science-fiction"
+    url: "https://www.musicradar.com/tuition/tech/10-classic-synth-fx-and-how-to-create-them-634904"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "LFO 1 (p. 21-22) : formes TRI, SAW, RAMP, SQR, destinations CUTOFF et OSC 2 FREQ, SYNC à l'horloge, KB RESET (LFO relancé à chaque gate)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "LFO (p. 23) : mode BPM calé sur le tempo du programme, cibles CUTOFF et PITCH ; LFO Key Sync (relance à chaque note, PROGRAM EDIT)"
+---
+
+import WobbleLab from '../../../islands/WobbleLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un LFO, on l'a vu, fait bouger un réglage tout seul. Calé sur le tempo et envoyé vers le cutoff d'une basse, il la fait parler en rythme : c'est la wobble. Vers la hauteur, il fait la sirène. Et un filtre qui siffle seul, puis tombe d'un coup, tire des lasers.
+
+## Un LFO sur le cutoff
+
+Tout dépend de la vitesse. Gordon Reid le montre dans *Synth Secrets* : lent, le LFO balaie le filtre ; plus vite, il fait un wah-wah ; plus vite encore, il devient un grognement.
+
+<Stats items={[{ value: '0,1 Hz', label: 'balayage lent du filtre' }, { value: '1-2 Hz', label: 'wah-wah' }, { value: '10-20 Hz', label: 'grognement' }]} />
+
+La wobble vit dans la zone du wah-wah, mais calée sur le tempo. Chaque cycle du LFO ouvre puis referme le filtre : la basse dit « wob ».
+
+<Term lang="fr" term="Wobble">
+  Basse dont le cutoff est ouvert et fermé par un LFO synchronisé au tempo, souvent à la croche ou plus vite. Le son typique du dubstep, d'après Mark Jenkins (*Sound On Sound*, 2010).
+</Term>
+
+<WobbleLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Wobble, sirène, laser" />
+
+## Calé sur le tempo
+
+Mark Jenkins le résume : une scie dans un passe-bas, un LFO vers le cutoff, et la synchro au tempo, « souvent la meilleure ». Il préfère un LFO sinus, plus doux qu'une scie ou un carré. Le dubstep tourne autour de 140 BPM.
+
+La division change le caractère. Geoff Smith règle le LFO à la croche, à pleine intensité. Ben Schmidt prend un triangle en croches de triolet. *Attack Magazine* va jusqu'à la double croche.
+
+<Table title="Recettes de wobble publiées">
+
+| Source | Forme du LFO | Division | En plus |
+|---|---|---|---|
+| Jenkins (SOS, 2010) | sinus | synchro au tempo | sub en sinus, distorsion |
+| Smith (SOS, 2010) | non précisée | croche | intensité maximale, synthé mono |
+| Schmidt (MusicRadar, 2024) | triangle | croche de triolet | délai de LFO, distorsion, compression |
+| Attack (2023) | sinus | double croche | coupé par un LFO carré en blanches |
+
+</Table>
+
+Reste à décider où le LFO commence. Relancé à chaque note, il part toujours du même point : chaque note sonne pareil. Libre, il tourne sans s'occuper des notes, qui tombent n'importe où dans son cycle. Compare avec la bascule du labo.
+
+<Callout lang="fr" kind="tip" title="Garder le poids de la basse">
+  Filtre fermé, une basse perd son grave. Jenkins ajoute un sub en sinus, une octave plus bas, qui ne bouge pas avec le filtre. La distorsion, elle, rend les harmoniques qui restent plus présentes.
+</Callout>
+
+## La sirène
+
+Change de destination : le LFO vers la hauteur fait monter et descendre la note. Les premières sirènes du dub étaient de petites boîtes : un générateur de sinus, un bouton pour déclencher, un réglage de hauteur et un de vitesse. King Tubby et Lee Perry s'en servaient parmi les premiers.
+
+La forme du LFO fait la sirène. Le triangle va et vient, comme une sirène de police. La dent descendante chute puis remonte d'un coup ; la montante fait l'inverse. Le carré saute entre deux tons, comme une alarme.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une sirène qui monte, puis retombe d'un coup, à chaque cycle : quelle forme de LFO vers la hauteur ?" options={['triangle', 'dent montante', 'carré']} answer={1} explain="La dent montante grimpe pendant tout le cycle et revient en bas d'un coup. Le triangle redescend aussi lentement qu'il monte ; le carré saute entre deux tons." />
+
+*Attack Magazine* relance son LFO à chaque note, pour que la sirène parte toujours du même point. Puis viennent le delay et la reverb à ressort : « ce n'est pas du dub sans ressort ».
+
+## Le laser
+
+Pousse la résonance au bout : le filtre se met à siffler seul. Reid l'explique : il produit alors un sinus à la fréquence de coupure, même sans oscillateur. C'est ce sifflement qu'on fait tomber.
+
+Fais chuter le cutoff très vite, et le sifflement plonge avec lui : un « zap ». *Computer Music* le décrit avec une enveloppe qui balaie brusquement le filtre vers le bas. Court, il sonne presque comme une grosse caisse ; plus long, il devient un tir de laser.
+
+<Callout lang="fr" kind="warning" title="Pas de recette chiffrée">
+  Aucune source de qualité ne donne les durées exactes d'un laser. Le labo fait tomber le cutoff de 6 kHz vers 150 Hz en 40 à 400 ms : une déduction, à régler à l'oreille. Bruce Aisher (*Attack*) obtient aussi des lasers par la hauteur, avec une enveloppe vers l'oscillateur, filtre ouvert.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Wobble, sirène, laser">
+  <div slot="messenger">
+
+1. Wobble : scie et `SUB` au `MIXER`, filtre `4P`, `CUTOFF` vers 12 h 30, `RESONANCE` vers 11 h, `RES BASS` allumé.
+2. `LFO 1` : `WAVESHAPE` `TRI`, `DESTINATION` `CUTOFF`, `SYNC` allumé, `DEPTH` vers 14 h ; choisis la division avec `RATE`.
+3. `KB RESET` allumé : le LFO repart à chaque note (manuel p. 22).
+4. Sirène : `DESTINATION` `OSC 2 FREQ`, oscillateur 2 seul au `MIXER`, `WAVESHAPE` `SAW`, `RAMP` ou `SQR` ; le manuel ne dit pas laquelle descend, écoute.
+5. Laser : oscillateurs à `MIN`, `RESONANCE` au maximum, `KB TRACKING` allumé ; `EG AMOUNT` à droite, `ATTACK` et `SUSTAIN` à zéro, `DECAY` court.
+
+  </div>
+  <div slot="xd">
+
+1. Wobble : `LFO` `MODE` `BPM`, `WAVE` triangle, `TARGET` `CUTOFF`, `INT` vers 300 ; la division s'affiche en tournant `RATE`.
+2. Relance à chaque note : `PROGRAM EDIT`, bouton 7, `LFO Key Sync` sur On.
+3. Sirène : `TARGET` `PITCH`, `WAVE` scie ou carré ; `SHIFT` + `INT` inverse le sens. Un `DELAY` `Tape` avec du feedback.
+4. Laser : `RESONANCE` au maximum, VCO à zéro au `MIXER`, `EG` court vers `CUTOFF`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- La **wobble** : un LFO calé sur le tempo ouvre et ferme le cutoff d'une basse.
+- La **sirène** : le même LFO vers la hauteur ; sa forme décide du dessin.
+- Le **laser** : un filtre auto-oscillant dont le cutoff tombe d'un coup.
+
+</Takeaway>

@@ -27,6 +27,7 @@ import type { EffectSettings } from '../effects';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
 import type { RiserSettings } from '../riser';
+import type { WobbleSettings } from '../wobble';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -102,6 +103,8 @@ export interface EarQuestion {
   filterSweep?: SweepSettings[];
   /** Riser (`riser.ts`) : chaque montée l'une après l'autre. */
   riser?: RiserSettings[];
+  /** Wobble, sirène, laser (`wobble.ts`) : chaque réglage l'un après l'autre. */
+  wobble?: WobbleSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */
