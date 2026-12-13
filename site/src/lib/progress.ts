@@ -19,7 +19,7 @@ const RENAMED: Record<string, string> = {
   'enveloppe': 'envelope',
   'adsr-plus': 'beyond-adsr',
   'am-anneau': 'am-ring',
-  'vocodeur': 'vocoder',
+  'vocodeur': 'choirs',
   'clavier-mono': 'mono-keyboards',
   'polyphonie': 'polyphony',
   'effets': 'effects',

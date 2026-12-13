@@ -3,7 +3,7 @@
 // les parties 6 et 7 dans synth-sounds.ts. Assemblé avec synth.ts dans course.ts.
 
 import type { Lesson } from './types';
-import { soon, part } from './helpers';
+import { part } from './helpers';
 
 export const synthBeyond: Lesson[] = [
   {
@@ -181,8 +181,6 @@ export const synthBeyond: Lesson[] = [
       },
     ],
   },
-  soon('formants', 'Formants et voix', 'Formants and the voice', { requires: ['additive', 'filter'] }),
-  soon('vocoder', 'Le vocodeur', 'The vocoder', { requires: ['formants'] }),
   {
     slug: 'sample-hold',
     title: { fr: 'Sample and hold et séquenceurs', en: 'Sample and hold and sequencers' },
