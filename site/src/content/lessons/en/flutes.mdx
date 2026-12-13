@@ -1,0 +1,107 @@
+---
+lesson: flutes
+lang: en
+sections: [harmonics, filter, wave, noise, knob]
+description: "A flute is a soft wave, a filter that cuts near 2 kHz whatever the note, a breath that opens or closes the tone, and a chiff at the attack."
+sources:
+  - title: "Synthesizing Pan Pipes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 52, Sound On Sound, August 2003"
+    kind: article
+    note: "Breath against an edge, standing wave, closed pipe in the triangle and square family, strong turbulence noise"
+    url: "https://www.soundonsound.com/techniques/synthesizing-pan-pipes"
+  - title: "Synthesizing Simple Flutes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 53, Sound On Sound, September 2003"
+    kind: article
+    note: "Tom Rhea's Minimoog recorder (quiet triangle, a touch of noise, oscillator 3 to brightness: pitch vibrato sounds wrong), keyboard tracking around 65%"
+    url: "https://www.soundonsound.com/techniques/synthesizing-simple-flutes"
+  - title: "Practical Flute Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 54, Sound On Sound, October 2003"
+    kind: article
+    note: "Pipe open at both ends, overblowing, spectra cut near 2 kHz, pressure and brightness, ±10% modulation at 5-6 Hz, chiff, view against added noise"
+    url: "https://www.soundonsound.com/techniques/practical-flute-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "LFO 2: triangle from 0.05 to 12 Hz, destination pitch, cutoff or amp, depth on the mod wheel (p. 7)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "LFO and its TARGET (cutoff, shape, pitch), p. 23"
+---
+import FluteLab from '../../../islands/FluteLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+After brass, the simplest woodwinds: a pipe and a breath against an edge. No vibrating lips, no reed. The sound is soft, almost bare, and what makes it alive is the breath.
+
+## Open pipe, closed pipe
+
+<Term lang="en" term="Overblowing">
+  Blowing harder until the note jumps to a higher harmonic. On a concert flute, it jumps by an octave.
+</Term>
+
+The concert flute behaves like a pipe open at both ends: all the harmonics are there, and it overblows to the octave. A cylindrical pipe closed at one end has no even harmonics: it jumps an octave and a half. That is the case of a pan pipe tube, which Reid groups with the triangle and the square.
+
+<FluteLab client:visible={{ rootMargin: '600px' }} lang="en" title="Breath" />
+
+## A fixed filter, and the pressure
+
+The spectra of an orchestral flute stop near 2 kHz, whatever the note. So Reid sets a fixed low-pass at 2 kHz, with only a few percent of keyboard tracking. It is the opposite of a filter that follows the note.
+
+<Stats items={[{ value: '≈ 2 kHz', label: 'cutoff of the orchestral flute' }, { value: '±10%', label: 'pressure variation of the flautist' }, { value: '5 to 6 Hz', label: 'speed of that variation' }]} />
+
+Blowing harder does not make the flute much louder, but brighter. On a pressure-sensitive synth, Reid sends aftertouch to the cutoff: pressing harder is blowing harder.
+
+## Neither vibrato nor tremolo
+
+The flautist varies the pressure by about ±10%, five to six times a second. Since pressure sets brightness, it is the tone that wavers, hardly the pitch or the volume. An LFO to the cutoff reproduces it; to the pitch, Reid and Tom Rhea find it sounds wrong.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Where should the 5-6 Hz LFO go for a flute?" options={['To the pitch', 'To the cutoff', 'To the volume']} answer={1} explain="The flautist's breath varies by ±10%: it modulates brightness, so the filter." />
+
+Better still, a delayed modulation: it only arrives after the attack, like a flautist who first settles the note.
+
+## The chiff, and the breath
+
+At the start of each note, a short "chiff" of noise comes before the standing wave settles in the pipe. On Tom Rhea's recorder, the envelope lets a small burst of high noise through at the attack.
+
+<Callout lang="en" kind="warning" title="Noise, or not?">
+  Opinions differ. Reid finds that adding constant noise to a concert flute harms its authenticity, whereas pan pipes have a very strong breath component. Try both in the lab.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="A flute">
+<div slot="messenger">
+
+1. `OSC 1` on triangle, alone in the `MIXER`, a hint of `NOISE`.
+2. Filter `MODE` on low-pass, `CUTOFF` low enough to soften the top of the spectrum, `KB TRACKING` OFF.
+3. Amp envelope: short attack, high `SUSTAIN`, short `RELEASE`.
+4. `LFO 2` to `cutoff`, `RATE` around 5 to 6 Hz, and the mod wheel to set the depth.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` on triangle, `VCO 2` off, a little `MULTI ENGINE` on `NOISE` for the breath.
+2. `CUTOFF` low enough to soften the top of the spectrum, `KEY TRACK` at minimum.
+3. `AMP EG`: short `ATTACK`, high `SUSTAIN`, short `RELEASE`.
+4. `LFO`: `TARGET` on `CUTOFF`, `RATE` around 5 to 6 Hz, low `INT`.
+
+</div>
+</OnYourSynth>
+
+No knob position for the cutoff: without calibration, we do not know where 2 kHz falls on these knobs. Set it by ear.
+
+<Takeaway lang="en">
+
+- **Fixed filter**: a low-pass near 2 kHz for every note, opened or closed by the pressure.
+- **Brightness**: the 5-6 Hz LFO goes to the cutoff, not to the pitch.
+- **Chiff**: a burst of noise at the attack; constant breath noise is debated.
+
+</Takeaway>

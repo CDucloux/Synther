@@ -1,0 +1,121 @@
+---
+lesson: metals
+lang: en
+sections: [stack, noise, harmonics, wave, knob]
+description: "A metal plate is not a skin: its partials have no simple ratio. Cymbals, bells and cowbells are made with deliberately mistuned oscillators, noise and filters."
+sources:
+  - title: "Analysing Metallic Percussion"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 37, Sound On Sound, May 2002"
+    kind: article
+    note: "Rigid plate versus skin, alloy, shape and playing of the cymbal, modes of a circular plate"
+    url: "https://www.soundonsound.com/techniques/analysing-metallic-percussion"
+  - title: "Synthesizing Realistic Cymbals"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 38, Sound On Sound, June 2002"
+    kind: article
+    note: "Flat spectrum beyond 20 kHz (James Boyk's measurements, Caltech), FM of a pulse near 1 kHz on a square near 2.5 kHz, filters limited to 12 kHz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-realistic-cymbals"
+  - title: "Practical Cymbal Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 39, Sound On Sound, July 2002"
+    kind: article
+    note: "TR808 cymbal: six squares tuned with no simple ratio, band-pass and high-pass filters; TR909: a sample"
+    url: "https://www.soundonsound.com/techniques/practical-cymbal-synthesis"
+  - title: "Synthesizing Bells"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 40, Sound On Sound, August 2002"
+    kind: article
+    note: "Three phases: strike, strike note, hum an octave below the note; partials at 2:3:4 and a missing perceived pitch"
+    url: "https://www.soundonsound.com/techniques/synthesizing-bells"
+  - title: "Synthesizing Cowbells & Claves"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 41, Sound On Sound, September 2002"
+    kind: article
+    note: "TR808 cowbell (two squares at 1:1.44); CR8000 measured by ear: 587 and 845 Hz, band-pass at 2.64 kHz, impact then tail"
+    url: "https://www.soundonsound.com/techniques/synthesizing-cowbells-claves"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "RING and SYNC, MULTI ENGINE set to NOISE (High, Peak), AMP EG"
+---
+import KitLab from '../../../islands/KitLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A skin is soft and stretched; a cymbal is a rigid plate. Vibrations run through the thickness of the metal, and its modes have no simple ratio to one another. To imitate it, you tune oscillators badly on purpose, then filter.
+
+## The cymbal, a full spectrum
+
+<Term lang="en" term="Inharmonic partials">
+  Components of a sound that do not fall on the multiples of a fundamental. The more of them there are, close together and in no order, the closer the sound gets to noise.
+</Term>
+
+A cymbal spreads its energy almost flat, very high. James Boyk, at Caltech, measured a cymbal spectrum that still shows no sign of fading at 100 kHz.
+
+<Stats items={[{ value: '100 kHz', label: 'spectrum still full (Boyk)' }, { value: '40%', label: 'of the energy above 20 kHz' }, { value: '≈ 12 kHz', label: 'maximum cutoff of some analogue filters' }]} />
+
+Hence a problem: a synth whose filter tops out near 12 kHz cannot supply these highs. Reid moves to a digital synth and uses FM: a pulse near 1 kHz modulates a square near 2.5 kHz, and hundreds of partials appear.
+
+<KitLab client:visible={{ rootMargin: '600px' }} lang="en" title="Metals" pieces={['cymbal', 'bell', 'cowbell']} />
+
+## The TR808 cymbal
+
+Roland's TR808 does it without FM: six square oscillators, tuned with no simple ratio, are mixed into a dense spectrum. Band-pass filters split it into bands, high-pass filters remove the lows, and the tone control balances the bands.
+
+The TR909 gives up on synthesis for its cymbal: it plays a sample of a real one. In the lab, our six squares follow the TR808 principle, but their pitches are ours: the article does not give Roland's.
+
+<Callout lang="en" kind="tip" title="Open or closed">
+  Turn the cymbal decay down: the same metal becomes a closed hi-hat. Turn it up: the sound spreads like a crash.
+</Callout>
+
+## The bell, and the note that is not there
+
+A bell is a three-dimensional object, and its sound goes through three phases. First the strike, metal on metal, pitchless and short. Then the strike note, made of a few strong low partials. Finally the hum, an octave below the note, which lingers.
+
+The ear plays a striking trick here. If the strong partials are at 100, 150 and 200 Hz, ratios 2:3:4, you hear 50 Hz, a note nobody plays. Bell founders tune their partials for this.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Strong partials at 300, 450 and 600 Hz: what pitch do you hear?" options={['300 Hz', '150 Hz', '600 Hz']} answer={1} explain="300, 450 and 600 are in the ratio 2:3:4: they are harmonics 2, 3 and 4 of 150 Hz, and the ear restores the missing fundamental." />
+
+## The cowbell, two squares
+
+The TR808 cowbell is just two squares whose pitches are in the ratio 1:1.44, which is not a musical interval: the sound clanks, with no note. A band-pass filter removes the lows and the extreme highs.
+
+Reid measures by ear the cowbell of another Roland box, the CR8000: two tones near 587 and 845 Hz, a band-pass near 2.64 kHz, and a two-stage envelope, a loud short impact then a longer tail. That is the lab's recipe.
+
+## On your synth
+
+The minilogue xd has what it takes: two square oscillators, and `RING` to multiply inharmonic partials, as in lesson 12.
+
+<OnYourSynth lang="en" title="A cowbell and a cymbal">
+<div slot="messenger">
+
+1. Cowbell: `OSC 1` and `OSC 2` on square, `OSC 2` tuned about a diminished fifth higher (a ratio close to 1.44).
+2. Filter `MODE` on `BP` (band-pass), `CUTOFF` high, a little `RESONANCE`.
+3. Amp envelope: attack at zero, short `DECAY`, `SUSTAIN` at zero.
+4. The Messenger has no ring modulator: for a cymbal, use `NOISE` alone, filter open.
+
+</div>
+<div slot="xd">
+
+1. Cowbell: `VCO 1` and `VCO 2` on square, `VCO 2` raised by about 6 semitones (`PITCH`), same levels.
+2. Cymbal: `RING` ON to multiply the partials, `MULTI ENGINE` on `NOISE` type `High` on top.
+3. `CUTOFF` open for the cymbal, lower for the cowbell.
+4. `AMP EG`: `ATTACK` at 0, `SUSTAIN` at 0, short `DECAY` (hi-hat, cowbell) or long (crash).
+
+</div>
+</OnYourSynth>
+
+These settings are starting points based on Reid's principles: adjust by ear.
+
+<Takeaway lang="en">
+
+- **Cymbal**: partials in no order, dense and very high; six mistuned squares or FM, then a high-pass.
+- **Bell**: strike, strike note, hum; partials at 2:3:4 make you hear a missing note.
+- **Cowbell**: two squares with no simple ratio through a band-pass, an impact then a tail.
+
+</Takeaway>

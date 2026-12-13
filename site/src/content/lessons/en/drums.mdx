@@ -1,0 +1,143 @@
+---
+lesson: drums
+lang: en
+sections: [drum, harmonics, noise, wave, knob]
+description: "Timpani sing a note, a kick thumps, a snare hisses: three skins, three recipes made of decaying modes and noise."
+sources:
+  - title: "Synthesizing Percussion"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 31, Sound On Sound, November 2001"
+    kind: article
+    note: "Percussion families, membrane modes (ratio table), role of the kettle, striking a quarter of the way in versus the centre, unequal decays"
+    url: "https://www.soundonsound.com/techniques/synthesizing-percussion"
+  - title: "Practical Percussion Synthesis: Timpani"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 32, Sound On Sound, December 2001"
+    kind: article
+    note: "Additive recipe: 150 Hz, ratios 1, 1.5, 1.98, 2.44, levels 5:4:3:1, short noise burst; MS20 and DX7 patches"
+    url: "https://www.soundonsound.com/techniques/practical-percussion-synthesis-timpani"
+  - title: "Synthesizing Drums: The Bass Drum"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 33, Sound On Sound, January 2002"
+    kind: article
+    note: "Partials of a 43 Hz series shifted up by 7 Hz, pitch falling by about 10%, cluster of partials between 250 Hz and 1 kHz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-drums-bass-drum"
+  - title: "Practical Bass Drum Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 34, Sound On Sound, February 2002"
+    kind: article
+    note: "Self-oscillating filter as the source (Axxe, SH-101); TR808 and TR909 kicks"
+    url: "https://www.soundonsound.com/techniques/practical-bass-drum-synthesis"
+  - title: "Synthesizing Drums: The Snare Drum"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 35, Sound On Sound, March 2002"
+    kind: article
+    note: "Two skins, 0,1 modes near 180 and 330 Hz, metal snares that add the noise"
+    url: "https://www.soundonsound.com/techniques/synthesizing-drums-snare-drum"
+  - title: "Practical Snare Drum Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 36, Sound On Sound, April 2002"
+    kind: article
+    note: "TR909 and TR808 snares: two decaying oscillators and noise through a high-pass filter"
+    url: "https://www.soundonsound.com/techniques/practical-snare-drum-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "RESONANCE at maximum: the filter self-oscillates; KB TRACKING"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE set to NOISE (High, Low, Peak, Decim), AMP EG"
+---
+import KitLab from '../../../islands/KitLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+In lesson 2 you saw that a skin vibrates in modes with no simple ratio. Yet timpani give a note, and a kick does not. The difference lies in how the drum is built, and a synth copies it with three ingredients: decaying sines, a moving pitch, and noise.
+
+## Timpani, a skin that sings
+
+<Term lang="en" term="1,1 mode">
+  The mode where the skin vibrates in two halves, one rising while the other falls. On timpani, this one gives the note, not the lowest mode.
+</Term>
+
+On its own, a stretched skin has disordered modes. On timpani, the air in the kettle and the air around pull the "radial" modes upwards, into an almost harmonic series. Reid gives these ratios.
+
+<Table title="Ratios to the 1,1 mode (Reid)">
+
+| Mode | Ideal skin | Timpani |
+|---|---|---|
+| 1,1 | 1.00 | 1.00 |
+| 2,1 | 1.34 | 1.50 |
+| 3,1 | 1.66 | 1.98 |
+| 4,1 | 1.98 | 2.44 |
+
+</Table>
+
+A fifth, then almost an octave: the ear hears a note. The timpanist strikes a quarter of the way in to wake these modes. At the centre, the circular modes dominate: inharmonic and short-lived, they give a toneless thump.
+
+<KitLab client:visible={{ rootMargin: '600px' }} lang="en" title="Skins" pieces={['timpani', 'kick', 'snare']} />
+
+## An additive recipe
+
+Reid turns this into a patch: four sines at 150, 225, 297 and 366 Hz, with levels in the ratio 5:4:3:1. Each one decays at its own pace, the first faster than the others. A short burst of noise at the start imitates the crowd of modes that die at once.
+
+<Stats items={[{ value: '150 Hz', label: 'note of a large kettle drum' }, { value: '5:4:3:1', label: 'levels of the four partials' }, { value: '≈ ½ octave', label: 'range of the tuning pedal' }]} />
+
+On a DX7, algorithm 31 takes this patch as it is: four operators at ratios 1.00, 1.50, 1.99 and 2.44, and two more in FM for the noise. Reid still finds Yamaha's own preset better: it all comes down to the first few milliseconds.
+
+## The kick, a low thump
+
+A kick has two skins and no rigid kettle: nothing makes its modes harmonic. Reid measures a 43 Hz series shifted up by 7 Hz (50, 93, 136, 179 Hz), plus a cluster of partials between 250 Hz and 1 kHz.
+
+Hit hard, the skin stretches a little more: the pitch starts higher and falls back. Reid puts this movement at about 10%, while the volume goes all the way from maximum to zero.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Why does a kick not give a clear note?" options={['It is too low for the ear', 'Nothing makes its modes harmonic', 'It has only one mode']} answer={1} explain="With no rigid kettle to pull the modes, the series stays shifted by 7 Hz: the partials line up on no note." />
+
+## The snare, mostly noise
+
+Under the bottom skin, a set of metal wires rattles against it at every hit. They add a wide noise that covers almost everything. Two low modes remain, near 180 and 330 Hz.
+
+Roland's drum machines follow this analysis. The TR909 and TR808 mix two decaying oscillators with white noise through a high-pass filter.
+
+<Callout lang="en" kind="tip" title="Listen to the noise">
+  In the lab, pick the snare and turn the noise down to zero: a tom-like knock is left. Bring it back up: the noise is what makes the snare.
+</Callout>
+
+## On your synth
+
+Reid builds his kick with a single filter: pushed into self-oscillation, it becomes the source, and the envelope makes it sing and fall.
+
+<OnYourSynth lang="en" title="A kick and a snare">
+<div slot="messenger">
+
+1. Kick: `MIXER` all at zero, `RESONANCE` at 17 (the filter self-oscillates), `CUTOFF` around 8.
+2. `EG AMOUNT` around 15 (about +60%), `KB TRACKING` ON to tune the note from the keyboard.
+3. Envelopes: attack at zero, `SUSTAIN` at zero, `DECAY` short and equal to `RELEASE`, on the filter as on the amp.
+4. Bring up a little `NOISE` in the `MIXER` for the attack click.
+
+</div>
+<div slot="xd">
+
+1. Snare: `MULTI ENGINE` on `NOISE`, type `High`, and raise its level.
+2. Two oscillators on triangle, one higher than the other, at a low level: the two low modes.
+3. `AMP EG`: `ATTACK` at 0, short `DECAY`, `SUSTAIN` at 0, `RELEASE` equal to `DECAY`.
+4. Filter open: the noise must keep its highs.
+
+</div>
+</OnYourSynth>
+
+These settings are starting points, adapted from Reid's Axxe and SH-101 patches: adjust by ear.
+
+<Takeaway lang="en">
+
+- **Timpani**: the kettle makes the modes almost harmonic; strike a quarter of the way in and you get a note.
+- **Kick**: low sines that decay fast, a pitch that falls by about 10%.
+- **Snare**: two low modes under a wide noise, the noise of the snares.
+
+</Takeaway>

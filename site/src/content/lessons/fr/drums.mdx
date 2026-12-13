@@ -1,0 +1,143 @@
+---
+lesson: drums
+lang: fr
+sections: [drum, harmonics, noise, wave, knob]
+description: "Une timbale chante une note, une grosse caisse pousse, une caisse claire souffle : trois peaux, trois recettes faites de modes qui s'éteignent et de bruit."
+sources:
+  - title: "Synthesizing Percussion"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 31, Sound On Sound, novembre 2001"
+    kind: article
+    note: "Familles de percussions, modes de la membrane (tableau des rapports), rôle de la cuve, frappe au quart du rayon contre au centre, extinctions inégales"
+    url: "https://www.soundonsound.com/techniques/synthesizing-percussion"
+  - title: "Practical Percussion Synthesis: Timpani"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 32, Sound On Sound, décembre 2001"
+    kind: article
+    note: "Recette additive : 150 Hz, rapports 1 ; 1,5 ; 1,98 ; 2,44, niveaux 5:4:3:1, souffle bref ; patch MS20 et DX7"
+    url: "https://www.soundonsound.com/techniques/practical-percussion-synthesis-timpani"
+  - title: "Synthesizing Drums: The Bass Drum"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 33, Sound On Sound, janvier 2002"
+    kind: article
+    note: "Partiels d'une série de 43 Hz décalée de 7 Hz, hauteur qui baisse d'environ 10 %, amas de partiels entre 250 Hz et 1 kHz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-drums-bass-drum"
+  - title: "Practical Bass Drum Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 34, Sound On Sound, février 2002"
+    kind: article
+    note: "Filtre auto-oscillant comme source (Axxe, SH-101) ; grosses caisses des TR808 et TR909"
+    url: "https://www.soundonsound.com/techniques/practical-bass-drum-synthesis"
+  - title: "Synthesizing Drums: The Snare Drum"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 35, Sound On Sound, mars 2002"
+    kind: article
+    note: "Deux peaux, modes 0,1 vers 180 et 330 Hz, timbre métallique qui ajoute le bruit"
+    url: "https://www.soundonsound.com/techniques/synthesizing-drums-snare-drum"
+  - title: "Practical Snare Drum Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 36, Sound On Sound, avril 2002"
+    kind: article
+    note: "Caisses claires des TR909 et TR808 : deux oscillateurs qui s'éteignent et un bruit passé dans un coupe-bas"
+    url: "https://www.soundonsound.com/techniques/practical-snare-drum-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "RESONANCE au maximum : le filtre auto-oscille ; KB TRACKING"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE en NOISE (High, Low, Peak, Decim), AMP EG"
+---
+import KitLab from '../../../islands/KitLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Tu as vu en leçon 2 qu'une peau vibre en modes sans rapport simple. Pourtant une timbale donne une note, et une grosse caisse non. La différence tient à la construction du fût, et un synthé la reproduit avec trois ingrédients : des sinus qui s'éteignent, une hauteur qui bouge, du bruit.
+
+## La timbale, une peau qui chante
+
+<Term lang="fr" term="Mode 1,1">
+  Le mode où la peau vibre en deux moitiés, l'une monte quand l'autre descend. Sur une timbale, c'est lui qui donne la note, pas le mode le plus grave.
+</Term>
+
+Seule, une peau tendue a des modes en désordre. Sur une timbale, l'air de la cuve et l'air autour tirent les modes « en rayons » vers le haut, jusqu'à une série presque harmonique. Reid relève les rapports suivants.
+
+<Table title="Rapports au mode 1,1 (Reid)">
+
+| Mode | Peau idéale | Timbale |
+|---|---|---|
+| 1,1 | 1,00 | 1,00 |
+| 2,1 | 1,34 | 1,50 |
+| 3,1 | 1,66 | 1,98 |
+| 4,1 | 1,98 | 2,44 |
+
+</Table>
+
+Une quinte, puis presque une octave : l'oreille entend une note. Le timbalier frappe au quart du rayon pour réveiller ces modes. Au centre, ce sont les modes circulaires qui dominent : sans rapport simple et vite éteints, ils donnent un « boum » sans note.
+
+<KitLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Peaux" pieces={['timpani', 'kick', 'snare']} />
+
+## Une recette additive
+
+Reid en tire un patch : quatre sinus à 150, 225, 297 et 366 Hz, avec des niveaux dans le rapport 5:4:3:1. Chacun s'éteint à son rythme, le premier plus vite que les autres. Un bref souffle au départ imite la foule de modes qui meurent aussitôt.
+
+<Stats items={[{ value: '150 Hz', label: 'note d’une grande timbale' }, { value: '5:4:3:1', label: 'niveaux des quatre partiels' }, { value: '≈ ½ octave', label: 'plage de la pédale d’accord' }]} />
+
+Sur un DX7, l'algorithme 31 accueille ce patch tel quel : quatre opérateurs aux rapports 1,00, 1,50, 1,99 et 2,44, et deux autres en FM pour le souffle. Reid note pourtant que le preset de Yamaha sonne mieux : tout se joue dans la justesse des premières millisecondes.
+
+## La grosse caisse, une poussée grave
+
+Une grosse caisse a deux peaux et pas de cuve rigide : rien ne rend ses modes harmoniques. Reid mesure une série de 43 Hz décalée de 7 Hz vers le haut (50, 93, 136, 179 Hz), plus un amas de partiels entre 250 Hz et 1 kHz.
+
+Frappée fort, la peau se tend un peu plus : la hauteur part plus haut et redescend. Reid estime ce mouvement à environ 10 %, alors que le volume, lui, va du maximum à zéro.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pourquoi la grosse caisse ne donne-t-elle pas de note nette ?" options={['Elle est trop grave pour l’oreille', 'Rien ne rend ses modes harmoniques', 'Elle n’a qu’un seul mode']} answer={1} explain="Sans cuve rigide qui tire les modes, la série reste décalée de 7 Hz : les partiels ne s'alignent sur aucune note." />
+
+## La caisse claire, surtout du bruit
+
+Sous la peau du bas, un timbre de fils métalliques claque contre elle à chaque coup. Il ajoute un bruit large qui couvre presque tout. Restent deux modes graves, vers 180 et 330 Hz.
+
+Les boîtes à rythmes de Roland suivent cette analyse. La TR909 et la TR808 mêlent deux oscillateurs qui s'éteignent à un bruit blanc passé dans un coupe-bas.
+
+<Callout lang="fr" kind="tip" title="Écoute le bruit">
+  Dans le labo, choisis la caisse claire et baisse le bruit à zéro : il reste un « toc » de tom. Remonte-le : c'est lui qui fait la caisse claire.
+</Callout>
+
+## Sur ton synthé
+
+Reid fait sa grosse caisse avec un seul filtre : poussé en auto-oscillation, il devient la source, et l'enveloppe le fait chanter puis tomber.
+
+<OnYourSynth lang="fr" title="Une grosse caisse et une caisse claire">
+<div slot="messenger">
+
+1. Grosse caisse : `MIXER` tout à zéro, `RESONANCE` à 17 (le filtre auto-oscille), `CUTOFF` vers 8.
+2. `EG AMOUNT` vers 15 (environ +60 %), `KB TRACKING` ON pour accorder la note au clavier.
+3. Enveloppes : attaque à zéro, `SUSTAIN` à zéro, `DECAY` court et égal au `RELEASE`, sur le filtre comme sur l'ampli.
+4. Monte un peu `NOISE` dans le `MIXER` pour le claquement d'attaque.
+
+</div>
+<div slot="xd">
+
+1. Caisse claire : `MULTI ENGINE` en `NOISE`, type `High`, et monte son niveau.
+2. Deux oscillateurs en triangle, l'un plus aigu que l'autre, niveau faible : les deux modes graves.
+3. `AMP EG` : `ATTACK` à 0, `DECAY` court, `SUSTAIN` à 0, `RELEASE` égal au `DECAY`.
+4. Filtre ouvert : le bruit doit garder ses aigus.
+
+</div>
+</OnYourSynth>
+
+Ces réglages sont des points de départ, transposés des patchs de Reid sur Axxe et SH-101 : ajuste à l'oreille.
+
+<Takeaway lang="fr">
+
+- **Timbale** : la cuve rend les modes presque harmoniques, frappe au quart du rayon et tu as une note.
+- **Grosse caisse** : des sinus graves qui s'éteignent vite, une hauteur qui baisse d'environ 10 %.
+- **Caisse claire** : deux modes graves sous un bruit large, celui du timbre.
+
+</Takeaway>

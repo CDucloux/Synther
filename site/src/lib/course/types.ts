@@ -32,6 +32,9 @@ import type { SynthBrassSettings } from '../synth-brass';
 import type { PluckStabSettings } from '../pluck';
 import type { SupersawSettings } from '../supersaw';
 import type { PatchSettings } from '../patch-builder';
+import type { KitSettings } from '../drum-kit';
+import type { FluteSettings } from '../flute';
+import type { HammondSettings } from '../hammond';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -117,6 +120,12 @@ export interface EarQuestion {
   supersaw?: SupersawSettings[];
   /** Penser un patch (`patch-builder.ts`) : la phrase avec chaque assemblage, l'un après l'autre. */
   patch?: PatchSettings[];
+  /** Percussions (`drum-kit.ts`) : chaque réglage frappé quelques fois, l'un après l'autre. */
+  kit?: KitSettings[];
+  /** Flûtes (`flute.ts`) : la phrase avec chaque réglage, l'un après l'autre. */
+  flute?: FluteSettings[];
+  /** Orgue Hammond (`hammond.ts`) : deux accords avec chaque réglage, l'un après l'autre. */
+  hammond?: HammondSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */

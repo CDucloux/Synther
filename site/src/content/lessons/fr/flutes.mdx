@@ -1,0 +1,107 @@
+---
+lesson: flutes
+lang: fr
+sections: [harmonics, filter, wave, noise, knob]
+description: "Une flûte, c'est une onde douce, un filtre qui coupe vers 2 kHz quelle que soit la note, un souffle qui ouvre ou ferme le timbre, et un chiff à l'attaque."
+sources:
+  - title: "Synthesizing Pan Pipes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 52, Sound On Sound, août 2003"
+    kind: article
+    note: "Souffle contre une arête, onde stationnaire, tuyau fermé de la famille du triangle et du carré, forte part de bruit de turbulence"
+    url: "https://www.soundonsound.com/techniques/synthesizing-pan-pipes"
+  - title: "Synthesizing Simple Flutes"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 53, Sound On Sound, septembre 2003"
+    kind: article
+    note: "Flûte à bec de Tom Rhea sur Minimoog (triangle faible, pointe de bruit, oscillateur 3 vers la brillance : un vibrato de hauteur sonne faux), suivi du clavier vers 65 %"
+    url: "https://www.soundonsound.com/techniques/synthesizing-simple-flutes"
+  - title: "Practical Flute Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 54, Sound On Sound, octobre 2003"
+    kind: article
+    note: "Tuyau ouvert aux deux bouts, octaviation, spectres coupés vers 2 kHz, pression et brillance, modulation de ±10 % à 5-6 Hz, chiff, avis contre le bruit ajouté"
+    url: "https://www.soundonsound.com/techniques/practical-flute-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "LFO 2 : triangle de 0,05 à 12 Hz, destination pitch, cutoff ou amp, profondeur à la molette (p. 7)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "LFO et sa TARGET (cutoff, shape, pitch), p. 23"
+---
+import FluteLab from '../../../islands/FluteLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Après les cuivres, les bois les plus simples : un tuyau et un souffle contre une arête. Pas de lèvres qui vibrent, pas d'anche. Le son est doux, presque nu, et ce qui le rend vivant tient au souffle.
+
+## Tuyau ouvert, tuyau fermé
+
+<Term lang="fr" term="Octavier">
+  Souffler plus fort jusqu'à ce que la note saute vers une harmonique plus haute. Sur une flûte traversière, elle saute d'une octave.
+</Term>
+
+La flûte traversière se comporte comme un tuyau ouvert aux deux bouts : toutes les harmoniques sont là, et elle octavie. Un tuyau cylindrique fermé à un bout n'a pas d'harmoniques paires : il saute d'une octave et demie. C'est le cas d'un tube de flûte de Pan, que Reid range avec le triangle et le carré.
+
+<FluteLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Souffle" />
+
+## Un filtre fixe, et la pression
+
+Les spectres d'une flûte d'orchestre s'arrêtent vers 2 kHz, quelle que soit la note jouée. Reid règle donc un passe-bas fixe à 2 kHz, avec seulement quelques pour cent de suivi du clavier. C'est l'inverse d'un filtre qui suit la note.
+
+<Stats items={[{ value: '≈ 2 kHz', label: 'coupure de la flûte d’orchestre' }, { value: '±10 %', label: 'variation de pression du flûtiste' }, { value: '5 à 6 Hz', label: 'vitesse de cette variation' }]} />
+
+Souffler plus fort ne rend pas la flûte beaucoup plus forte, mais plus brillante. Sur un synthé sensible à la pression, Reid envoie l'aftertouch vers le cutoff : appuyer plus, c'est souffler plus.
+
+## Ni vibrato, ni trémolo
+
+Le flûtiste fait varier sa pression d'environ ±10 %, cinq à six fois par seconde. Comme la pression règle la brillance, c'est le timbre qui ondule, presque pas la hauteur ni le volume. Un LFO vers le cutoff le reproduit ; vers la hauteur, Reid et Tom Rhea trouvent que ça sonne faux.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Où envoyer le LFO à 5-6 Hz pour une flûte ?" options={['Vers la hauteur', 'Vers le cutoff', 'Vers le volume']} answer={1} explain="Le souffle du flûtiste varie de ±10 % : il module la brillance, donc le filtre." />
+
+Mieux encore, une modulation retardée : elle n'arrive qu'après l'attaque, comme le flûtiste qui pose d'abord la note.
+
+## Le chiff, et le souffle
+
+Au début de chaque note, un bref « chiff » de bruit précède l'onde stationnaire qui s'installe dans le tuyau. Sur la flûte à bec de Tom Rhea, l'enveloppe laisse passer une petite bouffée de bruit aigu à l'attaque.
+
+<Callout lang="fr" kind="warning" title="Du bruit, ou pas ?">
+  Les avis divergent. Reid trouve qu'ajouter du bruit continu à une flûte traversière nuit à l'authenticité, alors que la flûte de Pan a une très forte part de souffle. Dans le labo, essaie les deux.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Une flûte">
+<div slot="messenger">
+
+1. `OSC 1` en triangle, seul dans le `MIXER`, un soupçon de `NOISE`.
+2. Filtre `MODE` en passe-bas, `CUTOFF` assez bas pour adoucir le haut du spectre, `KB TRACKING` OFF.
+3. Enveloppe d'ampli : attaque courte, `SUSTAIN` haut, `RELEASE` court.
+4. `LFO 2` vers `cutoff`, `RATE` vers 5 à 6 Hz, et la molette pour doser la profondeur.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` en triangle, `VCO 2` coupé, un peu de `MULTI ENGINE` en `NOISE` pour le souffle.
+2. `CUTOFF` assez bas pour adoucir le haut du spectre, `KEY TRACK` au minimum.
+3. `AMP EG` : `ATTACK` court, `SUSTAIN` haut, `RELEASE` court.
+4. `LFO` : `TARGET` sur `CUTOFF`, `RATE` vers 5 à 6 Hz, `INT` faible.
+
+</div>
+</OnYourSynth>
+
+Pas de position chiffrée pour la coupure : sans calibration, on ne sait pas où tombe 2 kHz sur ces potards. Règle-la à l'oreille.
+
+<Takeaway lang="fr">
+
+- **Filtre fixe** : un passe-bas vers 2 kHz pour toutes les notes, que la pression ouvre ou ferme.
+- **Brillance** : le LFO à 5-6 Hz va vers le cutoff, pas vers la hauteur.
+- **Chiff** : une bouffée de bruit à l'attaque ; le souffle continu, lui, divise.
+
+</Takeaway>

@@ -1,0 +1,121 @@
+---
+lesson: metals
+lang: fr
+sections: [stack, noise, harmonics, wave, knob]
+description: "Une plaque de métal n'est pas une peau : ses partiels n'ont aucun rapport simple. Cymbale, cloche et cowbell se font avec des oscillateurs mal accordés exprès, du bruit et des filtres."
+sources:
+  - title: "Analysing Metallic Percussion"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 37, Sound On Sound, mai 2002"
+    kind: article
+    note: "Plaque rigide contre peau, alliage, forme et jeu de la cymbale, modes d'une plaque circulaire"
+    url: "https://www.soundonsound.com/techniques/analysing-metallic-percussion"
+  - title: "Synthesizing Realistic Cymbals"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 38, Sound On Sound, juin 2002"
+    kind: article
+    note: "Spectre plat qui dépasse 20 kHz (mesures de James Boyk, Caltech), FM d'une impulsion vers 1 kHz sur un carré vers 2,5 kHz, filtres limités à 12 kHz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-realistic-cymbals"
+  - title: "Practical Cymbal Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 39, Sound On Sound, juillet 2002"
+    kind: article
+    note: "Cymbale de la TR808 : six carrés accordés sans rapport simple, passe-bandes et coupe-bas ; TR909 : un échantillon"
+    url: "https://www.soundonsound.com/techniques/practical-cymbal-synthesis"
+  - title: "Synthesizing Bells"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 40, Sound On Sound, août 2002"
+    kind: article
+    note: "Trois temps : coup, note de frappe, bourdon une octave sous la note ; partiels en 2:3:4 et hauteur entendue absente"
+    url: "https://www.soundonsound.com/techniques/synthesizing-bells"
+  - title: "Synthesizing Cowbells & Claves"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 41, Sound On Sound, septembre 2002"
+    kind: article
+    note: "Cowbell de la TR808 (deux carrés à 1:1,44) ; CR8000 relevée à l'oreille : 587 et 845 Hz, passe-bande à 2,64 kHz, impact puis queue"
+    url: "https://www.soundonsound.com/techniques/synthesizing-cowbells-claves"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "RING et SYNC, MULTI ENGINE en NOISE (High, Peak), AMP EG"
+---
+import KitLab from '../../../islands/KitLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une peau est souple et tendue ; une cymbale est une plaque rigide. Les vibrations courent dans l'épaisseur du métal, et ses modes n'ont aucun rapport simple entre eux. Pour l'imiter, on accorde des oscillateurs mal exprès, puis on filtre.
+
+## La cymbale, un spectre plein
+
+<Term lang="fr" term="Partiels inharmoniques">
+  Composantes d'un son qui ne tombent pas sur les multiples d'une fondamentale. Plus il y en a, serrées et sans ordre, plus le son se rapproche du bruit.
+</Term>
+
+L'énergie d'une cymbale est répartie presque à plat, très haut. James Boyk, à Caltech, a mesuré un spectre de cymbale qui ne faiblit toujours pas à 100 kHz.
+
+<Stats items={[{ value: '100 kHz', label: 'spectre encore plein (Boyk)' }, { value: '40 %', label: 'de l’énergie au-dessus de 20 kHz' }, { value: '≈ 12 kHz', label: 'coupure maximale de certains filtres analogiques' }]} />
+
+D'où un problème : un synthé dont le filtre plafonne vers 12 kHz ne peut pas fournir ces aigus. Reid passe sur un synthé numérique et fait de la FM : une impulsion vers 1 kHz module un carré vers 2,5 kHz, et des centaines de partiels apparaissent.
+
+<KitLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Métaux" pieces={['cymbal', 'bell', 'cowbell']} />
+
+## La cymbale de la TR808
+
+La TR808 de Roland le fait sans FM : six oscillateurs carrés, accordés sans rapport simple, sont mêlés en un spectre dense. Des passe-bandes le séparent en bandes, des coupe-bas retirent le grave, et le réglage de tonalité dose les bandes.
+
+La TR909, elle, abandonne la synthèse pour sa cymbale : elle lit un échantillon de vraie cymbale. Dans le labo, nos six carrés suivent le principe de la TR808, mais leurs hauteurs sont les nôtres : l'article ne donne pas celles de Roland.
+
+<Callout lang="fr" kind="tip" title="Ouvert ou fermé">
+  Baisse l'extinction de la cymbale : le même métal devient un charleston fermé. Monte-la : le son s'étale comme une crash.
+</Callout>
+
+## La cloche, et la note qui n'existe pas
+
+Une cloche est un objet en trois dimensions, et son son passe par trois temps. D'abord le coup, métal contre métal, sans hauteur et bref. Puis la note de frappe, faite de quelques partiels graves et forts. Enfin le bourdon, une octave sous la note, qui s'attarde.
+
+L'oreille fait ici un tour étonnant. Si les partiels forts sont à 100, 150 et 200 Hz, rapports 2:3:4, on entend 50 Hz, une note que personne ne joue. Les fondeurs de cloches accordent leurs partiels pour cela.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Partiels forts à 300, 450 et 600 Hz : quelle hauteur entends-tu ?" options={['300 Hz', '150 Hz', '600 Hz']} answer={1} explain="300, 450 et 600 sont dans le rapport 2:3:4 : ce sont les harmoniques 2, 3 et 4 de 150 Hz, et l'oreille rétablit la fondamentale absente." />
+
+## La cowbell, deux carrés
+
+La cowbell de la TR808 tient en deux carrés dont les hauteurs sont dans le rapport 1:1,44, sans rapport musical : le son claque, sans note. Un passe-bande retire le grave et l'extrême aigu.
+
+Reid relève à l'oreille la cowbell d'une autre boîte de Roland, la CR8000 : deux tons vers 587 et 845 Hz, un passe-bande vers 2,64 kHz, et une enveloppe en deux temps, un impact fort et bref puis une queue plus longue. C'est la recette du labo.
+
+## Sur ton synthé
+
+Le minilogue xd a ce qu'il faut : deux oscillateurs carrés, et le `RING` pour multiplier les partiels sans rapport simple, comme en leçon 12.
+
+<OnYourSynth lang="fr" title="Une cowbell et une cymbale">
+<div slot="messenger">
+
+1. Cowbell : `OSC 1` et `OSC 2` en carré, `OSC 2` accordé environ une quinte diminuée plus haut (rapport proche de 1,44).
+2. `MODE` du filtre en `BP` (passe-bande), `CUTOFF` haut, un peu de `RESONANCE`.
+3. Enveloppe d'ampli : attaque à zéro, `DECAY` court, `SUSTAIN` à zéro.
+4. Le Messenger n'a pas de modulateur en anneau : pour une cymbale, prends plutôt le `NOISE` seul, filtre ouvert.
+
+</div>
+<div slot="xd">
+
+1. Cowbell : `VCO 1` et `VCO 2` en carré, `VCO 2` monté d'environ 6 demi-tons (`PITCH`), mêmes niveaux.
+2. Cymbale : `RING` sur ON pour multiplier les partiels, `MULTI ENGINE` en `NOISE` type `High` par-dessus.
+3. `CUTOFF` ouvert pour la cymbale, plus bas pour la cowbell.
+4. `AMP EG` : `ATTACK` à 0, `SUSTAIN` à 0, `DECAY` court (charleston, cowbell) ou long (crash).
+
+</div>
+</OnYourSynth>
+
+Ces réglages sont des points de départ d'après les principes de Reid, à ajuster à l'oreille.
+
+<Takeaway lang="fr">
+
+- **Cymbale** : des partiels sans ordre, serrés et très aigus ; six carrés mal accordés ou de la FM, puis un coupe-bas.
+- **Cloche** : coup, note de frappe, bourdon ; des partiels en 2:3:4 font entendre une note absente.
+- **Cowbell** : deux carrés sans rapport simple dans un passe-bande, un impact puis une queue.
+
+</Takeaway>

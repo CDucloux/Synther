@@ -1,0 +1,126 @@
+---
+lesson: hammond
+lang: fr
+sections: [stack, table, envelope, loop, knob]
+description: "Le Hammond est un synthé additif électromécanique : neuf tirettes de sinus, une percussion qui ne s'entend qu'à la première note, et une cabine Leslie qui fait tourner le son."
+sources:
+  - title: "Synthesizing Tonewheel Organs: Part 1"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 55, Sound On Sound, novembre 2003"
+    kind: article
+    note: "Roue phonique et capteur, axe unique, sons proches du sinus, neuf tirettes de 0 à 8, hauteurs en pieds, harmoniques 1, 2, 3, 4, 6, 8, 10, 12 et 16 du 16', notation « 80 0000 000 »"
+    url: "https://www.soundonsound.com/techniques/synthesizing-tonewheel-organs-part-1"
+  - title: "Synthesizing Tonewheel Organs: Part 2"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 56, Sound On Sound, décembre 2003"
+    kind: article
+    note: "Imiter trois tirettes sur un monosynthé : sous-oscillateur, impulsion et filtre auto-oscillant accordé sur la troisième harmonique"
+    url: "https://www.soundonsound.com/techniques/synthesizing-tonewheel-organs-part-2"
+  - title: "Synthesizing Hammond Organ Effects"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 57, Sound On Sound, janvier 2004"
+    kind: article
+    note: "Percussion (2e ou 3e harmonique du 8', polyphonique mais à déclenchement unique), clics de touche, A100"
+    url: "https://www.soundonsound.com/techniques/synthesizing-hammond-organ-effects"
+  - title: "Synthesizing The Rest Of The Hammond Organ: Part 1"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 58, Sound On Sound, février 2004"
+    kind: article
+    note: "Cabine Leslie : pavillon des aigus au-dessus de 800 Hz, rotor des graves en dessous, vitesses chorale et tremolo, vibrato et trémolo décalés"
+    url: "https://www.soundonsound.com/techniques/synthesizing-rest-hammond-organ-part-1"
+  - title: "Synthesizing The Rest Of The Hammond Organ: Part 2"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 59, Sound On Sound, mars 2004"
+    kind: article
+    note: "Vibrato par ligne à retard modulée, profondeur de l'effet Doppler d'environ ±1 %, rotor parfois sous 1 Hz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-rest-hammond-organ-part-2"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Sous-oscillateur, RESONANCE au maximum (auto-oscillation), KB TRACKING"
+---
+import HammondLab from '../../../islands/HammondLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Bien avant le Moog, il y avait l'orgue Hammond. Reid le décrit comme un synthé additif, électromécanique plutôt qu'électronique. Tu connais déjà le principe depuis la leçon sur l'additif : ici, il tient dans neuf tirettes.
+
+## Des roues et des tirettes
+
+<Term lang="fr" term="Roue phonique">
+  Une roue crantée qui tourne devant un aimant : chaque cran fait varier le champ et induit un signal dans un capteur. Toutes les roues tournent sur le même axe ; leur taille et leur nombre de crans donnent les hauteurs.
+</Term>
+
+Laurens Hammond voulait que chaque roue donne un son proche du sinus, pour que l'organiste construise ses timbres harmonique par harmonique. Il a retenu neuf tirettes, chacune dosée de 0 à 8.
+
+<HammondLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Tirettes et Leslie" />
+
+## Neuf harmoniques
+
+Les tirettes portent des hauteurs en pieds, comme les jeux d'orgue. Hammond appelle le 8' la fondamentale, mais Reid montre que tout se lit mieux depuis le 16' : chaque tirette est une de ses harmoniques.
+
+<Table title="Tirettes et harmoniques du 16'">
+
+| Tirette | 16' | 5⅓' | 8' | 4' | 2⅔' | 2' | 1⅗' | 1⅓' | 1' |
+|---|---|---|---|---|---|---|---|---|---|
+| Harmonique | 1 | 3 | 2 | 4 | 6 | 8 | 10 | 12 | 16 |
+
+</Table>
+
+Une registration s'écrit en chiffres, groupés comme les tirettes : « 80 0000 000 » est le 16' seul, donc un simple sinus. Pas de 5e, 7e ni 9e harmonique : c'est une partie du caractère du Hammond.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Quelle tirette donne la troisième harmonique du 16' ?" options={["8'", "5⅓'", "4'"]} answer={1} explain="16 divisé par 3 donne 5⅓ : la tirette de 5⅓ pieds sonne une quinte au-dessus du 8', troisième harmonique du 16'." />
+
+## La percussion
+
+La percussion ajoute au début de la note la 2e ou la 3e harmonique du 8', qui s'éteint vite. Elle est polyphonique, mais à déclenchement unique : si une note est déjà tenue, elle ne sonne pas. On joue donc détaché pour l'entendre.
+
+<Callout lang="fr" kind="tip" title="Les clics">
+  À l'origine, le clic des contacts sous les touches était un défaut. Il fait aujourd'hui partie du son, et les émulations numériques l'imitent avec soin.
+</Callout>
+
+## La cabine Leslie
+
+Don Leslie a gardé deux haut-parleurs. Au-dessus de 800 Hz, les aigus sortent par un pavillon qui tourne ; en dessous, les graves passent par un rotor. Chacun a deux vitesses : chorale, lente, et tremolo, rapide.
+
+<Stats items={[{ value: '800 Hz', label: 'séparation graves et aigus' }, { value: '≈ ±1 %', label: 'vibrato dû à l’effet Doppler' }, { value: '< 1 Hz', label: 'rotor en vitesse lente' }]} />
+
+Ce qui tourne fait à la fois un vibrato (le pavillon s'approche, puis s'éloigne), un trémolo (il pointe vers toi, puis ailleurs), une variation de timbre et des échos dans la pièce. Vibrato et trémolo n'ont pas leur sommet au même moment. Reid imite le vibrato par une ligne à retard modulée, qui peut faire vibrer n'importe quel signal. Dans le labo, les vitesses sont les nôtres.
+
+## Sur ton synthé
+
+Reid imite trois tirettes sur un monosynthé avec un tour élégant : le filtre, poussé presque en auto-oscillation, renforce la troisième harmonique du sous-oscillateur.
+
+<OnYourSynth lang="fr" title="Un orgue">
+<div slot="messenger">
+
+1. `OSC 1` en carré au 8', `SUB` monté : le sous-oscillateur donne le 16'.
+2. `RESONANCE` haute, juste sous l'auto-oscillation, `KB TRACKING` ON.
+3. Tourne le `CUTOFF` jusqu'à entendre ressortir la quinte au-dessus du 8' : c'est la troisième harmonique du 16', le 5⅓'.
+4. Enveloppe d'ampli en orgue : attaque et `RELEASE` minimums, `SUSTAIN` à fond. Le Messenger est monophonique : une note à la fois.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` en triangle, `OCTAVE` un cran plus bas que `VCO 2` : le 16' et le 8'.
+2. `VCO 2` en triangle ; dose les deux dans le `MIXER` comme deux tirettes.
+3. `CUTOFF` assez bas pour adoucir les triangles vers des sinus.
+4. `AMP EG` : `ATTACK` à 0, `SUSTAIN` à fond, `RELEASE` minimum, et joue des accords.
+
+</div>
+</OnYourSynth>
+
+Le réglage du Messenger est sensible : le moindre mouvement de l'enveloppe de filtre déplace la coupure accordée, Reid le signale.
+
+<Takeaway lang="fr">
+
+- **Tirettes** : neuf sinus aux harmoniques 1, 2, 3, 4, 6, 8, 10, 12 et 16 du 16', dosés de 0 à 8.
+- **Percussion** : une harmonique qui s'éteint au début de la note, seulement si rien n'est déjà tenu.
+- **Leslie** : aigus et graves qui tournent à part, vibrato et trémolo à la fois, lent ou rapide.
+
+</Takeaway>

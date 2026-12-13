@@ -35,7 +35,7 @@ export interface Hit {
 let noiseBuffer: AudioBuffer | null = null;
 
 /** Deux secondes de bruit blanc (échantillons au hasard, indépendants), lues en boucle. */
-function whiteNoise(ctx: AudioContext): AudioBuffer {
+export function whiteNoise(ctx: AudioContext): AudioBuffer {
   if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
   const length = ctx.sampleRate * 2;
   noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);

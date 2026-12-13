@@ -1,0 +1,126 @@
+---
+lesson: hammond
+lang: en
+sections: [stack, table, envelope, loop, knob]
+description: "The Hammond is an electromechanical additive synth: nine drawbars of sines, a percussion heard only on the first note, and a Leslie cabinet that spins the sound."
+sources:
+  - title: "Synthesizing Tonewheel Organs: Part 1"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 55, Sound On Sound, November 2003"
+    kind: article
+    note: "Tonewheel and pickup, single axle, near-sine tones, nine drawbars from 0 to 8, pitches in feet, harmonics 1, 2, 3, 4, 6, 8, 10, 12 and 16 of the 16', notation \"80 0000 000\""
+    url: "https://www.soundonsound.com/techniques/synthesizing-tonewheel-organs-part-1"
+  - title: "Synthesizing Tonewheel Organs: Part 2"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 56, Sound On Sound, December 2003"
+    kind: article
+    note: "Imitating three drawbars on a monosynth: sub-oscillator, pulse and a self-oscillating filter tuned to the third harmonic"
+    url: "https://www.soundonsound.com/techniques/synthesizing-tonewheel-organs-part-2"
+  - title: "Synthesizing Hammond Organ Effects"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 57, Sound On Sound, January 2004"
+    kind: article
+    note: "Percussion (2nd or 3rd harmonic of the 8', polyphonic but single-triggered), key clicks, A100"
+    url: "https://www.soundonsound.com/techniques/synthesizing-hammond-organ-effects"
+  - title: "Synthesizing The Rest Of The Hammond Organ: Part 1"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 58, Sound On Sound, February 2004"
+    kind: article
+    note: "Leslie cabinet: treble horn above 800 Hz, bass rotor below, chorale and tremolo speeds, offset vibrato and tremolo"
+    url: "https://www.soundonsound.com/techniques/synthesizing-rest-hammond-organ-part-1"
+  - title: "Synthesizing The Rest Of The Hammond Organ: Part 2"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 59, Sound On Sound, March 2004"
+    kind: article
+    note: "Vibrato from a modulated delay line, Doppler depth of about ±1%, rotor sometimes below 1 Hz"
+    url: "https://www.soundonsound.com/techniques/synthesizing-rest-hammond-organ-part-2"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Sub-oscillator, RESONANCE at maximum (self-oscillation), KB TRACKING"
+---
+import HammondLab from '../../../islands/HammondLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Long before the Moog, there was the Hammond organ. Reid describes it as an additive synth, electromechanical rather than electronic. You already know the principle from the additive lesson: here, it fits into nine drawbars.
+
+## Wheels and drawbars
+
+<Term lang="en" term="Tonewheel">
+  A notched wheel spinning in front of a magnet: each notch changes the field and induces a signal in a pickup. All the wheels turn on the same axle; their size and number of notches set the pitches.
+</Term>
+
+Laurens Hammond wanted each wheel to give a near-sine tone, so the organist could build timbres harmonic by harmonic. He settled on nine drawbars, each set from 0 to 8.
+
+<HammondLab client:visible={{ rootMargin: '600px' }} lang="en" title="Drawbars and Leslie" />
+
+## Nine harmonics
+
+The drawbars carry pitches in feet, like organ stops. Hammond calls the 8' the fundamental, but Reid shows that everything reads better from the 16': each drawbar is one of its harmonics.
+
+<Table title="Drawbars and harmonics of the 16'">
+
+| Drawbar | 16' | 5⅓' | 8' | 4' | 2⅔' | 2' | 1⅗' | 1⅓' | 1' |
+|---|---|---|---|---|---|---|---|---|---|
+| Harmonic | 1 | 3 | 2 | 4 | 6 | 8 | 10 | 12 | 16 |
+
+</Table>
+
+A registration is written in digits, grouped like the drawbars: "80 0000 000" is the 16' alone, so a plain sine. No 5th, 7th or 9th harmonic: that is part of the Hammond's character.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Which drawbar gives the third harmonic of the 16'?" options={["8'", "5⅓'", "4'"]} answer={1} explain="16 divided by 3 gives 5⅓: the 5⅓-foot drawbar sounds a fifth above the 8', the third harmonic of the 16'." />
+
+## The percussion
+
+The percussion adds the 2nd or 3rd harmonic of the 8' at the start of the note, dying away fast. It is polyphonic, but single-triggered: if a note is already held, it does not sound. So you play detached to hear it.
+
+<Callout lang="en" kind="tip" title="The clicks">
+  Originally, the click of the contacts under the keys was a flaw. Today it is part of the sound, and digital emulations imitate it with care.
+</Callout>
+
+## The Leslie cabinet
+
+Don Leslie kept two speakers. Above 800 Hz, the treble comes out of a spinning horn; below, the bass goes through a rotor. Each has two speeds: chorale, slow, and tremolo, fast.
+
+<Stats items={[{ value: '800 Hz', label: 'bass and treble split' }, { value: '≈ ±1%', label: 'vibrato from the Doppler effect' }, { value: '< 1 Hz', label: 'rotor at slow speed' }]} />
+
+What spins makes a vibrato (the horn comes closer, then moves away), a tremolo (it points at you, then elsewhere), a change of tone and echoes in the room, all at once. Vibrato and tremolo do not peak at the same moment. Reid imitates the vibrato with a modulated delay line, which can make any signal waver. In the lab, the speeds are ours.
+
+## On your synth
+
+Reid imitates three drawbars on a monosynth with an elegant trick: the filter, pushed almost into self-oscillation, boosts the third harmonic of the sub-oscillator.
+
+<OnYourSynth lang="en" title="An organ">
+<div slot="messenger">
+
+1. `OSC 1` on square at 8', `SUB` up: the sub-oscillator gives the 16'.
+2. `RESONANCE` high, just below self-oscillation, `KB TRACKING` ON.
+3. Turn `CUTOFF` until you hear the fifth above the 8' come out: that is the third harmonic of the 16', the 5⅓'.
+4. Organ-style amp envelope: minimum attack and `RELEASE`, `SUSTAIN` full. The Messenger is monophonic: one note at a time.
+
+</div>
+<div slot="xd">
+
+1. `VCO 1` on triangle, `OCTAVE` one step lower than `VCO 2`: the 16' and the 8'.
+2. `VCO 2` on triangle; balance them in the `MIXER` like two drawbars.
+3. `CUTOFF` low enough to soften the triangles towards sines.
+4. `AMP EG`: `ATTACK` at 0, `SUSTAIN` full, minimum `RELEASE`, and play chords.
+
+</div>
+</OnYourSynth>
+
+The Messenger setting is touchy: the slightest filter envelope movement shifts the tuned cutoff, as Reid points out.
+
+<Takeaway lang="en">
+
+- **Drawbars**: nine sines at harmonics 1, 2, 3, 4, 6, 8, 10, 12 and 16 of the 16', set from 0 to 8.
+- **Percussion**: a harmonic that dies away at the start of the note, only if nothing is already held.
+- **Leslie**: treble and bass spinning separately, vibrato and tremolo at once, slow or fast.
+
+</Takeaway>

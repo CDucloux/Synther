@@ -32,6 +32,9 @@ import { playSynthBrasses } from './synth-brass';
 import { playPluckStabs } from './pluck';
 import { playSupersaws } from './supersaw';
 import { playPatches } from './patch-builder';
+import { playKits } from './drum-kit';
+import { playFlutes } from './flute';
+import { playHammonds } from './hammond';
 import { playPads } from './pad';
 import { playChoirs } from './choir';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
@@ -182,6 +185,18 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.pad) {
     const voice = playPads(question.pad, seconds / question.pad.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.hammond) {
+    const voice = playHammonds(question.hammond, seconds / question.hammond.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.flute) {
+    const voice = playFlutes(question.flute, seconds / question.flute.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.kit) {
+    const voice = playKits(question.kit, seconds / question.kit.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.patch) {
