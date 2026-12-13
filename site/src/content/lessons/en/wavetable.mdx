@@ -1,0 +1,116 @@
+---
+lesson: wavetable
+lang: en
+sections: [table, stairs, harmonics, mixer, knob]
+description: "A digital oscillator stores one period of a wave in a table of points and reads it back in a loop, faster or slower depending on the note. Table size and how it reads between points set its quality; chaining several tables makes a wavetable synth."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapter 2: Wavetables and samplers"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (author's online book)"
+    kind: book
+    note: "Table lookup z[n] = x[y[n]], wavetable oscillator driven by a sawtooth phase (2.1), table computed from a Fourier series, crossfade between two tables y + x(z − y) with matching phases, a succession of timbres (2.1), non-interpolating, linear and cubic lookup, error falling 12 dB each time the table doubles (2.5)"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE p. 17 to 20: noise, VPM (one carrier and one modulator, 16 types), USR (up to 16 loaded user oscillators, logue SDK)"
+  - title: "logue SDK"
+    author: "Korg"
+    venue: "GitHub, korginc/logue-sdk repository"
+    kind: manual
+    note: "User oscillators for the minilogue xd; the « waves » demo, a morphing wavetable oscillator using the wavetables provided by the API"
+    url: "https://github.com/korginc/logue-sdk"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Analog oscillators: WAVESHAPE moves the wave continuously from triangle to saw to narrow pulse"
+---
+
+import WavetableLab from '../../../islands/WavetableLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+An analog oscillator builds its wave with a circuit. A digital oscillator reads it from memory: one period stored as a list of numbers, read back in a loop. Reading faster gives a higher note.
+
+## A wave stored in a table
+
+<Term lang="en" term="Wavetable">A list of N numbers describing one period of a wave. It is read back in a loop: its shape gives the timbre, the reading speed gives the note.</Term>
+
+Puckette describes the wavetable oscillator as two blocks. A phase climbs from 0 to N then starts again at 0, like a sawtooth. Its value is used as an address in the table: the output is the number stored there.
+
+<Formula math={`z[n] = x[y[n]]`} caption="Table lookup (Puckette, ch. 2): x is the table, y the phase, z the output">z[n] = x[y[n]]</Formula>
+
+The phase moves N × f / R points per sample, where f is the note and R the sample rate. The table is computed once and for all, for instance by adding harmonics, as in the additive lesson.
+
+## Between two points: steps or segments
+
+The phase rarely lands exactly on a point. Without interpolation (computing a value between two known points), you keep the previous point: the wave becomes a staircase. With linear interpolation, you draw a straight line between the two neighbours.
+
+<WavetableLab client:visible={{ rootMargin: '600px' }} lang="en" title="Wavetable" />
+
+Listen to the sine at 8 points without interpolation, then linear, then at 2048 points. The steps add a high grit that does not belong to the wave.
+
+<Stats items={[{ value: '− 12 dB', label: 'of error each time the table doubles, linear reading' }, { value: '4', label: 'points at least for this rule to hold' }, { value: '3', label: 'common readings: rounded, linear, cubic' }]} />
+
+Puckette measures the error on a sine: with linear interpolation, it falls about 12 dB each time the table doubles. A large table read linearly is enough for a clean sound.
+
+## What a table can hold
+
+<Callout kind="tip">A table of N points can only describe harmonics below N / 2. A 16-point table holds 7 harmonics at most: the saw loses its highs.</Callout>
+
+That is why the lab's saw is dull at 16 points and bright at 2048. The lab's engine also stops at 40 harmonics: beyond that, high notes would go past half the sample rate and fold back (sample and hold lesson).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The table grows from 1024 to 2048 points, read linearly. What happens to the error?" options={['It doubles', 'It falls by about 12 dB', 'It does not change']} answer={1} explain="According to Puckette, the error of linear lookup falls by about 12 dB each time the table doubles." />
+
+## Sliding from one table to the next
+
+A wavetable synth stores several tables in a row. A position picks a place in the row; between two tables, it crossfades.
+
+<Formula math={`y + x (z - y)`} caption="Crossfade between two tables y and z, x from 0 to 1 (Puckette, 2.1)">y + x (z − y)</Formula>
+
+Puckette advises keeping the same phases from one table to the next: the harmonics then add up instead of cancelling. Turn the lab's position: sine, triangle, saw and square blend into each other. Hand this position to an envelope or an LFO and the timbre moves during the note.
+
+<Table title="The lab's tables">
+
+| Position | Table | Harmonics |
+| --- | --- | --- |
+| 0 | sine | fundamental only |
+| 1 | triangle | odd, at 1/n² |
+| 2 | saw | all, at 1/n |
+| 3 | square | odd, at 1/n |
+
+</Table>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Digital or analog">
+<div slot="messenger">
+
+1. The Messenger is analog: no table, its oscillators are circuits.
+2. `WAVESHAPE` still slides the wave continuously: triangle around 11 o'clock, saw at noon, square around 1 o'clock, narrow pulse fully clockwise.
+3. Hand this slide to the `LFO` for a moving timbre, an analog cousin of a wavetable position.
+
+</div>
+<div slot="xd">
+
+1. The `MULTI ENGINE` is digital: pick `VPM` or `USR` with its switch.
+2. `VPM`: one carrier and one modulator, 16 types on `TYPE`, depth on `SHAPE` (manual p. 19).
+3. `USR`: up to 16 oscillators loaded from the logue SDK, wavetable ones included; `SHAPE` sets whatever the oscillator assigns to it, often the position (manual p. 20).
+4. Set the `LFO` to `SHAPE` to sweep through the tables.
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A digital oscillator **reads back a table**: the shape gives the timbre, the speed gives the note.
+- A **larger, interpolated table** sounds cleaner: about 12 dB better each time it doubles, read linearly.
+- A **wavetable** synth chains several tables and crossfades from one to the next.
+
+</Takeaway>

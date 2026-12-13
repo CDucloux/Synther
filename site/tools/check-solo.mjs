@@ -61,6 +61,8 @@ const STARTERS = [
   'playHammonds',
   'playDrive',
   'playDrives',
+  'playWavetable',
+  'playWavetables',
   'playChoir',
   'playChoirs',
   'playSync',

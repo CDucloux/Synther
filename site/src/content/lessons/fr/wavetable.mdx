@@ -1,0 +1,116 @@
+---
+lesson: wavetable
+lang: fr
+sections: [table, stairs, harmonics, mixer, knob]
+description: "Un oscillateur numérique range une période d'onde dans une table de points et la relit en boucle, plus ou moins vite selon la note. La taille de la table et la façon de lire entre les points font sa qualité ; enchaîner plusieurs tables fait le wavetable."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapitre 2 : Wavetables and samplers"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (livre en ligne de l'auteur)"
+    kind: book
+    note: "Lecture de table z[n] = x[y[n]], oscillateur à table piloté par une phase en dent de scie (2.1), table calculée par série de Fourier, fondu entre deux tables y + x(z − y) et phases alignées, suite de timbres (2.1), lecture sans interpolation, linéaire, cubique, erreur qui baisse de 12 dB quand la table double (2.5)"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE p. 17 à 20 : bruit, VPM (une porteuse et une modulante, 16 types), USR (jusqu'à 16 oscillateurs utilisateur chargés, logue SDK)"
+  - title: "logue SDK"
+    author: "Korg"
+    venue: "GitHub, dépôt korginc/logue-sdk"
+    kind: manual
+    note: "Oscillateurs utilisateur pour le minilogue xd ; démonstration « waves », oscillateur wavetable à morphing qui utilise les tables fournies par l'API"
+    url: "https://github.com/korginc/logue-sdk"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Oscillateurs analogiques : WAVESHAPE fait passer l'onde en continu du triangle à la scie puis à l'impulsion étroite"
+---
+
+import WavetableLab from '../../../islands/WavetableLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un oscillateur analogique fabrique son onde avec un circuit. Un oscillateur numérique la lit dans la mémoire : une période rangée dans une liste de nombres, relue en boucle. Lire plus vite donne une note plus aiguë.
+
+## Une onde rangée dans une table
+
+<Term lang="fr" term="Table d'onde (wavetable)">Liste de N nombres qui décrit une période d'onde. On la relit en boucle : sa forme donne le timbre, la vitesse de lecture donne la note.</Term>
+
+Puckette décrit l'oscillateur à table en deux blocs. Une phase monte de 0 à N puis repart à 0, comme une dent de scie. Sa valeur sert d'adresse dans la table : la sortie est le nombre rangé à cet endroit.
+
+<Formula math={`z[n] = x[y[n]]`} caption="Lecture de table (Puckette, ch. 2) : x est la table, y la phase, z la sortie">z[n] = x[y[n]]</Formula>
+
+La phase avance de N × f / R points à chaque échantillon, où f est la note et R la fréquence d'échantillonnage. La table se calcule une fois pour toutes, par exemple en additionnant des harmoniques, comme dans la leçon sur l'additive.
+
+## Entre deux points : marches ou segments
+
+La phase tombe rarement pile sur un point. Sans interpolation (calcul d'une valeur entre deux points connus), on garde le point d'avant : l'onde devient un escalier. En linéaire, on tire une droite entre les deux points voisins.
+
+<WavetableLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Table d'onde" />
+
+Écoute le sinus à 8 points sans interpolation, puis en linéaire, puis à 2048 points. Les marches ajoutent un grain aigu qui n'appartient pas à l'onde.
+
+<Stats items={[{ value: '− 12 dB', label: 'd\'erreur à chaque doublement de la table, en linéaire' }, { value: '4', label: 'points au moins pour que cette règle tienne' }, { value: '3', label: 'lectures courantes : arrondie, linéaire, cubique' }]} />
+
+Puckette chiffre l'erreur sur un sinus : en linéaire, elle baisse d'environ 12 dB chaque fois que la table double. Une grande table lue en linéaire suffit donc à un son propre.
+
+## Ce qu'une table peut tenir
+
+<Callout kind="tip">Une table de N points ne peut décrire que des harmoniques de rang inférieur à N / 2. Une table de 16 points tient au plus 7 harmoniques : la scie y perd ses aigus.</Callout>
+
+C'est pour cela que le labo fait une scie terne à 16 points et brillante à 2048. Le moteur du labo s'arrête aussi à 40 harmoniques : au-delà, les notes aiguës dépasseraient la moitié de la fréquence d'échantillonnage et se replieraient (leçon sur le sample and hold).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La table passe de 1024 à 2048 points, lue en linéaire. Que devient l'erreur ?" options={['Elle double', 'Elle baisse d\'environ 12 dB', 'Elle ne change pas']} answer={1} explain="D'après Puckette, l'erreur d'une lecture linéaire baisse d'environ 12 dB à chaque doublement de la table." />
+
+## Glisser d'une table à l'autre
+
+Un synthé wavetable range plusieurs tables à la suite. Une position choisit l'endroit de la suite ; entre deux tables, on fait un fondu enchaîné.
+
+<Formula math={`y + x (z - y)`} caption="Fondu entre deux tables y et z, x de 0 à 1 (Puckette, 2.1)">y + x (z − y)</Formula>
+
+Puckette conseille de garder les mêmes phases d'une table à l'autre : les harmoniques s'additionnent alors sans s'annuler. Tourne la position du labo : sinus, triangle, scie, carré se fondent l'un dans l'autre. Confiée à une enveloppe ou un LFO, cette position fait bouger le timbre pendant la note.
+
+<Table title="Les tables du labo">
+
+| Position | Table | Harmoniques |
+| --- | --- | --- |
+| 0 | sinus | la fondamentale seule |
+| 1 | triangle | impaires, en 1/n² |
+| 2 | scie | toutes, en 1/n |
+| 3 | carré | impaires, en 1/n |
+
+</Table>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Numérique ou analogique">
+<div slot="messenger">
+
+1. Le Messenger est analogique : pas de table, ses oscillateurs sont des circuits.
+2. `WAVESHAPE` fait pourtant glisser l'onde en continu : triangle vers 11 h, scie à midi, carré vers 13 h, impulsion étroite à fond.
+3. Confie ce glissement au `LFO` pour un timbre qui bouge, cousin analogique de la position d'une wavetable.
+
+</div>
+<div slot="xd">
+
+1. Le `MULTI ENGINE` est numérique : choisis `VPM` ou `USR` avec son sélecteur.
+2. `VPM` : une porteuse et une modulante, 16 types au `TYPE`, profondeur au `SHAPE` (manuel p. 19).
+3. `USR` : jusqu'à 16 oscillateurs chargés depuis le logue SDK, dont des oscillateurs wavetable ; `SHAPE` règle ce que l'oscillateur prévoit, souvent la position (manuel p. 20).
+4. Mets le `LFO` sur `SHAPE` pour faire parcourir les tables.
+
+</div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Un oscillateur numérique **relit une table** : la forme donne le timbre, la vitesse donne la note.
+- Une table **plus grande et interpolée** sonne plus propre : en linéaire, environ 12 dB de mieux à chaque doublement.
+- Le **wavetable** enchaîne plusieurs tables et glisse de l'une à l'autre par fondu.
+
+</Takeaway>
