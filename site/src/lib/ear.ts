@@ -35,6 +35,7 @@ import { playPatches } from './patch-builder';
 import { playKits } from './drum-kit';
 import { playFlutes } from './flute';
 import { playHammonds } from './hammond';
+import { playDrives } from './drive';
 import { playPads } from './pad';
 import { playChoirs } from './choir';
 import { BASS_PLUCK, PIANO, CLICK, CLICK_HZ, audioContext, playNote, playTremolo, playSequence, startEnvelopedNote, startVoice } from './audio';
@@ -185,6 +186,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.pad) {
     const voice = playPads(question.pad, seconds / question.pad.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.drive) {
+    const voice = playDrives(question.drive, seconds / question.drive.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.hammond) {

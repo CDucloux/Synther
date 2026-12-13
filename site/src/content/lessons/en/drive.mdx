@@ -1,0 +1,118 @@
+---
+lesson: drive
+lang: en
+sections: [wave, harmonics, filter, loop, knob]
+description: "Saturating means pushing a signal into a curve that levels off: the wave bends and gains harmonics. Depending on the curve, they are odd, even, or folded."
+sources:
+  - title: "Physical Audio Signal Processing : Soft Clipping, Cubic Soft Clipper, Enhancing Even Harmonics, Nonlinear Elements"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford University (online book)"
+    kind: book
+    note: "Soft clipper x - x³/3, input gain that sets the distortion, any odd curve creates only odd harmonics, input offset for even harmonics, a nonlinearity widens the bandwidth and can alias, especially inside a loop"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Soft_Clipping.html"
+  - title: "An Introduction To VCAs"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 9, Sound On Sound, January 2000"
+    kind: article
+    note: "A VCA cannot exceed ±10 V: the signal is clipped, a harsh distortion that disappears when the signal comes back down"
+    url: "https://www.soundonsound.com/techniques/introduction-vcas"
+  - title: "Synthesizing Hammond Organ Effects"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 57, Sound On Sound, January 2004"
+    kind: article
+    note: "A VCA driven into clipping compresses chords like a Hammond; most synths are factory-set to prevent it"
+    url: "https://www.soundonsound.com/techniques/synthesizing-hammond-organ-effects"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Saturation at the input and in the stages of the Moog ladder, model of the site's filter"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "FB/EXT IN: with nothing in EXT IN, feeds the MIXER output back to its input; WAVESHAPE below triangle: diode-transistor wavefolder"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Filter DRIVE: 0, 50 or 100%"
+---
+import DriveLab from '../../../islands/DriveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+So far, every module did exactly what it was told. A circuit pushed too hard levels off instead: the wave bends and gains harmonics. That flaw has become a control: drive.
+
+## A curve that levels off
+
+<Term lang="en" term="Drive">
+  The gain that pushes the signal into a stage that saturates. A little drive: the signal stays in the straight part of the curve, clean. A lot: it reaches the knees, and bends.
+</Term>
+
+Julius Smith, at Stanford, describes the simplest soft clipper: a cubic that flattens gently, then levels off.
+
+<Formula math={`f(x) = x - x^3 / 3 quad "for" -1 <= x <= 1`} caption="Cubic soft clipper (Smith)">f(x) = x − x³/3, for −1 ≤ x ≤ 1</Formula>
+
+Beyond ±1, the output stays at ±2/3. The input gain chooses how far into the curve you go: it sets the distortion.
+
+<DriveLab client:visible={{ rootMargin: '600px' }} lang="en" title="Saturation" />
+
+## Odd or even
+
+An odd curve treats the top and bottom of the wave the same way. Smith sums it up: it creates only odd harmonics, as in a square wave. Push a sine into the soft curve: it rounds into a square.
+
+For even harmonics, you have to break that symmetry. The simplest way is to offset the input before the curve: the top saturates earlier than the bottom, and the octave appears. Smith reports that these even harmonics are considered useful for imitating valves.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A symmetric curve saturates a sine. Which harmonics does it add?" options={['The even ones', 'The odd ones', 'All of them']} answer={1} explain="An odd curve creates only odd harmonics (3, 5, 7…): the sine tends towards a square." />
+
+Hard clipping cuts the peaks flat, with no rounded knee: more highs, harsher. That is what an overdriven VCA does: Reid recalls it cannot exceed ±10 V, and that the distortion disappears as soon as the signal comes back down.
+
+## Where to saturate
+
+Before the filter, saturation creates harmonics that the filter can then soften. In the filter, the Moog ladder itself saturates: Huovilainen models this saturation at the input and in the stages; it is the site's filter.
+
+On a chord, saturation also acts like a compressor. Reid notes that a VCA driven into clipping compresses chords like a Hammond, and that most synths are factory-set to prevent it.
+
+<Callout lang="en" kind="warning" title="Aliasing lurks">
+  A curve widens the spectrum: in digital, harmonics created above half the sample rate fold back. The lab computes the curve at four times the rate to avoid it.
+</Callout>
+
+## Feedback, and folding
+
+The Messenger has an `FB/EXT IN` knob. With nothing in `EXT IN`, it feeds the `MIXER` output back to its input: the signal goes round the circuit again and picks up grit. Smith warns that in a loop, the spectrum widening builds up with every pass.
+
+Folding does the opposite of saturation. Instead of levelling off, a wave that is too big folds back inwards and forms new peaks. On the Messenger, turning `WAVESHAPE` below the triangle engages a diode-transistor wavefolder.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Some grit">
+<div slot="messenger">
+
+1. `FB/EXT IN` around 9:30 to 11:00 for weight on a bass, higher for outright grit; at `MIN` for a clean sound.
+2. Turn the `MIXER` up: the louder the signal, the more the loop saturates.
+3. Wavefolder: `WAVESHAPE` below 11:00 (the triangle), then turn towards `MIN` to fold more and more.
+4. The filter after the saturation tames the new highs: lower `CUTOFF` if it fizzes.
+
+</div>
+<div slot="xd">
+
+1. Filter `DRIVE`: 0%, 50% or 100%.
+2. Open `CUTOFF` to hear what the drive adds, close it to round it off.
+3. On chords, drive glues the notes together: try with and without.
+
+</div>
+</OnYourSynth>
+
+The `FB/EXT IN` positions come from our bass sheets, set by ear on the Messenger.
+
+<Takeaway lang="en">
+
+- **Curve**: drive pushes the signal towards the knees; soft, hard, or folded.
+- **Symmetry**: an odd curve adds only odd harmonics; an offset adds the even ones.
+- **Loop**: the Messenger's feedback sends the signal round again, the grit builds up.
+
+</Takeaway>

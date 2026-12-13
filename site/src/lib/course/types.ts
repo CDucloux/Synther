@@ -35,6 +35,7 @@ import type { PatchSettings } from '../patch-builder';
 import type { KitSettings } from '../drum-kit';
 import type { FluteSettings } from '../flute';
 import type { HammondSettings } from '../hammond';
+import type { DriveSettings } from '../drive';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -126,6 +127,8 @@ export interface EarQuestion {
   flute?: FluteSettings[];
   /** Orgue Hammond (`hammond.ts`) : deux accords avec chaque réglage, l'un après l'autre. */
   hammond?: HammondSettings[];
+  /** Saturation (`drive.ts`) : la phrase ou l'accord avec chaque réglage, l'un après l'autre. */
+  drive?: DriveSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */

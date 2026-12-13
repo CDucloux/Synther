@@ -1,0 +1,118 @@
+---
+lesson: drive
+lang: fr
+sections: [wave, harmonics, filter, loop, knob]
+description: "Saturer, c'est pousser un signal dans une courbe qui plafonne : l'onde se déforme et gagne des harmoniques. Selon la courbe, elles sont impaires, paires, ou repliées."
+sources:
+  - title: "Physical Audio Signal Processing : Soft Clipping, Cubic Soft Clipper, Enhancing Even Harmonics, Nonlinear Elements"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Université Stanford (livre en ligne)"
+    kind: book
+    note: "Écrêteur doux x - x³/3, gain d'entrée qui règle la distorsion, toute courbe impaire ne crée que des harmoniques impaires, décalage d'entrée pour des harmoniques paires, une non-linéarité élargit la bande et peut replier (aliasing), surtout dans une boucle"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Soft_Clipping.html"
+  - title: "An Introduction To VCAs"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 9, Sound On Sound, janvier 2000"
+    kind: article
+    note: "Un VCA ne dépasse pas ±10 V : le signal est écrêté, distorsion dure qui disparaît quand le signal redescend"
+    url: "https://www.soundonsound.com/techniques/introduction-vcas"
+  - title: "Synthesizing Hammond Organ Effects"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 57, Sound On Sound, janvier 2004"
+    kind: article
+    note: "Un VCA poussé jusqu'à l'écrêtage comprime les accords comme un Hammond ; la plupart des synthés sont réglés en usine pour l'empêcher"
+    url: "https://www.soundonsound.com/techniques/synthesizing-hammond-organ-effects"
+  - title: "Non-Linear Digital Implementation of the Moog Ladder Filter"
+    author: "Antti Huovilainen"
+    venue: "DAFx 2004"
+    kind: paper
+    note: "Saturation à l'entrée et dans les étages de l'échelle de Moog, modèle du filtre du site"
+    url: "https://dafx.de/paper-archive/2004/P_061.PDF"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "FB/EXT IN : sans câble dans EXT IN, renvoie la sortie du MIXER à son entrée ; WAVESHAPE sous le triangle : wavefolder à diodes et transistors"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "DRIVE du filtre : 0, 50 ou 100 %"
+---
+import DriveLab from '../../../islands/DriveLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Jusqu'ici, chaque module faisait exactement ce qu'on lui demandait. Un circuit poussé trop fort, lui, plafonne : l'onde se déforme et gagne des harmoniques. Ce défaut est devenu un réglage, le drive.
+
+## Une courbe qui plafonne
+
+<Term lang="fr" term="Drive">
+  Le gain qui pousse le signal dans un étage qui sature. Peu de drive : le signal reste dans la zone droite de la courbe, propre. Beaucoup : il atteint les coudes, et se déforme.
+</Term>
+
+Julius Smith, à Stanford, décrit l'écrêteur doux le plus simple : une cubique qui s'aplatit en douceur, puis plafonne.
+
+<Formula math={`f(x) = x - x^3 / 3 quad "pour" -1 <= x <= 1`} caption="Écrêteur doux cubique (Smith)">f(x) = x − x³/3, pour −1 ≤ x ≤ 1</Formula>
+
+Au-delà de ±1, la sortie reste à ±2/3. Le gain d'entrée choisit jusqu'où on va dans la courbe : c'est lui qui règle la distorsion.
+
+<DriveLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Saturation" />
+
+## Impaires ou paires
+
+Une courbe impaire traite le haut et le bas de l'onde de la même façon. Smith le résume : elle ne crée que des harmoniques impaires, comme dans un carré. Pousse un sinus dans la courbe douce : il s'arrondit en carré.
+
+Pour des harmoniques paires, il faut casser cette symétrie. Le plus simple est de décaler l'entrée avant la courbe : le haut sature plus tôt que le bas, et l'octave apparaît. Smith rapporte que ces harmoniques paires sont jugées utiles pour imiter les lampes.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une courbe symétrique sature un sinus. Quelles harmoniques ajoute-t-elle ?" options={['Les paires', 'Les impaires', 'Toutes']} answer={1} explain="Une courbe impaire ne crée que des harmoniques impaires (3, 5, 7…) : le sinus tend vers un carré." />
+
+L'écrêtage dur coupe les crêtes net, sans coude arrondi : plus d'aigus, plus agressif. C'est ce que fait un VCA trop poussé : Reid rappelle qu'il ne peut pas dépasser ±10 V, et que la distorsion disparaît dès que le signal redescend.
+
+## Où saturer
+
+Avant le filtre, la saturation crée des harmoniques que le filtre peut ensuite adoucir. Dans le filtre, c'est l'échelle de Moog elle-même qui sature : Huovilainen modélise cette saturation à l'entrée et dans les étages, c'est le filtre du site.
+
+Sur un accord, la saturation agit aussi comme un compresseur. Reid note qu'un VCA poussé jusqu'à l'écrêtage comprime les accords comme un Hammond, et que la plupart des synthés sont réglés en usine pour l'empêcher.
+
+<Callout lang="fr" kind="warning" title="Le repliement guette">
+  Une courbe élargit le spectre : en numérique, les harmoniques créées au-delà de la moitié de la fréquence d'échantillonnage se replient. Le labo calcule la courbe à quatre fois la fréquence pour l'éviter.
+</Callout>
+
+## Le feedback, et le repli
+
+Le Messenger a un potard `FB/EXT IN`. Sans câble dans `EXT IN`, il renvoie la sortie du `MIXER` à son entrée : le signal repasse dans le circuit et se charge en grain. Smith prévient que dans une boucle, l'élargissement du spectre s'accumule à chaque tour.
+
+Le repli fait l'inverse de la saturation. Au lieu de plafonner, l'onde trop grande se replie vers l'intérieur et forme de nouvelles crêtes. Sur le Messenger, tourner `WAVESHAPE` sous le triangle engage un wavefolder à diodes et transistors.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Du grain">
+<div slot="messenger">
+
+1. `FB/EXT IN` vers 9:30 à 11:00 pour du gras sur une basse, plus haut pour du grain franc ; à `MIN` pour un son propre.
+2. Monte le `MIXER` : plus le signal est fort, plus la boucle sature.
+3. Wavefolder : `WAVESHAPE` sous 11:00 (le triangle), puis tourne vers `MIN` pour replier de plus en plus.
+4. Le filtre après la saturation dose les aigus créés : baisse le `CUTOFF` si ça grésille.
+
+</div>
+<div slot="xd">
+
+1. `DRIVE` du filtre : 0 %, 50 % ou 100 %.
+2. Ouvre le `CUTOFF` pour entendre ce que le drive ajoute, referme-le pour l'arrondir.
+3. Sur des accords, le drive soude les notes : essaie avec et sans.
+
+</div>
+</OnYourSynth>
+
+Les positions de `FB/EXT IN` viennent de nos fiches de basses, calées à l'oreille sur le Messenger.
+
+<Takeaway lang="fr">
+
+- **Courbe** : le drive pousse le signal vers les coudes ; douce, dure, ou repliée.
+- **Symétrie** : une courbe impaire n'ajoute que des harmoniques impaires ; un décalage ajoute les paires.
+- **Boucle** : le feedback du Messenger fait repasser le signal, le grain s'accumule.
+
+</Takeaway>
