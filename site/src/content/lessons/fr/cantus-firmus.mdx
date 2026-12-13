@@ -1,0 +1,82 @@
+---
+lesson: cantus-firmus
+lang: fr
+sections: [book, list, stairs]
+description: "Le cantus firmus est la ligne de départ du contrepoint : une dizaine de notes égales, qui partent de la tonique et y reviennent, avancent surtout par degrés, rattrapent chaque grand saut et n'ont qu'un sommet."
+sources:
+  - title: "Cantus firmus"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "8 à 16 rondes ; début et fin sur do, finale atteinte par degré (ré-do, parfois si-do) ; étendue d'une dixième au plus, souvent moins d'une octave ; un seul sommet ; surtout des degrés ; saut d'une quarte ou plus suivi d'un degré en sens inverse ; deux sauts de suite au plus, jamais deux dans le même sens ; intervalles mélodiques consonants ; tendances mélodiques d'après Huron"
+    url: "https://openmusictheory.github.io/cantusFirmus.html"
+  - title: "Introduction to species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Fux, Gradus ad Parnassum (1725), méthode par espèces"
+    url: "https://openmusictheory.github.io/speciesIntro.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.1 : Species counterpoint"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Fux (1725) ; règles d'école légèrement modifiées et simplifiées par rapport à lui"
+    url: "https://musictheory.pugetsound.edu/mt21c/SpeciesCounterpoint.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Avant d'écrire deux voix, il faut savoir en écrire une. Le contrepoint d'école part d'une ligne simple, le cantus firmus, contre laquelle on écrira ensuite la deuxième voix.
+
+## Une méthode de 1725
+
+<Term lang="fr" term="Cantus firmus (chant donné)">
+  Ligne de notes toutes égales (des rondes), donnée au départ d'un exercice de contrepoint. On écrit la deuxième voix au-dessus ou au-dessous.
+</Term>
+
+Open Music Theory et Hutchinson partent tous deux du Gradus ad Parnassum de Johann Joseph Fux (1725), qui enseigne le contrepoint par étapes, les « espèces ». Le cantus firmus en est le point de départ.
+
+## Les règles d'une bonne ligne
+
+<Table title="Un cantus firmus (Open Music Theory)" icon="list">
+
+| Règle | Concrètement |
+| --- | --- |
+| Longueur | 8 à 16 notes, toutes de même durée |
+| Début et fin | sur la tonique (do) ; dernière note atteinte par degré, ré-do ou si-do |
+| Étendue | une dixième au plus, souvent moins d'une octave |
+| Sommet | une seule note la plus haute |
+| Mouvement | surtout des degrés |
+| Sauts | une quarte ou plus : rattrapée par un degré en sens inverse ; deux sauts de suite au plus, jamais dans le même sens |
+| Intervalles | consonants : pas de triton, pas de septième |
+
+</Table>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Deux lignes" examples={['cantus', 'broken']} />
+
+Sous chaque note, le saut depuis la précédente : ↑4 pour une quarte qui monte, ↓2 pour un degré qui descend. Compare les deux lignes et repère ce qui casse dans la seconde.
+
+<Callout lang="fr" kind="tip">
+  Ces règles sont des règles d'école. Hutchinson précise qu'elles sont un peu modifiées et simplifiées par rapport à Fux : elles servent à apprendre, pas à juger toute la musique.
+</Callout>
+
+## Pourquoi ces règles sonnent bien
+
+Open Music Theory les rattache aux tendances qu'a relevées le musicologue David Huron dans les mélodies réelles. Les notes voisines s'enchaînent surtout par petits intervalles, et après un grand saut la ligne tend à revenir vers le centre.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La ligne saute d'une sixte vers le haut. Que fait la note suivante ?" options={['Elle saute encore vers le haut', 'Elle descend par degré', 'Elle répète la même note']} answer={1} explain="Un saut d'une quarte ou plus se rattrape par un degré en sens inverse." />
+
+Ces mêmes réflexes guideront plus loin les lignes de lead, d'arpège et de basse.
+
+<Takeaway lang="fr">
+
+- Un **cantus firmus** part de la tonique et y revient, la dernière note atteinte par degré.
+- **Surtout des degrés**, un seul sommet, une étendue d'une octave environ.
+- Chaque **grand saut se rattrape** par un degré en sens inverse.
+
+</Takeaway>

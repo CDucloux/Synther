@@ -1,0 +1,81 @@
+---
+lesson: two-voices
+lang: en
+sections: [stack, stairs, bass]
+description: "Two lines played together make two voices. At every moment they form an interval; from one moment to the next they move against each other in four ways: parallel, similar, contrary, oblique."
+sources:
+  - title: "Types of motion"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Four motions: parallel (same direction, same interval), similar (same direction, different interval), contrary, oblique (one voice stationary)"
+    url: "https://openmusictheory.github.io/motionTypes.html"
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Motion rules: prefer contrary motion"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 26.2: Types of motion"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Same motions, parallel counted as a case of similar"
+    url: "https://musictheory.pugetsound.edu/mt21c/TypesOfMotion.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+A melody and a bass line are already two voices. Each has its own path, and together they form intervals that change with every note. Counterpoint starts by looking at how those two paths meet.
+
+## Two lines, one interval at every moment
+
+<Term lang="en" term="Voice">
+  A line of notes you follow from start to end, sung or played by an instrument. Two voices sound at the same time.
+</Term>
+
+Read each column from bottom to top: the low voice's note, the interval it makes with the high voice, then the high note. Perfect consonances have a full frame, imperfect ones a thin frame.
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Four motions" examples={['parallel', 'similar', 'contrary', 'oblique', 'mixed']} />
+
+Under each column, the motion that leads there from the previous one. Tap a column to hear its two notes and see them on the keyboard and the neck.
+
+## Four ways to move
+
+<Table title="How two voices move (Open Music Theory)" icon="stairs">
+
+| Motion | The two voices… | The interval |
+| --- | --- | --- |
+| Parallel | go the same way | stays the same (third, third) |
+| Similar | go the same way | changes (third, fifth) |
+| Contrary | go opposite ways | changes |
+| Oblique | one moves, the other holds | changes |
+
+</Table>
+
+The rules of counterpoint, in Open Music Theory, prefer contrary motion: one rises while the other falls, and each voice is heard on its own.
+
+<Callout lang="en" kind="warning">
+  The sources don't sort them quite the same way: Open Music Theory counts four motions, Hutchinson treats parallel as a special case of similar.
+</Callout>
+
+## A bass under a melody
+
+When the bass holds a note while the melody moves on, that's oblique motion. When it falls while the melody rises, that's contrary.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The bass stays on C, the melody rises from E to G. Which motion?" options={['Parallel', 'Contrary', 'Oblique']} answer={2} explain="Only one voice moves, the other holds its note: oblique motion." />
+
+The next lessons build on these four words: consonance says which intervals to aim for, the rules of counterpoint say through which motions to get there.
+
+<Takeaway lang="en">
+
+- Two voices make an **interval** at every moment.
+- From one moment to the next they move in **parallel**, **similar**, **contrary** or **oblique** motion.
+- Counterpoint **prefers contrary** motion.
+
+</Takeaway>

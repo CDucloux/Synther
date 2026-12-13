@@ -107,6 +107,14 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       onEnd,
     );
     if (!stopNotes) return null;
+    const lower = question.lower;
+    const stopLower = lower
+      ? playSequence(
+          lower.map((note) => (note > 0 ? { freq: note, gate } : null)),
+          seconds / lower.length,
+          sound,
+        )
+      : null;
     const stopClicks = beats
       ? playSequence(
           Array.from({ length: beats }, (_, index) => ({ freq: index === 0 ? CLICK_HZ.bar : CLICK_HZ.beat })),
@@ -116,6 +124,7 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
       : null;
     return () => {
       stopNotes();
+      stopLower?.();
       stopClicks?.();
     };
   }

@@ -1,0 +1,86 @@
+---
+lesson: consonance
+lang: en
+sections: [harmonics, alert, mute]
+description: "When two notes sound together, counterpoint sorts them into three families: perfect consonances (unison, fifth, octave), imperfect ones (thirds, sixths) and dissonances (the rest, fourth included). Then it forbids two identical perfect consonances in a row."
+sources:
+  - title: "Intervals"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Perfect harmonic consonances (unison, fifth, octave, not the fourth) and imperfect ones (thirds, sixths); dissonances: seconds, sevenths, augmented and diminished intervals, fourth; melodic consonances (fourth included)"
+    url: "https://openmusictheory.github.io/intervals.html"
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Never two perfect consonances of the same size in a row; never into a perfect consonance by similar motion"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.2: First species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Consonances: unisons, thirds, fifths, sixths (and compounds); dissonances: seconds, fourths, sevenths; at most three thirds or sixths in a row"
+    url: "https://musictheory.pugetsound.edu/mt21c/FirstSpecies.html"
+  - title: "Tartini tones and temperament"
+    author: "Joe Wolfe"
+    venue: "Music Acoustics, University of New South Wales"
+    kind: web
+    note: "Ratios 2:1, 3:2, 4:3, 5:4"
+    url: "https://newt.phys.unsw.edu.au/jw/tartini-temperament.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Some intervals sound settled, others want to move. Counterpoint sorts every interval played by two voices into one of three families, and that sorting decides what you're allowed to write.
+
+## Three families
+
+<Term lang="en" term="Consonance">
+  An interval that is stable when its two notes sound together. Its opposite, dissonance, sounds unstable.
+</Term>
+
+<Table title="Intervals played together (Open Music Theory)" icon="table">
+
+| Family | Intervals |
+| --- | --- |
+| Perfect consonances | unison, perfect fifth, octave (and compounds: twelfth…) |
+| Imperfect consonances | thirds and sixths, major or minor |
+| Dissonances | seconds, sevenths, perfect fourth, augmented and diminished intervals (tritone) |
+
+</Table>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Hear the families" examples={['perfect', 'imperfect', 'dissonant']} />
+
+The Intervals lesson showed that the octave and the fifth have the simplest frequency ratios, 2:1 and 3:2 (Wolfe). They are also the perfect consonances.
+
+## The fourth, a special case
+
+<Callout lang="en" kind="warning">
+  The perfect fourth is consonant in a melody, but counted as a dissonance when two voices play it together (Open Music Theory, Hutchinson). Yet its ratio, 4:3, is simple: the ratio alone doesn't explain the whole sorting.
+</Callout>
+
+Both sources agree on the list. Hutchinson adds a limit: no more than three thirds or three sixths in a row.
+
+## What the rule forbids
+
+Open Music Theory sets two bans. Never two perfect consonances of the same size one after the other (fifth then fifth, octave then octave). And never arrive on a perfect consonance by similar motion.
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Fifths against thirds" examples={['parallel-fifths', 'parallel']} />
+
+Compare the two examples: the same parallel motion, but fifths on one side, thirds on the other. Only the thirds are allowed (three at most in a row).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A sixth then a sixth, in parallel motion: allowed?" options={['Yes', 'No']} answer={0} explain="The sixth is an imperfect consonance: the ban only targets perfect consonances (unison, fifth, octave). Hutchinson just limits the run to three." />
+
+<Takeaway lang="en">
+
+- **Perfect**: unison, fifth, octave. **Imperfect**: thirds, sixths. The rest is **dissonant**, the fourth included when two voices play it.
+- Never **two fifths or two octaves** in a row.
+- Never into a perfect consonance by **similar motion**.
+
+</Takeaway>

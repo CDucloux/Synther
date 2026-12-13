@@ -1,0 +1,81 @@
+---
+lesson: two-voices
+lang: fr
+sections: [stack, stairs, bass]
+description: "Deux lignes jouées ensemble forment deux voix. À chaque instant, elles font un intervalle ; d'un instant au suivant, elles bougent l'une par rapport à l'autre de quatre façons : parallèle, semblable, contraire, oblique."
+sources:
+  - title: "Types of motion"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Quatre mouvements : parallèle (même direction, même intervalle), semblable (même direction, intervalle différent), contraire, oblique (une voix immobile)"
+    url: "https://openmusictheory.github.io/motionTypes.html"
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Règles de mouvement : préférer le mouvement contraire"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 26.2 : Types of motion"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Mêmes mouvements, le parallèle rangé comme un cas du semblable"
+    url: "https://musictheory.pugetsound.edu/mt21c/TypesOfMotion.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Une mélodie et une ligne de basse, c'est déjà deux voix. Chacune a son chemin, et ensemble elles forment des intervalles qui changent à chaque note. Le contrepoint commence par regarder comment ces deux chemins se croisent.
+
+## Deux lignes, un intervalle à chaque instant
+
+<Term lang="fr" term="Voix (voice)">
+  Une ligne de notes qu'on suit d'un bout à l'autre, chantée ou jouée par un instrument. Deux voix sonnent en même temps.
+</Term>
+
+Lis chaque colonne de bas en haut : la note de la voix grave, l'intervalle qu'elle fait avec la voix aiguë, puis la note aiguë. Les consonances parfaites ont un cadre plein, les imparfaites un cadre fin.
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Quatre mouvements" examples={['parallel', 'similar', 'contrary', 'oblique', 'mixed']} />
+
+Sous chaque colonne, le mouvement qui y mène depuis la précédente. Touche une colonne pour entendre ses deux notes et les voir sur le clavier et le manche.
+
+## Quatre façons de bouger
+
+<Table title="Les mouvements de deux voix (Open Music Theory)" icon="stairs">
+
+| Mouvement | Les deux voix… | L'intervalle |
+| --- | --- | --- |
+| Parallèle | vont dans le même sens | reste le même (tierce, tierce) |
+| Semblable | vont dans le même sens | change (tierce, quinte) |
+| Contraire | vont en sens opposés | change |
+| Oblique | l'une bouge, l'autre tient | change |
+
+</Table>
+
+Les règles du contrepoint, chez Open Music Theory, préfèrent le mouvement contraire : l'une monte quand l'autre descend, et chaque voix s'entend à part.
+
+<Callout lang="fr" kind="warning">
+  Les sources ne rangent pas tout à fait pareil : Open Music Theory compte quatre mouvements, Hutchinson range le parallèle comme un cas particulier du semblable.
+</Callout>
+
+## Une basse sous une mélodie
+
+Quand la basse tient une note pendant que la mélodie avance, c'est du mouvement oblique. Quand elle descend pendant que la mélodie monte, c'est du contraire.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La basse reste sur Do, la mélodie monte de Mi à Sol. Quel mouvement ?" options={['Parallèle', 'Contraire', 'Oblique']} answer={2} explain="Une seule voix bouge, l'autre tient sa note : mouvement oblique." />
+
+Les leçons suivantes s'appuient sur ces quatre mots : la consonance dit quels intervalles on vise, les règles du contrepoint disent par quels mouvements on y arrive.
+
+<Takeaway lang="fr">
+
+- Deux voix font un **intervalle** à chaque instant.
+- D'un instant au suivant, elles bougent en **parallèle**, en **semblable**, en **contraire** ou en **oblique**.
+- Le contrepoint **préfère le contraire**.
+
+</Takeaway>

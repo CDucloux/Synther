@@ -1,0 +1,82 @@
+---
+lesson: cantus-firmus
+lang: en
+sections: [book, list, stairs]
+description: "The cantus firmus is counterpoint's starting line: about ten equal notes that leave the tonic and come back to it, move mostly by step, recover every large leap and have a single peak."
+sources:
+  - title: "Cantus firmus"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "8 to 16 whole notes; start and end on do, final approached by step (re-do, sometimes ti-do); range at most a tenth, usually under an octave; a single climax; mostly steps; leap of a fourth or more followed by a step in the opposite direction; at most two leaps in a row, never two in the same direction; melodic consonances only; melodic tendencies after Huron"
+    url: "https://openmusictheory.github.io/cantusFirmus.html"
+  - title: "Introduction to species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Fux, Gradus ad Parnassum (1725), the species method"
+    url: "https://openmusictheory.github.io/speciesIntro.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.1: Species counterpoint"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Fux (1725); school rules slightly modified and simplified from his"
+    url: "https://musictheory.pugetsound.edu/mt21c/SpeciesCounterpoint.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Before writing two voices, you need to write one. School counterpoint starts from a simple line, the cantus firmus, against which you'll later write the second voice.
+
+## A method from 1725
+
+<Term lang="en" term="Cantus firmus (fixed song)">
+  A line of equal notes (whole notes), given at the start of a counterpoint exercise. You write the second voice above or below it.
+</Term>
+
+Open Music Theory and Hutchinson both start from Johann Joseph Fux's Gradus ad Parnassum (1725), which teaches counterpoint in steps, the « species ». The cantus firmus is the starting point.
+
+## The rules of a good line
+
+<Table title="A cantus firmus (Open Music Theory)" icon="list">
+
+| Rule | In practice |
+| --- | --- |
+| Length | 8 to 16 notes, all the same duration |
+| Start and end | on the tonic (do); last note approached by step, re-do or ti-do |
+| Range | a tenth at most, usually under an octave |
+| Peak | a single highest note |
+| Motion | mostly steps |
+| Leaps | a fourth or more: recovered by a step the other way; at most two leaps in a row, never in the same direction |
+| Intervals | consonant: no tritone, no seventh |
+
+</Table>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Two lines" examples={['cantus', 'broken']} />
+
+Under each note, the leap from the previous one: ↑4 for a rising fourth, ↓2 for a falling step. Compare the two lines and spot what breaks in the second.
+
+<Callout lang="en" kind="tip">
+  These are school rules. Hutchinson points out they are slightly modified and simplified from Fux: they're for learning, not for judging all music.
+</Callout>
+
+## Why these rules sound good
+
+Open Music Theory links them to tendencies musicologist David Huron found in real melodies. Neighbouring notes mostly move by small intervals, and after a large leap the line tends to head back toward the middle.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The line leaps up a sixth. What does the next note do?" options={['Leaps up again', 'Steps down', 'Repeats the same note']} answer={1} explain="A leap of a fourth or more is recovered by a step in the opposite direction." />
+
+The same reflexes will guide lead, arpeggio and bass lines later on.
+
+<Takeaway lang="en">
+
+- A **cantus firmus** leaves the tonic and returns to it, the last note approached by step.
+- **Mostly steps**, a single peak, a range of about an octave.
+- Every **large leap is recovered** by a step the other way.
+
+</Takeaway>

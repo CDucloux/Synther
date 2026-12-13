@@ -1,0 +1,86 @@
+---
+lesson: consonance
+lang: fr
+sections: [harmonics, alert, mute]
+description: "Quand deux notes sonnent ensemble, le contrepoint les classe en trois familles : consonances parfaites (unisson, quinte, octave), imparfaites (tierces, sixtes) et dissonances (le reste, quarte comprise). Puis il interdit d'enchaîner deux consonances parfaites identiques."
+sources:
+  - title: "Intervals"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Consonances harmoniques parfaites (unisson, quinte, octave, pas la quarte) et imparfaites (tierces, sixtes) ; dissonances : secondes, septièmes, intervalles augmentés et diminués, quarte ; consonances mélodiques (quarte comprise)"
+    url: "https://openmusictheory.github.io/intervals.html"
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Jamais deux consonances parfaites de même taille de suite ; jamais vers une consonance parfaite par mouvement semblable"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.2 : First species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Consonances : unissons, tierces, quintes, sixtes (et redoublements) ; dissonances : secondes, quartes, septièmes ; au plus trois tierces ou sixtes de suite"
+    url: "https://musictheory.pugetsound.edu/mt21c/FirstSpecies.html"
+  - title: "Tartini tones and temperament"
+    author: "Joe Wolfe"
+    venue: "Music Acoustics, University of New South Wales"
+    kind: web
+    note: "Rapports 2:1, 3:2, 4:3, 5:4"
+    url: "https://newt.phys.unsw.edu.au/jw/tartini-temperament.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Certains intervalles sonnent posés, d'autres demandent à bouger. Le contrepoint range chaque intervalle joué à deux voix dans une de trois familles, et ce classement décide de ce qu'on a le droit d'écrire.
+
+## Trois familles
+
+<Term lang="fr" term="Consonance (consonance)">
+  Intervalle stable quand ses deux notes sonnent ensemble. Son contraire, la dissonance, sonne instable.
+</Term>
+
+<Table title="Intervalles joués ensemble (Open Music Theory)" icon="table">
+
+| Famille | Intervalles |
+| --- | --- |
+| Consonances parfaites | unisson, quinte juste, octave (et redoublements : douzième…) |
+| Consonances imparfaites | tierces et sixtes, majeures ou mineures |
+| Dissonances | secondes, septièmes, quarte juste, intervalles augmentés et diminués (triton) |
+
+</Table>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Écoute les familles" examples={['perfect', 'imperfect', 'dissonant']} />
+
+La leçon Intervalles a montré que l'octave et la quinte ont les rapports de fréquences les plus simples, 2:1 et 3:2 (Wolfe). Ce sont aussi les consonances parfaites.
+
+## Le cas de la quarte
+
+<Callout lang="fr" kind="warning">
+  La quarte juste est consonante dans une mélodie, mais comptée comme dissonance quand deux voix la jouent ensemble (Open Music Theory, Hutchinson). Son rapport, 4:3, est pourtant simple : le rapport seul n'explique pas tout le classement.
+</Callout>
+
+Les deux sources s'accordent sur la liste. Hutchinson ajoute une limite : pas plus de trois tierces ou trois sixtes de suite.
+
+## Ce que la règle interdit
+
+Open Music Theory pose deux interdits. Jamais deux consonances parfaites de même taille l'une après l'autre (quinte puis quinte, octave puis octave). Et jamais arriver sur une consonance parfaite par mouvement semblable.
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Quintes contre tierces" examples={['parallel-fifths', 'parallel']} />
+
+Compare les deux exemples : même mouvement parallèle, mais des quintes d'un côté, des tierces de l'autre. Seules les tierces sont permises (trois au plus de suite).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une sixte puis une sixte, en mouvement parallèle : permis ?" options={['Oui', 'Non']} answer={0} explain="La sixte est une consonance imparfaite : l'interdit ne vise que les consonances parfaites (unisson, quinte, octave). Hutchinson limite seulement la suite à trois." />
+
+<Takeaway lang="fr">
+
+- **Parfaites** : unisson, quinte, octave. **Imparfaites** : tierces, sixtes. Le reste est **dissonant**, quarte comprise quand on la joue à deux voix.
+- Jamais **deux quintes ou deux octaves** de suite.
+- Jamais vers une consonance parfaite par **mouvement semblable**.
+
+</Takeaway>

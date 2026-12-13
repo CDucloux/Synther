@@ -51,6 +51,8 @@ export interface EarQuestion {
   detuneHz?: number;
   /** Notes jouées l'une après l'autre (fréquences en hertz, à intervalles égaux ; 0 = silence d'un pas), au lieu de `freq` seule. */
   sequence?: number[];
+  /** Deuxième voix jouée en même temps que `sequence`, note pour note (0 = silence). */
+  lower?: number[];
   /** Part de chaque note de `sequence` tenue (0,9 = lié, 0,3 = piqué). */
   gate?: number;
   /** Clics de métronome répartis sur l'extrait (un par temps). */
