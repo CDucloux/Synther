@@ -132,8 +132,8 @@
     set text(size: theory-size.box-body)
     table(columns: (auto, 1fr), stroke: none, inset: (x: 0mm, y: 0.9mm), column-gutter: 3mm,
       [*Passe 0*], [Contrôle à la main : la position d'un potard tourné à la main donne-t-elle la même valeur MIDI que celle envoyée par le site ? 5 min, rien à enregistrer.],
-      [*Passe 1*], [Messenger seul : oscillateurs, mixer, filtre sur la scie, enveloppe d'ampli, LFO, glide. #duration(plan-one.duration), #plan-one.measures.len() mesures.],
-      [*Passe 2*], [Filtre seul, nourri par un bruit blanc dans EXT IN : coupure des quatre modes, résonance, RES BASS, KB TRACKING, EG AMOUNT, enveloppe de filtre, FB/EXT IN. #duration(plan-two.duration), #plan-two.measures.len() mesures.],
+      [*Passe 1*], [Messenger seul : oscillateurs (pieds, FM, SYNC), mixer, filtre sur la scie, enveloppe d'ampli (et sa boucle), LFO, molette, glide. #duration(plan-one.duration), #plan-one.measures.len() mesures.],
+      [*Passe 2*], [Filtre seul, nourri par un bruit blanc dans EXT IN : coupure des quatre modes, résonance, RES BASS, KB TRACKING, EG AMOUNT, enveloppe de filtre complète, OSC 2 → CUTOFF, LFO 1 vers la coupure, FB/EXT IN. #duration(plan-two.duration), #plan-two.measures.len() mesures.],
       [*Total*], [Environ 1 h 15, chauffe comprise. À faire dans une pièce calme, un jour où tu as le temps : une passe ratée se refait en entier.],
     )
   }),
@@ -238,7 +238,13 @@ Le site envoie les positions en MIDI 14 bits, supposées proportionnelles à l'a
   "mixer.noise": [niveau du bruit], "osc.wave2": [formes de l'oscillateur 2], "osc.tune": [plage de TUNE],
   "lfo1.depth": [profondeur du LFO 1 (vitesse fixe)],
   "perf.mod_wheel": [profondeur du LFO 2 selon la molette (en %)],
-), raw-positions: ("perf.mod_wheel",))
+  "osc.oct1": [justesse des pieds 32', 16', 8', 4' (position = pied)],
+  "osc.mod_amount:fm": [indice de FM 1 → 2 (bandes latérales)],
+  "osc.mod_amount:fenv_osc2_freq": [écart de hauteur apporté par l'enveloppe de filtre (sustain au maximum)],
+  "osc.sync": [spectre sans (0) et avec (1) SYNC 1→2],
+  "lfo1.wave": [formes du LFO 1 : 0 triangle, 1 et 2 dents de scie, 3 carré],
+  "env.a_loop": [période de l'enveloppe d'ampli en boucle (A = D)],
+), raw-positions: ("perf.mod_wheel", "osc.oct1", "osc.sync", "lfo1.wave"))
 
 #part-title(5, "Passe 2 : le filtre par EXT IN")
 
@@ -270,7 +276,21 @@ Pourquoi une deuxième passe : sur la scie, on ne voit le filtre qu'aux harmoniq
   "filter.eg_amount": [ouverture apportée par l'enveloppe (sustain au maximum)],
   "fenv.a": [attaque de l'enveloppe de filtre], "fenv.d": [decay de l'enveloppe de filtre], "fenv.r": [release de l'enveloppe de filtre],
   "filter.fb_ext": [gain et saturation de l'entrée du filtre],
+  "fenv.s": [niveau de sustain de l'enveloppe de filtre (coupure tenue)],
+  "filter.osc2_cutoff": [modulation de la coupure par l'oscillateur 2 (bandes autour du bruit filtré)],
+  "lfo1.depth:cutoff": [amplitude du balayage de la coupure par le LFO 1],
 ), raw-positions: ("filter.kb_tracking",))
+
+#v(2mm)
+#tab-box("Pas mesuré, et pourquoi", {
+  set text(size: theory-size.box-body)
+  points((
+    [*L'enveloppe de filtre est dans la passe 2*, pas dans la passe 1 : sur une scie, on ne verrait la coupure bouger qu'aux harmoniques de la note ; sur le bruit, on la suit en continu.],
+    [*Vélocité* (A VEL, F VEL) : le site envoie toutes les notes à la même force ; une mesure de la vélocité demanderait des notes de forces différentes, à ajouter plus tard si une fiche en dépend.],
+    [*Interrupteurs sans courbe* (KB RESET, LFO SYNC, MULTI TRIG, boucle de l'enveloppe de filtre, autres destinations du LFO 2, KB OCTAVE) : ils changent un comportement, pas une valeur à convertir ; ils se vérifient à l'oreille.],
+    [*SETTINGS et CONFIG* (Glide Config, LFO Range, séquenceur, arpégiateur) : aucun CC pour les régler, donc hors du pilotage par MIDI.],
+  ))
+})
 
 #part-title(6, "Envoyer les fichiers")
 

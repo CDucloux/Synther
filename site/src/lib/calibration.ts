@@ -10,7 +10,7 @@ import type { TimedMidi } from './midi-out';
 import type { Params } from './sheet-sound';
 
 /** Version du plan : à changer à chaque modification, l'analyse la vérifie. */
-export const PLAN_VERSION = 2;
+export const PLAN_VERSION = 3;
 
 /** Une mesure : quel réglage, à quelle position, où la trouver dans l'enregistrement (secondes). */
 export interface Measure {
@@ -77,6 +77,7 @@ const only = (source: string, extra: Params = {}): Params => ({ ...extra, mixer:
 /** Positions par demi-heure, de 7 à 17 (21 positions). */
 const HALVES = Array.from({ length: 21 }, (_, index) => 7 + index / 2);
 const FOUR = [7, 11, 14, 16];
+const LFO_WAVES = ['tri', 'saw', 'ramp', 'sqr'];
 
 // Passe 1 : sortie du Messenger seule (oscillateurs, filtre sur la scie, enveloppe d'ampli, LFO, glide).
 const PASS1: Test[] = [
@@ -163,6 +164,50 @@ const PASS1: Test[] = [
     hold: () => 3,
     tail: () => 0.3,
   },
+  // Pieds de l'oscillateur 1 (la « position » est le pied : 32, 16, 8, 4) : justesse des octaves.
+  { param: 'osc.oct1', positions: [32, 16, 8, 4], patch: (pos) => set('osc', 'oct1', pos), note: 48, ...short },
+  {
+    // MOD AMOUNT en FM 1 → 2 : oscillateur 2 seul entendu, modulé par l'oscillateur 1 (indice de modulation).
+    param: 'osc.mod_amount:fm',
+    positions: POSITIONS,
+    patch: (pos) => ({ ...only('osc2'), osc: { mod_dest: 'fm', mod_amount: pos } }),
+    note: 48,
+    ...short,
+  },
+  {
+    // MOD AMOUNT en F ENV → OSC 2 FREQ, sustain de l'enveloppe au maximum : écart de hauteur constant.
+    param: 'osc.mod_amount:fenv_osc2_freq',
+    positions: POSITIONS,
+    patch: (pos) => ({ ...only('osc2'), osc: { mod_dest: 'fenv_osc2_freq', mod_amount: pos }, fenv: { a: 7, d: 12, s: 17, r: 7 } }),
+    note: 48,
+    ...short,
+  },
+  {
+    // SYNC 1→2 coupé puis en marche (0 / 1), oscillateur 2 seul à 2:00 : spectre synchronisé.
+    param: 'osc.sync',
+    positions: [0, 1],
+    patch: (pos) => ({ ...only('osc2'), osc: { osc2_freq: 14, sync: pos === 1 } }),
+    note: 48,
+    ...short,
+  },
+  {
+    // Formes du LFO 1 (0 triangle, 1 dent montante, 2 descendante, 3 carré) vers la hauteur de l'oscillateur 2.
+    param: 'lfo1.wave',
+    positions: [0, 1, 2, 3],
+    patch: (pos) => ({ ...only('osc2'), lfo1: { rate: 12, depth: 14, dest: 'osc2_freq', wave: LFO_WAVES[pos] } }),
+    note: 60,
+    hold: () => 4,
+    tail: () => 0.3,
+  },
+  {
+    // Boucle de l'enveloppe d'ampli (A = D = position) : période d'un cycle.
+    param: 'env.a_loop',
+    positions: [9, 11, 13],
+    patch: (pos) => ({ aenv: { a: pos, d: pos, s: 7, r: 7 }, env: { multi_trig: true, a_loop: true } }),
+    note: 48,
+    hold: () => 4,
+    tail: () => 0.5,
+  },
 ];
 
 // Passe 2 : le filtre seul, nourri par un bruit blanc joué par l'ordinateur dans EXT IN (oscillateurs
@@ -210,6 +255,31 @@ const PASS2: Test[] = [
   fenvTest('a', 17),
   fenvTest('d', 7),
   fenvTest('r', 17),
+  {
+    // Sustain de l'enveloppe de filtre : coupure tenue selon le niveau (EG AMOUNT au maximum, coupure fermée).
+    param: 'fenv.s',
+    positions: POSITIONS,
+    patch: (pos) => ext({ cutoff: 7, eg_amount: 17 }, { fenv: { a: 7, d: 7, s: pos, r: 7 } }),
+    note: LOW,
+    ...steady,
+  },
+  {
+    // OSC 2 → CUTOFF : l'oscillateur 2 (muet au mixer) module la coupure à fréquence audio ; bandes latérales.
+    param: 'filter.osc2_cutoff',
+    positions: POSITIONS,
+    patch: (pos) => ext({ cutoff: 12, osc2_cutoff: pos }),
+    note: 48,
+    ...steady,
+  },
+  {
+    // LFO 1 vers la coupure, vitesse fixe : amplitude du balayage selon DEPTH.
+    param: 'lfo1.depth:cutoff',
+    positions: POSITIONS,
+    patch: (pos) => ext({ cutoff: 12 }, { lfo1: { rate: 12, depth: pos, dest: 'cutoff', wave: 'tri' } }),
+    note: LOW,
+    hold: () => 4,
+    tail: () => 0.3,
+  },
   { param: 'filter.fb_ext', positions: POSITIONS, patch: (pos) => ext({ fb_ext: pos }), note: LOW, ...steady },
 ];
 

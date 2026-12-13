@@ -1,7 +1,7 @@
 {
- "version": 2,
+ "version": 3,
  "pass": 1,
- "duration": 659.467,
+ "duration": 731.367,
  "origine": "temps en secondes depuis l attaque du premier des trois bips (Do6)",
  "measures": [
   {
@@ -1452,6 +1452,254 @@
    "start": 655.167,
    "release": 658.167,
    "end": 658.467
+  },
+  {
+   "param": "osc.oct1",
+   "position": 32,
+   "note": 48,
+   "start": 658.867,
+   "release": 659.867,
+   "end": 660.067
+  },
+  {
+   "param": "osc.oct1",
+   "position": 16,
+   "note": 48,
+   "start": 660.467,
+   "release": 661.467,
+   "end": 661.667
+  },
+  {
+   "param": "osc.oct1",
+   "position": 8,
+   "note": 48,
+   "start": 662.067,
+   "release": 663.067,
+   "end": 663.267
+  },
+  {
+   "param": "osc.oct1",
+   "position": 4,
+   "note": 48,
+   "start": 663.667,
+   "release": 664.667,
+   "end": 664.867
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 7,
+   "note": 48,
+   "start": 665.267,
+   "release": 666.267,
+   "end": 666.467
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 8.5,
+   "note": 48,
+   "start": 666.867,
+   "release": 667.867,
+   "end": 668.067
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 10,
+   "note": 48,
+   "start": 668.467,
+   "release": 669.467,
+   "end": 669.667
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 11,
+   "note": 48,
+   "start": 670.067,
+   "release": 671.067,
+   "end": 671.267
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 12,
+   "note": 48,
+   "start": 671.667,
+   "release": 672.667,
+   "end": 672.867
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 13,
+   "note": 48,
+   "start": 673.267,
+   "release": 674.267,
+   "end": 674.467
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 14,
+   "note": 48,
+   "start": 674.867,
+   "release": 675.867,
+   "end": 676.067
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 15.5,
+   "note": 48,
+   "start": 676.467,
+   "release": 677.467,
+   "end": 677.667
+  },
+  {
+   "param": "osc.mod_amount:fm",
+   "position": 17,
+   "note": 48,
+   "start": 678.067,
+   "release": 679.067,
+   "end": 679.267
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 7,
+   "note": 48,
+   "start": 679.667,
+   "release": 680.667,
+   "end": 680.867
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 8.5,
+   "note": 48,
+   "start": 681.267,
+   "release": 682.267,
+   "end": 682.467
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 10,
+   "note": 48,
+   "start": 682.867,
+   "release": 683.867,
+   "end": 684.067
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 11,
+   "note": 48,
+   "start": 684.467,
+   "release": 685.467,
+   "end": 685.667
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 12,
+   "note": 48,
+   "start": 686.067,
+   "release": 687.067,
+   "end": 687.267
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 13,
+   "note": 48,
+   "start": 687.667,
+   "release": 688.667,
+   "end": 688.867
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 14,
+   "note": 48,
+   "start": 689.267,
+   "release": 690.267,
+   "end": 690.467
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 15.5,
+   "note": 48,
+   "start": 690.867,
+   "release": 691.867,
+   "end": 692.067
+  },
+  {
+   "param": "osc.mod_amount:fenv_osc2_freq",
+   "position": 17,
+   "note": 48,
+   "start": 692.467,
+   "release": 693.467,
+   "end": 693.667
+  },
+  {
+   "param": "osc.sync",
+   "position": 0,
+   "note": 48,
+   "start": 694.067,
+   "release": 695.067,
+   "end": 695.267
+  },
+  {
+   "param": "osc.sync",
+   "position": 1,
+   "note": 48,
+   "start": 695.667,
+   "release": 696.667,
+   "end": 696.867
+  },
+  {
+   "param": "lfo1.wave",
+   "position": 0,
+   "note": 60,
+   "start": 697.267,
+   "release": 701.267,
+   "end": 701.567
+  },
+  {
+   "param": "lfo1.wave",
+   "position": 1,
+   "note": 60,
+   "start": 701.967,
+   "release": 705.967,
+   "end": 706.267
+  },
+  {
+   "param": "lfo1.wave",
+   "position": 2,
+   "note": 60,
+   "start": 706.667,
+   "release": 710.667,
+   "end": 710.967
+  },
+  {
+   "param": "lfo1.wave",
+   "position": 3,
+   "note": 60,
+   "start": 711.367,
+   "release": 715.367,
+   "end": 715.667
+  },
+  {
+   "param": "env.a_loop",
+   "position": 9,
+   "note": 48,
+   "start": 716.067,
+   "release": 720.067,
+   "end": 720.567
+  },
+  {
+   "param": "env.a_loop",
+   "position": 11,
+   "note": 48,
+   "start": 720.967,
+   "release": 724.967,
+   "end": 725.467
+  },
+  {
+   "param": "env.a_loop",
+   "position": 13,
+   "note": 48,
+   "start": 725.867,
+   "release": 729.867,
+   "end": 730.367
   }
  ]
 }
