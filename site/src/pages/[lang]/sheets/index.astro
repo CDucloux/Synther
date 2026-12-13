@@ -16,6 +16,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const sheets = listSheets();
+const protocol = sheets.find((sheet) => sheet.slug === 'messenger-calibration-protocol');
 const groups = MACHINES.map((machine) => ({ ...machine, sheets: sheets.filter((sheet) => sheet.machine === machine.id) })).filter((group) => group.sheets.length);
 const messenger = await getEntry('machines', 'messenger');
 if (!messenger) throw new Error('Schéma introuvable : template/schema/messenger.yaml');
@@ -69,6 +70,19 @@ const intro =
         <span class="row__sub">{lang === 'fr' ? 'Réglages pas à pas et test MIDI' : 'Step-by-step settings and MIDI test'}</span>
       </span>
     </a>
+    {
+      protocol && (
+        <a class="row" href={langHref(lang, `sheets/${protocol.slug}/`)}>
+          <span class="row__icon">
+            <Icon name="tuning" />
+          </span>
+          <span class="row__body">
+            <span class="row__title">{lang === 'fr' ? 'Protocole de calibration complète' : 'Full calibration protocol'}</span>
+            <span class="row__sub">{lang === 'fr' ? 'Le pas à pas détaillé, en PDF (français)' : 'The detailed walkthrough, as a PDF (French)'}</span>
+          </span>
+        </a>
+      )
+    }
     <MidiCalibration client:visible={{ rootMargin: '600px' }} lang={lang} neutral={neutral} />
   </section>
   <p class="credit">

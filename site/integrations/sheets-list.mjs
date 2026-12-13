@@ -9,6 +9,17 @@ import { join } from 'node:path';
 /** Dossier `sheets/` à la racine du dépôt (le site se compile depuis `site/`). */
 export const SHEETS_DIR = join(process.cwd(), '..', 'sheets');
 
+/** Documents du dépôt publiés dans la même visionneuse, hors des listes de fiches (`machine: 'document'`). */
+const DOCUMENTS = [
+  {
+    slug: 'messenger-calibration-protocol',
+    file: join(process.cwd(), '..', 'knowledge', 'calibration', 'Protocole de calibration du Messenger.pdf'),
+    artist: 'Moog Messenger',
+    song: 'Calibration complète',
+    role: 'protocole',
+  },
+];
+
 /** Synthés dont on publie les fiches, dans l'ordre d'affichage. */
 export const MACHINES = [
   { id: 'messenger', name: 'Moog Messenger' },
@@ -25,7 +36,7 @@ const slugify = (text) =>
     .replace(/^-|-$/g, '');
 
 /**
- * Toutes les fiches : { slug, machine, machineName, artist, song, role, source, published }.
+ * Toutes les fiches, puis les documents : { slug, machine, machineName, artist, song, role, source, published }.
  * `source` = chemin du PDF dans le dépôt, `published` = nom du fichier dans `sheets/` du site.
  */
 export function listSheets() {
@@ -47,6 +58,17 @@ export function listSheets() {
       const hash = createHash('sha256').update(readFileSync(source)).digest('hex').slice(0, 8);
       sheets.push({ slug, machine: machine.id, machineName: machine.name, artist, song, role, source, published: `${slug}.${hash}.pdf` });
     }
+  }
+  for (const document of DOCUMENTS) {
+    let content;
+    try {
+      content = readFileSync(document.file);
+    } catch {
+      continue;
+    }
+    const hash = createHash('sha256').update(content).digest('hex').slice(0, 8);
+    const { slug, artist, song, role, file } = document;
+    sheets.push({ slug, machine: 'document', machineName: 'PDF', artist, song, role, source: file, published: `${slug}.${hash}.pdf` });
   }
   return sheets;
 }
