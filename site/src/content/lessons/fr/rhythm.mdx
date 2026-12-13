@@ -1,0 +1,103 @@
+---
+lesson: rhythm
+lang: fr
+sections: [clock, metronome, stairs, note, list]
+description: "Le temps est la pulsation qu'on tape du pied. La mesure regroupe les temps par deux, trois ou quatre, et chaque temps se divise en deux (mesure simple) ou en trois (mesure composée). Le chiffrage de la mesure dit tout cela en deux nombres."
+sources:
+  - title: "Music Theory for the 21st-Century Classroom, chapitre 4 : Basics of Rhythm"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "4.1 chiffrage (le haut dit combien, le bas dit de quoi), 4.2 durées, 4.3 points et liaisons (le point ajoute la moitié), 4.4 mesure : temps, tempo en BPM, binaire, ternaire, quaternaire, simple (temps divisé en deux) ou composée (en trois, temps pointé)"
+    url: "https://musictheory.pugetsound.edu/mt21c/meter.html"
+  - title: "Meter and time signatures ; Rhythmic values"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Six types de mesure et leur chiffre du haut (2, 3, 4 ; 6, 9, 12), le bas d'une mesure composée = la division, exemples : « Idioteque » (Radiohead) simple binaire, « Exogenesis: Symphony Part 3 » (Muse) composée quaternaire ; notes pointées divisées en trois"
+    url: "https://openmusictheory.github.io/meter.html"
+---
+
+import MeterLab from '../../../islands/MeterLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+Tu tapes du pied sur une chanson sans y penser : c'est le temps. Le rythme range ces temps en groupes réguliers, les mesures, et découpe chaque temps en parts plus petites. Deux nombres en tête de partition résument tout.
+
+## Le temps et le tempo
+
+<Term lang="fr" term="Temps (beat)" unit="BPM">
+  La pulsation régulière sous la musique, celle qu'on tape du pied. Le tempo est sa vitesse, en temps par minute (BPM).
+</Term>
+
+À 60 BPM, un temps dure une seconde ; à 120 BPM, une demi-seconde. La leçon de basse sur le placement rythmique découpe ce temps en croches, triolets et doubles croches.
+
+<Formula math={`"durée d'un temps" = 60 / "BPM" "secondes"`} caption="à 120 BPM : 0,5 s">durée d'un temps = 60 / BPM secondes</Formula>
+
+## Grouper les temps : la mesure
+
+Les temps se regroupent par deux, trois ou quatre : la mesure est binaire, ternaire ou quaternaire. Le premier temps de chaque groupe ouvre la mesure, on l'entend comme un point de départ.
+
+<MeterLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Cinq mesures" />
+
+Écoute 3/4 puis 4/4 : le clic aigu du premier temps revient tous les trois, puis tous les quatre temps. Les clics graves sont les divisions du temps.
+
+## Simple ou composée
+
+Chaque temps se divise lui aussi. En deux, la mesure est simple ; en trois, elle est composée. Le chiffre du haut du chiffrage suffit à le savoir.
+
+<Table title="Les six types de mesure (Hutchinson, Open Music Theory)" icon="table">
+
+| | 2 temps | 3 temps | 4 temps |
+| --- | --- | --- | --- |
+| Simple (temps ÷ 2) | 2/4, 2/2 | 3/4 | 4/4 |
+| Composée (temps ÷ 3) | 6/8 | 9/8 | 12/8 |
+
+</Table>
+
+En mesure simple, le chiffre du bas donne la durée d'un temps : 4 pour une noire. En mesure composée, il donne la durée d'une division : en 6/8, il y a six croches, groupées par trois en deux temps. Le temps vaut alors une noire pointée.
+
+<Callout lang="fr" kind="warning">
+  6/8 et 3/4 comptent tous deux six croches, mais ne se ressemblent pas. 3/4, c'est trois temps de deux croches ; 6/8, deux temps de trois croches. Compare-les dans la carte.
+</Callout>
+
+## Les durées, le point et la liaison
+
+Les durées se divisent par deux, de la ronde à la double croche. Un point ajoute la moitié de la durée : une noire pointée vaut trois croches. Une liaison colle deux notes de même hauteur en une seule durée, par exemple par-dessus une barre de mesure.
+
+<Table title="Les durées dans une mesure à 4/4" icon="note">
+
+| Durée | Part de la mesure | En temps |
+| --- | --- | --- |
+| Ronde | toute la mesure | 4 |
+| Blanche | la moitié | 2 |
+| Noire | un quart | 1 |
+| Croche | un huitième | ½ |
+| Double croche | un seizième | ¼ |
+
+</Table>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="En 6/8, combien de croches dans un temps ?" options={['2', '3', '6']} answer={1} explain="6/8 est une mesure composée binaire : deux temps, chacun divisé en trois croches. Le temps vaut une noire pointée." />
+
+## Dans les morceaux
+
+Open Music Theory donne des exemples pris dans le rock. « Idioteque » de Radiohead est en mesure simple binaire.
+
+<SongRef lang="fr" artist="Radiohead" title="Idioteque" year={2000} spotify="0XFZeItaZHlOOYgWSdh8O7">Mesure simple binaire, d'après Open Music Theory.</SongRef>
+
+Le troisième mouvement de la symphonie « Exogenesis » de Muse est rangé en composée quaternaire : quatre temps, chacun divisé en trois.
+
+<SongRef lang="fr" artist="Muse" title="Exogenesis: Symphony Part 3 (Redemption)" year={2009} spotify="76ZDwA8uTyMys4LIS3pBUX">Composée quaternaire, d'après Open Music Theory.</SongRef>
+
+<Takeaway lang="fr">
+
+- Le **temps** est la pulsation ; le tempo, sa vitesse en BPM.
+- La **mesure** groupe les temps par 2, 3 ou 4 ; chacun se divise en 2 (simple) ou en 3 (composée).
+- Le **chiffre du haut** dit le type : 2, 3, 4 en simple ; 6, 9, 12 en composée.
+
+</Takeaway>

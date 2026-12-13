@@ -1,0 +1,103 @@
+---
+lesson: rhythm
+lang: en
+sections: [clock, metronome, stairs, note, list]
+description: "The beat is the pulse you tap your foot to. Meter groups beats in twos, threes or fours, and each beat divides into two (simple meter) or three (compound meter). The time signature says all this in two numbers."
+sources:
+  - title: "Music Theory for the 21st-Century Classroom, chapter 4: Basics of Rhythm"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "4.1 time signature (top says how many, bottom says of what), 4.2 durations, 4.3 dots and ties (a dot adds half), 4.4 meter: beat, tempo in BPM, duple, triple, quadruple, simple (beat divided in two) or compound (in three, dotted beat)"
+    url: "https://musictheory.pugetsound.edu/mt21c/meter.html"
+  - title: "Meter and time signatures; Rhythmic values"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Six meter types and their top number (2, 3, 4; 6, 9, 12), the bottom of a compound meter = the division, examples: « Idioteque » (Radiohead) simple duple, « Exogenesis: Symphony Part 3 » (Muse) compound quadruple; dotted notes divide into three"
+    url: "https://openmusictheory.github.io/meter.html"
+---
+
+import MeterLab from '../../../islands/MeterLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+You tap your foot to a song without thinking: that is the beat. Rhythm sorts these beats into regular groups, bars, and cuts each beat into smaller parts. Two numbers at the top of a score sum it all up.
+
+## Beat and tempo
+
+<Term lang="en" term="Beat" unit="BPM">
+  The steady pulse under the music, the one you tap your foot to. Tempo is its speed, in beats per minute (BPM).
+</Term>
+
+At 60 BPM, a beat lasts one second; at 120 BPM, half a second. The bass lesson on timing cuts this beat into eighths, triplets and sixteenths.
+
+<Formula math={`"beat length" = 60 / "BPM" "seconds"`} caption="at 120 BPM: 0.5 s">beat length = 60 / BPM seconds</Formula>
+
+## Grouping beats: meter
+
+Beats group in twos, threes or fours: the meter is duple, triple or quadruple. The first beat of each group opens the bar; you hear it as a starting point.
+
+<MeterLab client:visible={{ rootMargin: '600px' }} lang="en" title="Five meters" />
+
+Listen to 3/4 then 4/4: the high click of the first beat comes back every three, then every four beats. The low clicks are the beat divisions.
+
+## Simple or compound
+
+Each beat divides too. In two, the meter is simple; in three, it is compound. The top number of the time signature is enough to tell.
+
+<Table title="The six meter types (Hutchinson, Open Music Theory)" icon="table">
+
+| | 2 beats | 3 beats | 4 beats |
+| --- | --- | --- | --- |
+| Simple (beat ÷ 2) | 2/4, 2/2 | 3/4 | 4/4 |
+| Compound (beat ÷ 3) | 6/8 | 9/8 | 12/8 |
+
+</Table>
+
+In simple meter, the bottom number gives the beat's value: 4 for a quarter note. In compound meter, it gives the value of a division: 6/8 has six eighths, grouped by three into two beats. The beat is then a dotted quarter.
+
+<Callout lang="en" kind="warning">
+  6/8 and 3/4 both count six eighths, but they do not sound alike. 3/4 is three beats of two eighths; 6/8, two beats of three eighths. Compare them in the card.
+</Callout>
+
+## Durations, dots and ties
+
+Durations halve, from the whole note to the sixteenth. A dot adds half the duration: a dotted quarter equals three eighths. A tie joins two notes of the same pitch into one duration, for instance across a bar line.
+
+<Table title="Durations in a 4/4 bar" icon="note">
+
+| Duration | Share of the bar | In beats |
+| --- | --- | --- |
+| Whole note | the whole bar | 4 |
+| Half note | half | 2 |
+| Quarter note | a quarter | 1 |
+| Eighth note | an eighth | ½ |
+| Sixteenth note | a sixteenth | ¼ |
+
+</Table>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In 6/8, how many eighths in one beat?" options={['2', '3', '6']} answer={1} explain="6/8 is compound duple: two beats, each divided into three eighths. The beat is a dotted quarter." />
+
+## In songs
+
+Open Music Theory gives examples from rock. Radiohead's « Idioteque » is in simple duple meter.
+
+<SongRef lang="en" artist="Radiohead" title="Idioteque" year={2000} spotify="0XFZeItaZHlOOYgWSdh8O7">Simple duple, according to Open Music Theory.</SongRef>
+
+The third movement of Muse's « Exogenesis » symphony is listed as compound quadruple: four beats, each divided into three.
+
+<SongRef lang="en" artist="Muse" title="Exogenesis: Symphony Part 3 (Redemption)" year={2009} spotify="76ZDwA8uTyMys4LIS3pBUX">Compound quadruple, according to Open Music Theory.</SongRef>
+
+<Takeaway lang="en">
+
+- The **beat** is the pulse; tempo is its speed in BPM.
+- **Meter** groups beats by 2, 3 or 4; each divides into 2 (simple) or 3 (compound).
+- The **top number** gives the type: 2, 3, 4 in simple; 6, 9, 12 in compound.
+
+</Takeaway>
