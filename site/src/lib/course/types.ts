@@ -26,6 +26,7 @@ import type { PolySettings } from '../polyphony';
 import type { EffectSettings } from '../effects';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
+import type { RiserSettings } from '../riser';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -99,6 +100,8 @@ export interface EarQuestion {
   pad?: PadSettings[];
   /** Balayage de filtre (`filter-sweep.ts`) : la note grave avec chaque réglage, l'un après l'autre. */
   filterSweep?: SweepSettings[];
+  /** Riser (`riser.ts`) : chaque montée l'une après l'autre. */
+  riser?: RiserSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */

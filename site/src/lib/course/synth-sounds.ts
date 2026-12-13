@@ -1,8 +1,8 @@
-// Module « synth » du parcours, parties 6 et 7 (grands sons du synthé, conclure) : leçons et tests
-// d'oreille. Après synth-instruments.ts ; assemblé dans course.ts.
+// Module « synth » du parcours, partie 6 (grands sons du synthé) : leçons et tests d'oreille. Après
+// synth-instruments.ts ; la suite est dans synth-moves.ts et synth-finale.ts, assemblés dans course.ts.
 
 import type { Lesson } from './types';
-import { soon, part } from './helpers';
+import { part } from './helpers';
 
 const FIRST = { fr: 'Le premier', en: 'The first' };
 const SECOND = { fr: 'Le second', en: 'The second' };
@@ -358,8 +358,10 @@ export const synthSounds: Lesson[] = [
       },
     ],
   },
-  soon('risers', 'Risers, chutes et transitions', 'Risers, drops and transitions', { requires: ['sweeps'] }),
-  soon('wobble', 'Wobble, sirènes et lasers', 'Wobble, sirens and lasers', { requires: ['sweeps'] }),
+];
+
+/** Nappes : après les risers et la wobble (`synth-moves.ts`), assemblé dans course.ts. */
+export const synthPads: Lesson[] = [
   {
     slug: 'pads',
     title: { fr: 'Nappes', en: 'Pads' },
@@ -418,8 +420,4 @@ export const synthSounds: Lesson[] = [
       },
     ],
   },
-  soon('synth-brass', 'Cuivres de synthé', 'Synth brass', { requires: ['brass', 'polyphony'] }),
-  soon('plucks-stabs', 'Plucks et stabs', 'Plucks and stabs', { requires: ['polyphony'] }),
-  soon('supersaw', 'Supersaw et unisson', 'Supersaw and unison', { requires: ['pads'] }),
-  soon('patch', 'Penser un patch', 'Thinking a patch', { part: part('Conclure', 'Wrapping up'), requires: ['sources-modifiers'] }),
 ];

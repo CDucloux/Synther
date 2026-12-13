@@ -1,0 +1,155 @@
+---
+lesson: risers
+lang: en
+sections: [stairs, noise, saw, loop, mixer, knob]
+description: "A riser climbs through a whole build-up and announces the peak; the drop falls right after it. Filtered noise, rising pitch or a speeding LFO: three ways to get there."
+sources:
+  - title: "S-1 Owner's Manual : What's a Riser?"
+    author: "Roland"
+    venue: "Online manual, version 1.02"
+    kind: manual
+    note: "Riser = a sound that rises as the song builds to its climax; downer = a sound that falls after the climax; resonance setting (more or less shrill), riser played on quarter-note offbeats or ever more tightly"
+    url: "https://static.roland.com/manuals/s-1_manual_v102/eng/87294965.html"
+  - title: "Creative Sound Design For Music"
+    author: "Jem Godfrey"
+    venue: "Sound On Sound, July 2011"
+    kind: article
+    note: "White noise through a low-pass at 50-60% resonance, closed at first, opened gradually up to the chorus, resonance backed off once open; tempo-synced ping-pong delay; replaces the reverse cymbal"
+    url: "https://www.soundonsound.com/techniques/creative-sound-design-music"
+  - title: "Package Deal"
+    author: "Mike Thornton"
+    venue: "Sound On Sound, October 2014"
+    kind: article
+    note: "White noise, cutoff automated as a sawtooth; an abrupt end softened by a reverb over 3 s; pink noise: more low end, a deeper sweep heard earlier"
+    url: "https://www.soundonsound.com/techniques/package-deal"
+  - title: "Sonic Safari"
+    author: "Robin Bigwood"
+    venue: "Sound On Sound, October 2013"
+    kind: article
+    note: "Noise sweep in Thor: sustain at maximum to hold the note, longer attack and release to smooth start and end, a light LFO on the cutoff, long reverb"
+    url: "https://www.soundonsound.com/techniques/sonic-safari"
+  - title: "Sound Synthesis, part 2"
+    author: "Paul White"
+    venue: "Sound On Sound, March 1994"
+    kind: article
+    note: "Long-attack envelope on cutoff or pitch for sweeps; inverted envelope; sync plus a pitch envelope for a harmonic sweep"
+    url: "https://www.soundonsound.com/techniques/sound-synthesis-part-2"
+  - title: "Essential Transition FX: Technique Masterclass"
+    venue: "Attack Magazine, August 2015"
+    kind: article
+    note: "Band-pass noise riser (resonance adds a whistle and thins the bass); pitch rise from 2 semitones to several octaves, LFO sped up and deepened; wind-up (noise, LFO to cutoff whose rate is sped up); drop on a four-bar note; reverb send opened three bars before the end, delay one bar earlier"
+    url: "https://www.attackmagazine.com/technique/tutorials/essential-transition-fx-technique-masterclass/"
+  - title: "How to produce a basic synth riser"
+    author: "Computer Music"
+    venue: "MusicRadar, November 2012"
+    kind: article
+    note: "Two detuned oscillators, the second a fifth up (+7 semitones), maximum-attack envelope to pitch, high-pass around 400 Hz, reverb"
+    url: "https://www.musicradar.com/tuition/tech/how-to-produce-a-basic-synth-riser-566881"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "NOISE in the mixer, filter modes (low-pass, band-pass, high-pass), MOD DESTINATION F ENV → OSC 2 FREQ, LFO 1 to cutoff"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE on NOISE, EG with TARGET PITCH or CUTOFF, motion sequences, REVERB"
+---
+
+import RiserLab from '../../../islands/RiserLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Before a chorus, something rises and only stops at the peak. Right after, something falls. These are transition sounds: they play no melody, they tell you where the song is going.
+
+## Rise, then fall
+
+Roland names both moves in the manual of its S-1. The riser goes with the build toward the climax; the "downer" falls after it, when the tension lets go.
+
+<Term lang="en" term="Riser">
+  A sound that rises continuously through a build-up, up to the peak. Its opposite, the drop (downlifter, downer), falls right after it.
+</Term>
+
+One note holds through the whole build, often several bars. What moves is the cutoff, the pitch or the speed of an LFO. The sweep of the previous lesson becomes a single, long move that goes somewhere.
+
+<RiserLab client:visible={{ rootMargin: '600px' }} lang="en" title="Four transition moves" />
+
+## Noise that opens up
+
+The most common riser is white noise through a filter whose cutoff rises. Jem Godfrey describes it in *Sound On Sound*: filter closed at first, opened gradually up to the chorus. It stands in for the reverse cymbal, the stock way into a chorus in many styles.
+
+<Stats items={[{ value: '50-60%', label: 'resonance on the low-pass, in Godfrey’s recipe' }, { value: '3 s', label: 'or so of reverb to soften the end (Thornton, Attack)' }, { value: '+7', label: 'semitones: the fifth of the second oscillator in a pitch riser' }]} />
+
+Resonance changes everything. It adds a whistle that follows the cutoff and thins the low end, notes *Attack Magazine*. Godfrey backs it off once the filter is wide open: the whistle has done its job.
+
+<Callout lang="en" kind="tip" title="White noise or pink noise">
+  Mike Thornton also suggests pink noise: it has more low end, so the rise feels deeper and is heard earlier. White noise stays the brightest.
+</Callout>
+
+## Pitch that climbs
+
+The second way: a note whose pitch rises. Paul White described it back in 1994: an envelope with a very long attack, sent to the oscillator's pitch. The *Computer Music* recipe adds a second oscillator a fifth up, detuned, to thicken it.
+
+The range depends on the song: from two semitones to several octaves, says *Attack Magazine*. In the lab, "Pitch" rises two octaves; listen to the cutoff too, which opens at the same time.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="On a synth without automation, which setting makes the pitch rise on its own while you hold the note?" options={['a very long release', 'an envelope with a very long attack, sent to pitch', 'a very fast LFO sent to pitch']} answer={1} explain="An envelope's attack is a rise: very long and sent to pitch, it makes the riser on its own. An LFO comes back down." />
+
+## The LFO that speeds up
+
+The wind-up winds a spring. Noise through a low-pass, an LFO wobbling the cutoff, and its speed raised through the build. *Attack Magazine* also raises its depth for more tension.
+
+Roland offers a variation on the S-1: the riser comes back in bursts that get closer together as you turn the knob. Same idea: something that speeds up says it is about to happen.
+
+<Table title="Four transition moves">
+
+| Move | Source | What moves |
+|---|---|---|
+| noise riser | white or pink noise | cutoff rising, resonance for the whistle |
+| pitch riser | one or two saws | pitch rising (long-attack envelope) |
+| wind-up | filtered noise | LFO to cutoff, speeding up |
+| drop | saw, noise | pitch and cutoff falling, after the peak |
+
+</Table>
+
+## The end and the space
+
+A dry riser stops dead, and you hear the stop. Thornton fixes it with a long reverb, over three seconds: the rise ends in space instead of falling off. Turn on "Reverb tail" in the lab to compare.
+
+<Callout lang="en" kind="warning" title="As long as the build">
+  The note must hold through the whole build: Robin Bigwood sets the sustain to maximum for that. *Attack Magazine* drops its fall on a four-bar note, and opens the reverb send three bars before the end.
+</Callout>
+
+The shape of the path matters too. On a straight line, the move keeps the same pace; on a curve, it lingers, then rushes at the end. The "Curve" knob in the lab goes from one to the other: pick by ear what serves the build.
+
+## On your synth
+
+<OnYourSynth lang="en" title="A noise riser, then a drop">
+  <div slot="messenger">
+
+1. `MIXER`: `NOISE` only, oscillators at `MIN`. Filter on `BP` (band-pass) or `4P`, `CUTOFF` all the way down, `RESONANCE` around 1 o'clock.
+2. Hold a note and turn `CUTOFF` all the way up through the build; back off `RESONANCE` at the top.
+3. Wind-up: `LFO 1` `DESTINATION` `CUTOFF`, `DEPTH` high, and raise `RATE` by hand through the build.
+4. Pitch riser: `MOD DESTINATION` on `F ENV → OSC 2 FREQ`, `MOD AMOUNT` to the right, filter `ATTACK` very long, `SUSTAIN` at maximum. `MOD AMOUNT` to the left gives the drop.
+
+  </div>
+  <div slot="xd">
+
+1. `MULTI ENGINE` on `NOISE`, VCOs at zero in the `MIXER`, `CUTOFF` low, `RESONANCE` around 600.
+2. Record the `CUTOFF` rise in a motion sequence, or turn it by hand.
+3. Pitch riser: `EG` `TARGET` `PITCH`, long `ATTACK`, positive `EG INT`; negative for the drop.
+4. A long `REVERB` at the output: the end of the riser melts into it.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **riser** climbs toward the peak; the **drop** falls right after it.
+- Three engines: the **cutoff** on noise, **pitch** through a slow envelope, the **speed** of an LFO.
+- The note holds through the whole build; a long **reverb** avoids a hard stop.
+
+</Takeaway>

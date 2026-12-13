@@ -1,0 +1,155 @@
+---
+lesson: risers
+lang: fr
+sections: [stairs, noise, saw, loop, mixer, knob]
+description: "Un riser monte pendant toute une montée de morceau et annonce le sommet ; la chute retombe juste après. Bruit filtré, hauteur qui grimpe ou LFO qui accélère : trois façons d'y arriver."
+sources:
+  - title: "S-1 Owner's Manual : What's a Riser?"
+    author: "Roland"
+    venue: "Manuel en ligne, version 1.02"
+    kind: manual
+    note: "Riser = son qui monte quand le morceau va vers son sommet ; downer = son qui descend après le sommet ; réglage de résonance (son plus ou moins strident), riser joué sur les contretemps des noires ou de plus en plus serré"
+    url: "https://static.roland.com/manuals/s-1_manual_v102/eng/87294965.html"
+  - title: "Creative Sound Design For Music"
+    author: "Jem Godfrey"
+    venue: "Sound On Sound, juillet 2011"
+    kind: article
+    note: "Bruit blanc dans un passe-bas à 50-60 % de résonance, fermé au départ, ouvert peu à peu jusqu'au refrain, résonance réduite une fois ouvert ; ping-pong delay calé au tempo ; remplace la cymbale inversée"
+    url: "https://www.soundonsound.com/techniques/creative-sound-design-music"
+  - title: "Package Deal"
+    author: "Mike Thornton"
+    venue: "Sound On Sound, octobre 2014"
+    kind: article
+    note: "Bruit blanc, cutoff automatisé en dent de scie ; fin trop nette adoucie par une reverb de plus de 3 s ; bruit rose : plus de grave, montée plus profonde et entendue plus tôt"
+    url: "https://www.soundonsound.com/techniques/package-deal"
+  - title: "Sonic Safari"
+    author: "Robin Bigwood"
+    venue: "Sound On Sound, octobre 2013"
+    kind: article
+    note: "Balayage de bruit dans Thor : sustain au maximum pour tenir la note, attaque et release plus longs pour adoucir début et fin, LFO léger sur le cutoff, longue reverb"
+    url: "https://www.soundonsound.com/techniques/sonic-safari"
+  - title: "Sound Synthesis, partie 2"
+    author: "Paul White"
+    venue: "Sound On Sound, mars 1994"
+    kind: article
+    note: "Enveloppe à longue attaque sur le cutoff ou la hauteur pour les balayages ; enveloppe inversée ; synchro et enveloppe de hauteur pour un balayage d'harmoniques"
+    url: "https://www.soundonsound.com/techniques/sound-synthesis-part-2"
+  - title: "Essential Transition FX: Technique Masterclass"
+    venue: "Attack Magazine, août 2015"
+    kind: article
+    note: "Riser de bruit en passe-bande (la résonance ajoute un sifflement et amincit le grave) ; montée de hauteur de 2 demi-tons à plusieurs octaves, LFO accéléré et plus profond ; wind-up (bruit, LFO vers le cutoff dont on accélère la vitesse) ; chute sur une note de quatre mesures ; envoi de reverb ouvert trois mesures avant la fin, delay une mesure plus tôt"
+    url: "https://www.attackmagazine.com/technique/tutorials/essential-transition-fx-technique-masterclass/"
+  - title: "How to produce a basic synth riser"
+    author: "Computer Music"
+    venue: "MusicRadar, novembre 2012"
+    kind: article
+    note: "Deux oscillateurs désaccordés, le second à la quinte (+7 demi-tons), enveloppe à attaque maximale vers la hauteur, coupe-bas vers 400 Hz, reverb"
+    url: "https://www.musicradar.com/tuition/tech/how-to-produce-a-basic-synth-riser-566881"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "NOISE au mixer, modes du filtre (passe-bas, passe-bande, passe-haut), MOD DESTINATION F ENV → OSC 2 FREQ, LFO 1 vers le cutoff"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE en NOISE, EG avec TARGET PITCH ou CUTOFF, motion sequences, REVERB"
+---
+
+import RiserLab from '../../../islands/RiserLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Avant un refrain, quelque chose monte et ne s'arrête qu'au sommet. Juste après, quelque chose retombe. Ce sont des sons de transition : ils ne jouent pas de mélodie, ils disent où va le morceau.
+
+## Monter, puis retomber
+
+Roland nomme les deux gestes dans le manuel de son S-1. Le riser accompagne la montée vers le point culminant ; le « downer » descend après lui, quand la tension se relâche.
+
+<Term lang="fr" term="Riser">
+  Un son qui monte en continu pendant une montée de morceau (en anglais build-up), jusqu'au sommet. Son contraire, la chute (downlifter, downer), descend juste après.
+</Term>
+
+Une note tient toute la montée, souvent plusieurs mesures. Ce qui bouge, c'est le cutoff, la hauteur ou la vitesse d'un LFO. Le balayage de la leçon précédente devient ici un geste unique, long, qui va quelque part.
+
+<RiserLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Quatre gestes de transition" />
+
+## Le bruit qui s'ouvre
+
+Le riser le plus courant est du bruit blanc dans un filtre dont le cutoff monte. Jem Godfrey, dans *Sound On Sound*, le décrit ainsi : filtre fermé au départ, ouvert peu à peu jusqu'au refrain. Il remplace la cymbale inversée, le son d'entrée de refrain de bien des styles.
+
+<Stats items={[{ value: '50-60 %', label: 'de résonance sur le passe-bas, chez Godfrey' }, { value: '3 s', label: 'environ de reverb pour adoucir la fin (Thornton, Attack)' }, { value: '+7', label: 'demi-tons : la quinte du second oscillateur d’un riser de hauteur' }]} />
+
+La résonance change tout. Elle ajoute un sifflement qui suit le cutoff et amincit le grave, note *Attack Magazine*. Godfrey la réduit une fois le filtre grand ouvert : le sifflement a fait son travail.
+
+<Callout lang="fr" kind="tip" title="Bruit blanc ou bruit rose">
+  Mike Thornton conseille aussi le bruit rose : il a plus de grave, donc la montée paraît plus profonde et s'entend plus tôt. Le bruit blanc reste le plus brillant.
+</Callout>
+
+## La hauteur qui grimpe
+
+Deuxième façon : une note dont la hauteur monte. Paul White la décrit dès 1994 : une enveloppe à très longue attaque, envoyée vers la hauteur de l'oscillateur. La recette de *Computer Music* ajoute un second oscillateur à la quinte, désaccordé, pour épaissir.
+
+L'écart varie selon le morceau : de deux demi-tons à plusieurs octaves, selon *Attack Magazine*. Dans le labo, « Hauteur » monte de deux octaves ; écoute aussi le cutoff, qui s'ouvre en même temps.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sur un synthé sans automation, quel réglage fait monter la hauteur toute seule pendant que tu tiens la note ?" options={['un release très long', 'une enveloppe à très longue attaque vers la hauteur', 'un LFO très rapide vers la hauteur']} answer={1} explain="L'attaque d'une enveloppe est une montée : très longue et envoyée vers la hauteur, elle fait le riser toute seule. Le LFO, lui, revient en arrière." />
+
+## Le LFO qui accélère
+
+Le wind-up remonte un ressort. Du bruit dans un passe-bas, un LFO qui fait onduler le cutoff, et sa vitesse qu'on augmente pendant la montée. *Attack Magazine* augmente aussi sa profondeur pour plus de tension.
+
+Roland propose une variante sur le S-1 : le riser revient en rafales de plus en plus serrées à mesure qu'on tourne le bouton. L'idée est la même : quelque chose qui accélère annonce que ça va arriver.
+
+<Table title="Quatre gestes de transition">
+
+| Geste | Source | Ce qui bouge |
+|---|---|---|
+| riser de bruit | bruit blanc ou rose | cutoff qui monte, résonance pour le sifflement |
+| riser de hauteur | une ou deux scies | hauteur qui monte (enveloppe à longue attaque) |
+| wind-up | bruit filtré | LFO vers le cutoff qui accélère |
+| chute | scie, bruit | hauteur et cutoff qui tombent, après le sommet |
+
+</Table>
+
+## La fin et l'espace
+
+Un riser sec s'arrête net, et l'arrêt s'entend. Thornton le règle avec une longue reverb, plus de trois secondes : la montée finit dans l'espace au lieu de tomber. Active « Queue de reverb » dans le labo pour comparer.
+
+<Callout lang="fr" kind="warning" title="Aussi long que la montée">
+  La note doit tenir toute la montée : Robin Bigwood met le sustain au maximum pour cela. *Attack Magazine* fait tomber sa chute sur une note de quatre mesures, et ouvre l'envoi de reverb trois mesures avant la fin.
+</Callout>
+
+La forme du trajet compte aussi. En ligne droite, le geste avance au même pas ; en courbe, il traîne puis s'emballe sur la fin. Le bouton « Courbe » du labo passe de l'un à l'autre : choisis à l'oreille ce qui sert la montée.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un riser de bruit, puis une chute">
+  <div slot="messenger">
+
+1. `MIXER` : `NOISE` seul, oscillateurs à `MIN`. Filtre en `BP` (passe-bande) ou `4P`, `CUTOFF` au plus bas, `RESONANCE` vers 13 h.
+2. Tiens une note et tourne `CUTOFF` jusqu'au bout pendant toute la montée ; réduis la `RESONANCE` à l'arrivée.
+3. Wind-up : `LFO 1` `DESTINATION` `CUTOFF`, `DEPTH` fort, et monte `RATE` à la main pendant la montée.
+4. Riser de hauteur : `MOD DESTINATION` sur `F ENV → OSC 2 FREQ`, `MOD AMOUNT` à droite, `ATTACK` du filtre très long, `SUSTAIN` au maximum. `MOD AMOUNT` à gauche donne la chute.
+
+  </div>
+  <div slot="xd">
+
+1. `MULTI ENGINE` en `NOISE`, VCO à zéro au `MIXER`, `CUTOFF` bas, `RESONANCE` vers 600.
+2. Enregistre la montée du `CUTOFF` dans une motion sequence, ou tourne-le à la main.
+3. Riser de hauteur : `EG` `TARGET` `PITCH`, `ATTACK` long, `EG INT` positif ; négatif pour la chute.
+4. `REVERB` longue en sortie : la fin du riser s'y fond.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le **riser** monte vers le sommet ; la **chute** retombe juste après.
+- Trois moteurs : le **cutoff** sur du bruit, la **hauteur** par une enveloppe lente, la **vitesse** d'un LFO.
+- La note tient toute la montée ; une longue **reverb** évite la fin trop nette.
+
+</Takeaway>
