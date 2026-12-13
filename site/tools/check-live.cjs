@@ -104,10 +104,12 @@ async function record(page, at, kind) {
         if (!changed && now >= at) {
           changed = true;
           const target = document.querySelector('[data-check="target"]');
-          if (kind === 'range') {
+          if (kind === 'range' || kind === 'range-other') {
+            // Vers l'extrémité la plus lointaine ; « range-other » : vers l'autre.
             const min = Number(target.min || 0);
             const max = Number(target.max || 100);
-            target.value = String(Number(target.value) > (min + max) / 2 ? min : max);
+            const far = Number(target.value) > (min + max) / 2 ? min : max;
+            target.value = String(kind === 'range' ? far : far === min ? max : min);
             target.dispatchEvent(new Event('input', { bubbles: true }));
             target.dispatchEvent(new Event('change', { bubbles: true }));
           } else target.click();
@@ -151,20 +153,28 @@ function gap(first, second, from, to, lag) {
 }
 
 /** Écart après le changement, une fois les deux lectures recalées sur leur début (décalage de ±300 ms). */
-function aligned(changed, reference) {
+function aligned(changed, reference, at = CHANGE_AT) {
   let lag = 0;
   let best = Infinity;
   for (let shift = -300; shift <= 300; shift += 20) {
-    const value = gap(changed, reference, 150, CHANGE_AT - 20, shift);
+    const value = gap(changed, reference, 100, Math.max(at - 20, 200), shift);
     if (value < best) [best, lag] = [value, shift];
   }
-  return gap(changed, reference, CHANGE_AT + 300, LENGTH - 350, lag);
+  return gap(changed, reference, at + 300, LENGTH - 350, lag);
 }
 
 /** Ordres reçus par le moteur dans la fenêtre qui suit le changement et absents de la lecture de référence. */
-function newOrders(changed, reference) {
+function newOrders(changed, reference, at) {
   const known = new Set(reference.orders.map((order) => order.key));
-  return changed.orders.filter((order) => order.time >= CHANGE_AT && order.time <= CHANGE_AT + ORDERS_WINDOW && !known.has(order.key));
+  return changed.orders.filter((order) => order.time >= at && order.time <= at + ORDERS_WINDOW && !known.has(order.key));
+}
+
+/** Moment du changement : CHANGE_AT, ou plus tôt si le son (joué une fois) se tait avant ; null s'il est trop court. */
+function changeMoment(reference) {
+  const sounding = reference.frames.filter((frame) => Math.max(...frame.bands) > -70);
+  if (!sounding.length) return null;
+  const at = Math.min(CHANGE_AT, sounding[sounding.length - 1].time - 500);
+  return at >= 150 ? at : null;
 }
 
 const loud = (frames) => frames.some((frame) => Math.max(...frame.bands) > -70);
@@ -215,7 +225,7 @@ async function controlsOf(card) {
   return list;
 }
 
-async function checkLesson(browser, slug, problems) {
+async function checkLesson(browser, slug, problems, unjudged) {
   const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
   await page.addInitScript(instrument);
   await page.goto(`${BASE}/${LANG}/lesson/${slug}/`);
@@ -246,16 +256,56 @@ async function checkLesson(browser, slug, problems) {
     for (const control of controls) {
       if (!(await control.locator.count()) || (await control.locator.isDisabled())) continue;
       if (control.kind === 'button' && (await control.locator.getAttribute('aria-pressed')) === 'true') continue;
-      await control.locator.evaluate((element) => element.setAttribute('data-check', 'target'));
-      const changed = await record(page, CHANGE_AT, control.kind);
-      await stop(page, play);
-      await control.locator.evaluate((element) => element.removeAttribute('data-check'));
-      const orders = newOrders(changed, reference).length;
-      const moved = aligned(changed.frames, reference.frames);
-      const heard = moved > Math.max(MIN_CHANGE, 2.5 * floor);
-      const ok = orders > 0 || heard;
-      console.log(`  ${ok ? 'ok ' : 'NON'} ${slug} · ${title} · ${control.name} : ${orders} ordre(s) nouveau(x), spectre ${moved.toFixed(1)} dB (bruit ${floor.toFixed(1)})`);
-      if (!ok) problems.push(`${slug} · ${title} · ${control.name}`);
+      const at = changeMoment(reference);
+      if (at === null) {
+        // Le son de la carte est trop court dans l'état actuel : on le relance sans juger ce réglage.
+        console.log(`  ??? ${slug} · ${title} · ${control.name} : son trop court pour changer un réglage pendant la lecture, non jugé`);
+        unjudged.push(`${slug} · ${title} · ${control.name}`);
+        reference = await baseline();
+        continue;
+      }
+      const attempts = control.kind === 'range' ? ['range', 'range-other'] : [control.kind];
+      let verdict = null;
+      for (const kind of attempts) {
+        if (verdict?.ok) break;
+        if (verdict) reference = await baseline();
+        // Ce qu'il faudra remettre ensuite : valeur du curseur, ou bouton choisi avant dans le même groupe.
+        const restore = await control.locator.evaluate((element) => {
+          if (element.type === 'range') return { value: element.value };
+          const group = element.closest('.seg, .presets');
+          const pressed = group ? group.querySelector('[aria-pressed="true"]') : null;
+          if (pressed) pressed.setAttribute('data-check-restore', '');
+          return { toggle: !group || !pressed };
+        }).then((saved) => async () => {
+          if (!(await control.locator.count())) return;
+          if (saved.value !== undefined) {
+            await control.locator.evaluate((element, value) => {
+              element.value = value;
+              element.dispatchEvent(new Event('input', { bubbles: true }));
+              element.dispatchEvent(new Event('change', { bubbles: true }));
+            }, saved.value);
+          } else if (saved.toggle) await control.locator.click();
+          else {
+            const before = page.locator('[data-check-restore]');
+            if (await before.count()) {
+              await before.click();
+              await before.evaluate((element) => element.removeAttribute('data-check-restore'));
+            }
+          }
+          await page.waitForTimeout(200);
+        });
+        await control.locator.evaluate((element) => element.setAttribute('data-check', 'target'));
+        const changed = await record(page, at, kind);
+        await stop(page, play);
+        await control.locator.evaluate((element) => element.removeAttribute('data-check'));
+        await restore();
+        const orders = newOrders(changed, reference, at).length;
+        const moved = aligned(changed.frames, reference.frames, at);
+        const heard = moved > Math.max(MIN_CHANGE, 2.5 * floor);
+        verdict = { ok: orders > 0 || heard, text: `${orders} ordre(s) nouveau(x), spectre ${moved.toFixed(1)} dB (bruit ${floor.toFixed(1)})` };
+      }
+      console.log(`  ${verdict.ok ? 'ok ' : 'NON'} ${slug} · ${title} · ${control.name} : ${verdict.text}`);
+      if (!verdict.ok) problems.push(`${slug} · ${title} · ${control.name}`);
       reference = await baseline();
     }
   }
@@ -267,8 +317,10 @@ async function checkLesson(browser, slug, problems) {
   const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dist).sort();
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const problems = [];
-  for (const slug of slugs) await checkLesson(browser, slug, problems);
+  const unjudged = [];
+  for (const slug of slugs) await checkLesson(browser, slug, problems, unjudged);
   await browser.close();
+  if (unjudged.length) console.log(`\n${unjudged.length} réglage(s) non jugé(s) (son trop court) : à essayer à la main.`);
   if (problems.length) {
     console.log(`\n${problems.length} réglage(s) sans effet pendant la lecture :`);
     for (const problem of problems) console.log(`  - ${problem}`);
