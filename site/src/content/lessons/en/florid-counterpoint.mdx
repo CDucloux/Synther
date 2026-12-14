@@ -1,0 +1,74 @@
+---
+lesson: florid-counterpoint
+lang: en
+sections: [stack, list, check]
+description: "Florid counterpoint: the four species mixed in one line. The dissonances learned along the way (passing, neighbor, suspension) become the non-chord tones of all tonal music."
+sources:
+  - title: "Music Theory for the 21st-Century Classroom, section 30.6: Fifth species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "A free mixture of species 1 to 4, illustrated by Lassus's « Expectatio Justorum », with no rules of its own"
+    url: "https://musictheory.pugetsound.edu/mt21c/FifthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.1: Non-chord tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Non-chord tones: nine types, defined by how the note arrives and leaves"
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - title: "Fourth species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Suspension rules used in the example; Open Music Theory has no page on fifth species"
+    url: "https://openmusictheory.github.io/fourthSpecies.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+The four species were exercises. Florid counterpoint mixes them in one line: whole notes, halves, quarters and suspensions follow each other as in a real melody.
+
+## The species mixed
+
+<Term lang="en" term="Florid counterpoint (fifth species)">
+  A line that freely changes rhythm from bar to bar, keeping the rules of each species wherever it applies.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Florid" examples={['florid', 'fourth-species', 'third-species']} />
+
+Spot each species: a suspension in bar 2, quarters and passing tones in bars 3 and 4, a 7-6 suspension at the cadence. Compare with the two single-species examples.
+
+## From species to non-chord tones
+
+<Table title="Counterpoint dissonances, everywhere else" icon="list">
+
+| Non-chord tone | Arrives | Leaves | Learned in |
+| --- | --- | --- | --- |
+| Passing tone | by step | by step, same way | 2nd species |
+| Neighbor tone | by step | back by step | 3rd species |
+| Suspension | held note | by step down | 4th species |
+
+</Table>
+
+Hutchinson lists nine types, all defined the same way: how the note arrives, how it leaves. A melody over chords follows these same figures.
+
+<Callout lang="en" kind="warning">
+  Neither source gives rules specific to florid counterpoint. Hutchinson shows it on a motet by Lassus; Open Music Theory has no page on it. The example therefore applies each species' rules, bar by bar.
+</Callout>
+
+## By ear
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A dissonant note arrives held over from the previous bar and falls a step. It is…" options={['A suspension', 'A passing tone', 'A neighbor tone']} answer={0} explain="Prepared, held, then resolved downward: the signature of a suspension." />
+
+<Takeaway lang="en">
+
+- **Florid counterpoint** mixes the four species in one line.
+- Passing, neighbor, suspension become the **non-chord tones** of tonal music.
+- A non-chord tone is judged by how it **arrives and leaves**.
+
+</Takeaway>

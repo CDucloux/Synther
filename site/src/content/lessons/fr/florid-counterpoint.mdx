@@ -1,0 +1,74 @@
+---
+lesson: florid-counterpoint
+lang: fr
+sections: [stack, list, check]
+description: "Contrepoint fleuri : les quatre espèces mêlées dans une seule ligne. Les dissonances apprises en chemin (passage, broderie, retard) deviennent les notes étrangères de toute la musique tonale."
+sources:
+  - title: "Music Theory for the 21st-Century Classroom, section 30.6 : Fifth species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Mélange libre des espèces 1 à 4, illustré par « Expectatio Justorum » de Lassus, sans règle propre"
+    url: "https://musictheory.pugetsound.edu/mt21c/FifthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.1 : Non-chord tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Notes étrangères à l'accord : neuf types, définis par la façon d'arriver et de repartir"
+    url: "https://musictheory.pugetsound.edu/mt21c/NonChordTonesIntroduction.html"
+  - title: "Fourth species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Règles des retards reprises dans l'exemple ; Open Music Theory n'a pas de page sur la cinquième espèce"
+    url: "https://openmusictheory.github.io/fourthSpecies.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Les quatre espèces étaient des exercices. Le contrepoint fleuri les mêle dans une seule ligne : rondes, blanches, noires et retards s'enchaînent comme dans une vraie mélodie.
+
+## Les espèces mêlées
+
+<Term lang="fr" term="Contrepoint fleuri (cinquième espèce)">
+  Ligne qui change librement de rythme d'une mesure à l'autre, en gardant les règles de chaque espèce là où elle s'applique.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Fleuri" examples={['florid', 'fourth-species', 'third-species']} />
+
+Repère chaque espèce : retard à la mesure 2, noires et notes de passage aux mesures 3 et 4, retard 7-6 à la cadence. Compare avec les deux exemples d'une seule espèce.
+
+## Des espèces aux notes étrangères
+
+<Table title="Les dissonances du contrepoint, partout ailleurs" icon="list">
+
+| Note étrangère | Arrivée | Départ | Apprise en |
+| --- | --- | --- | --- |
+| Note de passage | par degré | par degré, même sens | 2e espèce |
+| Broderie | par degré | retour par degré | 3e espèce |
+| Retard | note tenue | par degré vers le bas | 4e espèce |
+
+</Table>
+
+Hutchinson en recense neuf types, tous définis de la même façon : comment la note arrive, comment elle repart. Une mélodie au-dessus d'accords suit ces mêmes figures.
+
+<Callout lang="fr" kind="warning">
+  Aucune des deux sources ne donne de règles propres au contrepoint fleuri. Hutchinson le montre sur un motet de Lassus ; Open Music Theory n'a pas de page dessus. L'exemple applique donc les règles de chaque espèce, mesure par mesure.
+</Callout>
+
+## À l'oreille
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une note dissonante arrive tenue depuis la mesure d'avant et descend d'un degré. C'est…" options={['Un retard', 'Une note de passage', 'Une broderie']} answer={0} explain="Préparée, tenue, puis résolue vers le bas : c'est la signature du retard." />
+
+<Takeaway lang="fr">
+
+- Le **contrepoint fleuri** mêle les quatre espèces dans une ligne.
+- Passage, broderie, retard deviennent les **notes étrangères** de la musique tonale.
+- Une note étrangère se juge par son **arrivée et son départ**.
+
+</Takeaway>

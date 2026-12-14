@@ -1,0 +1,75 @@
+---
+lesson: fourth-species
+lang: fr
+sections: [stack, list, check]
+description: "Quatrième espèce : la voix du haut est décalée d'une demi-mesure et liée par-dessus la barre. Le retard naît sur le premier temps et se résout un degré plus bas."
+sources:
+  - title: "Fourth species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Préparation, retard, résolution un degré plus bas ; au-dessus du cantus : 7-6, 4-3, 9-8 ; 7-6 ou 4-3 trois fois de suite au plus, 9-8 jamais deux fois ; espèce rompue admise une fois, pour une ou deux mesures ; début par une demi-pause, fin en 7-6"
+    url: "https://openmusictheory.github.io/fourthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.5 : Fourth species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Demi-pause et octave au début ; 7-6 obligatoire à l'avant-dernière mesure ; 4-3 et 7-6 admis, 9-8 et 2-1 interdits ; liaison consonante (syncope) libre de partir dans tous les sens"
+    url: "https://musictheory.pugetsound.edu/mt21c/FourthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.9 : Suspensions"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Préparation, retard, résolution ; types 9-8, 7-6, 4-3, 2-3"
+    url: "https://musictheory.pugetsound.edu/mt21c/Suspension.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Décale la voix du haut d'une demi-mesure et lie chaque note par-dessus la barre. La note qui était consonante devient dissonante quand le cantus change sous elle. Elle doit alors céder.
+
+## Le retard en trois temps
+
+<Term lang="fr" term="Retard (suspension)">
+  Une note consonante (préparation) est tenue pendant que la basse bouge ; elle devient dissonante sur le temps fort (retard), puis descend d'un degré vers une consonance (résolution).
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Retards" examples={['fourth-species']} />
+
+Le « ~ » marque une note tenue. Mesure 2 : le Do tenu fait une septième avec Ré, puis descend à Si, une sixte. Voilà un retard 7-6.
+
+## Les retards admis
+
+<Table title="Quatrième espèce, voix au-dessus du cantus" icon="list">
+
+| Retard | Résolution | Open Music Theory | Hutchinson |
+| --- | --- | --- | --- |
+| 7-6 | septième vers sixte | oui, trois de suite au plus | oui ; obligatoire à la cadence |
+| 4-3 | quarte vers tierce | oui, trois de suite au plus | oui |
+| 9-8 | neuvième vers octave | oui, jamais deux de suite | non |
+| Liaison consonante | aucune | part librement | part librement |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  Divergences : Open Music Theory accepte le 9-8, Hutchinson l'interdit. Open Music Theory permet de rompre l'espèce une fois (une ou deux mesures sans liaison) ; Hutchinson n'en parle pas. L'exemple la rompt à la mesure 3, faute de liaison possible avec ce cantus, et finit sur le 7-6 que demandent les deux sources.
+</Callout>
+
+## Pourquoi ça marche
+
+La dissonance n'arrive jamais par surprise : on a entendu la note avant, consonante. L'oreille attend la résolution, et la descente d'un degré la lui donne.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un retard 7-6 se résout…" options={['Un degré plus bas', 'Un degré plus haut', 'Par un saut']} answer={0} explain="La septième descend d'un degré et devient une sixte : la résolution se fait toujours vers le bas." />
+
+<Takeaway lang="fr">
+
+- Voix décalée et **liée par-dessus la barre**.
+- **Préparation, retard, résolution** un degré plus bas.
+- **7-6 et 4-3** pour les deux sources ; le 9-8 divise.
+
+</Takeaway>

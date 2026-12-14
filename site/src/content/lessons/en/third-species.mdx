@@ -1,0 +1,75 @@
+---
+lesson: third-species
+lang: en
+sections: [stack, list, check]
+description: "Third species: four quarter notes against a whole note. The downbeat stays consonant; in between, passing tones, neighbor tones and the cambiata move the line along."
+sources:
+  - title: "Third species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Consonant downbeats; allowed dissonances: passing tone (two in a row possible), neighbor, double neighbor, nota cambiata; no hidden fifth or octave between the last beats and the next downbeat; final whole note, last quarter ti or re"
+    url: "https://openmusictheory.github.io/thirdSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.4: Third species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Passing tones (never on beat 1) and the cambiata; second-to-last bar degrees 4-5-6-7, or cambiata 2-1-6-7, when the cantus is below"
+    url: "https://musictheory.pugetsound.edu/mt21c/ThirdSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.3: Neighbor tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Neighbor tone: leaves a note by step and returns to it"
+    url: "https://musictheory.pugetsound.edu/mt21c/NeighborTones.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Four quarters per whole note: the line becomes a real melody running above the cantus. Only the downbeat of each bar must be consonant.
+
+## Four notes per bar
+
+<Term lang="en" term="Neighbor tone">
+  A dissonant note that leaves a consonance by step and returns to it at once: C, D, C. It decorates a note instead of linking two notes.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Four against one" examples={['third-species', 'second-species']} />
+
+The dashed badges are the dissonances. In this example, all of them are passing tones: the line rises or falls by step and never stops on them.
+
+## Allowed dissonances
+
+<Table title="Third species (Open Music Theory, Hutchinson)" icon="list">
+
+| Figure | Shape | Where |
+| --- | --- | --- |
+| Passing tone | consonance, step, step same way | beat 2, 3 or 4; two in a row possible |
+| Neighbor tone | consonance, step, return | beat 2, 3 or 4 |
+| Cambiata | dissonance left by a third, then a step the other way | five-note figure, on beat 2 |
+| Downbeat | always consonant | every bar |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  The sources differ again. Open Music Theory allows passing tones, neighbors, double neighbors and the cambiata. Hutchinson allows only passing tones and the cambiata. The example sticks to passing tones, accepted by both; its second-to-last bar F, G, A, B follows Hutchinson's 4-5-6-7 model.
+</Callout>
+
+## Toward the cadence
+
+The last quarter before the final whole note is ti (or re): the line slides to do by step. The faster the line, the more this arrival point matters.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="C, D, C above a held A. The D is…" options={['A neighbor tone', 'A passing tone', 'A suspension']} answer={0} explain="D leaves C by step and returns to it: it decorates the note, a neighbor tone." />
+
+<Takeaway lang="en">
+
+- **Four quarters** against a whole note; only the **downbeat** must be consonant.
+- Dissonances: **passing tones**, neighbors, cambiata (depending on the source).
+- The line ends **ti-do** on the final whole note.
+
+</Takeaway>

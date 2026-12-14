@@ -1,0 +1,75 @@
+---
+lesson: fourth-species
+lang: en
+sections: [stack, list, check]
+description: "Fourth species: the top voice is shifted by half a bar and tied over the barline. The suspension arises on the downbeat and resolves a step lower."
+sources:
+  - title: "Fourth species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Preparation, suspension, resolution a step lower; above the cantus: 7-6, 4-3, 9-8; 7-6 or 4-3 at most three in a row, 9-8 never twice; breaking species allowed once, for one or two bars; begin with a half rest, end with a 7-6"
+    url: "https://openmusictheory.github.io/fourthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.5: Fourth species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Half rest and octave at the start; 7-6 required in the second-to-last bar; 4-3 and 7-6 allowed, 9-8 and 2-1 not allowed; a consonant tie (syncopation) may leave in any direction"
+    url: "https://musictheory.pugetsound.edu/mt21c/FourthSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.9: Suspensions"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Preparation, suspension, resolution; types 9-8, 7-6, 4-3, 2-3"
+    url: "https://musictheory.pugetsound.edu/mt21c/Suspension.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Shift the top voice by half a bar and tie each note over the barline. The note that was consonant becomes dissonant when the cantus changes beneath it. It must then give way.
+
+## The suspension in three steps
+
+<Term lang="en" term="Suspension">
+  A consonant note (preparation) is held while the bass moves; it becomes dissonant on the downbeat (suspension), then falls a step to a consonance (resolution).
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Suspensions" examples={['fourth-species']} />
+
+The « ~ » marks a held note. Bar 2: the held C makes a seventh with D, then falls to B, a sixth. That is a 7-6 suspension.
+
+## Allowed suspensions
+
+<Table title="Fourth species, voice above the cantus" icon="list">
+
+| Suspension | Resolution | Open Music Theory | Hutchinson |
+| --- | --- | --- | --- |
+| 7-6 | seventh to sixth | yes, at most three in a row | yes; required at the cadence |
+| 4-3 | fourth to third | yes, at most three in a row | yes |
+| 9-8 | ninth to octave | yes, never twice in a row | no |
+| Consonant tie | none | leaves freely | leaves freely |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  Divergences: Open Music Theory accepts the 9-8, Hutchinson forbids it. Open Music Theory allows breaking species once (one or two bars without a tie); Hutchinson does not mention it. The example breaks it in bar 3, since no tie works with this cantus there, and ends on the 7-6 both sources ask for.
+</Callout>
+
+## Why it works
+
+The dissonance never comes by surprise: you heard the note just before, consonant. The ear expects the resolution, and the step down delivers it.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A 7-6 suspension resolves…" options={['A step lower', 'A step higher', 'By a leap']} answer={0} explain="The seventh falls a step and becomes a sixth: the resolution always goes down." />
+
+<Takeaway lang="en">
+
+- The voice is shifted and **tied over the barline**.
+- **Preparation, suspension, resolution** a step lower.
+- **7-6 and 4-3** for both sources; the 9-8 divides them.
+
+</Takeaway>

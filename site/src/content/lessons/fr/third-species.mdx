@@ -1,0 +1,75 @@
+---
+lesson: third-species
+lang: fr
+sections: [stack, list, check]
+description: "Troisième espèce : quatre noires contre une ronde. Le premier temps reste consonant ; entre deux, notes de passage, broderies et cambiata font avancer la ligne."
+sources:
+  - title: "Third species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Premiers temps consonants ; dissonances admises : note de passage (deux de suite possibles), broderie, double broderie, nota cambiata ; pas de quinte ou d'octave cachée entre les derniers temps et le premier temps suivant ; ronde finale, dernière noire si ou ré"
+    url: "https://openmusictheory.github.io/thirdSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.4 : Third species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Notes de passage (jamais au premier temps) et cambiata ; avant-dernière mesure degrés 4-5-6-7, ou cambiata 2-1-6-7, quand le cantus est en bas"
+    url: "https://musictheory.pugetsound.edu/mt21c/ThirdSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.3 : Neighbor tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Broderie : quitte une note par degré et y revient"
+    url: "https://musictheory.pugetsound.edu/mt21c/NeighborTones.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Quatre noires par ronde : la ligne devient une vraie mélodie qui court au-dessus du cantus. Seul le premier temps de chaque mesure est tenu à la consonance.
+
+## Quatre notes par mesure
+
+<Term lang="fr" term="Broderie (neighbor tone)">
+  Note dissonante qui quitte une consonance par degré et y revient aussitôt : Do, Ré, Do. Elle orne une note au lieu de relier deux notes.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Quatre contre une" examples={['third-species', 'second-species']} />
+
+Les badges en pointillé sont les dissonances. Dans cet exemple, toutes sont des notes de passage : la ligne monte ou descend par degrés et ne s'arrête jamais sur elles.
+
+## Les dissonances admises
+
+<Table title="Troisième espèce (Open Music Theory, Hutchinson)" icon="list">
+
+| Figure | Forme | Où |
+| --- | --- | --- |
+| Note de passage | consonance, degré, degré même sens | temps 2, 3 ou 4 ; deux de suite possibles |
+| Broderie | consonance, degré, retour | temps 2, 3 ou 4 |
+| Cambiata | dissonance quittée par une tierce, puis degré en sens inverse | figure de cinq notes, au temps 2 |
+| Premier temps | toujours consonant | chaque mesure |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  Les sources divergent encore. Open Music Theory admet notes de passage, broderies, doubles broderies et cambiata. Hutchinson n'admet que les notes de passage et la cambiata. L'exemple se limite aux notes de passage, admises par les deux ; son avant-dernière mesure Fa, Sol, La, Si suit le modèle 4-5-6-7 de Hutchinson.
+</Callout>
+
+## Vers la cadence
+
+La dernière noire avant la ronde finale est si (ou ré) : la ligne glisse vers do par degré. Plus la ligne est rapide, plus ce point d'arrivée compte.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Do, Ré, Do au-dessus d'un La tenu. Le Ré est…" options={['Une broderie', 'Une note de passage', 'Un retard']} answer={0} explain="Ré quitte Do par degré et y revient : il orne la note, c'est une broderie." />
+
+<Takeaway lang="fr">
+
+- **Quatre noires** contre une ronde ; seul le **premier temps** doit être consonant.
+- Dissonances : **notes de passage**, broderies, cambiata (selon la source).
+- La ligne finit **si-do** sur la ronde finale.
+
+</Takeaway>

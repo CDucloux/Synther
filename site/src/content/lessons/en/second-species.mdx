@@ -1,0 +1,76 @@
+---
+lesson: second-species
+lang: en
+sections: [stack, list, check]
+description: "Second species: two half notes against a whole note. The downbeat stays consonant, beat three may carry a dissonance, provided it passes by step between two consonances."
+sources:
+  - title: "Second species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Starting half rest often preferable; consonant downbeats, imperfect preferred; weak-beat dissonance only as a passing tone; weak-beat patterns (consonant passing, substitution, skip, consonant neighbor); never the same perfect interval on two downbeats in a row"
+    url: "https://openmusictheory.github.io/secondSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.3: Second species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Only dissonances: passing tones; start on beat 1 or on beat 3 after a rest; second-to-last bar degrees 6-7 when the cantus is below; no octaves on consecutive downbeats; no repeated note across the barline"
+    url: "https://musictheory.pugetsound.edu/mt21c/SecondSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.2: Passing tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Passing tone: entered and left by step, in the same direction"
+    url: "https://musictheory.pugetsound.edu/mt21c/PassingTones.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+The counterpoint now plays two notes per cantus whole note. The first falls with the cantus, the second arrives alone, on a weaker beat. That is where dissonance enters.
+
+## Strong beat, weak beat
+
+<Term lang="en" term="Passing tone">
+  A dissonant note entered by step and left by step, in the same direction. It fills the space of a third between two consonances: C, D, E.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Two against one" examples={['second-species']} />
+
+Tap the beat-three half notes with a dashed outline: they are the passing tones. Each links two notes a third apart.
+
+## The rules
+
+<Table title="Second species (Open Music Theory, Hutchinson)" icon="list">
+
+| When | Rule |
+| --- | --- |
+| Start | half rest then a perfect consonance, or two half notes from the downbeat |
+| Downbeat | always consonant, no unison; thirds and sixths preferred |
+| Beat three | a consonance, or a dissonance as a passing tone only |
+| Between downbeats | never two fifths or two octaves in a row |
+| End | second-to-last bar in two halves (or a whole note), then the octave |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  The two sources differ on dissonance. Hutchinson admits only the passing tone. Open Music Theory also admits consonant neighbors and other patterns, but the dissonance is still a passing tone. For the ending, Hutchinson suggests degrees 6 and 7 (A, B) above D: that is what the example does.
+</Callout>
+
+## Hearing the dissonance
+
+A passing tone is short and falls on a weak beat: the ear hears it as motion, not as a mistake. On the downbeat, the same note would sound like an error.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Above a held F, the top voice plays A, B, C. The B is…" options={['A passing tone', 'A mistake', 'A neighbor tone']} answer={0} explain="B makes a tritone with F, but it is entered and left by step in the same direction, between two consonances: a passing tone." />
+
+<Takeaway lang="en">
+
+- **Two half notes** against a whole note; the **downbeat** stays consonant.
+- The beat-three dissonance is a **passing tone**: by step, in the same direction.
+- Never two **fifths or octaves** on consecutive downbeats.
+
+</Takeaway>

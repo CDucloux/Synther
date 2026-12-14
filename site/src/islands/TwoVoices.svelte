@@ -1,23 +1,29 @@
 <script lang="ts">
-  // Deux voix superposées (ou une ligne seule) : chaque accord de deux notes est nommé (intervalle,
-  // consonance) et chaque passage de l'un au suivant aussi (mouvement). Lecture au piano, accord par
-  // accord ; toucher une colonne joue cet accord et le montre sur le clavier et le manche de basse.
+  // Deux voix superposées (ou une ligne seule), mesure par mesure (une ronde du cantus) : chaque
+  // tranche où rien ne change est nommée (intervalle, consonance, nature d'une dissonance) et le
+  // passage d'une tranche à la suivante aussi (mouvement). Lecture au piano ; toucher une tranche
+  // joue ses deux notes et les montre sur le clavier et le manche de basse.
   import { onDestroy, onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { PIANO, audioNow, playNote, playSequence, warmPiano, exclusive, type Playing } from '../lib/audio';
   import {
     CONSONANCE_NAMES,
+    DISSONANCE_NAMES,
     MOTION_NAMES,
-    VOICE_EXAMPLES,
     bassSpot,
     consonance,
+    dissonanceKind,
     intervalName,
     intervalOf,
     motion,
-    parsePitch,
+    slicesOf,
+    voiceEvents,
     type Pitch,
+    type Slice,
+    type VoiceEvent,
   } from '../lib/counterpoint';
+  import { VOICE_EXAMPLES } from '../lib/counterpoint-examples';
   import { t, type Lang } from '../lib/i18n';
   import { fullName, isBlack, midiToFreq, pitchName } from '../lib/music';
   import Fretboard from './Fretboard.svelte';
@@ -31,8 +37,6 @@
   }
   let { lang, title, examples }: Props = $props();
 
-  /** Durée d'un accord à la lecture (s). */
-  const STEP = 0.8;
   const shown = $derived(VOICE_EXAMPLES.filter((item) => examples.includes(item.id)));
   let chosen = $state('');
   let current = $state(-1);
@@ -41,55 +45,76 @@
   let voices: Playing[] = [];
 
   const example = $derived(shown.find((item) => item.id === chosen) ?? shown[0]);
-  const upper = $derived(example.upper.map(parsePitch));
-  const lower = $derived(example.lower?.map(parsePitch) ?? null);
+  const upper = $derived(voiceEvents(example.upper));
+  const lower = $derived(example.lower ? voiceEvents(example.lower) : null);
+  const slices = $derived(slicesOf(upper, lower));
+  const bars = $derived(
+    Array.from({ length: Math.max(...slices.map((slice) => slice.bar)) + 1 }, (_, bar) =>
+      slices.map((slice, index) => ({ slice, index })).filter((item) => item.slice.bar === bar),
+    ),
+  );
+  /** Une seule tranche par mesure (note contre note) : le mouvement s'écrit sous chaque mesure. */
+  const noteAgainstNote = $derived(bars.every((bar) => bar.length === 1));
+  /** Durée d'une ronde (s) : plus lente quand des notes plus courtes la découpent. */
+  const whole = $derived(noteAgainstNote ? 0.9 : 1.8);
   const playing = $derived(current >= 0);
+  const pitchesOf = (tokens: string[]): number[] => voiceEvents(tokens).flatMap((event) => (event.pitch ? [event.pitch.midi] : []));
   /** Clavier commun à tous les exemples de la carte (il ne saute pas d'un exemple à l'autre). */
+  const allPitches = $derived(shown.flatMap((item) => [...pitchesOf(item.upper), ...(item.lower ? pitchesOf(item.lower) : [])]));
   const range = $derived.by(() => {
-    const all = shown.flatMap((item) => [...item.upper, ...(item.lower ?? [])]).map((name) => parsePitch(name).midi);
-    const low = Math.min(...all);
-    const high = Math.max(...all);
+    const low = Math.min(...allPitches);
+    const high = Math.max(...allPitches);
     const from = low - (low % 12);
     const end = isBlack(high + 1) ? high + 2 : high + 1;
     return { from, span: end - from };
   });
   /** Manche coupé juste après la case la plus haute des exemples de la carte. */
-  const frets = $derived(
-    Math.max(5, ...shown.flatMap((item) => [...item.upper, ...(item.lower ?? [])]).map((name) => bassSpot(parsePitch(name).midi).fret + 1)),
-  );
-  const focus = $derived(Math.min(selected, upper.length - 1));
-  const focusNotes = $derived(lower ? [lower[focus], upper[focus]] : [upper[focus]]);
+  const frets = $derived(Math.max(5, ...allPitches.map((midi) => bassSpot(midi).fret + 1)));
+  const focus = $derived(Math.min(selected, slices.length - 1));
+  const focusNotes = $derived(sounding(slices[focus]));
 
   const ui = {
     motion: { fr: 'mouvement', en: 'motion' },
+    held: { fr: 'tenue', en: 'held' },
+    rest: { fr: 'silence', en: 'rest' },
     onBass: { fr: 'Sur la basse, deux octaves plus bas', en: 'On the bass, two octaves lower' },
   };
 
-  function dyad(index: number): [Pitch, Pitch] | null {
-    return lower ? [lower[index], upper[index]] : null;
+  function sounding(slice: Slice): Pitch[] {
+    return [slice.lower, slice.upper].filter((pitch): pitch is Pitch => pitch !== null);
   }
 
-  /** Sous chaque colonne : mouvement depuis l'accord précédent, ou intervalle mélodique pour une ligne seule. */
+  function pair(slice: Slice): [Pitch, Pitch] | null {
+    return slice.lower && slice.upper ? [slice.lower, slice.upper] : null;
+  }
+
+  /** Mouvement depuis la tranche précédente, ou intervalle mélodique pour une ligne seule. */
   function between(index: number): string {
     if (index === 0) return '';
-    const from = dyad(index - 1);
-    const to = dyad(index);
+    const from = pair(slices[index - 1]);
+    const to = pair(slices[index]);
     if (from && to) return MOTION_NAMES[motion(from, to)][lang];
-    const { number } = intervalOf(upper[index - 1], upper[index]);
-    const arrow = upper[index].midi > upper[index - 1].midi ? '↑' : upper[index].midi < upper[index - 1].midi ? '↓' : '=';
-    return `${arrow}${number}`;
+    const before = slices[index - 1].upper;
+    const now = slices[index].upper;
+    if (lower || !before || !now) return '';
+    const { number } = intervalOf(before, now);
+    return `${now.midi > before.midi ? '↑' : now.midi < before.midi ? '↓' : '='}${number}`;
   }
 
   const info = $derived.by(() => {
-    const pair = dyad(focus);
-    if (!pair) {
-      const note = fullName(upper[focus].midi, lang);
-      return focus === 0 ? note : `${fullName(upper[focus - 1].midi, lang)} → ${note} : ${intervalName(upper[focus - 1], upper[focus], lang)}`;
+    const slice = slices[focus];
+    const dyad = pair(slice);
+    if (!dyad) {
+      if (!slice.upper) return ui.rest[lang];
+      const before = focus > 0 ? slices[focus - 1].upper : null;
+      const note = fullName(slice.upper.midi, lang);
+      return before ? `${fullName(before.midi, lang)} → ${note} : ${intervalName(before, slice.upper, lang)}` : note;
     }
-    const names = `${fullName(pair[0].midi, lang)} - ${fullName(pair[1].midi, lang)}`;
-    const kind = `${intervalName(pair[0], pair[1], lang)}, ${CONSONANCE_NAMES[consonance(pair[0], pair[1])][lang]}`;
-    const move = focus > 0 ? ` · ${ui.motion[lang]} ${between(focus)}` : '';
-    return `${names} : ${kind}${move}`;
+    const kind = consonance(...dyad);
+    const what = kind === 'dissonant' ? DISSONANCE_NAMES[dissonanceKind(upper, slice)][lang] : CONSONANCE_NAMES[kind][lang];
+    const held = slice.upperAttack ? '' : ` (${ui.held[lang]})`;
+    const move = between(focus);
+    return `${fullName(dyad[0].midi, lang)} - ${fullName(dyad[1].midi, lang)}${held} : ${intervalName(...dyad, lang)}, ${what}${move ? ` · ${ui.motion[lang]} ${move}` : ''}`;
   });
 
   function silence(): void {
@@ -100,24 +125,35 @@
     current = -1;
   }
 
+  /** Une voix sur une grille de noires : chaque note à son attaque, tenue sur toute sa durée. */
+  function grid(events: VoiceEvent[], length: number): ({ freq: number; gate: number } | null)[] {
+    const cells: ({ freq: number; gate: number } | null)[] = Array.from({ length }, () => null);
+    for (const event of events) if (event.pitch) cells[event.start] = { freq: midiToFreq(event.pitch.midi), gate: event.length * 0.96 };
+    return cells;
+  }
+
   function play(): void {
     solo.claim();
     silence();
     const now = audioNow();
     if (now === null) return;
     const at = now + 0.06;
+    const length = slices[slices.length - 1].start + slices[slices.length - 1].length;
+    const step = whole / 4;
     const top = playSequence(
-      upper.map((pitch) => ({ freq: midiToFreq(pitch.midi) })),
-      STEP,
+      grid(upper, length),
+      step,
       PIANO,
-      (index) => {
+      (time) => {
+        const index = slices.findIndex((slice) => time >= slice.start && time < slice.start + slice.length);
+        if (index < 0) return;
         current = index;
         selected = index;
       },
       () => (current = -1),
       { at },
     );
-    const bottom = lower ? playSequence(lower.map((pitch) => ({ freq: midiToFreq(pitch.midi) })), STEP, PIANO, undefined, undefined, { at }) : null;
+    const bottom = lower ? playSequence(grid(lower, length), step, PIANO, undefined, undefined, { at }) : null;
     stopLine = () => {
       top?.();
       bottom?.();
@@ -128,8 +164,9 @@
     solo.claim();
     silence();
     selected = index;
-    const notes = lower ? [lower[index], upper[index]] : [upper[index]];
-    voices = notes.map((pitch) => playNote({ ...PIANO, freq: midiToFreq(pitch.midi) }, 1.6)).filter((voice): voice is Playing => voice !== null);
+    voices = sounding(slices[index])
+      .map((pitch) => playNote({ ...PIANO, freq: midiToFreq(pitch.midi) }, 1.6))
+      .filter((voice): voice is Playing => voice !== null);
   }
 
   function choose(id: string): void {
@@ -160,26 +197,37 @@
       {/each}
     </div>
   {/if}
-  <div class="voices" style="--steps: {upper.length}">
-    {#each upper as pitch, index (index)}
-      {@const pair = dyad(index)}
-      <button
-        class="voices__step"
-        class:voices__step--now={index === current}
-        class:voices__step--focus={index === focus}
-        data-ripple
-        aria-label={pair ? `${fullName(pair[0].midi, lang)}, ${fullName(pitch.midi, lang)}` : fullName(pitch.midi, lang)}
-        onclick={() => sound(index)}
-      >
-        <span class="voices__note">{pitchName(pitch.midi, lang)}</span>
-        {#if pair}
-          <span class="voices__interval voices__interval--{consonance(pair[0], pair[1])}">{intervalOf(pair[0], pair[1]).number}</span>
-          <span class="voices__note">{pitchName(pair[0].midi, lang)}</span>
+  <div class="voices">
+    {#each bars as bar, barIndex (barIndex)}
+      {@const bass = bar[0].slice.lower}
+      <div class="voices__bar" style="--cells: {bar.length}; --columns: {bar.map((item) => `${item.slice.length}fr`).join(' ')}">
+        <div class="voices__cells">
+          {#each bar as { slice, index } (index)}
+            {@const dyad = pair(slice)}
+            <button
+              class="voices__step"
+              class:voices__step--now={index === current}
+              class:voices__step--focus={index === focus}
+              data-ripple
+              aria-label={sounding(slice).map((pitch) => fullName(pitch.midi, lang)).join(', ') || ui.rest[lang]}
+              onclick={() => sound(index)}
+            >
+              <span class="voices__note" class:voices__note--held={!slice.upperAttack}>
+                {slice.upper ? (slice.upperAttack ? pitchName(slice.upper.midi, lang) : '~') : '·'}
+              </span>
+              {#if dyad}
+                <span class="voices__interval voices__interval--{consonance(...dyad)}">{intervalOf(...dyad).number}</span>
+              {/if}
+            </button>
+          {/each}
+        </div>
+        {#if bass}
+          <span class="voices__bass">{pitchName(bass.midi, lang)}</span>
         {/if}
-      </button>
-    {/each}
-    {#each upper as _, index (index)}
-      <span class="voices__move">{between(index)}</span>
+        {#if noteAgainstNote}
+          <span class="voices__move">{between(bar[0].index)}</span>
+        {/if}
+      </div>
     {/each}
   </div>
   <p class="voices__info mono" aria-live="polite">{info}</p>
@@ -191,9 +239,21 @@
 
 <style>
   .voices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 4px;
+  }
+  .voices__bar {
+    flex: 1 0 calc(var(--cells) * 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .voices__cells {
     display: grid;
-    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
-    gap: 3px 4px;
+    grid-template-columns: var(--columns);
+    gap: 2px;
   }
   .voices__step {
     display: flex;
@@ -222,6 +282,9 @@
   .voices__note {
     white-space: nowrap;
   }
+  .voices__note--held {
+    color: var(--muted);
+  }
   .voices__interval {
     min-width: 22px;
     padding: 3px 0;
@@ -237,6 +300,19 @@
   .voices__interval--imperfect {
     color: var(--ink);
     box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+  .voices__interval--dissonant {
+    outline: 1px dashed var(--muted);
+    outline-offset: -1px;
+    box-shadow: none;
+  }
+  .voices__bass {
+    padding: 5px 0;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    text-align: center;
+    font: 500 12px/1 var(--font-mono);
+    color: var(--ink);
   }
   .voices__move {
     min-width: 0;

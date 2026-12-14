@@ -1,6 +1,6 @@
 // Module « theory » du parcours : leçons et tests d'oreille.
 
-import type { CourseModule } from './types';
+import type { CourseModule, Lesson } from './types';
 import { soon, part, hz } from './helpers';
 
 export const theory: CourseModule = {
@@ -461,177 +461,11 @@ export const theory: CourseModule = {
         },
       ],
     },
-    {
-      slug: 'two-voices',
-      title: { fr: 'Deux voix, quatre mouvements', en: 'Two voices, four motions' },
-      subtitle: { fr: 'Parallèle, semblable, contraire, oblique', en: 'Parallel, similar, contrary, oblique' },
-      minutes: 8,
-      available: true,
-      part: part('Ligne et contrepoint', 'Line and counterpoint'),
-      requires: ['intervals'],
-      test: [
-        {
-          wave: 'triangle',
-          freq: hz(64),
-          sequence: [hz(64), hz(65), hz(67)],
-          lower: [hz(60), hz(62), hz(64)],
-          seconds: 2.7,
-          gate: 0.9,
-          prompt: { fr: 'Quel mouvement ?', en: 'Which motion?' },
-          options: [
-            { fr: 'Parallèle', en: 'Parallel' },
-            { fr: 'Contraire', en: 'Contrary' },
-          ],
-          answer: 0,
-          explain: { fr: 'Trois tierces : les deux voix montent ensemble, à la même distance.', en: 'Three thirds: both voices rise together, the same distance apart.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(69),
-          sequence: [hz(69), hz(71), hz(72), hz(74)],
-          lower: [hz(60), hz(59), hz(57), hz(55)],
-          seconds: 3.2,
-          gate: 0.9,
-          prompt: { fr: 'Quel mouvement ?', en: 'Which motion?' },
-          options: [
-            { fr: 'Parallèle', en: 'Parallel' },
-            { fr: 'Contraire', en: 'Contrary' },
-            { fr: 'Oblique', en: 'Oblique' },
-          ],
-          answer: 1,
-          explain: { fr: 'La voix du haut monte, celle du bas descend : elles s’écartent.', en: 'The top voice rises, the bottom one falls: they spread apart.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(67),
-          sequence: [hz(67), hz(69), hz(67), hz(64)],
-          lower: [hz(60), hz(60), hz(60), hz(60)],
-          seconds: 3.2,
-          gate: 0.9,
-          prompt: { fr: 'Quel mouvement ?', en: 'Which motion?' },
-          options: [
-            { fr: 'Contraire', en: 'Contrary' },
-            { fr: 'Oblique', en: 'Oblique' },
-          ],
-          answer: 1,
-          explain: { fr: 'La basse tient son Do, seule la voix du haut bouge.', en: 'The bass holds its C, only the top voice moves.' },
-        },
-      ],
-    },
-    {
-      slug: 'consonance',
-      title: { fr: 'Consonance et dissonance', en: 'Consonance and dissonance' },
-      subtitle: { fr: 'Parfaites, imparfaites, dissonances et quintes interdites', en: 'Perfect, imperfect, dissonant and forbidden fifths' },
-      minutes: 8,
-      available: true,
-      requires: ['two-voices', 'sound'],
-      test: [
-        {
-          wave: 'triangle',
-          freq: hz(67),
-          sequence: [hz(67)],
-          lower: [hz(60)],
-          seconds: 1.8,
-          gate: 0.9,
-          prompt: { fr: 'Consonance parfaite ou imparfaite ?', en: 'Perfect or imperfect consonance?' },
-          options: [
-            { fr: 'Parfaite', en: 'Perfect' },
-            { fr: 'Imparfaite', en: 'Imperfect' },
-          ],
-          answer: 0,
-          explain: { fr: 'Do et Sol ensemble : une quinte juste, consonance parfaite.', en: 'C and G together: a perfect fifth, a perfect consonance.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(71),
-          sequence: [hz(71)],
-          lower: [hz(60)],
-          seconds: 1.8,
-          gate: 0.9,
-          prompt: { fr: 'Consonance ou dissonance ?', en: 'Consonance or dissonance?' },
-          options: [
-            { fr: 'Consonance', en: 'Consonance' },
-            { fr: 'Dissonance', en: 'Dissonance' },
-          ],
-          answer: 1,
-          explain: { fr: 'Do et Si ensemble : une septième majeure, dissonante.', en: 'C and B together: a major seventh, dissonant.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(67),
-          sequence: [hz(67), hz(69), hz(71), hz(72)],
-          lower: [hz(60), hz(62), hz(64), hz(65)],
-          seconds: 3.2,
-          gate: 0.9,
-          prompt: { fr: 'Tierces ou quintes parallèles ?', en: 'Parallel thirds or fifths?' },
-          options: [
-            { fr: 'Tierces', en: 'Thirds' },
-            { fr: 'Quintes', en: 'Fifths' },
-          ],
-          answer: 1,
-          explain: { fr: 'Quatre quintes de suite en mouvement parallèle : ce que le contrepoint interdit.', en: 'Four fifths in a row in parallel motion: what counterpoint forbids.' },
-        },
-      ],
-    },
-    {
-      slug: 'cantus-firmus',
-      title: { fr: 'Écrire une ligne', en: 'Writing a line' },
-      subtitle: { fr: 'Le cantus firmus et les règles d’une bonne mélodie', en: 'The cantus firmus and the rules of a good melody' },
-      minutes: 8,
-      available: true,
-      requires: ['two-voices'],
-      test: [
-        {
-          wave: 'triangle',
-          freq: hz(60),
-          sequence: [hz(60), hz(69), hz(67), hz(65), hz(64)],
-          seconds: 3,
-          gate: 0.9,
-          prompt: { fr: 'Après le saut, la ligne…', en: 'After the leap, the line…' },
-          options: [
-            { fr: 'Redescend par degrés', en: 'Steps back down' },
-            { fr: 'Continue de monter', en: 'Keeps rising' },
-          ],
-          answer: 0,
-          explain: { fr: 'Do-La, une sixte, puis Sol, Fa, Mi : le saut est rattrapé en sens inverse.', en: 'C-A, a sixth, then G, F, E: the leap is recovered the other way.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(65),
-          sequence: [hz(65), hz(64), hz(67), hz(60)],
-          seconds: 2.6,
-          gate: 0.9,
-          prompt: { fr: 'La dernière note arrive…', en: 'The last note arrives…' },
-          options: [
-            { fr: 'Par degré', en: 'By step' },
-            { fr: 'Par saut', en: 'By leap' },
-          ],
-          answer: 1,
-          explain: { fr: 'Sol puis Do : une quinte. Un cantus firmus finit par degré, ré-do ou si-do.', en: 'G then C: a fifth. A cantus firmus ends by step, re-do or ti-do.' },
-        },
-        {
-          wave: 'triangle',
-          freq: hz(60),
-          sequence: [hz(60), hz(62), hz(64), hz(67), hz(69), hz(72), hz(74), hz(72), hz(67), hz(64), hz(62), hz(60)],
-          seconds: 4.8,
-          gate: 0.9,
-          prompt: { fr: 'Étendue de la ligne ?', en: 'Range of the line?' },
-          options: [
-            { fr: 'Moins d’une octave', en: 'Under an octave' },
-            { fr: 'Plus d’une octave', en: 'Over an octave' },
-          ],
-          answer: 1,
-          explain: { fr: 'De Do à Ré une octave plus haut : une neuvième, plus large que la plupart des cantus firmus.', en: 'From C up to the D an octave higher: a ninth, wider than most cantus firmi.' },
-        },
-      ],
-    },
-    soon('first-species', 'Note contre note', 'Note against note', { requires: ['cantus-firmus', 'consonance'] }),
-    soon('second-species', 'Deux contre une', 'Two against one', { requires: ['first-species'] }),
-    soon('third-species', 'Quatre contre une', 'Four against one', { requires: ['second-species'] }),
-    soon('fourth-species', 'Retards et syncopes', 'Suspensions and syncopes', { requires: ['third-species'] }),
-    soon('florid-counterpoint', 'Contrepoint fleuri et notes étrangères', 'Florid counterpoint and non-chord tones', {
-      requires: ['fourth-species'],
-    }),
+  ],
+};
+
+/** Parties « Harmonie et basse » et suivantes (la partie « Ligne et contrepoint » est dans theory-line.ts). */
+export const theoryHarmony: Lesson[] = [
     soon('figured-bass', 'La basse chiffrée et les renversements', 'Figured bass and inversions', {
       part: part('Harmonie et basse', 'Harmony and the bass'),
       requires: ['chords', 'first-species'],
@@ -661,5 +495,4 @@ export const theory: CourseModule = {
     soon('textures', 'Textures d’accompagnement', 'Accompaniment textures', { requires: ['synth-voicings'] }),
     soon('ii-v-i', 'Le II-V-I', 'The II-V-I', { extension: true, requires: ['sevenths'] }),
     soon('jazz-blues', 'Le blues jazz', 'The jazz blues', { extension: true, requires: ['blues', 'ii-v-i'] }),
-  ],
-};
+];

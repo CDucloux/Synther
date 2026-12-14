@@ -1,0 +1,76 @@
+---
+lesson: second-species
+lang: fr
+sections: [stack, list, check]
+description: "Deuxième espèce : deux blanches contre une ronde. Le premier temps reste consonant, le troisième peut porter une dissonance, à condition qu'elle passe par degré entre deux consonances."
+sources:
+  - title: "Second species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Demi-pause au début souvent préférable ; premiers temps consonants, imparfaites préférées ; dissonance du temps faible seulement en note de passage ; motifs du temps faible (passage consonant, substitution, saut, broderie consonante) ; pas la même parfaite sur deux premiers temps de suite"
+    url: "https://openmusictheory.github.io/secondSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.3 : Second species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Seules dissonances : notes de passage ; début sur le temps 1 ou sur le temps 3 après un silence ; avant-dernière mesure degrés 6-7 quand le cantus est en bas ; pas d'octaves sur deux premiers temps de suite ; pas de note répétée par-dessus la barre"
+    url: "https://musictheory.pugetsound.edu/mt21c/SecondSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 10.2 : Passing tones"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Note de passage : prise et quittée par degré, dans le même sens"
+    url: "https://musictheory.pugetsound.edu/mt21c/PassingTones.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Le contrepoint joue maintenant deux notes par ronde du cantus. La première tombe avec le cantus, la seconde arrive seule, sur un temps plus faible. C'est là que la dissonance entre en scène.
+
+## Temps fort, temps faible
+
+<Term lang="fr" term="Note de passage (passing tone)">
+  Note dissonante prise par degré et quittée par degré, dans le même sens. Elle remplit l'espace d'une tierce entre deux consonances : Do, Ré, Mi.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Deux contre une" examples={['second-species']} />
+
+Touche les blanches du troisième temps marquées en pointillé : ce sont les notes de passage. Chacune relie deux notes à une tierce l'une de l'autre.
+
+## Les règles
+
+<Table title="Deuxième espèce (Open Music Theory, Hutchinson)" icon="list">
+
+| Moment | Règle |
+| --- | --- |
+| Début | demi-pause puis une consonance parfaite, ou deux blanches dès le premier temps |
+| Premier temps | toujours consonant, sans unisson ; tierces et sixtes de préférence |
+| Troisième temps | consonance, ou dissonance en note de passage seulement |
+| Entre premiers temps | jamais deux quintes ou deux octaves de suite |
+| Fin | avant-dernière mesure en deux blanches (ou une ronde), puis l'octave |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  Les deux sources divergent sur la dissonance. Hutchinson n'admet que la note de passage. Open Music Theory admet aussi des broderies consonantes et d'autres motifs, mais la dissonance reste une note de passage. Pour la fin, Hutchinson propose les degrés 6 et 7 (La, Si) au-dessus de Ré : c'est ce que fait l'exemple.
+</Callout>
+
+## Entendre la dissonance
+
+Une note de passage dure peu et tombe sur un temps faible : l'oreille l'entend comme un mouvement, pas comme une faute. Sur le premier temps, la même note sonnerait comme une erreur.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Au-dessus d'un Fa tenu, la voix du haut joue La, Si, Do. Le Si est…" options={['Une note de passage', 'Une erreur', 'Une broderie']} answer={0} explain="Si fait un triton avec Fa, mais il est pris et quitté par degré dans le même sens, entre deux consonances : une note de passage." />
+
+<Takeaway lang="fr">
+
+- **Deux blanches** contre une ronde ; le **premier temps** reste consonant.
+- La dissonance du troisième temps est une **note de passage** : par degré, dans le même sens.
+- Jamais deux **quintes ou octaves** sur deux premiers temps de suite.
+
+</Takeaway>

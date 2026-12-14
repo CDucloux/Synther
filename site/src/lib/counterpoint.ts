@@ -1,5 +1,6 @@
 // Deux voix superposées : intervalles nommés (diatoniques, d'après le nom des notes), mouvement
-// entre deux accords de deux notes, classe de consonance, et exemples des leçons de contrepoint.
+// entre deux accords de deux notes, classe de consonance, découpage en tranches (rythmes des
+// espèces) et nature d'une dissonance (passage, broderie, retard).
 // Classes d'après Open Music Theory (intervals, motionTypes) : consonances parfaites = unisson,
 // quinte, octave (et leurs redoublements) ; imparfaites = tierces et sixtes ; tout le reste, quarte
 // comprise, est dissonant quand les deux notes sonnent ensemble.
@@ -93,103 +94,83 @@ export function bassSpot(midi: number): { string: BassString; fret: number } {
   return { string: chosen.id, fret: Math.max(0, target - chosen.midi) };
 }
 
-/** Exemple joué par la carte : une ou deux voix, notes en notation anglaise, et ce qu'il montre. */
-export interface VoiceExample {
-  id: string;
-  label: Record<Lang, string>;
-  upper: string[];
-  lower?: string[];
-  note: Record<Lang, string>;
+/** Une note (ou un silence, `pitch` nul) d'une voix : début et durée en noires. */
+export interface VoiceEvent {
+  pitch: Pitch | null;
+  start: number;
+  length: number;
 }
 
-const line = (text: string): string[] => text.split(' ');
+/** Lit une voix écrite en jetons « C5 », « C5:2 », « r:2 » (durée en noires, ronde par défaut). */
+export function voiceEvents(tokens: string[]): VoiceEvent[] {
+  let start = 0;
+  return tokens.map((token) => {
+    const [name, length = '4'] = token.split(':');
+    const event = { pitch: name === 'r' ? null : parsePitch(name), start, length: Number(length) };
+    start += event.length;
+    return event;
+  });
+}
 
-export const VOICE_EXAMPLES: VoiceExample[] = [
-  {
-    id: 'parallel',
-    label: { fr: 'Parallèle', en: 'Parallel' },
-    upper: line('E4 F4 G4'),
-    lower: line('C4 D4 E4'),
-    note: { fr: 'Même direction, même intervalle : trois tierces de suite.', en: 'Same direction, same interval: three thirds in a row.' },
-  },
-  {
-    id: 'similar',
-    label: { fr: 'Semblable', en: 'Similar' },
-    upper: line('E4 A4 C5'),
-    lower: line('C4 D4 E4'),
-    note: { fr: 'Les deux voix montent, mais l’intervalle change : tierce, quinte, sixte.', en: 'Both voices rise, but the interval changes: third, fifth, sixth.' },
-  },
-  {
-    id: 'contrary',
-    label: { fr: 'Contraire', en: 'Contrary' },
-    upper: line('A4 B4 C5 D5'),
-    lower: line('C4 B3 A3 G3'),
-    note: { fr: 'Une voix monte, l’autre descend : elles s’écartent.', en: 'One voice rises, the other falls: they spread apart.' },
-  },
-  {
-    id: 'oblique',
-    label: { fr: 'Oblique', en: 'Oblique' },
-    upper: line('G4 A4 G4 E4'),
-    lower: line('C4 C4 C4 C4'),
-    note: { fr: 'La basse tient sa note, seule la voix du haut bouge.', en: 'The bass holds its note, only the top voice moves.' },
-  },
-  {
-    id: 'mixed',
-    label: { fr: 'Une phrase', en: 'A phrase' },
-    upper: line('C5 A4 A4 C5 B4 C5'),
-    lower: line('C4 D4 F4 E4 D4 C4'),
-    note: {
-      fr: 'Une petite phrase : mouvements contraire, oblique, parallèle, et l’octave finale atteinte par mouvement contraire.',
-      en: 'A short phrase: contrary, oblique and parallel motion, and the final octave reached by contrary motion.',
-    },
-  },
-  {
-    id: 'perfect',
-    label: { fr: 'Parfaites', en: 'Perfect' },
-    upper: line('C4 G4 C5 G5'),
-    lower: line('C4 C4 C4 C4'),
-    note: { fr: 'Unisson, quinte, octave, douzième : les consonances parfaites.', en: 'Unison, fifth, octave, twelfth: the perfect consonances.' },
-  },
-  {
-    id: 'imperfect',
-    label: { fr: 'Imparfaites', en: 'Imperfect' },
-    upper: line('Eb4 E4 Ab4 A4'),
-    lower: line('C4 C4 C4 C4'),
-    note: { fr: 'Tierces et sixtes, mineures puis majeures : les consonances imparfaites.', en: 'Thirds and sixths, minor then major: the imperfect consonances.' },
-  },
-  {
-    id: 'dissonant',
-    label: { fr: 'Dissonances', en: 'Dissonances' },
-    upper: line('D4 F4 F#4 B4'),
-    lower: line('C4 C4 C4 C4'),
-    note: { fr: 'Seconde, quarte, triton, septième : elles demandent à bouger.', en: 'Second, fourth, tritone, seventh: they want to move.' },
-  },
-  {
-    id: 'parallel-fifths',
-    label: { fr: 'Quintes parallèles', en: 'Parallel fifths' },
-    upper: line('G4 A4 B4 C5'),
-    lower: line('C4 D4 E4 F4'),
-    note: {
-      fr: 'Quatre quintes justes de suite, en mouvement parallèle : ce que le contrepoint interdit.',
-      en: 'Four perfect fifths in a row, in parallel motion: what counterpoint forbids.',
-    },
-  },
-  {
-    id: 'cantus',
-    label: { fr: 'Bonne ligne', en: 'Good line' },
-    upper: line('C4 D4 F4 E4 A4 G4 F4 E4 D4 C4'),
-    note: {
-      fr: 'Do au début et à la fin, presque tout par degrés, un saut de quarte rattrapé en sens inverse, un seul sommet (La).',
-      en: 'C at both ends, almost all steps, one leap of a fourth recovered in the other direction, a single peak (A).',
-    },
-  },
-  {
-    id: 'broken',
-    label: { fr: 'Ligne fautive', en: 'Faulty line' },
-    upper: line('C4 E4 G4 C5 B4 C5 F4 B4 C5'),
-    note: {
-      fr: 'Trois sauts de suite vers le haut, le sommet Do touché deux fois, puis le triton Fa-Si : tout ce qu’on évite.',
-      en: 'Three leaps in a row upward, the peak C reached twice, then the tritone F-B: everything to avoid.',
-    },
-  },
-];
+/** Moment où rien ne change dans aucune voix : notes qui sonnent, et lesquelles viennent d'être attaquées. */
+export interface Slice {
+  start: number;
+  length: number;
+  /** Mesure : une ronde du cantus. */
+  bar: number;
+  upper: Pitch | null;
+  lower: Pitch | null;
+  upperAttack: boolean;
+  lowerAttack: boolean;
+  /** Indice de la note de la voix du haut qui sonne. */
+  upperEvent: number;
+}
+
+function eventAt(events: VoiceEvent[], time: number): number {
+  return events.findIndex((event) => time >= event.start && time < event.start + event.length);
+}
+
+/** Découpe deux voix (ou une seule) en tranches, à chaque attaque de l'une ou de l'autre. */
+export function slicesOf(upper: VoiceEvent[], lower: VoiceEvent[] | null): Slice[] {
+  const times = new Set<number>();
+  for (const event of [...upper, ...(lower ?? [])]) times.add(event.start);
+  const end = Math.max(...[...upper, ...(lower ?? [])].map((event) => event.start + event.length));
+  const starts = [...times].sort((a, b) => a - b);
+  return starts.map((start, index) => {
+    const top = eventAt(upper, start);
+    const bottom = lower ? eventAt(lower, start) : -1;
+    return {
+      start,
+      length: (starts[index + 1] ?? end) - start,
+      bar: Math.floor(start / 4),
+      upper: upper[top]?.pitch ?? null,
+      lower: lower?.[bottom]?.pitch ?? null,
+      upperAttack: upper[top]?.start === start,
+      lowerAttack: lower?.[bottom]?.start === start,
+      upperEvent: top,
+    };
+  });
+}
+
+export type DissonanceKind = 'passing' | 'neighbor' | 'suspension' | 'other';
+
+/** Nature d'une dissonance de la voix du haut : note de passage, broderie, retard (note tenue qui descend). */
+export function dissonanceKind(upper: VoiceEvent[], slice: Slice): DissonanceKind {
+  const current = upper[slice.upperEvent]?.pitch;
+  const before = upper[slice.upperEvent - 1]?.pitch;
+  const after = upper[slice.upperEvent + 1]?.pitch;
+  if (!current || !after) return 'other';
+  const out = after.step - current.step;
+  if (!slice.upperAttack) return out === -1 ? 'suspension' : 'other';
+  if (!before) return 'other';
+  const into = current.step - before.step;
+  if (Math.abs(into) !== 1 || Math.abs(out) !== 1) return 'other';
+  return into === out ? 'passing' : 'neighbor';
+}
+
+export const DISSONANCE_NAMES: Record<DissonanceKind, Record<Lang, string>> = {
+  passing: { fr: 'note de passage', en: 'passing tone' },
+  neighbor: { fr: 'broderie', en: 'neighbor tone' },
+  suspension: { fr: 'retard', en: 'suspension' },
+  other: { fr: 'dissonance non préparée', en: 'unprepared dissonance' },
+};

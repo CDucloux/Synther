@@ -5,7 +5,8 @@
 
 import { t, type Lang, type Localized } from './i18n';
 import type { CourseModule, Lesson } from './course/types';
-import { theory } from './course/theory';
+import { theory, theoryHarmony } from './course/theory';
+import { theoryLine } from './course/theory-line';
 import { synth } from './course/synth';
 import { synthBeyond } from './course/synth-beyond';
 import { synthPads, synthSounds } from './course/synth-sounds';
@@ -17,7 +18,9 @@ import { bass } from './course/bass';
 export type { CourseModule, EarQuestion, Lesson } from './course/types';
 
 /** Ordre des modules = ordre du parcours (accueil, carte, numéros). */
-export const course: CourseModule[] = [theory, { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds, ...synthMoves, ...synthPads, ...synthFinale] }, bass];
+export const course: CourseModule[] = [
+  { ...theory, lessons: [...theory.lessons, ...theoryLine, ...theoryHarmony] },
+  { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds, ...synthMoves, ...synthPads, ...synthFinale] }, bass];
 
 /** Leçon `slug` et son module, ou undefined. */
 export function findLesson(slug: string): { module: CourseModule; lesson: Lesson; index: number } | undefined {

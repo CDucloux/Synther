@@ -1,0 +1,70 @@
+---
+lesson: first-species
+lang: fr
+sections: [stack, list, check]
+description: "Première espèce : une ronde contre une ronde. Tout est consonant, les consonances imparfaites dominent, jamais deux quintes ou deux octaves de suite, et la phrase finit sur l'octave par mouvement contraire."
+sources:
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Début sur do ou sol au-dessus, do au-dessous ; fin sur do, approchée par mouvement contraire conjoint (si-do contre ré-do), avant-dernier intervalle tierce mineure ou sixte majeure ; unisson seulement au début et à la fin ; imparfaites préférées ; jamais deux parfaites de même taille de suite ; jamais vers une parfaite par mouvement semblable ; trois imparfaites identiques de suite au plus ; mouvement contraire préféré ; pas de croisement"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.2 : First species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Début et fin sur l'octave ou l'unisson, fin en 7-8 contre 2-1 par mouvement contraire ; consonances seulement ; parfaites approchées par mouvement contraire seulement ; trois tierces ou sixtes de suite au plus"
+    url: "https://musictheory.pugetsound.edu/mt21c/FirstSpecies.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Tu as un cantus firmus ; il faut maintenant lui écrire une voix au-dessus. La première espèce est la plus simple : une note contre une note, et chaque paire doit sonner consonante.
+
+## Une note contre une note
+
+<Term lang="fr" term="Première espèce (first species)">
+  Contrepoint où la deuxième voix a exactement une ronde pour chaque ronde du cantus. Tout se joue sur l'intervalle de chaque paire et sur le mouvement d'une paire à la suivante.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="fr" title="Note contre note" examples={['first-species', 'parallel-fifths']} />
+
+Le cantus est en bas, le contrepoint au-dessus. Compare avec « Quintes parallèles » : même mouvement d'un bout à l'autre, mais des consonances parfaites identiques à la suite.
+
+## Les règles
+
+<Table title="Première espèce (Open Music Theory, Hutchinson)" icon="list">
+
+| Moment | Règle |
+| --- | --- |
+| Partout | seulement des consonances ; unisson au début et à la fin seulement |
+| Milieu | surtout des tierces et des sixtes ; trois de la même au plus de suite |
+| Enchaînement | jamais deux quintes ou deux octaves de suite ; jamais vers une quinte ou une octave par mouvement semblable |
+| Mouvement | contraire de préférence ; les deux voix ne se croisent pas |
+| Fin | octave (ou unisson) ; si-do au-dessus de ré-do, par mouvement contraire |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  Le début diverge selon la source. Hutchinson demande l'octave ou l'unisson ; Open Music Theory accepte aussi la quinte (sol) quand le contrepoint est au-dessus. L'exemple part de l'octave, ce qui contente les deux.
+</Callout>
+
+## La cadence
+
+La fin se fait toujours par degrés, en sens contraire : le cantus descend ré-do, le contrepoint monte si-do. L'avant-dernier intervalle est une sixte majeure (Ré-Si) qui s'ouvre sur l'octave.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le cantus finit Ré-Do. Que joue le contrepoint au-dessus ?" options={['Si puis Do', 'Ré puis Do', 'La puis Do']} answer={0} explain="Mouvement contraire par degrés : la voix du haut monte de si à do pendant que le cantus descend de ré à do." />
+
+<Takeaway lang="fr">
+
+- Une **ronde contre une ronde**, toujours consonante.
+- **Tierces et sixtes** au milieu ; jamais deux **quintes ou octaves** de suite.
+- Fin **si-do contre ré-do**, en mouvement contraire.
+
+</Takeaway>

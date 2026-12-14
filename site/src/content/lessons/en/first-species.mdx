@@ -1,0 +1,70 @@
+---
+lesson: first-species
+lang: en
+sections: [stack, list, check]
+description: "First species: a whole note against a whole note. Everything is consonant, imperfect consonances dominate, never two fifths or two octaves in a row, and the phrase ends on the octave by contrary motion."
+sources:
+  - title: "First species counterpoint"
+    author: "Shaffer, Hughes, Moseley"
+    venue: "Open Music Theory, version 1, 2014"
+    kind: book
+    note: "Start on do or sol above, do below; end on do approached by contrary stepwise motion (ti-do against re-do), penultimate interval minor third or major sixth; unison only first and last; imperfect preferred; never two same-size perfects in a row; never into a perfect by similar motion; at most three identical imperfects in a row; prefer contrary motion; no crossing"
+    url: "https://openmusictheory.github.io/firstSpecies.html"
+  - title: "Music Theory for the 21st-Century Classroom, section 30.2: First species"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Start and end on octave or unison, end 7-8 against 2-1 by contrary motion; consonances only; perfects approached by contrary motion only; at most three thirds or sixths in a row"
+    url: "https://musictheory.pugetsound.edu/mt21c/FirstSpecies.html"
+---
+
+import TwoVoices from '../../../islands/TwoVoices.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+You have a cantus firmus; now you write a voice above it. First species is the simplest: one note against one note, and every pair must sound consonant.
+
+## One note against one note
+
+<Term lang="en" term="First species">
+  Counterpoint where the second voice has exactly one whole note for each whole note of the cantus. Everything rests on the interval of each pair and the motion from one pair to the next.
+</Term>
+
+<TwoVoices client:visible={{ rootMargin: '600px' }} lang="en" title="Note against note" examples={['first-species', 'parallel-fifths']} />
+
+The cantus is at the bottom, the counterpoint above. Compare with « Parallel fifths »: the same motion throughout, but identical perfect consonances in a row.
+
+## The rules
+
+<Table title="First species (Open Music Theory, Hutchinson)" icon="list">
+
+| When | Rule |
+| --- | --- |
+| Everywhere | consonances only; unison only at the start and the end |
+| Middle | mostly thirds and sixths; three of the same at most in a row |
+| Connection | never two fifths or two octaves in a row; never into a fifth or an octave by similar motion |
+| Motion | contrary preferred; the voices don't cross |
+| End | octave (or unison); ti-do above re-do, by contrary motion |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  The start differs by source. Hutchinson asks for the octave or unison; Open Music Theory also accepts the fifth (sol) when the counterpoint is above. The example starts on the octave, which satisfies both.
+</Callout>
+
+## The cadence
+
+The end always moves by step, in opposite directions: the cantus falls re-do, the counterpoint rises ti-do. The second-to-last interval is a major sixth (D-B) that opens onto the octave.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The cantus ends D-C. What does the counterpoint above play?" options={['B then C', 'D then C', 'A then C']} answer={0} explain="Contrary stepwise motion: the top voice rises from ti to do while the cantus falls from re to do." />
+
+<Takeaway lang="en">
+
+- A **whole note against a whole note**, always consonant.
+- **Thirds and sixths** in the middle; never two **fifths or octaves** in a row.
+- End **ti-do against re-do**, in contrary motion.
+
+</Takeaway>
