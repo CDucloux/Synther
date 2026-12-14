@@ -1,0 +1,87 @@
+---
+lesson: harmonics
+lang: fr
+sections: [harmonics, table, tuning]
+description: "Effleurer la corde à 1/2, 1/3, 1/4 ou 1/5 de sa longueur fait sonner une seule de ses harmoniques : où les trouver sur le manche, ce qu'elles donnent, et comment s'en servir pour accorder."
+sources:
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi et Christina M. Gower"
+    venue: "arXiv:0906.0127, Loyola Marymount University, 2009, section II.A"
+    kind: paper
+    note: "Place des frettes : la case n laisse vibrer 2^(−n/12) de la corde ; d'où les cases 12, 7, 5 et 4 proches de 1/2, 1/3, 1/4 et 1/5 de la longueur (calcul fait ici)"
+    url: "https://arxiv.org/abs/0906.0127"
+  - title: "8 Tipps für Flageoletts auf dem E-Bass"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 26 mars 2024"
+    kind: article
+    note: "Effleurer la corde sans l'appuyer, juste au-dessus de la frette ; micro chevalet, attaque près du chevalet ; case 5 = deux octaves, 12 = une octave, 7 = octave de la note appuyée, 4 et 9 = tierce majeure deux octaves plus haut ; accordage par l'harmonique de la case 7 de Sol contre celle de la case 5 de Ré. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/8-tipps-fuer-flageoletts-auf-dem-e-bass/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Une corde vibre à la fois sur toute sa longueur et en deux, trois, quatre morceaux : ce sont ses harmoniques, vues dans « Le son ». Effleure-la au bon endroit, et tu ne gardes qu'une partie de ces vibrations.
+
+## Effleurer un nœud
+
+<Term lang="fr" term="Harmonique naturelle">
+  Note obtenue en touchant à peine la corde à une fraction simple de sa longueur (1/2, 1/3, 1/4…) au moment de l'attaque. Seules les vibrations qui ont un nœud à cet endroit survivent.
+</Term>
+
+Toucher la corde au milieu, c'est l'empêcher de bouger là. La vibration de toute la corde s'éteint ; celle en deux moitiés, immobile au milieu, continue : on entend l'octave. Au tiers, il reste la troisième harmonique, et ainsi de suite.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Corde de La : où effleurer (rang de l'harmonique)" frets={12} marks={[{ string: 'A', fret: 12, label: '2' }, { string: 'A', fret: 7, label: '3' }, { string: 'A', fret: 5, label: '4' }, { string: 'A', fret: 4, label: '5' }, { string: 'A', fret: 9, label: '5' }]} />
+
+## Où et quoi
+
+Les frettes tombent presque sur ces fractions : la case 12 laisse vibrer la moitié de la corde, la case 7 en laisse 0,667 (2/3), la case 5 0,749 (3/4), la case 4 0,794 (4/5).
+
+<Table title="Harmoniques au-dessus des frettes" icon="table">
+
+| Case | Point touché | Rang | Note entendue, corde de La |
+| --- | --- | --- | --- |
+| 12 | 1/2 | 2 | La, une octave plus haut |
+| 7 (ou 19) | 1/3 | 3 | Mi, une octave et une quinte plus haut |
+| 5 (ou 24) | 1/4 | 4 | La, deux octaves plus haut |
+| 4 (ou 9) | 1/5 | 5 | Do♯, deux octaves et une tierce majeure plus haut |
+
+</Table>
+
+Dans la tablature, une harmonique s'écrit entre chevrons : `<12>`. Effleure juste au-dessus de la frette, sans appuyer, et attaque près du chevalet ; Thomas Meinlschmidt conseille aussi le micro chevalet.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Les quatre premières harmoniques de La" tab="A<12> ~ ~ ~ A<7> ~ ~ ~ A<5> ~ ~ ~ A<4> ~ ~ ~" bpm={70} perBeat={4} />
+
+## Accorder avec les harmoniques
+
+La case 5 de Ré donne Ré deux octaves plus haut ; la case 7 de Sol donne aussi Ré, une octave et une quinte au-dessus de Sol. Joue-les ensemble : si les cordes sont justes, le son reste stable ; sinon, on entend des battements.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Case 5 de Ré contre case 7 de Sol" tab="D<5> ~ ~ ~ G<7> ~ ~ ~ D<5>+G<7> ~ ~ ~ - - - -" bpm={70} perBeat={4} />
+
+<Callout lang="fr" kind="warning">
+  Ces deux Ré viennent de la corde elle-même, pas des frettes : un accordage par harmoniques est juste au sens physique, pas exactement au sens du tempérament égal. Vérifie ensuite avec une octave appuyée.
+</Callout>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Harmonique à la case 7 de la corde de Mi. Tu entends…" options={['Si, une octave et une quinte plus haut', 'Mi, une octave plus haut', 'Si, juste une quinte plus haut']} answer={0} explain="Case 7 = un tiers de la corde : la troisième harmonique, trois fois la fréquence, une octave et une quinte au-dessus de Mi." />
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Les harmoniques des cases 12, 7, 5 et 4 sur chaque corde, en cherchant le point exact au-dessus de la frette.
+2. Accorde la corde de Sol sur la corde de Ré avec la paire 5 contre 7.
+3. Compare l'harmonique de la case 12 avec la note appuyée case 12 : même hauteur, timbre différent.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- Effleurer un **nœud** ne garde qu'une harmonique.
+- Cases **12, 7, 5, 4** : rangs 2, 3, 4, 5.
+- La paire **5 contre 7** accorde deux cordes voisines.
+
+</Takeaway>

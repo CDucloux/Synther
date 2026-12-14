@@ -1,0 +1,79 @@
+---
+lesson: muting
+lang: en
+sections: [mute, stairs, metronome]
+description: "Muting the strings: stopping the note you just played, keeping unplayed strings quiet, and playing muted notes on purpose. Both hands share the job."
+sources:
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Dataset tied to the ICASSP 2010 paper"
+    kind: web
+    note: "Muted attack and dead note recorded as playing styles in their own right, next to fingers and pick"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+A clean bass is as much about what you silence as what you play. A string left free keeps ringing after the note, and neighboring strings start to hum. Muting means keeping a hand on all of that.
+
+## Stopping the note
+
+<Term lang="en" term="Muting">
+  Laying a finger or the palm on a string to stop it vibrating, without pressing it down to the fret.
+</Term>
+
+A note's length is decided at its end as much as its start. Hear the same line held, then cut at half a beat:
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Held notes" tab="A5 ~ D7 ~ A5 ~ E5 ~" bpm={90} />
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Cut notes" tab="A5 ~ D7 ~ A5 ~ E5 ~" bpm={90} gate={0.45} />
+
+To cut, the fretting hand releases the pressure without leaving the string: the string touches the finger, no longer the fret, and stops.
+
+## Who mutes what
+
+<Table title="Common gestures" icon="mute">
+
+| Hand | Gesture | Target string |
+| --- | --- | --- |
+| Fretting | release pressure, finger resting | the string being played |
+| Fretting | fingers lying flat on neighboring strings | the strings above the note |
+| Plucking | thumb resting on the low strings, moving with the hand | the strings below the note |
+| Plucking | finger ending its stroke on the next string | the neighboring string |
+| Plucking | edge of the hand near the bridge (palm mute) | all, muffled |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+  These are bassists' habits, not established rules: no study compares them. Keep what works for your hand; your ear is the judge.
+</Callout>
+
+## The dead note, on purpose
+
+A dead note is played with fretting fingers resting without pressing: you hear the attack, not the pitch. It marks the rhythm between two real notes. The IDMT-SMT-Bass database files it as a playing style of its own.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Dead notes between notes" tab="A5 A5. A5. A5 D7 A5. A5 A5. E5 E5. E5. E5 A5 E5. G7 A5." bpm={84} perBeat={4} />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You play an A on the E string (fret 5) and the open A string starts ringing. Who should mute it?" options={['A fretting-hand finger lying flat', 'Nobody, it is part of the sound', 'The pick']} answer={0} explain="The A string sits just above the note: a fretting-hand finger lying on it silences it without touching the note." />
+
+<Exercise title="Three short routines" icon="metronome">
+
+1. The “Cut notes” line with a metronome: cut each note exactly on the offbeat.
+2. Play slow notes on the E string, then stop: no other string may ring.
+3. The dead-note line, keeping the same attack on notes and dead notes.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- A note **ends** when you cut it: release the pressure without leaving the string.
+- Fretting hand for the strings **above**, plucking thumb for the strings **below**.
+- The **dead note** gives rhythm without pitch.
+
+</Takeaway>

@@ -1,0 +1,102 @@
+---
+lesson: legato
+lang: fr
+sections: [bass, arrow, wave]
+description: "Faire sonner une note sans la pincer : hammer-on, pull-off et glissé, puis le vibrato qui fait vivre une note tenue. Appliqué au couplet de « Give It Away »."
+sources:
+  - title: "Play-Alike Flea (Teil 1)"
+    author: "Rainer Wind"
+    venue: "bonedo.de, 9 juin 2021"
+    kind: score
+    note: "Tablature de « Give It Away » : quatre notes de la pentatonique de la mineur, grand saut de la corde de Mi vers la case 12 de Ré, hammer-on vers le Mi, que Flea joue si lâche qu'il sonne presque comme un glissé ; travailler lentement pour éviter les bruits de glissé. Tempo non donné. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/play-alike-34-flea/"
+  - title: "Play-Alike Royal Blood, Mike Kerr"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 28 mai 2024"
+    kind: score
+    note: "Riffs au médiator sur cordes à vide, avec beaucoup de hammer-ons et de pull-offs. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/play-alike-royal-blood-mike-kerr/"
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Base de données liée à l'article de l'ICASSP 2010"
+    kind: web
+    note: "Vibrato et bend enregistrés comme façons d'exprimer une note, à côté du jeu normal"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+La main droite n'est pas obligée d'attaquer chaque note. La main gauche peut en faire naître une en frappant la corde, en la tirant ou en glissant. La ligne devient plus liée, plus chantante.
+
+## Hammer-on et pull-off
+
+<Term lang="fr" term="Hammer-on et pull-off">
+  Hammer-on : un doigt de la main gauche frappe la corde qui vibre déjà, sur une case plus haute. Pull-off : il quitte la case en tirant un peu la corde, et la note plus basse, déjà appuyée, sonne.
+</Term>
+
+Dans la tablature, `h` marque un hammer-on et `p` un pull-off : une seule attaque de la main droite, deux notes.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Hammer-on puis pull-off" tab="A5 hA7 pA5 ~ D5 hD7 pD5 ~ A5 hA7 pA5 ~ E5 ~ ~ ~" bpm={80} perBeat={4} />
+
+Le couplet de « Give It Away » relie Ré et Mi par un hammer-on, après un grand saut depuis la corde de Mi. Rainer Wind note que Flea le joue si lâche qu'il sonne presque comme un glissé.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Red Hot Chili Peppers, « Give It Away »" tab="E5 ~ ~ ~ D12 hD14 G12 ~ ~ ~ E8 ~ - - E8 ~ E5 ~ ~ ~ D12 hD14 G12 ~ ~ ~ ~ ~ - - E8 ~" bpm={80} perBeat={4} />
+
+<SongRef lang="fr" artist="Red Hot Chili Peppers" title="Give It Away" player="Flea" at="couplet">
+
+Quatre notes de la pentatonique de la mineur et un hammer-on très lâche (*bonedo*, 2021).
+
+</SongRef>
+
+## Le glissé
+
+Le doigt reste appuyé et glisse vers une autre case : la corde ne s'arrête jamais, la hauteur monte ou descend case par case. Dans la tablature, `/` marque un glissé vers la note suivante, `\` un glissé vers le grave qui finit la note.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Glissés" tab="A5 ~ /A7 ~ D5 ~ /D7 ~ A7 ~ ~ ~ A7\ ~ - -" bpm={80} perBeat={4} />
+
+<Table title="Trois façons de lier" icon="arrow">
+
+| Geste | Main droite | Ce qu'on entend |
+| --- | --- | --- |
+| Hammer-on | une attaque pour deux notes | la seconde note un peu plus douce |
+| Pull-off | une attaque pour deux notes | petite attaque de la corde tirée |
+| Glissé | une attaque | les cases défilent, la corde continue |
+
+</Table>
+
+<Callout lang="fr" kind="tip">
+  Un saut long, comme dans « Give It Away », fait vite frotter la main sur les cordes. Rainer Wind conseille de le travailler lentement, jusqu'à ce qu'il ne fasse plus de bruit.
+</Callout>
+
+## Le vibrato
+
+<Term lang="fr" term="Vibrato">
+  Petite variation régulière de la hauteur d'une note tenue, obtenue en faisant osciller le doigt appuyé : on pousse et on relâche la corde, ou on roule le doigt le long du manche.
+</Term>
+
+Le vibrato se garde pour les notes longues, en fin de phrase. La base IDMT-SMT-Bass le range, avec le bend, parmi les façons d'exprimer une note. Les tablatures de cette leçon ne le jouent pas : écoute-le sur ton instrument.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une seule attaque de la main droite, et deux notes qui montent. C'est…" options={['Un hammer-on', 'Un pull-off', 'Une note morte']} answer={0} explain="Le doigt frappe la corde plus haut sur le manche : la note monte sans nouvelle attaque de la main droite." />
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Hammer-on puis pull-off entre les cases 5 et 7, à volume égal pour les deux notes.
+2. Le saut de « Give It Away » seul, lentement, sans bruit de main.
+3. Une note tenue à la case 7 de Ré : quatre temps sans vibrato, puis quatre avec.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- **Hammer-on** et **pull-off** : deux notes pour une attaque.
+- Le **glissé** garde la corde vivante d'une case à l'autre.
+- Le **vibrato** fait vivre une note longue.
+
+</Takeaway>

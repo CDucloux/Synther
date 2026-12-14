@@ -1,0 +1,77 @@
+---
+lesson: tapping
+lang: en
+sections: [bass, stack, metronome]
+description: "Sounding notes by striking the fingerboard with both hands: linear tapping, the plucking-hand finger that taps and pulls, and chords spread over three notes."
+sources:
+  - title: "Tapping für E-Bass, Teil 1: Lineares Tapping"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, November 14, 2022"
+    kind: score
+    note: "Linear tapping: one note after another, none plucked, each finger strikes its fret; plucking-hand middle finger (the strongest), index resting on it, thumb anchored on the edge of the neck; after the hammer-on, the tapping finger pulls the string to restart it; exercises as three-note chords (root, fifth, third tapped on the G string). Teaching magazine (N4)"
+    url: "https://www.bonedo.de/artikel/tapping-fuer-e-bass-teil-1-lineares-tapping/"
+  - title: "Hammer-ons, slides, vibrato"
+    venue: "Bass lesson 9 on this site"
+    kind: web
+    note: "Hammer-on and pull-off, which tapping builds on"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Tapping takes the hammer-on all the way: no note is plucked. Both hands strike the fingerboard, like on a keyboard. You get notes far apart from each other, out of reach for a single hand.
+
+## Tap and pull
+
+<Term lang="en" term="Tapping">
+  A technique where notes come from a finger striking the string against the fret (hammer-on), with no plucking attack. The plucking-hand finger that taps plays on the fingerboard, higher than the fretting hand.
+</Term>
+
+Thomas Meinlschmidt taps with the plucking-hand middle finger, the strongest, the index resting on it for support, the thumb on the edge of the neck. After striking, the finger leaves the fret while pulling the string slightly: the next note, already held by the fretting hand, sounds (a pull-off).
+
+<Table title="Who does what" icon="stack">
+
+| Hand | Gesture | Notes |
+| --- | --- | --- |
+| Fretting | hammer-on from nowhere, fingers in position | the low notes of the figure |
+| Plucking | strike then pull (pull-off) | the high note, far up the fingerboard |
+| Both | free fingers resting on the other strings | silence on neighboring strings |
+
+</Table>
+
+## Spread chords
+
+Thomas Meinlschmidt's first exercise spreads a chord over three notes: root on A, fifth on D with the fretting hand, third tapped on G. In the tab, `t` marks the tapped note.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="G, F, E minor in tapping" tab="A10 D12 tG16 ~ A8 D10 tG14 ~ A7 D9 tG12 ~ ~ ~ ~ ~" bpm={70} />
+
+The three chords step down: G major (G, D, B), F major (F, C, A), E minor (E, B, G). The same shape, two frets lower, changes color with the tapped third.
+
+<Callout lang="en" kind="warning">
+  Without a plucking attack, open and neighboring strings ring easily. Rest the free fingers of both hands on the strings that are not playing.
+</Callout>
+
+## Practice
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In tapping, the high note comes from…" options={['A plucking-hand finger striking the fingerboard', 'An attack near the bridge', 'A fretting-hand slide']} answer={0} explain="The plucking-hand finger strikes the string against the fret, then pulls it to restart the next note." />
+
+<Exercise title="Three short routines" icon="metronome">
+
+1. A single tapped note, fret 12 on G: strike, hold, then pull down to make the open string ring.
+2. The G chord in three notes, looped, all three at the same volume.
+3. The three chords in a row, muting the free strings.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- In **tapping**, no note is plucked: fingers strike the fingerboard.
+- The plucking hand **strikes then pulls** to restart the string.
+- Free fingers **mute** the strings that are not playing.
+
+</Takeaway>

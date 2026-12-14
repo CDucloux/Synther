@@ -1,0 +1,96 @@
+---
+lesson: double-stops
+lang: en
+sections: [stack, table, bass]
+description: "Playing two notes at once: fifth, fourth, third and octave shapes on the neck, the double stops of Peter Hook and Muse, and strummed chords."
+sources:
+  - title: "Die besten Basslines der achtziger Jahre"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de"
+    kind: article
+    note: "In “Love Will Tear Us Apart”, Peter Hook plays almost only double stops, and his line sets the melody Ian Curtis takes up. Teaching magazine (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bassline-der-achtziger-jahre/"
+  - title: "Die besten Bass Riffs in Noten und Tabs: Muse, Panic Station"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, February 14, 2024"
+    kind: article
+    note: "Chorus in fourth double stops: A+D resolving to B+E; slap, strumming, register shifts. Transcription PDF not accessible (access denied), only the text is used"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-muse-panic-station/"
+  - title: "Die besten Bass Riffs in Tabs und Noten: Rage Against the Machine, Take the Power Back"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, January 8, 2025"
+    kind: article
+    note: "Closing power chords strummed with thumb and index pressed together like a pick. Teaching magazine (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-rage-against-the-machine-take-the-power-back/"
+  - title: "Music Theory for the 21st-Century Classroom, section 5.2"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Intervals counted in half steps (fourth 5, fifth 7, octave 12)"
+    url: "https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+The bass usually plays one note at a time. Yet two notes together are enough to color a chord or carry a melody. The interval shapes from “Intervals” become two-finger grips.
+
+## Two notes, two strings
+
+<Term lang="en" term="Double stop">
+  Two notes played at once on two neighboring strings (or one string apart). In the tab, they are written with a `+`: `E5+A7`.
+</Term>
+
+The strings are tuned in fourths: the same fret on the next string gives a fourth, two frets higher a fifth. Hence grips that keep the same shape anywhere on the neck.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="Fifth, fourth, octave from A" frets={9} marks={[{ string: 'E', fret: 5, label: 'A' }, { string: 'A', fret: 7, label: '5' }, { string: 'A', fret: 5, label: '4' }, { string: 'D', fret: 7, label: '8' }]} />
+
+## The shapes
+
+<Table title="Double stops from a note on the lower string" icon="table">
+
+| Interval | Half steps | String | Fret |
+| --- | --- | --- | --- |
+| Minor third | 3 | next | 2 frets lower |
+| Major third | 4 | next | 1 fret lower |
+| Fourth | 5 | next | same fret |
+| Fifth | 7 | next | 2 frets higher |
+| Octave | 12 | two strings up | 2 frets higher |
+
+</Table>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Fifth, fourth, thirds, octave" tab="E5+A7 ~ ~ ~ E5+A5 ~ ~ ~ E5+A4 ~ ~ ~ E5+A3 ~ ~ ~ E5+D7 ~ ~ ~" bpm={70} />
+
+<Callout lang="en" kind="tip">
+  One finger laid across two strings at the same fret is enough for the fourth. For the other shapes, use one finger per note, and mute the remaining strings.
+</Callout>
+
+## In the songs
+
+In “Love Will Tear Us Apart”, Peter Hook plays almost the whole line in double stops, and it carries the melody. In the chorus of “Panic Station”, Muse moves a fourth up a whole step: A+D, then B+E.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="A fourth rising a whole step" tab="E5+A5 ~ E5+A5 ~ E7+A7 ~ ~ ~" bpm={90} />
+
+<SongRef lang="en" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+
+Almost only double stops, carrying the melody (*bonedo*).
+
+</SongRef>
+
+To strum chords, you do not need a pick: for the end of “Take the Power Back”, Thomas Meinlschmidt has the fifths strummed with thumb and index pressed together like a pick (*bonedo*, 2025).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Same fret, next string: which interval?" options={['A fourth', 'A fifth', 'An octave']} answer={0} explain="The strings are tuned in fourths: the same fret on the next string sounds a fourth higher." />
+
+<Takeaway lang="en">
+
+- A **double stop** = two notes on two strings, written `E5+A7`.
+- **Fourth** at the same fret, **fifth** two frets up, **octave** two strings up.
+- Thumb and index pressed together **strum** chords without a pick.
+
+</Takeaway>

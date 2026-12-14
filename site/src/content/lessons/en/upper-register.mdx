@@ -1,0 +1,92 @@
+---
+lesson: upper-register
+lang: en
+sections: [bass, keys, headphones]
+description: "Moving up the neck to play melodically: the same note in several places, narrower frets, and the bass singing above the guitar, as with Peter Hook."
+sources:
+  - title: "Peter Hook's Sweet Revenge"
+    author: "Adam Perlmutter"
+    venue: "Premier Guitar, 2 August 2017"
+    kind: article
+    note: "Peter Hook on why he played high on the neck in Joy Division (low notes inaudible on his amp). Specialist press (N4)"
+    url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
+  - title: "Die besten Basslines der achtziger Jahre"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de"
+    kind: article
+    note: "In “Love Will Tear Us Apart”, the bass line sets the melody Ian Curtis takes up. Teaching magazine (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bassline-der-achtziger-jahre/"
+  - title: "Die besten Bass Riffs in Noten und Tabs: The Killers, Mr. Brightside"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, June 11, 2026"
+    kind: score
+    note: "Verses on root notes; register shifts starting at fret 16 on the A string. Teaching magazine (N4)"
+    url: "https://www.bonedo.de/?p=2797150"
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi and Christina M. Gower"
+    venue: "arXiv:0906.0127, Loyola Marymount University, 2009, section II.A"
+    kind: paper
+    note: "Each fret shortens the string by the same ratio: frets get narrower going up"
+    url: "https://arxiv.org/abs/0906.0127"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Above fret 12, the bass leaves its foundation role and can sing. A melody played high on the D and G strings rises above the rest of the band.
+
+## The same note, elsewhere
+
+<Term lang="en" term="Register">
+  The pitch zone you play in. On a bass, most notes exist in several places: higher on a low string, or lower on a high string.
+</Term>
+
+A2 (110 Hz) can be played in four places. Each one sounds a little different: compare them by ear.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="The same A, in four places" frets={17} marks={[{ string: 'G', fret: 2, label: 'A' }, { string: 'D', fret: 7, label: 'A' }, { string: 'A', fret: 12, label: 'A' }, { string: 'E', fret: 17, label: 'A' }]} />
+
+## A melody up the neck
+
+Going up, the frets get narrower: the one-finger-per-fret fingering from “Fretting hand” becomes comfortable, even across five frets. This phrase stays around frets 9 to 14 on D and G, in A minor pentatonic.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="A minor pentatonic, up high" tab="D12 ~ G9 G12 G14 ~ G12 G9 D12 ~ D10 ~ D12 ~ ~ ~ G9 ~ G12 ~ D14 D12 D10 D12 D12 ~ ~ ~ - - - -" bpm={84} />
+
+Peter Hook played high on D and G in Joy Division: on his amp, the low end did not come through (*Premier Guitar*, 2017). In “Love Will Tear Us Apart”, his line even sets the melody the voice takes up (*bonedo*).
+
+<SongRef lang="en" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+
+The bass plays the melody, high on the neck.
+
+</SongRef>
+
+## Keeping the low end
+
+<Callout lang="en" kind="warning">
+  When the bass moves up, nobody else holds the low end. Play melodically in a short passage, or when another instrument keeps the foundation. And listen on headphones: a phone's low end is misleading.
+</Callout>
+
+In “Mr. Brightside”, Mark Stoermer holds the root notes in the verses; his climbs up the neck start at fret 16 on the A string (*bonedo*, 2026).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Fret 7 on D and fret 12 on A give…" options={['The same note', 'Two notes an octave apart', 'Two notes a fifth apart']} answer={0} explain="Open D plus 7 half steps gives A2; open A (A1) plus 12 half steps also gives A2." />
+
+<Exercise title="Three short routines" icon="metronome">
+
+1. Find the same D in three places on the neck and compare their tone.
+2. The pentatonic phrase, one finger per fret, without looking at the neck.
+3. Play it an octave lower, on A and E: hear what the line gains and loses.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- The same note exists in **several places**, each with its own color.
+- Up high, the frets are **narrow**: one finger per fret.
+- A melodic bass must let **someone else** hold the low end.
+
+</Takeaway>

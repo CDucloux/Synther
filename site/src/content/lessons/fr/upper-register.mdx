@@ -1,0 +1,92 @@
+---
+lesson: upper-register
+lang: fr
+sections: [bass, keys, headphones]
+description: "Monter sur le manche pour jouer mélodique : la même note à plusieurs endroits, des cases plus étroites, et la basse qui chante au-dessus de la guitare, comme chez Peter Hook."
+sources:
+  - title: "Peter Hook's Sweet Revenge"
+    author: "Adam Perlmutter"
+    venue: "Premier Guitar, 2 août 2017"
+    kind: article
+    note: "Peter Hook explique pourquoi il jouait haut sur le manche dans Joy Division (graves inaudibles sur son ampli). Presse spécialisée (N4)"
+    url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
+  - title: "Die besten Basslines der achtziger Jahre"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de"
+    kind: article
+    note: "Dans « Love Will Tear Us Apart », la ligne de basse pose la mélodie que reprend Ian Curtis. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bassline-der-achtziger-jahre/"
+  - title: "Die besten Bass Riffs in Noten und Tabs : The Killers, Mr. Brightside"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 11 juin 2026"
+    kind: score
+    note: "Couplets sur les fondamentales ; changements de registre qui partent de la case 16 de la corde de La. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/?p=2797150"
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi et Christina M. Gower"
+    venue: "arXiv:0906.0127, Loyola Marymount University, 2009, section II.A"
+    kind: paper
+    note: "Chaque case raccourcit la corde du même rapport : les cases rétrécissent en montant"
+    url: "https://arxiv.org/abs/0906.0127"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Au-dessus de la case 12, la basse quitte le rôle de fondation et peut chanter. Une mélodie jouée haut sur les cordes de Ré et de Sol passe au-dessus du reste du groupe.
+
+## La même note, ailleurs
+
+<Term lang="fr" term="Registre">
+  Zone de hauteurs où l'on joue. Sur une basse, la plupart des notes existent à plusieurs endroits : plus haut sur une corde grave, ou plus bas sur une corde aiguë.
+</Term>
+
+Le La2 (110 Hz) se joue à quatre endroits. Chacun sonne un peu différemment : compare-les à l'oreille.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Le même La, à quatre endroits" frets={17} marks={[{ string: 'G', fret: 2, label: 'La' }, { string: 'D', fret: 7, label: 'La' }, { string: 'A', fret: 12, label: 'La' }, { string: 'E', fret: 17, label: 'La' }]} />
+
+## Une mélodie en haut du manche
+
+En montant, les cases rétrécissent : le doigté « un doigt par case » de la leçon « Main gauche » devient confortable, même sur cinq cases. Cette phrase reste autour des cases 9 à 14 sur Ré et Sol, dans la pentatonique de la mineur.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Pentatonique de la mineur, en haut" tab="D12 ~ G9 G12 G14 ~ G12 G9 D12 ~ D10 ~ D12 ~ ~ ~ G9 ~ G12 ~ D14 D12 D10 D12 D12 ~ ~ ~ - - - -" bpm={84} />
+
+Peter Hook jouait haut sur Ré et Sol dans Joy Division : sur son ampli, les graves ne passaient pas (*Premier Guitar*, 2017). Dans « Love Will Tear Us Apart », c'est même sa ligne qui pose la mélodie reprise par la voix (*bonedo*).
+
+<SongRef lang="fr" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+
+La basse joue la mélodie, haut sur le manche.
+
+</SongRef>
+
+## Garder du grave
+
+<Callout lang="fr" kind="warning">
+  Quand la basse monte, personne d'autre ne tient le grave. Joue mélodique dans un passage court, ou quand un autre instrument garde la fondation. Et écoute au casque : le grave d'un téléphone trompe.
+</Callout>
+
+Dans « Mr. Brightside », Mark Stoermer tient les fondamentales dans les couplets ; ses montées dans l'aigu partent de la case 16 de la corde de La (*bonedo*, 2026).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La case 7 de Ré et la case 12 de La donnent…" options={['La même note', 'Deux notes à l’octave', 'Deux notes à la quinte']} answer={0} explain="Ré à vide plus 7 demi-tons donne La2 ; La à vide (La1) plus 12 demi-tons donne aussi La2." />
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Trouve un même Ré à trois endroits du manche et compare leur timbre.
+2. La phrase en pentatonique, un doigt par case, sans regarder le manche.
+3. Joue-la une octave plus bas, sur La et Mi : écoute ce que gagne et perd la ligne.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- Une même note existe à **plusieurs endroits**, chacun avec sa couleur.
+- En haut, les cases sont **étroites** : un doigt par case.
+- Une basse mélodique doit laisser **quelqu'un d'autre** tenir le grave.
+
+</Takeaway>

@@ -1,0 +1,96 @@
+---
+lesson: double-stops
+lang: fr
+sections: [stack, table, bass]
+description: "Jouer deux notes à la fois : les formes de quinte, de quarte, de tierce et d'octave sur le manche, les doubles cordes de Peter Hook et de Muse, et les accords grattés."
+sources:
+  - title: "Die besten Basslines der achtziger Jahre"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de"
+    kind: article
+    note: "Dans « Love Will Tear Us Apart », Peter Hook joue presque uniquement des doubles cordes, et sa ligne pose la mélodie que reprend Ian Curtis. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bassline-der-achtziger-jahre/"
+  - title: "Die besten Bass Riffs in Noten und Tabs : Muse, Panic Station"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 14 février 2024"
+    kind: article
+    note: "Refrain en doubles cordes de quartes : La+Ré qui se résout sur Si+Mi ; slap, grattage, changements de registre. PDF de la transcription inaccessible (accès refusé), seul le texte est repris"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-muse-panic-station/"
+  - title: "Die besten Bass Riffs in Tabs und Noten : Rage Against the Machine, Take the Power Back"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 8 janvier 2025"
+    kind: article
+    note: "Accords de quinte de la fin grattés avec le pouce et l'index serrés l'un contre l'autre, comme un médiator. Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-rage-against-the-machine-take-the-power-back/"
+  - title: "Music Theory for the 21st-Century Classroom, section 5.2"
+    author: "Robert Hutchinson"
+    venue: "University of Puget Sound"
+    kind: book
+    note: "Intervalles comptés en demi-tons (quarte 5, quinte 7, octave 12)"
+    url: "https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+La basse joue d'ordinaire une note à la fois. Deux notes ensemble suffisent pourtant à colorer un accord ou à porter une mélodie. Les formes d'intervalle vues dans « Intervalles » deviennent des prises à deux doigts.
+
+## Deux notes, deux cordes
+
+<Term lang="fr" term="Double corde (double stop)">
+  Deux notes jouées en même temps sur deux cordes voisines (ou séparées d'une corde). Dans la tablature, elles s'écrivent avec un `+` : `E5+A7`.
+</Term>
+
+Les cordes sont accordées en quartes : la même case sur la corde suivante donne une quarte, deux cases plus haut une quinte. D'où des prises qui gardent la même forme partout sur le manche.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Quinte, quarte, octave depuis La" frets={9} marks={[{ string: 'E', fret: 5, label: 'La' }, { string: 'A', fret: 7, label: '5' }, { string: 'A', fret: 5, label: '4' }, { string: 'D', fret: 7, label: '8' }]} />
+
+## Les formes
+
+<Table title="Doubles cordes depuis une note de la corde grave" icon="table">
+
+| Intervalle | Demi-tons | Corde | Case |
+| --- | --- | --- | --- |
+| Tierce mineure | 3 | suivante | 2 cases plus bas |
+| Tierce majeure | 4 | suivante | 1 case plus bas |
+| Quarte | 5 | suivante | même case |
+| Quinte | 7 | suivante | 2 cases plus haut |
+| Octave | 12 | deux cordes plus haut | 2 cases plus haut |
+
+</Table>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Quinte, quarte, tierces, octave" tab="E5+A7 ~ ~ ~ E5+A5 ~ ~ ~ E5+A4 ~ ~ ~ E5+A3 ~ ~ ~ E5+D7 ~ ~ ~" bpm={70} />
+
+<Callout lang="fr" kind="tip">
+  Un seul doigt couché sur deux cordes à la même case suffit pour la quarte. Pour les autres formes, garde un doigt par note, et étouffe les cordes qui restent.
+</Callout>
+
+## Dans les morceaux
+
+Dans « Love Will Tear Us Apart », Peter Hook joue presque toute la ligne en doubles cordes, et c'est elle qui pose la mélodie. Au refrain de « Panic Station », Muse fait glisser une quarte d'un ton : La+Ré, puis Si+Mi.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Une quarte qui monte d'un ton" tab="E5+A5 ~ E5+A5 ~ E7+A7 ~ ~ ~" bpm={90} />
+
+<SongRef lang="fr" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+
+Presque uniquement des doubles cordes, qui portent la mélodie (*bonedo*).
+
+</SongRef>
+
+Pour gratter des accords, pas besoin de médiator : pour la fin de « Take the Power Back », Thomas Meinlschmidt fait gratter les quintes avec le pouce et l'index serrés, comme un médiator (*bonedo*, 2025).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Même case, corde suivante : quel intervalle ?" options={['Une quarte', 'Une quinte', 'Une octave']} answer={0} explain="Les cordes sont accordées en quartes : la même case sur la corde suivante sonne une quarte plus haut." />
+
+<Takeaway lang="fr">
+
+- Une **double corde** = deux notes sur deux cordes, écrites `E5+A7`.
+- **Quarte** à la même case, **quinte** deux cases plus haut, **octave** deux cordes plus haut.
+- Le pouce et l'index serrés **grattent** les accords sans médiator.
+
+</Takeaway>

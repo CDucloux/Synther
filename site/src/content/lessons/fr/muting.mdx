@@ -1,0 +1,79 @@
+---
+lesson: muting
+lang: fr
+sections: [mute, stairs, metronome]
+description: "Étouffer les cordes : couper la note qu'on vient de jouer, faire taire les cordes qu'on ne joue pas, et jouer des notes étouffées exprès. Les deux mains se partagent le travail."
+sources:
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Base de données liée à l'article de l'ICASSP 2010"
+    kind: web
+    note: "Attaque « étouffée » (muted) et note morte (dead note) enregistrées comme des façons de jouer à part entière, à côté des doigts et du médiator"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Une basse qui sonne propre, c'est autant ce qu'on fait taire que ce qu'on joue. Une corde laissée libre continue de vibrer après la note, et les cordes voisines se mettent à bourdonner. Étouffer, c'est garder la main sur tout ça.
+
+## Arrêter la note
+
+<Term lang="fr" term="Étouffer (muting)">
+  Poser un doigt ou la paume sur une corde pour arrêter sa vibration, sans l'appuyer jusqu'à la frette.
+</Term>
+
+La durée d'une note se décide à la fin autant qu'au début. Écoute la même ligne tenue, puis coupée à mi-temps :
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Notes tenues" tab="A5 ~ D7 ~ A5 ~ E5 ~" bpm={90} />
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Notes coupées" tab="A5 ~ D7 ~ A5 ~ E5 ~" bpm={90} gate={0.45} />
+
+Pour couper, la main gauche relâche la pression sans quitter la corde : la corde touche le doigt, plus la frette, et s'arrête.
+
+## Qui étouffe quoi
+
+<Table title="Les gestes courants" icon="mute">
+
+| Main | Geste | Corde visée |
+| --- | --- | --- |
+| Gauche | relâcher la pression, doigt posé | la corde jouée |
+| Gauche | doigts à plat sur les cordes voisines | les cordes au-dessus de la note |
+| Droite | pouce posé sur les cordes graves, il suit la main | les cordes sous la note |
+| Droite | doigt qui finit sa course sur la corde suivante | la corde voisine |
+| Droite | tranche de la main près du chevalet (palm mute) | toutes, en sourdine |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+  Ce sont des usages de bassistes, pas des règles établies : aucune étude ne les compare. Garde ce qui marche pour ta main ; le critère est l'oreille.
+</Callout>
+
+## La note morte, exprès
+
+Une note morte se joue avec les doigts de la main gauche posés sans appuyer : on entend l'attaque, pas la hauteur. Elle marque le rythme entre deux vraies notes. La base IDMT-SMT-Bass la range comme une façon de jouer à part entière.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Notes mortes entre les notes" tab="A5 A5. A5. A5 D7 A5. A5 A5. E5 E5. E5. E5 A5 E5. G7 A5." bpm={84} perBeat={4} />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu joues un La sur la corde de Mi (case 5) et la corde de La à vide se met à sonner. Qui doit l'étouffer ?" options={['Un doigt de la main gauche posé à plat', 'Personne, ça fait partie du son', 'Le médiator']} answer={0} explain="La corde de La est juste au-dessus de la note : un doigt de la main gauche couché dessus la fait taire sans gêner la note." />
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. La ligne « Notes coupées » au métronome : coupe chaque note exactement sur le contretemps.
+2. Joue lentement des notes sur la corde de Mi, puis arrête-toi : aucune autre corde ne doit sonner.
+3. La ligne aux notes mortes, en gardant la même force d'attaque sur les notes et sur les notes mortes.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- Une note **finit** quand tu la coupes : relâche la pression sans quitter la corde.
+- Main gauche pour les cordes **au-dessus**, pouce droit pour les cordes **en dessous**.
+- La **note morte** donne le rythme sans hauteur.
+
+</Takeaway>

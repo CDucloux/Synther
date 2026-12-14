@@ -1,0 +1,77 @@
+---
+lesson: tapping
+lang: fr
+sections: [bass, stack, metronome]
+description: "Faire sonner les notes en frappant la touche avec les deux mains : le tapping linéaire, le doigt de la main droite qui tape et tire, et les accords égrenés en trois notes."
+sources:
+  - title: "Tapping für E-Bass, Teil 1 : Lineares Tapping"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 14 novembre 2022"
+    kind: score
+    note: "Tapping linéaire : une note après l'autre, aucune n'est pincée, chaque doigt frappe la case voulue ; majeur de la main droite (le plus fort), index posé dessus, pouce en appui sur le bord du manche ; après le hammer-on, le doigt qui tape tire la corde pour la relancer ; exercices en accords de trois notes (fondamentale, quinte, tierce tapée sur la corde de Sol). Magazine pédagogique (N4)"
+    url: "https://www.bonedo.de/artikel/tapping-fuer-e-bass-teil-1-lineares-tapping/"
+  - title: "Liés, glissés, vibrato"
+    venue: "Leçon de basse 9 de ce site"
+    kind: web
+    note: "Hammer-on et pull-off, sur lesquels repose le tapping"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Le tapping pousse le hammer-on jusqu'au bout : aucune note n'est pincée. Les deux mains frappent la touche, comme sur un clavier. On obtient des notes très éloignées les unes des autres, impossibles à atteindre d'une seule main.
+
+## Taper et tirer
+
+<Term lang="fr" term="Tapping">
+  Technique où les notes naissent d'un doigt qui frappe la corde contre la case (hammer-on), sans attaque de la main droite. Le doigt de la main droite qui tape joue sur la touche, plus haut que la main gauche.
+</Term>
+
+Thomas Meinlschmidt tape avec le majeur de la main droite, le plus fort, l'index posé dessus pour l'appuyer, le pouce sur le bord du manche. Après avoir frappé, le doigt quitte la case en tirant un peu la corde : la note suivante, déjà tenue par la main gauche, sonne (un pull-off).
+
+<Table title="Qui fait quoi" icon="stack">
+
+| Main | Geste | Notes |
+| --- | --- | --- |
+| Gauche | hammer-on depuis rien, doigts de la position | les notes graves de la figure |
+| Droite | frappe puis tire (pull-off) | la note aiguë, loin sur la touche |
+| Les deux | doigts libres posés sur les autres cordes | silence des cordes voisines |
+
+</Table>
+
+## Des accords égrenés
+
+Le premier exercice de Thomas Meinlschmidt égrène un accord en trois notes : fondamentale sur La, quinte sur Ré à la main gauche, tierce tapée sur Sol. Dans la tablature, `t` marque la note tapée.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Sol, Fa, Mi mineur en tapping" tab="A10 D12 tG16 ~ A8 D10 tG14 ~ A7 D9 tG12 ~ ~ ~ ~ ~" bpm={70} />
+
+Les trois accords descendent : Sol majeur (Sol, Ré, Si), Fa majeur (Fa, Do, La), Mi mineur (Mi, Si, Sol). La même forme, deux cases plus bas, change de couleur selon la tierce tapée.
+
+<Callout lang="fr" kind="warning">
+  Sans attaque, les cordes à vide et les cordes voisines sonnent facilement. Pose les doigts libres des deux mains sur les cordes qui ne jouent pas.
+</Callout>
+
+## Travailler
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="En tapping, la note aiguë naît…" options={['D’un doigt de la main droite qui frappe la touche', 'D’une attaque près du chevalet', 'D’un glissé de la main gauche']} answer={0} explain="Le doigt de la main droite frappe la corde contre la case, puis la tire pour relancer la note suivante." />
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Une note tapée seule, case 12 de Sol : frappe, tiens, puis tire vers le bas pour faire sonner la corde à vide.
+2. L'accord de Sol en trois notes, en boucle, à volume égal pour les trois.
+3. Les trois accords enchaînés, en étouffant les cordes libres.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- En **tapping**, aucune note n'est pincée : les doigts frappent la touche.
+- La main droite **frappe puis tire** pour relancer la corde.
+- Les doigts libres **étouffent** les cordes qui ne jouent pas.
+
+</Takeaway>

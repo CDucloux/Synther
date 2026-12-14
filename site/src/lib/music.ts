@@ -86,7 +86,7 @@ export interface TabStep {
   /** Harmonique naturelle (`G<12>`) : la corde effleurée au-dessus de la frette. */
   harmonic?: boolean;
   /** Notes jouées en même temps sur d'autres cordes (double corde `A5+D7`). */
-  also?: { string: BassString; fret: number }[];
+  also?: { string: BassString; fret: number; harmonic?: boolean }[];
 }
 
 /**
@@ -113,9 +113,9 @@ export function parseTab(source: string): TabStep[] {
       if (match[6] === '\\') step.slideOut = true;
       if (harmonic) step.harmonic = true;
       const also = rest
-        .map((part) => /^([EADG])(\d{1,2})$/.exec(part))
+        .map((part) => /^([EADG])(\d{1,2}|<\d{1,2}>)$/.exec(part))
         .filter((found) => found !== null)
-        .map((found) => ({ string: found[1] as BassString, fret: Number(found[2]) }));
+        .map((found) => ({ string: found[1] as BassString, fret: Number(found[2].replace(/[<>]/g, '')), harmonic: found[2].startsWith('<') }));
       if (also.length) step.also = also;
       return step;
     });
@@ -137,7 +137,7 @@ export function tabNotes(steps: TabStep[]): { freq: number; fret: number; ghost:
       ? []
       : [
           { freq: tabFreq(item.string, item.fret, item.harmonic), fret: item.fret, ghost: item.ghost },
-          ...(item.also ?? []).map((note) => ({ freq: tabFreq(note.string, note.fret), fret: note.fret, ghost: false })),
+          ...(item.also ?? []).map((note) => ({ freq: tabFreq(note.string, note.fret, note.harmonic), fret: note.fret, ghost: false })),
         ],
   );
 }

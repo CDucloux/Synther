@@ -138,7 +138,7 @@
     const alsoNotes = (layer: number) =>
       steps.slice(from).map((item, offset) => {
         const note = item.also?.[layer];
-        return note ? { freq: tabFreq(note.string, note.fret), gate: gate + tiesAfter(from + offset), fret: note.fret, velocity: accent(from + offset) } : null;
+        return note ? { freq: tabFreq(note.string, note.fret, note.harmonic), gate: gate + tiesAfter(from + offset), fret: note.fret, velocity: accent(from + offset) } : null;
       });
     const depth = Math.max(0, ...steps.map((item) => item.also?.length ?? 0));
     const stopAlso = Array.from({ length: depth }, (_, layer) => playSequence(alsoNotes(layer), step, BASS_PLUCK, undefined, undefined, timing));
@@ -284,7 +284,8 @@
                     : item.fret}{#if item.slideOut}<span class="tab__grace">\</span>{/if}</span
               >
             {:else if item.also?.some((note) => note.string === line.id)}
-              <span class="tab__fret">{item.also.find((note) => note.string === line.id)?.fret}</span>
+              {@const other = item.also.find((note) => note.string === line.id)}
+              <span class="tab__fret">{other?.harmonic ? `<${other.fret}>` : other?.fret}</span>
             {:else if held && held.string === line.id}
               <span class="tab__fret tab__fret--held">({held.fret})</span>
             {/if}
