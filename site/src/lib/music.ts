@@ -79,10 +79,14 @@ export interface TabStep {
   tie: boolean;
   /** Petite note d'ornement juste avant, liée par un hammer-on (`h`), un pull-off (`p`) ou un glissé (`/`). */
   grace?: { fret: number; kind: 'hammer' | 'pull' | 'slide' };
-  /** Note liée à la précédente au lieu d'être pincée : hammer-on, pull-off ou glissé. */
-  link?: 'hammer' | 'pull' | 'slide';
+  /** Note liée à la précédente au lieu d'être pincée : hammer-on, pull-off, glissé ou tapping (`t`). */
+  link?: 'hammer' | 'pull' | 'slide' | 'tap';
   /** Glissé vers le grave à la fin de la note (`\\`). */
   slideOut?: boolean;
+  /** Harmonique naturelle (`G<12>`) : la corde effleurée au-dessus de la frette. */
+  harmonic?: boolean;
+  /** Notes jouées en même temps sur d'autres cordes (double corde `A5+D7`). */
+  also?: { string: BassString; fret: number }[];
 }
 
 /**
@@ -98,15 +102,44 @@ export function parseTab(source: string): TabStep[] {
     .split(/\s+/)
     .map((word) => {
       if (word === '~') return { string: null, fret: null, ghost: false, tie: true };
-      const match = /^([hp/])?([EADG])(?:(\d{1,2})([hp/]))?(\d{1,2})(\.|\\)?$/.exec(word);
+      const [head, ...rest] = word.split('+');
+      const match = /^([hpt/])?([EADG])(?:(\d{1,2})([hp/]))?(\d{1,2}|<\d{1,2}>)(\.|\\)?$/.exec(head);
       if (!match) return { string: null, fret: null, ghost: false, tie: false };
       const kind = (mark: string) => (mark === 'h' ? 'hammer' : mark === 'p' ? 'pull' : 'slide') as 'hammer' | 'pull' | 'slide';
-      const step: TabStep = { string: match[2] as BassString, fret: Number(match[5]), ghost: match[6] === '.', tie: false };
-      if (match[1]) step.link = kind(match[1]);
+      const harmonic = match[5].startsWith('<');
+      const step: TabStep = { string: match[2] as BassString, fret: Number(match[5].replace(/[<>]/g, '')), ghost: match[6] === '.', tie: false };
+      if (match[1]) step.link = match[1] === 't' ? 'tap' : kind(match[1]);
       if (match[3]) step.grace = { fret: Number(match[3]), kind: kind(match[4]) };
       if (match[6] === '\\') step.slideOut = true;
+      if (harmonic) step.harmonic = true;
+      const also = rest
+        .map((part) => /^([EADG])(\d{1,2})$/.exec(part))
+        .filter((found) => found !== null)
+        .map((found) => ({ string: found[1] as BassString, fret: Number(found[2]) }));
+      if (also.length) step.also = also;
       return step;
     });
+}
+
+/** Rang de l'harmonique naturelle obtenue en effleurant la corde au-dessus de chaque frette (nœud à 1/n de la corde). */
+const HARMONIC_AT: Record<number, number> = { 12: 2, 7: 3, 19: 3, 5: 4, 24: 4, 4: 5, 9: 5, 16: 5 };
+
+/** Fréquence d'un pas de tablature : note appuyée, ou harmonique = corde à vide multipliée par son rang. */
+export function tabFreq(string: BassString, fret: number, harmonic = false): number {
+  if (!harmonic) return midiToFreq(bassNote(string, fret));
+  return midiToFreq(bassNote(string, 0)) * (HARMONIC_AT[fret] ?? 2);
+}
+
+/** Toutes les notes d'une tablature (doubles cordes comprises), pour les préparer avant la lecture. */
+export function tabNotes(steps: TabStep[]): { freq: number; fret: number; ghost: boolean }[] {
+  return steps.flatMap((item) =>
+    item.string === null || item.fret === null
+      ? []
+      : [
+          { freq: tabFreq(item.string, item.fret, item.harmonic), fret: item.fret, ghost: item.ghost },
+          ...(item.also ?? []).map((note) => ({ freq: tabFreq(note.string, note.fret), fret: note.fret, ghost: false })),
+        ],
+  );
 }
 
 /** Les intervalles de 0 à 12 demi-tons (Hutchinson, section 5.2) : nom court et nom complet. */

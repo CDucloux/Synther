@@ -7,7 +7,7 @@
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings, exclusive } from '../lib/audio';
   import { t, type Lang } from '../lib/i18n';
-  import { BASS_STRINGS, bassNote, midiToFreq, parseTab, stringName } from '../lib/music';
+  import { BASS_STRINGS, parseTab, stringName, tabFreq, tabNotes } from '../lib/music';
   import { dotted, rhythmCells } from '../lib/rhythm';
 
   interface Props {
@@ -110,14 +110,14 @@
       return item.string === null || item.fret === null
         ? null
         : {
-            freq: midiToFreq(bassNote(item.string, item.fret)),
+            freq: tabFreq(item.string, item.fret, item.harmonic),
             gate: item.ghost ? 0.5 : gate + tiesAfter(index),
             level: item.ghost ? (BASS_PLUCK.level ?? 0.5) * 0.55 : undefined,
             fret: item.fret,
             ghost: item.ghost,
             velocity: accent(index),
             grace: item.grace ? { semitones: item.grace.fret - item.fret, kind: item.grace.kind } : undefined,
-            link: item.link,
+            link: item.link === 'tap' ? ('hammer' as const) : item.link,
             slideOut: item.slideOut,
           };
     });
@@ -134,6 +134,14 @@
       timing,
     );
     if (!stopNotes) return;
+    // Doubles cordes : une ligne de plus par corde ajoutée, sur la même grille.
+    const alsoNotes = (layer: number) =>
+      steps.slice(from).map((item, offset) => {
+        const note = item.also?.[layer];
+        return note ? { freq: tabFreq(note.string, note.fret), gate: gate + tiesAfter(from + offset), fret: note.fret, velocity: accent(from + offset) } : null;
+      });
+    const depth = Math.max(0, ...steps.map((item) => item.also?.length ?? 0));
+    const stopAlso = Array.from({ length: depth }, (_, layer) => playSequence(alsoNotes(layer), step, BASS_PLUCK, undefined, undefined, timing));
     // Un clic par temps, calé sur la grille des pas (premier temps de chaque mesure plus aigu).
     const stopClick = metronome
       ? playSequence(
@@ -150,7 +158,7 @@
         )
       : null;
     // On garde les deux derniers passages : celui qui finit de sonner et celui qui commence.
-    stops = [...stops.slice(-1), () => (stopNotes(), stopClick?.())];
+    stops = [...stops.slice(-1), () => (stopNotes(), stopClick?.(), stopAlso.forEach((stop) => stop?.()))];
     playing = true;
   }
 
@@ -193,7 +201,7 @@
   }
 
   /** Signe écrit d'une liaison (comme sur les tablatures imprimées). */
-  const LINK_MARK = { hammer: 'h', pull: 'p', slide: '/' } as const;
+  const LINK_MARK = { hammer: 'h', pull: 'p', slide: '/', tap: 't' } as const;
 
   /** Vrai entre le clic sur lecture et l'arrivée des échantillons de basse. */
   let waiting = false;
@@ -208,10 +216,7 @@
     // calculée jouerait à leur place) : on les attend, brièvement, puis on lance.
     waiting = true;
     playing = true;
-    const notes = steps
-      .filter((item) => item.string !== null && item.fret !== null)
-      .map((item) => ({ freq: midiToFreq(bassNote(item.string!, item.fret!)), ghost: item.ghost }));
-    void prepareBass(notes).then(() => {
+    void prepareBass(tabNotes(steps)).then(() => {
       if (!waiting) return;
       waiting = false;
       start();
@@ -225,11 +230,8 @@
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
-      warmStrings(
-        steps
-          .filter((item) => item.string !== null && item.fret !== null)
-          .map((item) => ({ freq: midiToFreq(bassNote(item.string!, item.fret!)), fret: item.fret!, ghost: item.ghost })),
-      );
+      warmStrings(tabNotes(steps));
+
     });
     observer.observe(card);
     return () => observer.disconnect();
@@ -277,8 +279,12 @@
                     >{item.grace.fret}{LINK_MARK[item.grace.kind]}</span
                   >{/if}{item.ghost
                   ? 'x'
-                  : item.fret}{#if item.slideOut}<span class="tab__grace">\</span>{/if}</span
+                  : item.harmonic
+                    ? `<${item.fret}>`
+                    : item.fret}{#if item.slideOut}<span class="tab__grace">\</span>{/if}</span
               >
+            {:else if item.also?.some((note) => note.string === line.id)}
+              <span class="tab__fret">{item.also.find((note) => note.string === line.id)?.fret}</span>
             {:else if held && held.string === line.id}
               <span class="tab__fret tab__fret--held">({held.fret})</span>
             {/if}
