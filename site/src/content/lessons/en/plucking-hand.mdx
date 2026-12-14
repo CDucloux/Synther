@@ -1,0 +1,126 @@
+---
+lesson: plucking-hand
+lang: en
+sections: [bass, stairs, arrow, wave, metronome]
+description: "Organizing the plucking hand: two alternating fingers, raking to cross strings toward the low end, the pick in downstrokes, and what each attack changes in the sound. Applied to the verse of “Mr. Brightside”."
+sources:
+  - title: "Plucking the String: The Excitation Mechanism of the Guitar"
+    author: "Sandra Carral"
+    venue: "Acoustical Society of America, lay-language version of paper 4pMUa5, Institute of Musical Acoustics, University of Music and Performing Arts Vienna"
+    kind: paper
+    note: "A sharp object such as a pick accentuates the high harmonics compared with the finger (after Campbell and Greated); in a guitar model, a 1 mm finger gives stronger highs than a 20 mm finger; plucking near the bridge brightens the tone"
+    url: "https://acoustics.org/pressroom/httpdocs/160th/carral.html"
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Dataset tied to the ICASSP 2010 paper"
+    kind: web
+    note: "Five ways of attacking a 4-string bass recorded separately: fingers, pick, muted, slap thumb, slap pluck; about 4,300 notes, from E1 to G3"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+  - title: "Quantifying the Independence of Human Finger Movements"
+    author: "Charlotte Häger-Ross and Marc H. Schieber"
+    venue: "Journal of Neuroscience 20(22), 2000, p. 8542-8550"
+    kind: paper
+    note: "The index is among the most independent fingers, the middle and ring fingers the least"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164/"
+  - title: "Die besten Bass Riffs in Noten und Tabs: The Killers, Mr. Brightside"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, June 11, 2026"
+    kind: score
+    note: "Transcription in notation and tab (PDF), 148 BPM, straight eighths, played with a pick and a hard attack; the author advises downstrokes rather than alternate picking. Teaching magazine (N4), short excerpt quoted"
+    url: "https://www.bonedo.de/?p=2797150"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+The fretting hand picks the note, the plucking hand decides when and how it starts. Two big families: **fingers** and the **pick**. A recording database built for automatic analysis (IDMT-SMT-Bass) sorts bass attacks this way: fingers, pick, muted, and two slap gestures.
+
+## Two alternating fingers
+
+<Term lang="en" term="Alternation">
+  Index and middle finger pluck the string in turn: index, middle, index, middle. Each finger has time to come back while the other plays.
+</Term>
+
+The thumb rests on a pickup or on the E string as an anchor. The finger pulls the string toward you and comes to rest on the next string. Index and middle are fairly free of each other; the ring finger follows its neighbors more (Häger-Ross and Schieber, 2000).
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Alternation on one string" tab="A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5" bpm={80} />
+
+## Crossing strings: raking
+
+When the line moves from one string to another, strict alternation can force one finger to jump over the other. Two common habits, which no study settles:
+
+<Table title="Crossing strings" icon="stairs">
+
+| Toward | Gesture | Why |
+| --- | --- | --- |
+| The low end (G to E) | raking: the same finger carries on to the next string | it has just come to rest on it |
+| The high end (E to G) | alternation, starting with the nearest finger | avoids crossing fingers |
+| Same string | alternation | evenness |
+
+</Table>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Raking toward the low end" tab="G5 D7 A7 E5 G5 D7 A7 E5" bpm={80} />
+
+## The pick
+
+<Term lang="en" term="Pick">
+  A small plastic blade held between thumb and index. Downstroke, upstroke, or alternate picking (both, in turn).
+</Term>
+
+The verse of “Mr. Brightside” runs straight eighths at 148 BPM. Thomas Meinlschmidt plays it with a pick, hard attack, and advises keeping downstrokes rather than alternate picking: every note gets the same attack.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="The Killers, “Mr. Brightside”" tab="D11 D11 D11 D11 D11 D11 D11 D11 D10 D10 D10 D10 D10 D10 D10 D10 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9" bpm={148} locked />
+
+<SongRef lang="en" artist="The Killers" title="Mr. Brightside" player="Mark Stoermer" at="verse" spotify="003vvx7Niy0yvhvHt4a68B">
+
+Straight eighths with a pick, one note per chord (*bonedo*, 2026).
+
+</SongRef>
+
+<Callout lang="en" kind="tip">
+  At 148 BPM, downstrokes need a loose wrist. If you tense up, switch to alternate picking until you hold the tempo, then go back to downstrokes.
+</Callout>
+
+## What changes in the sound
+
+What matters is the shape of the string just before it is released. A thin, hard object bends the string into a sharp corner, which takes many high harmonics. A wide finger rounds it off and softens the highs.
+
+<Table title="Finger or pick (Carral, ASA)" icon="wave">
+
+| Attack | String shape | Sound |
+| --- | --- | --- |
+| Pick | sharp corner | stronger highs, crisp attack |
+| Finger | rounded curve | softer highs, round attack |
+| Near the bridge | more harmonics excited | brighter, whatever the tool |
+
+</Table>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You want a brighter attack with your fingers. You…" options={['Pluck closer to the bridge', 'Pluck closer to the neck', 'Play softer']} answer={0} explain="Near the bridge, the attack excites more high harmonics: the tone gets brighter. Details come in “Where and how to pluck”." />
+
+## Practice
+
+<Exercise title="Three short routines" icon="metronome">
+
+1. Eighths on the A string at 80 BPM, strictly alternating: check by ear that index and middle sound the same.
+2. The four open strings from G down to E by raking, then from E up to G by alternating.
+3. The “Mr. Brightside” verse with a pick, downstrokes: first slowly with a metronome, then with the record.
+
+</Exercise>
+
+<Callout lang="en" kind="warning">
+  The open E string sounds at 41 Hz: on headphones or an amp, a phone speaker renders it poorly.
+</Callout>
+
+<Takeaway lang="en">
+
+- With fingers, **alternate** index and middle, thumb anchored.
+- Toward the low end, **rake**: the finger that just played carries on to the next string.
+- The **pick** gives highs and a crisp attack; the finger rounds the sound off.
+
+</Takeaway>

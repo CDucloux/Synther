@@ -1,0 +1,126 @@
+---
+lesson: plucking-hand
+lang: fr
+sections: [bass, stairs, arrow, wave, metronome]
+description: "Organiser la main droite : deux doigts qui alternent, le ratissage pour changer de corde vers le grave, le médiator en coups vers le bas, et ce que chaque attaque change dans le son. Appliqué au couplet de « Mr. Brightside »."
+sources:
+  - title: "Plucking the String: The Excitation Mechanism of the Guitar"
+    author: "Sandra Carral"
+    venue: "Acoustical Society of America, version grand public de la communication 4pMUa5, Institut d'acoustique musicale, Université de musique de Vienne"
+    kind: paper
+    note: "Un objet pointu comme le médiator renforce les harmoniques aiguës par rapport au doigt (d'après Campbell et Greated) ; dans un modèle de guitare, un doigt de 1 mm donne des aigus plus forts qu'un doigt de 20 mm ; attaquer près du chevalet éclaircit le son"
+    url: "https://acoustics.org/pressroom/httpdocs/160th/carral.html"
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Base de données liée à l'article de l'ICASSP 2010"
+    kind: web
+    note: "Cinq façons d'attaquer une basse 4 cordes enregistrées séparément : doigts, médiator, étouffé, slap au pouce, slap tiré ; environ 4 300 notes, de Mi1 à Sol3"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+  - title: "Quantifying the Independence of Human Finger Movements"
+    author: "Charlotte Häger-Ross et Marc H. Schieber"
+    venue: "Journal of Neuroscience 20(22), 2000, p. 8542-8550"
+    kind: paper
+    note: "L'index est l'un des doigts les plus indépendants, le majeur et l'annulaire les moins"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164/"
+  - title: "Die besten Bass Riffs in Noten und Tabs : The Killers, Mr. Brightside"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo.de, 11 juin 2026"
+    kind: score
+    note: "Transcription en notes et tablature (PDF), 148 BPM, croches droites, joué au médiator avec une attaque dure ; l'auteur conseille des coups vers le bas plutôt que l'aller-retour. Magazine pédagogique (N4), extrait court cité"
+    url: "https://www.bonedo.de/?p=2797150"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+La main gauche choisit la note, la main droite décide quand et comment elle part. Deux grandes familles : les **doigts** et le **médiator**. Une base d'enregistrements pour l'analyse automatique (IDMT-SMT-Bass) range ainsi les attaques de la basse : doigts, médiator, étouffé, et deux gestes de slap.
+
+## Deux doigts qui alternent
+
+<Term lang="fr" term="Alternance">
+  Index et majeur attaquent la corde à tour de rôle : index, majeur, index, majeur. Chaque doigt a le temps de revenir pendant que l'autre joue.
+</Term>
+
+Le pouce se pose sur un micro ou sur la corde de Mi : il sert d'appui. Le doigt tire la corde vers toi et vient se poser sur la corde voisine. Index et majeur sont assez libres l'un de l'autre ; l'annulaire suit davantage ses voisins (Häger-Ross et Schieber, 2000).
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Alternance sur une corde" tab="A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5 A5" bpm={80} />
+
+## Changer de corde : le ratissage
+
+Quand la ligne passe d'une corde à l'autre, l'alternance stricte peut forcer un doigt à « sauter » par-dessus l'autre. Deux usages courants, qu'aucune étude ne départage :
+
+<Table title="Changer de corde" icon="stairs">
+
+| Vers | Geste | Pourquoi |
+| --- | --- | --- |
+| Le grave (Sol vers Mi) | ratissage : le même doigt continue sur la corde suivante | il vient de se poser dessus |
+| L'aigu (Mi vers Sol) | alternance, en commençant par le doigt le plus proche | évite de croiser les doigts |
+| Même corde | alternance | régularité |
+
+</Table>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Ratisser vers le grave" tab="G5 D7 A7 E5 G5 D7 A7 E5" bpm={80} />
+
+## Le médiator
+
+<Term lang="fr" term="Médiator (pick)">
+  Petite lame de plastique tenue entre le pouce et l'index. Coup vers le bas, coup vers le haut, ou aller-retour (les deux, en alternance).
+</Term>
+
+Le couplet de « Mr. Brightside » enchaîne des croches droites à 148 BPM. Thomas Meinlschmidt le joue au médiator, attaque dure, et conseille de garder les coups vers le bas plutôt que l'aller-retour : chaque note a la même attaque.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="The Killers, « Mr. Brightside »" tab="D11 D11 D11 D11 D11 D11 D11 D11 D10 D10 D10 D10 D10 D10 D10 D10 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9 A9" bpm={148} locked />
+
+<SongRef lang="fr" artist="The Killers" title="Mr. Brightside" player="Mark Stoermer" at="couplet" spotify="003vvx7Niy0yvhvHt4a68B">
+
+Des croches droites au médiator, une note par accord (*bonedo*, 2026).
+
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+  À 148 BPM, les coups vers le bas demandent un poignet souple. Si tu te crispes, passe à l'aller-retour le temps de tenir le tempo, puis reviens aux coups vers le bas.
+</Callout>
+
+## Ce qui change dans le son
+
+Ce qui compte, c'est la forme que prend la corde juste avant d'être lâchée. Un objet fin et dur plie la corde en angle vif, ce qui demande beaucoup d'harmoniques aiguës. Un doigt large l'arrondit et adoucit les aigus.
+
+<Table title="Doigt ou médiator (Carral, ASA)" icon="wave">
+
+| Attaque | Forme de la corde | Son |
+| --- | --- | --- |
+| Médiator | angle vif | aigus renforcés, attaque nette |
+| Doigt | courbe arrondie | aigus plus doux, attaque ronde |
+| Près du chevalet | plus d'harmoniques excitées | plus clair, quel que soit l'outil |
+
+</Table>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu veux une attaque plus claire aux doigts. Tu…" options={['Attaques plus près du chevalet', 'Attaques plus près du manche', 'Joues plus doucement']} answer={0} explain="Près du chevalet, l'attaque excite davantage d'harmoniques aiguës : le son s'éclaircit. Le détail viendra dans « Où et comment attaquer »." />
+
+## Travailler
+
+<Exercise title="Trois routines courtes" icon="metronome">
+
+1. Croches sur la corde de La à 80 BPM, en alternance stricte : vérifie à l'oreille que l'index et le majeur sonnent pareil.
+2. Les quatre cordes à vide de Sol vers Mi en ratissant, puis de Mi vers Sol en alternant.
+3. Le couplet de « Mr. Brightside » au médiator, coups vers le bas : d'abord lentement au métronome, puis avec le disque.
+
+</Exercise>
+
+<Callout lang="fr" kind="warning">
+  La corde de Mi à vide sonne à 41 Hz : au casque ou sur un ampli, le haut-parleur d'un téléphone la rend mal.
+</Callout>
+
+<Takeaway lang="fr">
+
+- Aux doigts, **alterne** index et majeur, pouce en appui.
+- Vers le grave, **ratisse** : le doigt qui vient de jouer continue sur la corde suivante.
+- Le **médiator** donne des aigus et une attaque nette ; le doigt arrondit le son.
+
+</Takeaway>
