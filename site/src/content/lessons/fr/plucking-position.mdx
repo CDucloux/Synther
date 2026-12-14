@@ -1,0 +1,95 @@
+---
+lesson: plucking-position
+lang: fr
+sections: [harmonics, stack, metronome]
+description: "Où tu attaques la corde creuse son propre peigne d'harmoniques, et la largeur du doigt arrondit l'aigu : trois places de main droite, trois sons."
+sources:
+  - title: "Estimating Pickup and Plucking Positions of Guitar Tones and Chords with Audio Effects"
+    author: "Zulfadhli Mohamad, Simon Dixon et Christopher Harte"
+    venue: "DAFx-17, Édimbourg, 2017, section 2 et figure 1"
+    kind: paper
+    note: "Une harmonique qui a un nœud au point d'attaque n'est pas excitée ; attaque au quart de la corde : une harmonique sur quatre manque"
+    url: "https://webspace.eecs.qmul.ac.uk/s.e.dixon/pub/2017/MohamadHarteDixon-DAFx2017.pdf"
+  - title: "Plucking the String: The Excitation Mechanism of the Guitar"
+    author: "Sandra Carral"
+    venue: "Acoustical Society of America, version grand public de la communication 4pMUa5"
+    kind: paper
+    note: "Attaquer près du chevalet éclaircit le son ; un doigt de 1 mm donne plus d'aigus qu'un doigt de 20 mm"
+    url: "https://acoustics.org/pressroom/httpdocs/160th/carral.html"
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi et Christina M. Gower"
+    venue: "arXiv:0906.0127, 2009, section II.A"
+    kind: paper
+    note: "Place des frettes : la case n laisse vibrer 2^(-n/12) de la corde (fin d'une touche de 21 cases à 257 mm du chevalet sur 864 mm, calcul fait ici)"
+    url: "https://arxiv.org/abs/0906.0127"
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Base de données liée à l'article de l'ICASSP 2010"
+    kind: web
+    note: "Attaques aux doigts, au médiator, étouffée et en slap enregistrées séparément"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+---
+
+import PickupLab from '../../../islands/PickupLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Le geste de la main droite est dans « Main droite ». Ici, on regarde où elle se pose. Déplacer l'attaque de quelques centimètres change le timbre autant qu'un bouton de tonalité.
+
+## Un second peigne
+
+<Term lang="fr" term="Point d'attaque">
+  Endroit de la corde où le doigt la tire. Toute harmonique qui a un nœud à cet endroit n'est pas mise en vibration.
+</Term>
+
+L'attaque fait donc le même travail que le micro : un peigne de plus (Mohamad, Dixon et Harte). Attaquée au quart de sa longueur, la corde perd une harmonique sur quatre.
+
+<PickupLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Où attaque le doigt" focus="pluck" />
+
+Au casque, compare les trois places : le grave reste, ce sont les harmoniques du dessus qui changent.
+
+## Trois places
+
+Sur une basse de 864 mm, la touche s'arrête vers 257 mm du chevalet (calcul d'après Varieschi, 21 cases). Entre là et le chevalet, trois zones utiles.
+
+<Table title="Où attaquer, ce qu'on obtient" icon="table">
+
+| Place | Distance du chevalet | Son |
+| --- | --- | --- |
+| Bout de la touche | environ 250 mm | rond, doux, peu d'attaque |
+| Entre les micros | environ 120 mm | équilibré |
+| Contre le chevalet | environ 40 mm | clair, sec, plus de médiums aigus |
+
+</Table>
+
+Les distances sont des repères choisis pour la carte ; le sens de la variation vient de Carral (plus près du chevalet = plus clair).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu veux que la ligne ressorte sans toucher l'ampli. Tu…" options={['Attaques plus près du chevalet', 'Attaques au bout de la touche', 'Baisses le micro']} answer={0} explain="Près du chevalet, la corde reçoit plus d'harmoniques aiguës : la note se détache dans le mix." />
+
+## Largeur et force
+
+La pulpe du doigt touche la corde sur une certaine largeur. Carral montre qu'un contact étroit garde plus d'aigus qu'un contact large : le bout de l'ongle claque, le plat du doigt arrondit.
+
+<Callout lang="fr" kind="tip">
+La place change d'une note à l'autre si la main se promène. Pour un son constant, pose le pouce toujours au même endroit (micro ou bord de la touche).
+</Callout>
+
+<Exercise title="Une ligne, trois couleurs" icon="metronome">
+
+1. Joue Mi, Mi, La, Mi à vide au bout de la touche pendant une minute.
+2. Rejoue entre les micros, puis contre le chevalet, sans changer la force.
+3. Choisis une place pour le couplet, une autre pour le refrain.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- L'attaque creuse son **propre peigne** : les harmoniques qui ont un nœud au doigt manquent.
+- Vers le **chevalet**, le son s'éclaircit ; vers la touche, il s'arrondit.
+- Un contact **étroit** garde les aigus, un contact large les adoucit.
+
+</Takeaway>

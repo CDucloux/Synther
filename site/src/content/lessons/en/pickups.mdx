@@ -1,0 +1,100 @@
+---
+lesson: pickups
+lang: en
+sections: [harmonics, filter, knob]
+description: "A pickup doesn't hear the whole string: it listens at one point, and that point removes some harmonics. Why the neck pickup sounds round and the bridge pickup sounds tight."
+sources:
+  - title: "Estimating Pickup and Plucking Positions of Guitar Tones and Chords with Audio Effects"
+    author: "Zulfadhli Mohamad, Simon Dixon and Christopher Harte"
+    venue: "DAFx-17, Edinburgh, 2017, section 2"
+    kind: paper
+    note: "Electric string model: the pluck and the pickup each carve a comb, harmonic k multiplied by sin(kπR), R = distance to the bridge / string length"
+    url: "https://webspace.eecs.qmul.ac.uk/s.e.dixon/pub/2017/MohamadHarteDixon-DAFx2017.pdf"
+  - title: "Response Effects of Guitar Pickup Position and Width"
+    author: "J. Donald Tillman"
+    venue: "till.com, 2000, updated 2002"
+    kind: article
+    note: "First notch = f0 × L / d; 34-inch Jazz Bass: pickups 6.00 and 2.25 inches from the bridge, E-string notches near 233 and 623 Hz; pickup width = low-pass. Engineer's article (N4), figures checked here"
+    url: "https://till.com/articles/PickupResponse"
+  - title: "Owner's Manual for Fender Bass Guitars"
+    author: "Fender"
+    venue: "Fender bass manual, pickup height chart"
+    kind: manual
+    note: "Suggested height: 7/64 inch bass side and 5/64 treble side (Standard), 8/64 and 6/64 (Vintage)"
+    url: "https://www.fender.com/support"
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Amp manual, Front Panel section"
+    kind: manual
+    note: "-15 dB input pad, suggested for active basses or high-output pickups"
+    url: "https://ampeg.com/"
+---
+
+import PickupLab from '../../../islands/PickupLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+The string vibrates along its whole length, but the pickup only listens at one point. What it hears depends on where it is mounted. That's the first reason two basses don't sound alike.
+
+## A pickup listens at one point
+
+<Term lang="en" term="Magnetic pickup">
+  A magnet wrapped in a coil, under the string. The moving steel string changes the field and induces a small voltage in the coil: that's the signal.
+</Term>
+
+Every harmonic of the string has nodes, points where it doesn't move. A pickup sitting on a harmonic's node doesn't pick it up. The result is a comb-shaped spectrum with missing teeth (Mohamad, Dixon and Harte, DAFx 2017).
+
+<Formula math={`f_"notch" = f_0 times L / d`} caption="First pickup notch: f₀ the note, L the string length, d the distance from pickup to bridge (Tillman).">f notch = f₀ × L / d</Formula>
+
+<PickupLab client:visible={{ rootMargin: '600px' }} lang="en" title="Where the pickup listens" focus="pickup" />
+
+Use headphones: the E string goes down to 41 Hz, which a phone speaker can't reproduce.
+
+## Neck or bridge
+
+The closer the pickup is to the bridge, the higher the first notch and the weaker the low end. Tillman measured the positions on a Jazz Bass and derives these notches.
+
+<Stats items={[{ value: '152 mm', label: 'neck pickup, from the bridge' }, { value: '57 mm', label: 'bridge pickup' }, { value: '233 Hz', label: 'neck notch, E string' }, { value: '623 Hz', label: 'bridge notch, E string' }]} />
+
+<Table title="Two places, two characters" icon="table">
+
+| Position | Low end | What you hear |
+| --- | --- | --- |
+| Neck | full | round, deep, the fundamental dominates |
+| Bridge | weaker | tight, nasal, the mids come forward |
+
+</Table>
+
+A pickup isn't a point: it hears a few centimetres of string at once. Tillman shows this width acts as a low-pass that softens the extreme highs.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You switch from the neck pickup to the bridge pickup. The low end…" options={['Gets weaker', 'Gets stronger', 'Stays the same']} answer={0} explain="Near the bridge, the string barely moves for the fundamental: the pickup hears less of it, and the notch moves up into the mids." />
+
+## Height and level
+
+The closer the pickup to the strings, the louder its output. Fender gives a starting height in its bass manual; the bass side stays lower, because the thick string swings wider.
+
+<Table title="Pickup height (Fender manual)" icon="table">
+
+| Model | Bass side | Treble side |
+| --- | --- | --- |
+| Precision and Jazz Standard | 7/64 in (2.8 mm) | 5/64 in (2.0 mm) |
+| Precision and Jazz Vintage | 8/64 in (3.2 mm) | 6/64 in (2.4 mm) |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+An active bass (battery preamp) or very hot pickups can overload the amp input. The Ampeg SVT-7PRO manual then suggests its -15 dB pad.
+</Callout>
+
+<Takeaway lang="en">
+
+- The pickup listens at **one point**: harmonics with a node there are missing.
+- Near the **bridge**, the notch rises and the low end weakens: a tight sound.
+- Pickup **height** mostly sets the level; the Fender manual gives a starting point.
+
+</Takeaway>

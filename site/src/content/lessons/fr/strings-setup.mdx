@@ -1,0 +1,107 @@
+---
+lesson: strings-setup
+lang: fr
+sections: [tuning, knob, check]
+description: "Ce qui fixe la hauteur d'une corde, puis les trois réglages d'une basse dans l'ordre : courbure du manche, hauteur des cordes, justesse."
+sources:
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi et Christina M. Gower"
+    venue: "arXiv:0906.0127, 2009, sections II et III"
+    kind: paper
+    note: "Loi de Mersenne (longueur, tension, masse par unité de longueur) ; appuyer la corde l'étire et la fait sonner haut ; le luthier allonge la corde au chevalet pour compenser"
+    url: "https://arxiv.org/abs/0906.0127"
+  - title: "Owner's Manual for Fender Bass Guitars"
+    author: "Fender"
+    venue: "Manuel des basses Fender, sections 3 à 5"
+    kind: manual
+    note: "Courbure 0,012 à 0,014 pouce à la case 7 (capodastre en case 1, corde de Mi tenue à la dernière case) ; hauteur des cordes environ 6/64 pouce à la case 17 ; réglage de justesse par l'harmonique de la case 12"
+    url: "https://www.fender.com/support"
+  - title: "How to Set Up Your Bass"
+    author: "Michael Gelfand"
+    venue: "Yamaha Hub, 28 janvier 2022"
+    kind: manual
+    note: "Ordre : courbure, hauteur des cordes, justesse ; tige de manche un quart de tour à la fois, cordes détendues"
+    url: "https://hub.yamaha.com/guitars/bass/how-to-set-up-your-bass/"
+---
+
+import ListenCard from '../../../islands/ListenCard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Une basse mal réglée frise, tire sur les doigts ou joue faux en haut du manche. Trois réglages suffisent dans la plupart des cas, toujours dans le même ordre.
+
+## Ce qui fait la note
+
+La hauteur d'une corde dépend de trois choses : sa longueur, sa tension et sa masse. C'est la loi de Mersenne, rappelée par Varieschi et Gower.
+
+<Formula math={`f = 1/(2L) sqrt(T / mu)`} caption="L longueur vibrante, T tension, μ masse par mètre de corde.">f = 1/(2L) × √(T / μ)</Formula>
+
+Une corde plus grosse (μ plus grand) demande plus de tension pour la même note : c'est pourquoi un tirant plus fort se sent plus dur sous les doigts.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu montes la tension d'une corde, rien d'autre ne change. La note…" options={['Monte', 'Descend', 'Ne bouge pas']} answer={0} explain="La fréquence suit la racine de la tension : plus tendue, la corde vibre plus vite." />
+
+## Courbure, puis hauteur
+
+<Term lang="fr" term="Tige de manche (truss rod)">
+  Barre d'acier dans le manche, qui s'oppose à la traction des cordes. On la serre pour redresser le manche, on la desserre pour le laisser se courber.
+</Term>
+
+Le manche doit garder une légère courbure, pour laisser la place à la corde qui vibre. Ensuite seulement, on règle la hauteur des cordes au chevalet.
+
+<Stats items={[{ value: '0,30 à 0,36 mm', label: 'courbure à la case 7 (Fender)' }, { value: '2,4 mm', label: 'hauteur à la case 17 (Fender)' }, { value: '1/4 de tour', label: 'au plus, par réglage de tige' }]} />
+
+<Table title="Les trois réglages, dans l'ordre" icon="table">
+
+| Étape | Où | Mesure |
+| --- | --- | --- |
+| 1. Courbure | tige de manche | capodastre en case 1, Mi tenu à la dernière case, jeu à la case 7 |
+| 2. Hauteur | pontets du chevalet | sous la corde, à la case 17 |
+| 3. Justesse | vis de longueur des pontets | harmonique et note appuyée en case 12 |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+Détends les cordes avant de tourner la tige, puis réaccorde avant de mesurer. Une tige qui résiste fort : on arrête et on va chez un réparateur (Fender, Yamaha).
+</Callout>
+
+Fender rappelle que la hauteur reste une affaire de goût : plus basse, moins d'effort mais plus de frisage.
+
+## La justesse
+
+Appuyer une corde l'étire un peu : sa tension monte et la note sonne légèrement haut (Varieschi et Gower). On compense en allongeant la corde au chevalet, plus ou moins selon chaque corde.
+
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="fr" label="Harmonique de la case 12, puis case 12 appuyée trop haute" wave="triangle" freqs={[110, 112]} />
+
+La méthode du manuel Fender : accorde la corde sur l'harmonique de la case 12, puis compare avec la note appuyée à la case 12.
+
+<Table title="Régler la justesse (manuel Fender)" icon="table">
+
+| La note appuyée est… | Il faut… | Pontet |
+| --- | --- | --- |
+| trop haute | allonger la corde | vers l'arrière |
+| trop basse | raccourcir la corde | vers l'avant |
+| juste | rien | |
+
+</Table>
+
+<Exercise title="Contrôle de dix minutes" icon="tuning">
+
+1. Accorde, puis vérifie la courbure à la case 7.
+2. Mesure la hauteur à la case 17 sur la corde de Mi et celle de Sol.
+3. Compare harmonique et note appuyée en case 12, corde par corde.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- La note dépend de la **longueur**, de la **tension** et de la **masse** de la corde.
+- Ordre du réglage : **courbure**, puis hauteur, puis justesse.
+- Appuyer la corde la fait sonner **un peu haut** : le pontet compense.
+
+</Takeaway>

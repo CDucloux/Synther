@@ -1,0 +1,107 @@
+---
+lesson: strings-setup
+lang: en
+sections: [tuning, knob, check]
+description: "What sets a string's pitch, then the three adjustments of a bass in order: neck relief, string height, intonation."
+sources:
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi and Christina M. Gower"
+    venue: "arXiv:0906.0127, 2009, sections II and III"
+    kind: paper
+    note: "Mersenne's law (length, tension, mass per unit length); fretting stretches the string and makes it sound sharp; the luthier lengthens the string at the saddle to compensate"
+    url: "https://arxiv.org/abs/0906.0127"
+  - title: "Owner's Manual for Fender Bass Guitars"
+    author: "Fender"
+    venue: "Fender bass manual, sections 3 to 5"
+    kind: manual
+    note: "Relief 0.012 to 0.014 inch at the 7th fret (capo at fret 1, E string held at the last fret); string height about 6/64 inch at the 17th fret; intonation set with the 12th-fret harmonic"
+    url: "https://www.fender.com/support"
+  - title: "How to Set Up Your Bass"
+    author: "Michael Gelfand"
+    venue: "Yamaha Hub, January 28, 2022"
+    kind: manual
+    note: "Order: relief, string height, intonation; truss rod a quarter turn at a time, strings slackened"
+    url: "https://hub.yamaha.com/guitars/bass/how-to-set-up-your-bass/"
+---
+
+import ListenCard from '../../../islands/ListenCard.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+A badly set-up bass buzzes, fights your fingers or plays out of tune up the neck. Three adjustments cover most cases, always in the same order.
+
+## What makes the note
+
+A string's pitch depends on three things: its length, its tension and its mass. That's Mersenne's law, recalled by Varieschi and Gower.
+
+<Formula math={`f = 1/(2L) sqrt(T / mu)`} caption="L vibrating length, T tension, μ mass per metre of string.">f = 1/(2L) × √(T / μ)</Formula>
+
+A thicker string (larger μ) needs more tension for the same note: that's why a heavier gauge feels stiffer under the fingers.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You raise a string's tension, nothing else changes. The note…" options={['Goes up', 'Goes down', 'Stays put']} answer={0} explain="Frequency follows the square root of tension: tighter, the string vibrates faster." />
+
+## Relief, then height
+
+<Term lang="en" term="Truss rod">
+  A steel rod inside the neck that counters the pull of the strings. Tighten it to straighten the neck, loosen it to let the neck bow.
+</Term>
+
+The neck should keep a slight bow, to leave room for the vibrating string. Only then do you set the string height at the bridge.
+
+<Stats items={[{ value: '0.30 to 0.36 mm', label: 'relief at fret 7 (Fender)' }, { value: '2.4 mm', label: 'height at fret 17 (Fender)' }, { value: '1/4 turn', label: 'at most, per truss rod tweak' }]} />
+
+<Table title="The three adjustments, in order" icon="table">
+
+| Step | Where | Measure |
+| --- | --- | --- |
+| 1. Relief | truss rod | capo at fret 1, E held at the last fret, gap at fret 7 |
+| 2. Height | bridge saddles | under the string, at fret 17 |
+| 3. Intonation | saddle length screws | harmonic and fretted note at fret 12 |
+
+</Table>
+
+<Callout lang="en" kind="warning">
+Slacken the strings before turning the rod, then retune before measuring. If the rod resists hard, stop and see a tech (Fender, Yamaha).
+</Callout>
+
+Fender points out that string height is a matter of taste: lower means less effort but more buzz.
+
+## Intonation
+
+Fretting a string stretches it slightly: its tension rises and the note sounds a little sharp (Varieschi and Gower). You compensate by lengthening the string at the bridge, by a different amount for each string.
+
+<ListenCard client:visible={{ rootMargin: '600px' }} lang="en" label="12th-fret harmonic, then a sharp 12th-fret note" wave="triangle" freqs={[110, 112]} />
+
+The Fender manual's method: tune the string to its 12th-fret harmonic, then compare with the note fretted at fret 12.
+
+<Table title="Setting intonation (Fender manual)" icon="table">
+
+| The fretted note is… | You need to… | Saddle |
+| --- | --- | --- |
+| sharp | lengthen the string | backwards |
+| flat | shorten the string | forwards |
+| in tune | nothing | |
+
+</Table>
+
+<Exercise title="Ten-minute check" icon="tuning">
+
+1. Tune, then check the relief at fret 7.
+2. Measure the height at fret 17 on the E and G strings.
+3. Compare harmonic and fretted note at fret 12, string by string.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- The note depends on the string's **length**, **tension** and **mass**.
+- Adjustment order: **relief**, then height, then intonation.
+- Fretting makes the string sound **slightly sharp**: the saddle compensates.
+
+</Takeaway>

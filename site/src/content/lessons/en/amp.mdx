@@ -1,0 +1,87 @@
+---
+lesson: amp
+lang: en
+sections: [mixer, knob, stack]
+description: "The signal path through a bass amp, from jack to speaker: input level, preamp, compression, power and impedance, from the manual of a real amp."
+sources:
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Amp manual, Front Panel, Rear Panel and specifications"
+    kind: manual
+    note: "-15 dB pad, GAIN, PEAK LED, optical compressor up to 10:1, ULTRA LO (+2 dB at 40 Hz, -10 dB at 500 Hz), ULTRA HI (+9 dB at 8 kHz), 600 W into 8 Ω or 1,000 W into 4 Ω, 4 Ω minimum load, headphone output that mutes the speaker"
+    url: "https://ampeg.com/"
+  - title: "Peter Hook's Sweet Revenge"
+    author: "Adam Perlmutter"
+    venue: "Premier Guitar, August 2, 2017"
+    kind: article
+    note: "Peter Hook played high on the neck because the lows didn't come through his amp. Specialist press (N4)"
+    url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
+---
+
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+A bass amp is two devices in one box: a preamp that shapes a weak signal, then a power amp that drives the speaker. We follow the manual of the Ampeg SVT-7PRO, a common amp.
+
+## The signal path
+
+<Term lang="en" term="Preamp">
+  The first stage: it brings the bass signal to the right level (GAIN), compresses it if you want, then colours it (EQ). It outputs a weak, "line level" signal.
+</Term>
+
+<Table title="From jack to speaker (SVT-7PRO)" icon="table">
+
+| Stage | Control | Role |
+| --- | --- | --- |
+| Input | -15 dB PAD | lowers a signal that is too hot (active bass) |
+| Preamp | GAIN, PEAK LED | sets the input level; the LED warns of overload |
+| Compressor | COMPRESSION | narrows volume swings, up to 10:1 |
+| EQ | BASS, MIDRANGE, TREBLE | shapes the tone (next lesson) |
+| Volume | MASTER | level sent to the power stage |
+| Power | | drives the cabinet(s) |
+
+</Table>
+
+Set GAIN first, hard attacks included: the PEAK LED should only light now and then. MASTER then sets the room volume.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The PEAK LED keeps lighting, even with GAIN low. You…" options={['Engage the -15 dB PAD', 'Turn MASTER up', 'Switch the compressor off']} answer={0} explain="The manual says it: if the signal overloads even with low GAIN, the bass is too hot; the pad gives GAIN back its range." />
+
+## Compression
+
+<Term lang="en" term="Compressor">
+  Turns the volume down when the signal goes over a threshold. The ratio says by how much: at 10:1, 10 dB too much at the input becomes 1 dB at the output.
+</Term>
+
+The manual sums up the effect: less difference between soft and hard notes, a little more sustain, a more even level. The THRESH LED lights when it's working.
+
+<Callout lang="en" kind="tip">
+Start low: a few decibels of reduction are often enough. The "Compression and dynamics" lesson goes further.
+</Callout>
+
+## Power and cabinets
+
+<Stats items={[{ value: '600 W', label: 'into 8 Ω' }, { value: '1,000 W', label: 'into 4 Ω' }, { value: '4 Ω', label: 'minimum load' }]} />
+
+Two cabinets plugged in together are in parallel: their total impedance drops. The manual lists the allowed cases: two 16 Ω (8 Ω), two 8 Ω (4 Ω), or a single 4 Ω.
+
+<Formula math={`Z_"total" = (Z_1 times Z_2) / (Z_1 + Z_2)`} caption="Two cabinets in parallel: two 8 Ω give 4 Ω.">Z total = (Z₁ × Z₂) / (Z₁ + Z₂)</Formula>
+
+Into a lower load, the amp delivers more watts; the manual says never to go below 4 Ω.
+
+<SongRef lang="en" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+Peter Hook played high on the neck: the lows didn't come through his amp.
+</SongRef>
+
+<Takeaway lang="en">
+
+- **GAIN** first (PEAK LED rare), then MASTER for volume.
+- The **compressor** narrows volume swings; start light.
+- Cabinets in **parallel**: impedance drops; never below the amp's minimum.
+
+</Takeaway>

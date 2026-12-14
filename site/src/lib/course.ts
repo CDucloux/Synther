@@ -14,13 +14,16 @@ import { synthMoves } from './course/synth-moves';
 import { synthFinale } from './course/synth-finale';
 import { synthInstruments } from './course/synth-instruments';
 import { bass } from './course/bass';
+import { bassGear } from './course/bass-gear';
 
 export type { CourseModule, EarQuestion, Lesson } from './course/types';
 
 /** Ordre des modules = ordre du parcours (accueil, carte, numéros). */
 export const course: CourseModule[] = [
   { ...theory, lessons: [...theory.lessons, ...theoryLine, ...theoryHarmony] },
-  { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds, ...synthMoves, ...synthPads, ...synthFinale] }, bass];
+  { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds, ...synthMoves, ...synthPads, ...synthFinale] },
+  { ...bass, lessons: [...bass.lessons, ...bassGear] },
+];
 
 /** Leçon `slug` et son module, ou undefined. */
 export function findLesson(slug: string): { module: CourseModule; lesson: Lesson; index: number } | undefined {

@@ -1,0 +1,100 @@
+---
+lesson: pickups
+lang: fr
+sections: [harmonics, filter, knob]
+description: "Un micro n'entend pas toute la corde : il écoute un point, et ce point creuse certaines harmoniques. Pourquoi le micro manche sonne rond et le micro chevalet sonne serré."
+sources:
+  - title: "Estimating Pickup and Plucking Positions of Guitar Tones and Chords with Audio Effects"
+    author: "Zulfadhli Mohamad, Simon Dixon et Christopher Harte"
+    venue: "DAFx-17, Édimbourg, 2017, section 2"
+    kind: paper
+    note: "Modèle de la corde électrique : l'attaque et le micro creusent chacun un peigne, harmonique k multipliée par sin(kπR), R = distance au chevalet / longueur de la corde"
+    url: "https://webspace.eecs.qmul.ac.uk/s.e.dixon/pub/2017/MohamadHarteDixon-DAFx2017.pdf"
+  - title: "Response Effects of Guitar Pickup Position and Width"
+    author: "J. Donald Tillman"
+    venue: "till.com, 2000, mis à jour en 2002"
+    kind: article
+    note: "Premier creux = f0 × L / d ; Jazz Bass de 34 pouces : micros à 6,00 et 2,25 pouces du chevalet, creux de la corde de Mi vers 233 et 623 Hz ; largeur du micro = passe-bas. Article d'ingénieur (N4), calculs vérifiés ici"
+    url: "https://till.com/articles/PickupResponse"
+  - title: "Owner's Manual for Fender Bass Guitars"
+    author: "Fender"
+    venue: "Manuel des basses Fender, tableau de hauteur des micros"
+    kind: manual
+    note: "Hauteur conseillée : 7/64 de pouce côté grave et 5/64 côté aigu (Standard), 8/64 et 6/64 (Vintage)"
+    url: "https://www.fender.com/support"
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Manuel de l'ampli, section Front Panel"
+    kind: manual
+    note: "Atténuateur de -15 dB à l'entrée, conseillé pour les basses actives ou les micros à fort niveau"
+    url: "https://ampeg.com/"
+---
+
+import PickupLab from '../../../islands/PickupLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+La corde vibre sur toute sa longueur, mais le micro n'en écoute qu'un point. Ce qu'il entend dépend de l'endroit où il est vissé. C'est la première raison pour laquelle deux basses ne sonnent pas pareil.
+
+## Un micro écoute un point
+
+<Term lang="fr" term="Micro électromagnétique">
+  Aimant entouré d'une bobine, placé sous la corde. La corde d'acier qui bouge au-dessus fait varier le champ et crée une petite tension dans la bobine : c'est le signal.
+</Term>
+
+Chaque harmonique de la corde a des nœuds, des points où elle ne bouge pas. Un micro placé sur le nœud d'une harmonique ne la capte pas. Résultat : un spectre en peigne, avec des dents qui manquent (Mohamad, Dixon et Harte, DAFx 2017).
+
+<Formula math={`f_"creux" = f_0 times L / d`} caption="Premier creux du micro : f₀ la note, L la longueur de la corde, d la distance du micro au chevalet (Tillman).">f creux = f₀ × L / d</Formula>
+
+<PickupLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Où écoute le micro" focus="pickup" />
+
+Mets un casque : la corde de Mi descend à 41 Hz, un haut-parleur de téléphone ne la rend pas.
+
+## Manche ou chevalet
+
+Plus le micro est près du chevalet, plus le premier creux monte et plus le grave s'affaiblit. Tillman a mesuré les places sur une Jazz Bass et en tire ces creux.
+
+<Stats items={[{ value: '152 mm', label: 'micro manche, du chevalet' }, { value: '57 mm', label: 'micro chevalet' }, { value: '233 Hz', label: 'creux du manche, corde de Mi' }, { value: '623 Hz', label: 'creux du chevalet, corde de Mi' }]} />
+
+<Table title="Deux places, deux caractères" icon="table">
+
+| Place | Grave | Ce qu'on entend |
+| --- | --- | --- |
+| Manche | plein | rond, profond, le fondamental domine |
+| Chevalet | affaibli | serré, nasal, les médiums ressortent |
+
+</Table>
+
+Un micro n'est pas un point : il écoute quelques centimètres de corde à la fois. Tillman montre que cette largeur agit comme un passe-bas, qui adoucit l'extrême aigu.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu passes du micro manche au micro chevalet. Le grave…" options={['S’affaiblit', 'Se renforce', 'Ne change pas']} answer={0} explain="Près du chevalet, la corde bouge peu pour le fondamental : le micro le capte moins, et le creux monte dans les médiums." />
+
+## Hauteur et niveau
+
+Plus le micro est proche des cordes, plus il sort fort. Fender donne une hauteur de départ dans le manuel de ses basses ; le côté grave reste plus bas, car la grosse corde vibre plus large.
+
+<Table title="Hauteur des micros (manuel Fender)" icon="table">
+
+| Modèle | Côté grave | Côté aigu |
+| --- | --- | --- |
+| Precision et Jazz Standard | 7/64 po (2,8 mm) | 5/64 po (2,0 mm) |
+| Precision et Jazz Vintage | 8/64 po (3,2 mm) | 6/64 po (2,4 mm) |
+
+</Table>
+
+<Callout lang="fr" kind="warning">
+Une basse active (préampli à pile) ou des micros très puissants peuvent saturer l'entrée de l'ampli. Le manuel de l'Ampeg SVT-7PRO conseille alors son atténuateur de -15 dB.
+</Callout>
+
+<Takeaway lang="fr">
+
+- Le micro écoute **un point** : les harmoniques qui ont un nœud là manquent.
+- Près du **chevalet**, le creux monte et le grave s'affaiblit : son serré.
+- La **hauteur** du micro règle surtout le niveau ; le manuel Fender donne un point de départ.
+
+</Takeaway>

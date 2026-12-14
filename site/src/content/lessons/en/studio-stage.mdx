@@ -1,0 +1,89 @@
+---
+lesson: studio-stage
+lang: en
+sections: [mixer, wave, headphones]
+description: "Getting the bass into a desk: direct box, a mic on the cabinet, both together and the phase trap."
+sources:
+  - title: "JDI Passive Direct Box"
+    author: "Radial Engineering"
+    venue: "Product page"
+    kind: manual
+    note: "Transformer: converts high to low impedance and balances the signal; removes ground-loop hum; flat response from 10 Hz to 40 kHz"
+    url: "https://www.radialeng.com/product/jdi"
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Amp manual, Rear Panel"
+    kind: manual
+    note: "Balanced XLR direct output (long cable runs without noise), pre or post EQ, ground lift, line or mic level (-40 dB)"
+    url: "https://ampeg.com/"
+  - title: "Recording Bass Guitar"
+    author: "Paul White"
+    venue: "Sound On Sound, March 1999"
+    kind: article
+    note: "DI box with at least 500 kΩ input, ideally above 1 MΩ; dynamic mic 6 to 12 inches from the speaker, centre brighter, side warmer; DI and mic together, check phase by flipping one source or moving the mic. Technical press (N4)"
+    url: "https://www.soundonsound.com/techniques/recording-bass-guitar"
+---
+
+import PhaseMix from '../../../islands/PhaseMix.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+In the studio as on stage, the bass reaches the desk in two ways: direct, through a box, or through a mic on the cabinet. Often both, and that's where phase gets involved.
+
+## The direct box
+
+<Term lang="en" term="Direct box (DI)">
+  A small box between the bass and the desk. It turns the bass's weak, fragile signal into a balanced mic-level signal that travels far without picking up noise.
+</Term>
+
+Radial describes what its transformer does: convert high to low impedance, balance, and break the ground loops that cause hum. Paul White asks for an input of at least 500 kΩ, so as not to dull the highs of a passive bass.
+
+<Table title="The amp's outputs (SVT-7PRO)" icon="table">
+
+| Setting | Choice | What it's for |
+| --- | --- | --- |
+| PRE/POST EQ | before or after the EQ | the desk gets the raw sound or your setting |
+| GROUND LIFT | ground lifted | chase away hum |
+| 0 dB / -40 dB | line or mic level | match the desk input |
+
+</Table>
+
+<Callout lang="en" kind="tip">
+On stage, the pre-EQ output leaves the sound engineer alone when you retweak your EQ for the room.
+</Callout>
+
+## Mic and DI together
+
+The DI gives a clean low end, the mic gives the speaker and the room. Paul White suggests a dynamic mic 6 to 12 inches from the speaker: centred, brighter; to the side, warmer.
+
+But sound takes time to travel through the air to the mic. Mixed with the DI, it arrives late: some frequencies add up, others cancel. It's a comb, the same one as in "Phase and filters".
+
+<PhaseMix client:visible={{ rootMargin: '600px' }} lang="en" title="DI, then a late mic" freq={55} />
+
+On headphones, listen to the low end melt as the delay grows. Paul White's fix: flip the polarity of one of the two sources, or move the mic in and out until the low end comes back.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Mic and DI mixed, the low end has thinned out. You…" options={['Flip the polarity of one source', 'Turn up BASS on the amp', 'Mute the DI']} answer={0} explain="The dip comes from the mic's delay: the two signals partly cancel. Flipping one, or moving the mic, brings the lows back in phase." />
+
+## On stage
+
+The amp's direct output, or a DI box before it, sends your bass to the front-of-house desk. The amp stays your monitor, and the drummer's.
+
+<Exercise title="First recording" icon="headphones">
+
+1. Record the DI alone, then the mic alone, on two tracks.
+2. Play both tracks together and listen to the low end.
+3. Flip the polarity of one track: keep the version with the fullest low end.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- The **DI** balances the signal and breaks ground loops.
+- **Mic and DI** together: the mic arrives late, watch for a thinning low end.
+- The fix: **flip** one source or move the mic.
+
+</Takeaway>

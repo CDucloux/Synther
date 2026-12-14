@@ -1,0 +1,95 @@
+---
+lesson: plucking-position
+lang: en
+sections: [harmonics, stack, metronome]
+description: "Where you pluck carves its own comb of harmonics, and the width of the finger rounds off the highs: three plucking-hand positions, three sounds."
+sources:
+  - title: "Estimating Pickup and Plucking Positions of Guitar Tones and Chords with Audio Effects"
+    author: "Zulfadhli Mohamad, Simon Dixon and Christopher Harte"
+    venue: "DAFx-17, Edinburgh, 2017, section 2 and figure 1"
+    kind: paper
+    note: "A harmonic with a node at the plucking point is not excited; plucked at a quarter of the string, every fourth harmonic is missing"
+    url: "https://webspace.eecs.qmul.ac.uk/s.e.dixon/pub/2017/MohamadHarteDixon-DAFx2017.pdf"
+  - title: "Plucking the String: The Excitation Mechanism of the Guitar"
+    author: "Sandra Carral"
+    venue: "Acoustical Society of America, lay-language version of paper 4pMUa5"
+    kind: paper
+    note: "Plucking near the bridge brightens the sound; a 1 mm finger gives more highs than a 20 mm finger"
+    url: "https://acoustics.org/pressroom/httpdocs/160th/carral.html"
+  - title: "Intonation and Compensation of Fretted String Instruments"
+    author: "Gabriele U. Varieschi and Christina M. Gower"
+    venue: "arXiv:0906.0127, 2009, section II.A"
+    kind: paper
+    note: "Fret positions: fret n leaves 2^(-n/12) of the string vibrating (end of a 21-fret neck 257 mm from the bridge on 864 mm, computed here)"
+    url: "https://arxiv.org/abs/0906.0127"
+  - title: "IDMT-SMT-Bass"
+    author: "Abeßer, Lukashevich, Schuller (Fraunhofer IDMT)"
+    venue: "Dataset for the ICASSP 2010 paper"
+    kind: web
+    note: "Finger, pick, muted and slap attacks recorded separately"
+    url: "https://idmt.fraunhofer.de/en/publications/datasets/bass.html"
+---
+
+import PickupLab from '../../../islands/PickupLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+The plucking-hand gesture is covered in "Plucking hand". Here we look at where the hand lands. Moving the attack a few centimetres changes the tone as much as a tone knob.
+
+## A second comb
+
+<Term lang="en" term="Plucking point">
+  The place where the finger pulls the string. Any harmonic with a node there is not set into vibration.
+</Term>
+
+So the pluck does the same job as the pickup: one more comb (Mohamad, Dixon and Harte). Plucked at a quarter of its length, the string loses every fourth harmonic.
+
+<PickupLab client:visible={{ rootMargin: '600px' }} lang="en" title="Where the finger plucks" focus="pluck" />
+
+On headphones, compare the three positions: the low end stays, the upper harmonics change.
+
+## Three positions
+
+On an 864 mm bass, the fingerboard ends about 257 mm from the bridge (computed after Varieschi, 21 frets). Between there and the bridge, three useful zones.
+
+<Table title="Where to pluck, what you get" icon="table">
+
+| Position | Distance from bridge | Sound |
+| --- | --- | --- |
+| End of the neck | about 250 mm | round, soft, little attack |
+| Between the pickups | about 120 mm | balanced |
+| Against the bridge | about 40 mm | bright, dry, more upper mids |
+
+</Table>
+
+The distances are landmarks chosen for the card; the direction of the change comes from Carral (closer to the bridge = brighter).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You want the line to stand out without touching the amp. You…" options={['Pluck closer to the bridge', 'Pluck at the end of the neck', 'Lower the pickup']} answer={0} explain="Near the bridge, the string gets more high harmonics: the note stands out in the mix." />
+
+## Width and strength
+
+The fingertip touches the string over some width. Carral shows a narrow contact keeps more highs than a wide one: the tip snaps, the flat of the finger rounds off.
+
+<Callout lang="en" kind="tip">
+The position changes from note to note if the hand wanders. For a steady sound, anchor the thumb in the same place (pickup or edge of the fingerboard).
+</Callout>
+
+<Exercise title="One line, three colours" icon="metronome">
+
+1. Play open E, E, A, E at the end of the neck for a minute.
+2. Play it again between the pickups, then against the bridge, with the same strength.
+3. Pick one position for the verse, another for the chorus.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- The pluck carves its **own comb**: harmonics with a node at the finger are missing.
+- Towards the **bridge**, the sound brightens; towards the neck, it rounds off.
+- A **narrow** contact keeps the highs, a wide one softens them.
+
+</Takeaway>

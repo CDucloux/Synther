@@ -6,7 +6,7 @@ export { PIANO, type PianoSound } from './piano';
 export { audioContext, exclusive, type Playing, audioNow } from './audio/context';
 export { type VoiceOptions, Voice, startVoice } from './audio/voice';
 export { preloadPiano, warmPiano, holdPiano } from './audio/piano';
-export { type StringSound, BASS_PLUCK, StringNote } from './audio/string';
+export { type StringSound, BASS_PLUCK, StringNote, bassOutput } from './audio/string';
 export { warmStrings, preloadBass, prepareBass } from './audio/bass';
 export { CLICK, CLICK_HZ, type Sound, type SequenceNote, type SequenceTiming, playSequence, playNote } from './audio/sequence';
 export { type EnvelopeTarget, EnvelopedNote, playTremolo, startEnvelopedNote } from './audio/enveloped';

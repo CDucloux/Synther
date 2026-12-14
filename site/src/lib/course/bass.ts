@@ -1,7 +1,7 @@
 // Module « bass » du parcours : leçons et tests d'oreille.
 
 import type { CourseModule } from './types';
-import { soon, part, hz } from './helpers';
+import { part, hz } from './helpers';
 
 export const bass: CourseModule = {
   id: 'bass',
@@ -623,57 +623,5 @@ export const bass: CourseModule = {
         },
       ],
     },
-    soon('pickups', 'Les micros', 'Pickups', { part: part('L’instrument et l’ampli', 'The instrument and the amp'), requires: ['sound'] }),
-    soon('plucking-position', 'Où et comment attaquer', 'Where and how to pluck', { requires: ['pickups', 'plucking-hand'] }),
-    soon('strings-setup', 'Cordes et réglages', 'Strings and setup'),
-    soon('amp', 'L’ampli', 'The amp', { requires: ['pickups'] }),
-    soon('eq', 'Égaliser la basse', 'EQ for bass', { requires: ['amp', 'filter'] }),
-    soon('studio-stage', 'En studio et sur scène', 'In the studio and on stage', { requires: ['amp'] }),
-    soon('pedals', 'Comment marche une pédale', 'How a pedal works', { part: part('Les effets', 'Effects'), requires: ['amp'] }),
-    soon('compression', 'Compression et dynamique', 'Compression and dynamics', { requires: ['pedals', 'envelope'] }),
-    soon('drive', 'Saturation, distorsion, fuzz', 'Overdrive, distortion, fuzz', { requires: ['pedals'] }),
-    soon('filter-effects', 'Filtre d’enveloppe, wah, synthé basse', 'Envelope filter, wah, bass synth', {
-      requires: ['pedals', 'filter', 'envelope'],
-    }),
-    soon('octaver', 'Octaver et effets de hauteur', 'Octaver and pitch effects', { requires: ['pedals'] }),
-    soon('modulation-effects', 'Chorus, flanger, phaser, trémolo', 'Chorus, flanger, phaser, tremolo', {
-      requires: ['pedals', 'modulation'],
-    }),
-    soon('delay-reverb', 'Délai, réverbération et looper', 'Delay, reverb and looper', { requires: ['pedals'] }),
-    soon('signal-chain', 'Chaîne et boucle d’effets', 'Signal chain and effects loop'),
-    soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes', {
-      part: part('Styles et grooves', 'Styles and grooves'),
-      requires: ['timing'],
-    }),
-    soon('disco', 'Disco et octaves', 'Disco and octaves', { requires: ['funk'] }),
-    soon('slap', 'Funk rock et slap', 'Funk rock and slap', { requires: ['funk'] }),
-    soon('fusion', 'Rap metal et fusion', 'Rap metal and fusion', { requires: ['funk', 'drive'] }),
-    soon('hip-hop', 'Hip-hop et jazz rap', 'Hip-hop and jazz rap', { requires: ['funk'] }),
-    soon('hard-rock', 'Hard rock, blues rock et shuffle', 'Hard rock, blues rock and shuffle', { requires: ['rock-motown', 'rhythm'] }),
-    soon('post-punk', 'Post-punk et new wave', 'Post-punk and new wave', { requires: ['plucking-hand', 'modulation-effects'] }),
-    soon('indie', 'Indie et post-punk revival', 'Indie and post-punk revival', { requires: ['post-punk'] }),
-    soon('grunge', 'Grunge et rock alternatif', 'Grunge and alternative rock', { requires: ['rock-motown', 'drive'] }),
-    soon('stoner', 'Stoner et fuzz', 'Stoner and fuzz', { requires: ['drive', 'octaver'] }),
-    soon('prog', 'Prog et mesures impaires', 'Prog and odd meters', { requires: ['rhythm'] }),
-    soon('psych', 'Rock psyché et électro', 'Psych and electronic rock', { requires: ['filter-effects'] }),
-    soon('country-rock', 'Country rock et soft rock', 'Country rock and soft rock', { requires: ['arpeggios'] }),
-    soon('reggae', 'Reggae et dub', 'Reggae and dub', { requires: ['timing'] }),
-    soon('latin', 'Grooves latins', 'Latin grooves', { requires: ['timing'] }),
-    soon('ballads', 'Ballades et espace', 'Ballads and space', { requires: ['arpeggios'] }),
-    soon('chord-charts', 'Lire une grille', 'Reading a chord chart', {
-      part: part('Construire et improviser', 'Building and improvising'),
-      requires: ['keys'],
-    }),
-    soon('writing-lines', 'Écrire une ligne sur une grille', 'Writing a line over changes', { requires: ['chord-charts', 'approach-notes'] }),
-    soon('pedal-points', 'Pédale, renversements et basses slash', 'Pedal points, inversions and slash chords', { requires: ['writing-lines'] }),
-    soon('fills', 'Fills et transitions', 'Fills and transitions', { requires: ['writing-lines'] }),
-    soon('arrangement', 'La basse dans l’arrangement', 'Bass in the arrangement', { requires: ['writing-lines', 'eq'] }),
-    soon('bass-modes', 'Les modes à la basse', 'Modes on bass', { requires: ['rock-modes'] }),
-    soon('transcribing', 'Relever une ligne à l’oreille', 'Transcribing a line by ear', { requires: ['intervals'] }),
-    soon('solo', 'Le solo de basse', 'The bass solo', { requires: ['bass-modes', 'upper-register'] }),
-    soon('walking', 'La walking bass', 'Walking bass', { extension: true, requires: ['sevenths', 'approach-notes'] }),
-    soon('drummer', 'Jouer avec le batteur', 'Locking with the drummer', { part: part('Pratique', 'Practice'), requires: ['timing'] }),
-    soon('practicing-time', 'Travailler son temps', 'Practicing time', { requires: ['timing'] }),
-    soon('posture', 'Posture et santé', 'Posture and health', { requires: [] }),
   ],
 };

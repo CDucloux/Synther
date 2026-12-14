@@ -1,0 +1,87 @@
+---
+lesson: amp
+lang: fr
+sections: [mixer, knob, stack]
+description: "Le chemin du signal dans un ampli de basse, du jack au haut-parleur : niveau d'entrée, préampli, compression, puissance et impédance, d'après le manuel d'un ampli réel."
+sources:
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Manuel de l'ampli, Front Panel, Rear Panel et caractéristiques"
+    kind: manual
+    note: "Atténuateur -15 dB, GAIN, LED PEAK, compresseur optique jusqu'à 10:1, ULTRA LO (+2 dB à 40 Hz, -10 dB à 500 Hz), ULTRA HI (+9 dB à 8 kHz), 600 W sous 8 Ω ou 1 000 W sous 4 Ω, charge de 4 Ω au moins, sortie casque qui coupe le haut-parleur"
+    url: "https://ampeg.com/"
+  - title: "Peter Hook's Sweet Revenge"
+    author: "Adam Perlmutter"
+    venue: "Premier Guitar, 2 août 2017"
+    kind: article
+    note: "Peter Hook jouait haut sur le manche parce que les graves ne passaient pas sur son ampli. Presse spécialisée (N4)"
+    url: "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge"
+---
+
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+
+Un ampli de basse, c'est deux appareils dans une boîte : un préampli qui façonne un signal faible, puis un amplificateur de puissance qui pousse le haut-parleur. On suit le manuel de l'Ampeg SVT-7PRO, un ampli courant.
+
+## Le chemin du signal
+
+<Term lang="fr" term="Préampli">
+  Premier étage : il amène le signal de la basse au bon niveau (GAIN), le compresse si on veut, puis le colore (égaliseur). Il sort un signal faible, dit « de ligne ».
+</Term>
+
+<Table title="Du jack au haut-parleur (SVT-7PRO)" icon="table">
+
+| Étape | Bouton | Rôle |
+| --- | --- | --- |
+| Entrée | -15 dB PAD | baisse un signal trop fort (basse active) |
+| Préampli | GAIN, LED PEAK | règle le niveau d'entrée ; la LED signale la saturation |
+| Compresseur | COMPRESSION | resserre les écarts de volume, jusqu'à 10:1 |
+| Égaliseur | BASS, MIDRANGE, TREBLE | façonne le timbre (leçon suivante) |
+| Volume | MASTER | niveau envoyé à l'étage de puissance |
+| Puissance | | pousse le ou les baffles |
+
+</Table>
+
+Règle le GAIN d'abord, attaque forte comprise : la LED PEAK ne doit s'allumer que rarement. Le MASTER règle ensuite le volume de la pièce.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="La LED PEAK s'allume sans cesse, même GAIN bas. Tu…" options={['Enclenches le PAD -15 dB', 'Montes le MASTER', 'Coupes le compresseur']} answer={0} explain="Le manuel le dit : si le signal sature même GAIN bas, la basse sort trop fort ; l'atténuateur rend de la marge au GAIN." />
+
+## Compression
+
+<Term lang="fr" term="Compresseur">
+  Baisse le volume quand le signal dépasse un seuil. Le rapport (ratio) dit de combien : à 10:1, 10 dB de trop à l'entrée n'en font plus qu'1 en sortie.
+</Term>
+
+Le manuel résume l'effet : moins d'écart entre notes douces et fortes, un peu plus de tenue, un niveau plus égal. Le témoin THRESH s'allume quand il travaille.
+
+<Callout lang="fr" kind="tip">
+Commence bas : quelques décibels de réduction suffisent souvent. La leçon « Compression et dynamique » ira plus loin.
+</Callout>
+
+## Puissance et baffles
+
+<Stats items={[{ value: '600 W', label: 'sous 8 Ω' }, { value: '1 000 W', label: 'sous 4 Ω' }, { value: '4 Ω', label: 'charge minimale' }]} />
+
+Deux baffles branchés ensemble sont en parallèle : leur impédance totale baisse. Le manuel donne les cas permis : deux de 16 Ω (8 Ω), deux de 8 Ω (4 Ω), ou un seul de 4 Ω.
+
+<Formula math={`Z_"total" = (Z_1 times Z_2) / (Z_1 + Z_2)`} caption="Deux baffles en parallèle : deux de 8 Ω donnent 4 Ω.">Z total = (Z₁ × Z₂) / (Z₁ + Z₂)</Formula>
+
+Sous une charge plus basse, l'ampli donne plus de watts ; le manuel demande de ne jamais descendre sous 4 Ω.
+
+<SongRef lang="fr" artist="Joy Division" title="Love Will Tear Us Apart" player="Peter Hook" spotify="34iOH7LY3vme5rQxsVILZ4">
+Peter Hook jouait haut sur le manche : sur son ampli, les graves ne passaient pas.
+</SongRef>
+
+<Takeaway lang="fr">
+
+- **GAIN** d'abord (LED PEAK rare), MASTER ensuite pour le volume.
+- Le **compresseur** resserre les écarts de volume ; commence léger.
+- Baffles en **parallèle** : l'impédance baisse ; jamais sous le minimum de l'ampli.
+
+</Takeaway>

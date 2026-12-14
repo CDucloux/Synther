@@ -1,0 +1,81 @@
+---
+lesson: eq
+lang: en
+sections: [filter, table, mixer]
+description: "The bands of a bass EQ, what each one does and how to scoop or push the mids, on the front panel of a real amp."
+sources:
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Amp manual, Front Panel and specifications"
+    kind: manual
+    note: "BASS ±12 dB at 40 Hz; MIDRANGE +10/-20 dB at 220, 450, 800, 1,600 or 3,000 Hz (FREQUENCY selector); TREBLE +15/-20 dB at 4 kHz; ULTRA LO +2 dB at 40 Hz and -10 dB at 500 Hz; ULTRA HI +9 dB at 8 kHz; mids cut = 'more distant', boosted = a sound that 'really cuts through'"
+    url: "https://ampeg.com/"
+  - title: "Recording Bass Guitar"
+    author: "Paul White"
+    venue: "Sound On Sound, March 1999"
+    kind: article
+    note: "An amp's character lives between 120 and 350 Hz; a boost around 80 Hz fattens the low end; rolling off the extreme top tightens the sound. Technical press (N4)"
+    url: "https://www.soundonsound.com/techniques/recording-bass-guitar"
+---
+
+import EqLab from '../../../islands/EqLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+An EQ raises or lowers frequency zones. On bass, it decides whether the line sounds round, dry, distant or upfront. We use the bands of the Ampeg SVT-7PRO, as its manual specifies them.
+
+## The bands
+
+<Term lang="en" term="EQ band">
+  A frequency zone that a knob raises or lowers, around a centre frequency. At noon, nothing changes.
+</Term>
+
+<Table title="SVT-7PRO EQ (Ampeg manual)" icon="table">
+
+| Control | Frequency | Range |
+| --- | --- | --- |
+| BASS | 40 Hz | ±12 dB |
+| MIDRANGE | 220, 450, 800, 1,600 or 3,000 Hz | +10 / -20 dB |
+| TREBLE | 4 kHz | +15 / -20 dB |
+| ULTRA LO | 40 Hz and 500 Hz | +2 dB and -10 dB |
+| ULTRA HI | 8 kHz | +9 dB |
+
+</Table>
+
+The FREQUENCY selector moves the mid band across five positions: the same knob acts on a completely different part of the sound at 220 Hz and at 3 kHz.
+
+## By ear
+
+<EqLab client:visible={{ rootMargin: '600px' }} lang="en" title="Amp EQ" />
+
+On headphones: the BASS knob works below the E string's fundamental (41 Hz), which a small speaker can't reproduce. The filter type of each band is our choice: the manual gives only frequencies and ranges.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="ULTRA LO on: the bass sounds…" options={['Hollower and more distant', 'More nasal', 'Higher']} answer={0} explain="ULTRA LO adds a little low end but takes 10 dB away at 500 Hz: the mids are scooped and the sound steps back." />
+
+## Scoop or push
+
+The manual puts it simply: cut the mids and the sound becomes more distant; boost them and it cuts through.
+
+<Callout lang="en" kind="tip">
+Paul White (*Sound On Sound*) places a bass amp's character between 120 and 350 Hz, and suggests a boost around 80 Hz to fatten the low end. It's studio advice, to try by ear.
+</Callout>
+
+<Exercise title="Set it from zero" icon="filter">
+
+1. Everything at noon, ULTRA LO and ULTRA HI off.
+2. Find the mid frequency that brings your line out in the song, with the band.
+3. Cut rather than boost: remove what gets in the way before adding.
+
+</Exercise>
+
+<Takeaway lang="en">
+
+- **BASS** works very low (40 Hz on the SVT-7PRO), below what a small speaker reproduces.
+- The **mids** decide whether the bass steps back (scooped) or cuts through (boosted).
+- The **frequency selector** matters as much as the mid knob.
+
+</Takeaway>

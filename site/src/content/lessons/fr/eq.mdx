@@ -1,0 +1,81 @@
+---
+lesson: eq
+lang: fr
+sections: [filter, table, mixer]
+description: "Les bandes d'un égaliseur de basse, à quoi sert chacune et comment creuser ou pousser les médiums, sur la façade d'un ampli réel."
+sources:
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Manuel de l'ampli, Front Panel et caractéristiques"
+    kind: manual
+    note: "BASS ±12 dB à 40 Hz ; MIDRANGE +10/-20 dB à 220, 450, 800, 1 600 ou 3 000 Hz (sélecteur FREQUENCY) ; TREBLE +15/-20 dB à 4 kHz ; ULTRA LO +2 dB à 40 Hz et -10 dB à 500 Hz ; ULTRA HI +9 dB à 8 kHz ; médiums baissés = son « plus lointain », poussés = son qui « perce »"
+    url: "https://ampeg.com/"
+  - title: "Recording Bass Guitar"
+    author: "Paul White"
+    venue: "Sound On Sound, mars 1999"
+    kind: article
+    note: "Le caractère d'un ampli tient entre 120 et 350 Hz ; une bosse vers 80 Hz grossit le grave ; couper l'extrême aigu resserre le son. Presse technique (N4)"
+    url: "https://www.soundonsound.com/techniques/recording-bass-guitar"
+---
+
+import EqLab from '../../../islands/EqLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+L'égaliseur monte ou baisse des zones de fréquences. Sur une basse, c'est l'outil qui décide si la ligne sonne ronde, sèche, lointaine ou en avant. On prend les bandes de l'Ampeg SVT-7PRO, telles que son manuel les chiffre.
+
+## Les bandes
+
+<Term lang="fr" term="Bande d'égaliseur">
+  Zone de fréquences qu'un bouton monte ou baisse, autour d'une fréquence centrale. À midi, rien ne change.
+</Term>
+
+<Table title="Égaliseur du SVT-7PRO (manuel Ampeg)" icon="table">
+
+| Bouton | Fréquence | Plage |
+| --- | --- | --- |
+| BASS | 40 Hz | ±12 dB |
+| MIDRANGE | 220, 450, 800, 1 600 ou 3 000 Hz | +10 / -20 dB |
+| TREBLE | 4 kHz | +15 / -20 dB |
+| ULTRA LO | 40 Hz et 500 Hz | +2 dB et -10 dB |
+| ULTRA HI | 8 kHz | +9 dB |
+
+</Table>
+
+Le sélecteur FREQUENCY déplace la bande des médiums sur cinq positions : le même bouton n'agit pas du tout sur la même partie du son à 220 Hz et à 3 kHz.
+
+## À l'oreille
+
+<EqLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Égaliseur d'ampli" />
+
+Au casque : le bouton BASS agit sous le fondamental de la corde de Mi (41 Hz), qu'un petit haut-parleur ne rend pas. Le type de filtre de chaque bande est choisi par nous : le manuel ne donne que fréquences et plages.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="ULTRA LO enclenché : la basse sonne…" options={['Plus creuse et plus lointaine', 'Plus nasale', 'Plus aiguë']} answer={0} explain="ULTRA LO ajoute un peu de grave mais retire 10 dB à 500 Hz : les médiums se creusent, le son recule." />
+
+## Creuser ou pousser
+
+Le manuel le dit simplement : médiums baissés, le son devient plus lointain ; médiums poussés, il perce.
+
+<Callout lang="fr" kind="tip">
+Paul White (*Sound On Sound*) situe le caractère d'un ampli de basse entre 120 et 350 Hz, et conseille une bosse vers 80 Hz pour grossir le grave. C'est un conseil de studio, à essayer à l'oreille.
+</Callout>
+
+<Exercise title="Régler en partant de zéro" icon="filter">
+
+1. Tout à midi, ULTRA LO et ULTRA HI coupés.
+2. Cherche la fréquence des médiums qui fait ressortir ta ligne dans le morceau, avec le groupe.
+3. Baisse plutôt que monter : coupe ce qui gêne avant d'ajouter.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- **BASS** agit très bas (40 Hz sur le SVT-7PRO), sous ce qu'un petit haut-parleur rend.
+- Les **médiums** décident si la basse recule (creusés) ou perce (poussés).
+- Le **sélecteur** de fréquence compte autant que le bouton des médiums.
+
+</Takeaway>

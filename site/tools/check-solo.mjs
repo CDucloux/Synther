@@ -14,6 +14,7 @@ const FOLDERS = ['src/islands', 'src/components', 'src/pages', 'src/layouts'];
 /** Fonctions qui lancent un son (moteur, piano, basse, percussions, phases, PWM, tests d'oreille). */
 const STARTERS = [
   'startVoice',
+  'startToneLoop',
   'playNote',
   'playSequence',
   'startEnvelopedNote',

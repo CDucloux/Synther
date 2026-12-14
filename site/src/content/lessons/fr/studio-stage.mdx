@@ -1,0 +1,89 @@
+---
+lesson: studio-stage
+lang: fr
+sections: [mixer, wave, headphones]
+description: "Brancher la basse sur une console : boîte de direct, micro devant le baffle, les deux ensemble et le piège de la phase."
+sources:
+  - title: "JDI Passive Direct Box"
+    author: "Radial Engineering"
+    venue: "Fiche produit"
+    kind: manual
+    note: "Transformateur : passe d'une haute à une basse impédance et symétrise le signal ; supprime le ronflement des boucles de masse ; réponse plate de 10 Hz à 40 kHz"
+    url: "https://www.radialeng.com/product/jdi"
+  - title: "SVT-7PRO Owner's Manual"
+    author: "Ampeg"
+    venue: "Manuel de l'ampli, Rear Panel"
+    kind: manual
+    note: "Sortie directe XLR symétrique (longs câbles sans bruit), avant ou après égaliseur, levée de masse, niveau ligne ou micro (-40 dB)"
+    url: "https://ampeg.com/"
+  - title: "Recording Bass Guitar"
+    author: "Paul White"
+    venue: "Sound On Sound, mars 1999"
+    kind: article
+    note: "Boîte de direct d'au moins 500 kΩ d'entrée, mieux au-dessus de 1 MΩ ; micro dynamique à 15 ou 30 cm du haut-parleur, au centre plus clair, sur le côté plus chaud ; direct et micro ensemble, vérifier la phase en inversant une source ou en déplaçant le micro. Presse technique (N4)"
+    url: "https://www.soundonsound.com/techniques/recording-bass-guitar"
+---
+
+import PhaseMix from '../../../islands/PhaseMix.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+En studio comme sur scène, la basse arrive à la console de deux façons : en direct, par une boîte, ou par un micro devant le baffle. Souvent les deux, et c'est là que la phase s'en mêle.
+
+## La boîte de direct
+
+<Term lang="fr" term="Boîte de direct (DI)">
+  Petit boîtier entre la basse et la console. Il transforme le signal de la basse, faible et fragile, en signal de micro symétrique, qui voyage loin sans ramasser de bruit.
+</Term>
+
+Radial décrit le rôle de son transformateur : passer d'une haute à une basse impédance, symétriser, et casser les boucles de masse qui font ronfler. Paul White demande une entrée d'au moins 500 kΩ, pour ne pas étouffer les aigus d'une basse passive.
+
+<Table title="Les sorties de l'ampli (SVT-7PRO)" icon="table">
+
+| Réglage | Choix | À quoi ça sert |
+| --- | --- | --- |
+| PRE/POST EQ | avant ou après l'égaliseur | la console reçoit le son brut ou ton réglage |
+| GROUND LIFT | masse levée | chasser un ronflement |
+| 0 dB / -40 dB | niveau ligne ou micro | s'adapter à l'entrée de la console |
+
+</Table>
+
+<Callout lang="fr" kind="tip">
+Sur scène, la sortie avant égaliseur laisse l'ingénieur du son tranquille quand tu retouches ton égaliseur pour la scène.
+</Callout>
+
+## Micro et direct ensemble
+
+Le direct donne le grave net, le micro donne le haut-parleur et la pièce. Paul White conseille un micro dynamique à 15 ou 30 cm du haut-parleur : au centre, plus clair ; sur le côté, plus chaud.
+
+Mais le son met du temps à traverser l'air jusqu'au micro. Mélangé au direct, il arrive en retard : certaines fréquences s'additionnent, d'autres s'annulent. C'est un peigne, le même qu'en « Phase et filtres ».
+
+<PhaseMix client:visible={{ rootMargin: '600px' }} lang="fr" title="Direct, puis micro en retard" freq={55} />
+
+Au casque, écoute le grave fondre quand le retard grandit. La parade de Paul White : inverser la polarité d'une des deux sources, ou avancer et reculer le micro jusqu'à retrouver le grave.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Micro et direct mélangés, le grave s'est creusé. Tu…" options={['Inverses la polarité d’une source', 'Montes BASS sur l’ampli', 'Coupes le direct']} answer={0} explain="Le creux vient du retard du micro : les deux signaux s'annulent en partie. Inverser l'un, ou déplacer le micro, remet les graves en phase." />
+
+## Sur scène
+
+La sortie directe de l'ampli, ou une boîte de direct placée avant lui, envoie ta basse à la console de façade. L'ampli reste ton retour, et celui du batteur.
+
+<Exercise title="Premier enregistrement" icon="headphones">
+
+1. Enregistre le direct seul, puis le micro seul, sur deux pistes.
+2. Mets les deux pistes ensemble et écoute le grave.
+3. Inverse la polarité d'une piste : garde la version où le grave est le plus plein.
+
+</Exercise>
+
+<Takeaway lang="fr">
+
+- La **DI** symétrise le signal et casse les boucles de masse.
+- **Micro et direct** ensemble : le micro arrive en retard, attention au grave qui se creuse.
+- Remède : **inverser** une source ou déplacer le micro.
+
+</Takeaway>
