@@ -18,7 +18,7 @@ const SKIP = /(cyrillic|greek|vietnamese)/;
  * Fichiers lourds gardés au premier usage, hors du socle : sons, fiches PDF (nom avec empreinte du
  * contenu) et PDF.js (la visionneuse, chargée seulement quand on ouvre une fiche).
  */
-const LAZY = /^(audio\/|sheets\/|_astro\/pdf\.)/;
+const LAZY = /^(audio\/|images\/|sheets\/|_astro\/pdf\.)/;
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });

@@ -15,6 +15,7 @@ import { playPlucks } from './guitar';
 import { playPianoNotes } from './synth-piano';
 import { playEnsembles } from './ensemble';
 import { playBows } from './bow';
+import { playTheremins } from './theremin';
 import { playSynthBasses } from './synth-bass';
 import { playAcids } from './acid';
 import { playLeads } from './lead';
@@ -279,6 +280,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.bow) {
     const voice = playBows(question.bow, seconds / question.bow.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.theremin) {
+    const voice = playTheremins(question.theremin, seconds / question.theremin.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.ensemble) {

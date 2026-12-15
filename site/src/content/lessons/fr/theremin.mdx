@@ -1,0 +1,133 @@
+---
+lesson: theremin
+lang: fr
+sections: [wave, harmonics, knob, keys, note]
+description: "Le thérémine se joue sans le toucher : une main règle la hauteur, l'autre le volume. Au synthé, on l'imite avec une onde presque pure, un glide et un vibrato."
+sources:
+  - title: "Playing with electromagnetic waves: The science of the theremin"
+    author: "Silvia Alonso-Pérez"
+    venue: "Physics Today (Quick Study), 25 septembre 2025"
+    kind: paper
+    note: "Démonstration par Léon Theremin en 1920, vendu par RCA dès 1929 ; main et antenne = condensateur de quelques picofarads ; deux oscillateurs entre 170 kHz et 1 MHz, leur différence va d'environ 65 Hz à 3 kHz ; boucle de volume : main proche = plus doux ; son « vivant, expressif », proche d'une corde ; jusqu'à six octaves ; films The Day the Earth Stood Still (1951), First Man"
+    url: "https://physicstoday.aip.org/news/playing-with-electromagnetic-waves-the-science-of-the-theremin"
+  - title: "Jimmy Page discusses the evil sounds heard on the new Led Zeppelin reissues"
+    author: "Brad Tolinski"
+    venue: "Guitar World, 21 mai 2014"
+    kind: article
+    note: "Partie centrale de « Whole Lotta Love » : le thérémine fait la plupart des sons aigus, la Les Paul les graves"
+    url: "https://www.guitarworld.com/magazine/jimmy-page-discusses-evil-sounds-heard-new-led-zeppelin-re"
+  - title: "Articulation & Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 51, Sound On Sound, juillet 2003"
+    kind: article
+    note: "La « tyrannie » du clavier ; thérémine et Ondes Martenot ; hauteur sans paliers et volume à la main, repris pour le pavé du labo"
+    url: "https://www.soundonsound.com/techniques/articulation-bowed-string-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE, LFO 2 vers PITCH, profondeur à la molette), p. 14-15 (WAVESHAPE), p. 30 (CONFIG 1.3 : legato glide)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (PORTAMENTO), p. 23 (LFO : WAVE, TARGET PITCH, RATE, INT), p. 35 (Portamento Mode Auto)"
+---
+
+import SynthCard from '../../../components/lesson/SynthCard.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import ThereminLab from '../../../islands/ThereminLab.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+
+Le thérémine est le premier instrument électronique qu'on ait vendu, et il se joue sans le toucher. La main droite approche d'une antenne pour monter la note, la gauche approche d'une boucle pour baisser le volume. Pas de touche, donc pas de note fixe : tout glisse.
+
+## Un instrument qu'on ne touche pas
+
+Léon Theremin le présente en 1920 ; RCA le vend dès 1929. Son corps est une simple boîte, avec deux antennes : une tige droite pour la hauteur, une boucle pour le volume.
+
+<SynthCard lang="fr" name="Léon Theremin" meta="l'inventeur, en concert" photo="termen.jpg" width={238} height={304} alt="Léon Theremin en costume, debout devant son instrument, les deux mains levées près des antennes" credit={{ author: 'Bettmann, Corbis', license: 'domaine public', url: 'https://commons.wikimedia.org/wiki/File:Lev_Termen_playing_-_cropped.jpg' }}>
+
+L'inventeur joue debout, les mains dans le vide. La main droite, près de la tige, règle la hauteur ; la gauche, au-dessus de la boucle, règle le volume.
+
+</SynthCard>
+
+Le geste n'a pas changé depuis : les thérémines d'aujourd'hui gardent les deux antennes et la boîte.
+
+<SynthCard lang="fr" name="Moog Etherwave" meta="Moog · thérémine actuel" photo="etherwave.jpg" width={720} height={584} alt="Thérémine Moog Etherwave : boîtier en bois, tige verticale à droite, boucle à gauche" credit={{ author: 'Hutschi', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Etherwave_Theremin_Kit.jpg' }}>
+
+Un modèle actuel : boîtier en bois, tige de hauteur à droite, boucle de volume à gauche.
+
+</SynthCard>
+
+## Deux oscillateurs qui battent
+
+La main et l'antenne forment un petit condensateur, de quelques picofarads. En approchant, la main change la fréquence d'un oscillateur très aigu, bien au-delà de l'audible.
+
+<Term lang="fr" term="Hétérodyne">
+Deux oscillateurs inaudibles, l'un fixe, l'autre réglé par la main. On n'entend que leur **différence** de fréquence, qui tombe dans l'audible.
+</Term>
+
+<Formula math={`f_"entendue" = f_"main" - f_"fixe"`} caption="principe hétérodyne">f entendue = f main − f fixe</Formula>
+
+<Stats items={[{ value: '1 MHz', label: 'oscillateurs internes, dès 170 kHz' }, { value: '3 kHz', label: 'note la plus aiguë, dès 65 Hz' }, { value: '6', label: 'octaves au plus' }]} />
+
+Un petit écart entre deux très hautes fréquences donne donc une note grave ou aiguë, sans aucun palier. Le son qui sort est presque pur, proche d'un sinus, que Physics Today décrit comme vivant et expressif, à la manière d'une corde.
+
+## L'imiter au synthé
+
+Un clavier donne des notes fixes ; le thérémine glisse. Pour l'imiter, il faut trois choses : une onde presque pure, un **glide** qui relie les notes, et un **vibrato** que le joueur fait à la main.
+
+<ThereminLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Thérémine : au clavier, puis à la main" />
+
+Coupe le glide : la phrase devient un escalier, un orgue à sinus. Coupe le vibrato : la voix se fige, presque une sirène. Puis passe sur le pavé : gauche à droite pour la hauteur, bas en haut pour le volume.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Sans glide, à quoi ressemble la phrase au clavier ?" options={['À un orgue à sinus, en marches', 'À un thérémine', 'À une sirène continue']} answer={0} explain="Sans glide, la hauteur saute d'une note à l'autre : c'est un escalier, alors que le thérémine glisse toujours." />
+
+<Callout lang="fr" kind="warning">
+Sur le vrai instrument, la main proche de la boucle baisse le volume. Sur le pavé, c'est l'inverse, plus naturel au doigt : en haut = plus fort.
+</Callout>
+
+## Sur ton synthé
+
+Les deux synthés n'ont pas d'antenne, mais leur molette ou leur joystick donne le vibrato à la main. Les positions du glide et de la vitesse ne sont pas chiffrées par les manuels : règle-les à l'oreille.
+
+<OnYourSynth lang="fr" title="Un thérémine de synthé">
+<div slot="messenger">
+
+1. OSC 1 `WAVESHAPE` à 11:00 (triangle), OSC 2 coupé dans le `MIXER`.
+2. `CUTOFF` à 17:00 (filtre grand ouvert), `RESONANCE` à 7:00.
+3. `GLIDE` vers 10:00, puis plus si les notes ne se lient pas assez ; CONFIG 1.3, PGM 1 (legato glide) : le glissé seulement entre notes liées.
+4. `LFO 2 DESTINATION` sur `PITCH`, `LFO 2 RATE` vers 6 Hz à l'oreille ; la molette dose le vibrato, comme la main du joueur.
+5. Joue legato, une note toujours tenue avant la suivante.
+
+</div>
+<div slot="xd">
+
+1. VCO 1 `WAVE` triangle, VCO 2 à 0 dans le `MIXER`.
+2. `CUTOFF` à 1023, `RESONANCE` à 0.
+3. `VOICE MODE` sur UNISON, `V.M. DEPTH` à 0 (les voix empilées sur une seule note, sans désaccord), `PORTAMENTO` vers 40 ; PROGRAM EDIT bouton 9, Portamento Mode sur Auto (glissé seulement en legato).
+4. LFO `WAVE` triangle, `TARGET` sur PITCH, `RATE` vers 6 Hz à l'oreille, `INT` bas.
+5. Un peu de `REVERB` pour l'espace des films de science-fiction.
+
+</div>
+</OnYourSynth>
+
+## Où l'entendre
+
+Le thérémine a donné leur son aux soucoupes volantes du cinéma, de The Day the Earth Stood Still (1951) à First Man. Dans le rock, Jimmy Page l'utilise sur « Whole Lotta Love ».
+
+<SongRef lang="fr" artist="Led Zeppelin" title="Whole Lotta Love" year={1969} player="Jimmy Page" at="partie centrale">
+Selon Page, le thérémine y fait la plupart des sons aigus, sa Les Paul les graves.
+</SongRef>
+
+<Takeaway lang="fr">
+
+- Le thérémine se joue **sans contact** : une antenne pour la hauteur, une boucle pour le volume.
+- On entend la **différence** de deux oscillateurs inaudibles (hétérodyne) : une onde presque pure, sans palier.
+- L'imiter : onde douce, **glide**, **vibrato** à la main, et un jeu toujours legato.
+
+</Takeaway>

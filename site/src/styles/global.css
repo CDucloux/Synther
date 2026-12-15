@@ -1794,6 +1794,53 @@ html {
   }
 }
 
+/* Pavé « à la main » (cordes frottées, thérémine) : gauche à droite = hauteur, bas en haut = pression ou volume. */
+.hand-pad__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hand-pad {
+  position: relative;
+  height: 140px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(to top, var(--surface-2), var(--surface-1));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.hand-pad--on {
+  border-color: var(--accent);
+}
+.hand-pad__axis {
+  position: absolute;
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.hand-pad__axis--x {
+  right: var(--space-2);
+  bottom: var(--space-1);
+}
+.hand-pad__axis--y {
+  left: var(--space-2);
+  top: var(--space-1);
+}
+.hand-pad__finger {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+  pointer-events: none;
+}
+
 /* Grand écran (ordinateur, 1024 px et plus) : la barre du bas devient une barre latérale avec le
    titre du site, les pages s'élargissent, la leçon garde une colonne de lecture et montre son
    sommaire fixé à droite (plus besoin du volet). Le téléphone reste la référence. */

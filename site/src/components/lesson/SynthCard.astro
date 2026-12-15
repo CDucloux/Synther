@@ -1,0 +1,123 @@
+---
+// Carte d'un synthé (leçon « Synthés légendaires », thérémine) : photo sous licence libre (Wikimedia Commons,
+// fichier dans public/images/synths/, jamais chargée d'un autre domaine), nom, fabricant et année, ce qu'il a
+// apporté (contenu, sourcé dans la leçon), crédit de la photo, et lien vers la leçon du site où entendre son son.
+// Sans photo libre récupérée : pas d'image, l'aspect est décrit dans le texte.
+import Icon from '../Icon.svelte';
+import { langHref } from '../../lib/paths';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  name: string;
+  /** Fabricant et année : « Moog · 1970 ». */
+  meta: string;
+  /** Fichier de public/images/synths/ (sans le dossier). */
+  photo?: string;
+  width?: number;
+  height?: number;
+  /** Description de la photo pour les lecteurs d'écran. */
+  alt?: string;
+  /** Crédit : auteur, licence, page Commons. */
+  credit?: { author: string; license: string; url: string };
+  /** Leçon du site où entendre ce son, et son titre. */
+  lesson?: string;
+  lessonTitle?: string;
+}
+const { lang, name, meta, photo, width, height, alt, credit, lesson, lessonTitle } = Astro.props;
+const src = photo ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/synths/${photo}` : null;
+const hear = { fr: 'L’entendre', en: 'Hear it' };
+const photoBy = { fr: 'Photo', en: 'Photo' };
+---
+
+<article class="synth">
+  {src && <img class="synth__photo" src={src} width={width} height={height} alt={alt ?? name} style={width ? `max-width: ${width}px` : undefined} loading="lazy" decoding="async" />}
+  <div class="synth__head">
+    <span class="synth__name">{name}</span>
+    <span class="synth__meta">{meta}</span>
+  </div>
+  <div class="synth__text"><slot /></div>
+  {
+    lesson && lessonTitle && (
+      <a class="synth__link" data-ripple href={langHref(lang, `lesson/${lesson}`)}>
+        <Icon name="play" size={14} stroke={2} />
+        {hear[lang]} : {lessonTitle}
+      </a>
+    )
+  }
+  {
+    credit && (
+      <span class="synth__credit">
+        {photoBy[lang]} : <a href={credit.url} target="_blank" rel="noopener">{credit.author}</a>, {credit.license}
+      </span>
+    )
+  }
+</article>
+
+<style>
+  .synth {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-1);
+  }
+  .synth__photo {
+    display: block;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+  .synth__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+  }
+  .synth__name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+    color: var(--ink);
+  }
+  .synth__meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .synth__text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-2);
+  }
+  .synth__text :global(p) {
+    margin: 0;
+  }
+  .synth__text :global(p + p) {
+    margin-top: var(--space-2);
+  }
+  .synth__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .synth__credit {
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--muted);
+  }
+  .synth__credit a {
+    color: inherit;
+  }
+</style>

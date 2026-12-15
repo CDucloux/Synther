@@ -285,4 +285,59 @@ export const synthFinale: Lesson[] = [
       },
     ],
   },
+  {
+    slug: 'legendary-synths',
+    title: { fr: 'Synthés légendaires', en: 'Legendary synths' },
+    subtitle: { fr: 'Du modulaire de Moog au DX7 : à quoi ils ressemblent, ce qu’ils ont apporté', en: 'From Moog’s modular to the DX7: what they look like, what they brought' },
+    minutes: 9,
+    available: true,
+    requires: ['patch'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 65,
+        acid: [
+          { wave: 'saw', cutoff: 0.25, resonance: 0.2, envMod: 0.55, decay: 0.35, accent: true, slide: true, drive: false },
+          { wave: 'saw', cutoff: 0.25, resonance: 0.9, envMod: 0.55, decay: 0.35, accent: true, slide: true, drive: false },
+        ],
+        seconds: 4.4,
+        prompt: { fr: 'Lequel a le son acid de la TB-303 ?', en: 'Which one has the TB-303’s acid sound?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: {
+          fr: 'L’acid, c’est la résonance haute de la 303 balayée par l’enveloppe à chaque note. Sans elle, il reste une basse filtrée banale.',
+          en: 'Acid is the 303’s high resonance swept by the envelope on every note. Without it, you get an ordinary filtered bass.',
+        },
+      },
+      {
+        wave: 'sine',
+        freq: 220,
+        fm: { carrier: 220, ratio: 1.41, index: 3 },
+        seconds: 2,
+        prompt: { fr: 'Ce timbre de cloche vient plutôt…', en: 'This bell tone rather comes from…' },
+        options: [
+          { fr: 'Du filtre d’un Minimoog', en: 'A Minimoog’s filter' },
+          { fr: 'De la FM d’un DX7', en: 'A DX7’s FM' },
+        ],
+        answer: 1,
+        explain: {
+          fr: 'Un rapport non entier entre porteuse et modulante donne des bandes sans fondamentale commune : la cloche typique de la FM, que le DX7 a popularisée.',
+          en: 'A non-integer ratio between carrier and modulator gives sidebands with no common fundamental: the typical FM bell the DX7 made popular.',
+        },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 131,
+        synthBrass: [{ style: 'stab', cutoff: 0.2, amount: 0.7, detune: 0.45, octave: false, velocity: false }, { style: 'stab', cutoff: 0.85, amount: 0, detune: 0.45, octave: false, velocity: false }],
+        seconds: 10,
+        prompt: { fr: 'Accords de cuivres polyphoniques : lequel s’ouvre à chaque accord ?', en: 'Polyphonic brass chords: which one opens on each chord?' },
+        options: [FIRST, SECOND],
+        answer: 0,
+        explain: {
+          fr: 'Une voix complète par note, chacune avec son filtre et son enveloppe : c’est ce que les polyphoniques comme le CS-80 et le Prophet-5 ont permis.',
+          en: 'A complete voice per note, each with its own filter and envelope: that is what polysynths like the CS-80 and the Prophet-5 made possible.',
+        },
+      },
+    ],
+  },
 ];

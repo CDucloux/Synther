@@ -158,10 +158,10 @@
     <button class="seg__item toggle-pill" aria-pressed={body} onclick={() => (body = !body)}>{ui.body[lang]}</button>
   </div>
   <p class="data-card__note" aria-live="polite">{note[lang]}</p>
-  <span class="bow__label">{ui.pad[lang]}</span>
+  <span class="hand-pad__label">{ui.pad[lang]}</span>
   <div
-    class="bow__pad"
-    class:bow__pad--on={touching}
+    class="hand-pad"
+    class:hand-pad--on={touching}
     role="application"
     aria-label={ui.pad[lang]}
     onpointerdown={press}
@@ -169,58 +169,10 @@
     onpointerup={lift}
     onpointercancel={lift}
   >
-    <span class="bow__axis bow__axis--x">{ui.padX[lang]} →</span>
-    <span class="bow__axis bow__axis--y">{ui.padY[lang]} ↑</span>
+    <span class="hand-pad__axis hand-pad__axis--x">{ui.padX[lang]} →</span>
+    <span class="hand-pad__axis hand-pad__axis--y">{ui.padY[lang]} ↑</span>
     {#if finger}
-      <span class="bow__finger" style="left: {finger[0] * 100}%; top: {(1 - finger[1]) * 100}%"></span>
+      <span class="hand-pad__finger" style="left: {finger[0] * 100}%; top: {(1 - finger[1]) * 100}%"></span>
     {/if}
   </div>
 </section>
-
-<style>
-  .bow__label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .bow__pad {
-    position: relative;
-    height: 140px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: linear-gradient(to top, var(--surface-2), var(--surface-1));
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    cursor: crosshair;
-    overflow: hidden;
-    transition: border-color var(--dur-fast) var(--ease-out);
-  }
-  .bow__pad--on {
-    border-color: var(--accent);
-  }
-  .bow__axis {
-    position: absolute;
-    font-size: 11px;
-    color: var(--muted);
-    pointer-events: none;
-  }
-  .bow__axis--x {
-    right: var(--space-2);
-    bottom: var(--space-1);
-  }
-  .bow__axis--y {
-    left: var(--space-2);
-    top: var(--space-1);
-  }
-  .bow__finger {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
-    pointer-events: none;
-  }
-</style>

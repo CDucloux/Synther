@@ -15,6 +15,7 @@ import type { PluckSettings } from '../guitar';
 import type { PianoSettings } from '../synth-piano';
 import type { EnsembleSettings } from '../ensemble';
 import type { BowSettings } from '../bow';
+import type { ThereminSettings } from '../theremin';
 import type { SynthBassSettings } from '../synth-bass';
 import type { AcidSettings } from '../acid';
 import type { LeadSettings } from '../lead';
@@ -92,6 +93,8 @@ export interface EarQuestion {
   ensemble?: EnsembleSettings[];
   /** Cordes frottées (`bow.ts`) : trois notes de la phrase avec chaque réglage, l'un après l'autre. */
   bow?: BowSettings[];
+  /** Thérémine (`theremin.ts`) : quatre notes de la phrase avec chaque réglage, l'un après l'autre. */
+  theremin?: ThereminSettings[];
   /** Basse de synthé (`synth-bass.ts`) : huit notes de la ligne avec chaque réglage, l'un après l'autre. */
   synthBass?: SynthBassSettings[];
   /** Basse acid (`acid.ts`) : le motif de 16 pas avec chaque réglage, l'un après l'autre. */

@@ -1,0 +1,133 @@
+---
+lesson: theremin
+lang: en
+sections: [wave, harmonics, knob, keys, note]
+description: "The theremin is played without touching it: one hand sets the pitch, the other the volume. On a synth, you imitate it with an almost pure wave, glide and vibrato."
+sources:
+  - title: "Playing with electromagnetic waves: The science of the theremin"
+    author: "Silvia Alonso-Pérez"
+    venue: "Physics Today (Quick Study), 25 September 2025"
+    kind: paper
+    note: "Demonstrated by Leon Theremin in 1920, sold by RCA from 1929; hand and antenna = a capacitor of a few picofarads; two oscillators between 170 kHz and 1 MHz, their difference runs from about 65 Hz to 3 kHz; volume loop: closer hand = quieter; a lively, expressive, string-like sound; up to six octaves; films The Day the Earth Stood Still (1951), First Man"
+    url: "https://physicstoday.aip.org/news/playing-with-electromagnetic-waves-the-science-of-the-theremin"
+  - title: "Jimmy Page discusses the evil sounds heard on the new Led Zeppelin reissues"
+    author: "Brad Tolinski"
+    venue: "Guitar World, 21 May 2014"
+    kind: article
+    note: "Middle section of \"Whole Lotta Love\": the theremin makes most of the high sounds, the Les Paul the low ones"
+    url: "https://www.guitarworld.com/magazine/jimmy-page-discusses-evil-sounds-heard-new-led-zeppelin-re"
+  - title: "Articulation & Bowed-string Synthesis"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 51, Sound On Sound, July 2003"
+    kind: article
+    note: "The keyboard's \"tyranny\"; theremin and Ondes Martenot; stepless pitch and hand-controlled volume, reused for the lab's pad"
+    url: "https://www.soundonsound.com/techniques/articulation-bowed-string-synthesis"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "P. 7 (GLIDE, LFO 2 to PITCH, depth on the mod wheel), p. 14-15 (WAVESHAPE), p. 30 (CONFIG 1.3: legato glide)"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 15 (PORTAMENTO), p. 23 (LFO: WAVE, TARGET PITCH, RATE, INT), p. 35 (Portamento Mode Auto)"
+---
+
+import SynthCard from '../../../components/lesson/SynthCard.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import ThereminLab from '../../../islands/ThereminLab.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+
+The theremin is the first electronic instrument ever sold, and you play it without touching it. The right hand moves toward an antenna to raise the note, the left hand toward a loop to lower the volume. No keys, so no fixed notes: everything slides.
+
+## An instrument you do not touch
+
+Leon Theremin demonstrates it in 1920; RCA sells it from 1929. Its body is a simple box with two antennas: a straight rod for pitch, a loop for volume.
+
+<SynthCard lang="en" name="Leon Theremin" meta="the inventor, in concert" photo="termen.jpg" width={238} height={304} alt="Leon Theremin in a suit, standing at his instrument, both hands raised near the antennas" credit={{ author: 'Bettmann, Corbis', license: 'public domain', url: 'https://commons.wikimedia.org/wiki/File:Lev_Termen_playing_-_cropped.jpg' }}>
+
+The inventor plays standing, hands in the air. The right hand, near the rod, sets the pitch; the left, above the loop, sets the volume.
+
+</SynthCard>
+
+The gesture has not changed since: today's theremins keep the two antennas and the box.
+
+<SynthCard lang="en" name="Moog Etherwave" meta="Moog · current theremin" photo="etherwave.jpg" width={720} height={584} alt="Moog Etherwave theremin: wooden box, vertical rod on the right, loop on the left" credit={{ author: 'Hutschi', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Etherwave_Theremin_Kit.jpg' }}>
+
+A current model: wooden box, pitch rod on the right, volume loop on the left.
+
+</SynthCard>
+
+## Two oscillators beating
+
+The hand and the antenna form a small capacitor, a few picofarads. As the hand gets closer, it shifts the frequency of a very high oscillator, far above hearing.
+
+<Term lang="en" term="Heterodyne">
+Two inaudible oscillators, one fixed, the other set by the hand. You only hear their frequency **difference**, which falls into the audible range.
+</Term>
+
+<Formula math={`f_"heard" = f_"hand" - f_"fixed"`} caption="heterodyne principle">f heard = f hand − f fixed</Formula>
+
+<Stats items={[{ value: '1 MHz', label: 'internal oscillators, from 170 kHz' }, { value: '3 kHz', label: 'highest note, from 65 Hz' }, { value: '6', label: 'octaves at most' }]} />
+
+A small gap between two very high frequencies gives a low or a high note, with no steps at all. The sound is almost pure, close to a sine, which Physics Today describes as lively and expressive, like a string.
+
+## Imitating it on a synth
+
+A keyboard gives fixed notes; the theremin slides. To imitate it you need three things: an almost pure wave, a **glide** connecting the notes, and a **vibrato** the player makes by hand.
+
+<ThereminLab client:visible={{ rootMargin: '600px' }} lang="en" title="Theremin: on the keys, then by hand" />
+
+Turn off the glide: the phrase becomes a staircase, a sine organ. Turn off the vibrato: the voice freezes, almost a siren. Then move to the pad: left to right for pitch, bottom to top for volume.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Without glide, what does the keyboard phrase sound like?" options={['A sine organ, in steps', 'A theremin', 'A continuous siren']} answer={0} explain="Without glide, the pitch jumps from note to note: a staircase, whereas the theremin always slides." />
+
+<Callout lang="en" kind="warning">
+On the real instrument, a hand close to the loop lowers the volume. On the pad it is the other way round, more natural for a finger: top = louder.
+</Callout>
+
+## On your synth
+
+Neither synth has an antenna, but the mod wheel or joystick gives you vibrato by hand. The manuals do not give numbers for glide time or rate positions: set them by ear.
+
+<OnYourSynth lang="en" title="A synth theremin">
+<div slot="messenger">
+
+1. OSC 1 `WAVESHAPE` at 11:00 (triangle), OSC 2 off in the `MIXER`.
+2. `CUTOFF` at 17:00 (filter wide open), `RESONANCE` at 7:00.
+3. `GLIDE` around 10:00, more if the notes do not connect enough; CONFIG 1.3, PGM 1 (legato glide): glide only between connected notes.
+4. `LFO 2 DESTINATION` to `PITCH`, `LFO 2 RATE` around 6 Hz by ear; the mod wheel sets the vibrato, like the player's hand.
+5. Play legato, always holding a note before the next one.
+
+</div>
+<div slot="xd">
+
+1. VCO 1 `WAVE` triangle, VCO 2 at 0 in the `MIXER`.
+2. `CUTOFF` at 1023, `RESONANCE` at 0.
+3. `VOICE MODE` to UNISON, `V.M. DEPTH` at 0 (voices stacked on one note, no detune), `PORTAMENTO` around 40; PROGRAM EDIT button 9, Portamento Mode to Auto (glide only when legato).
+4. LFO `WAVE` triangle, `TARGET` to PITCH, `RATE` around 6 Hz by ear, low `INT`.
+5. A little `REVERB` for the space of science-fiction films.
+
+</div>
+</OnYourSynth>
+
+## Where to hear it
+
+The theremin gave cinema's flying saucers their sound, from The Day the Earth Stood Still (1951) to First Man. In rock, Jimmy Page uses it on "Whole Lotta Love".
+
+<SongRef lang="en" artist="Led Zeppelin" title="Whole Lotta Love" year={1969} player="Jimmy Page" at="middle section">
+According to Page, the theremin makes most of the high sounds there, his Les Paul the low ones.
+</SongRef>
+
+<Takeaway lang="en">
+
+- The theremin is played **without contact**: an antenna for pitch, a loop for volume.
+- You hear the **difference** of two inaudible oscillators (heterodyne): an almost pure wave, with no steps.
+- To imitate it: a soft wave, **glide**, hand **vibrato**, and always legato.
+
+</Takeaway>

@@ -1,0 +1,177 @@
+---
+lesson: legendary-synths
+lang: fr
+sections: [knob, keys, stack, pulse, wave, table]
+description: "Huit synthés qui ont changé la musique, du modulaire de Moog au DX7 : à quoi ils ressemblent, ce qu'ils ont apporté, et où entendre leur son dans le parcours."
+sources:
+  - title: "Voltage-Controlled Electronic Music Modules"
+    author: "Robert A. Moog"
+    venue: "préprint AES n° 346, 16e congrès, octobre 1964"
+    kind: paper
+    note: "Le principe du modulaire : des modules (oscillateur, filtre, amplificateur) commandés par des tensions"
+    url: "https://midi.org/wp-content/uploads/2022/12/AES-1964-No0320-Modules.pdf"
+  - title: "Minimoog Synthesizer Owner's Manual (Tom Rhea, 1974)"
+    author: "The Henry Ford (collections)"
+    kind: web
+    note: "Minimoog : monophonique, fabriqué de 1970 à 1981 par R.A. Moog, premier synthé vendu dans les magasins de musique, environ 12 000 exemplaires"
+    url: "https://www.thehenryford.org/collections/explore/artifact/429443"
+  - title: "Yamaha CS80 (Retro)"
+    author: "Richard Clewes"
+    venue: "Sound On Sound, juillet 1995"
+    kind: article
+    note: "Lancé en 1976 (d'autres sources disent 1977), environ 100 kg, 8 voix, aftertouch par note, ruban, leviers de résonance et de brillance, 4 mémoires ; Vangelis sur tous ses albums depuis 1977"
+    url: "https://www.soundonsound.com/reviews/yamaha-cs80"
+  - title: "1978 Sequential Circuits Prophet-5: first programmable polyphonic synth"
+    venue: "Mix, 2011"
+    kind: article
+    note: "Présenté au NAMM d'hiver en janvier 1978, 5 voix, 40 programmes (120 plus tard), microprocesseur Z80, environ 8 000 exemplaires"
+    url: "https://www.mixonline.com/technology/1978-sequential-circuits-prophet-5-first-programmable-polyphonic-synth-383725"
+  - title: "Farewell to the Father Of MIDI & Prophet polysynths"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, juin 2022"
+    kind: article
+    note: "Prophet-5 : architecture d'un Minimoog simplifié (deux oscillateurs), sons gardés en mémoire et accord automatique ; Dave Smith à l'origine du MIDI"
+    url: "https://www.soundonsound.com/people/farewell-father-midi-prophet-polysynths"
+  - title: "Roland Jupiter (Retrozone)"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, février 1998"
+    kind: article
+    note: "Jupiter-8 (1981) : 8 voix, deux VCO par voix, filtre 24 dB/octave, deux ADSR, arpégiateur avec mode aléatoire, voix régulières d'un exemplaire à l'autre"
+    url: "https://www.soundonsound.com/reviews/roland-jupiter"
+  - title: "Roland 50th Anniversary: the 1980s"
+    author: "Roland"
+    kind: web
+    note: "Jupiter-8 (1981), TB-303 (1981) incomprise à sa sortie, puis à la base de l'acid house de la fin des années 80"
+    url: "https://www.roland.com/us/roland-50th-anniversary/1980s/"
+  - title: "Roland TB-303 Bass Line"
+    author: "Tony Bacon"
+    venue: "Electronics & Music Maker, avril 1982"
+    kind: article
+    note: "Banc d'essai : motifs de 16 pas, accents et liaisons, potards Cut-off, Resonance, Env Mod, Decay, Accent ; pensée pour accompagner la TR-606"
+  - title: "Yamaha GS1 & DX1: The Birth, Rise & Further Rise Of FM Synthesis (Retrozone)"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, août 2001"
+    kind: article
+    note: "Chowning à Stanford, licence Yamaha en 1973 ; DX7 (1983) : 16 voix, six opérateurs, 32 algorithmes, vélocité et aftertouch, moins de 1 500 livres ; boîtier sobre ; MIDI ajouté en fin de développement ; souvent utilisé comme machine à préréglages"
+    url: "https://www.soundonsound.com/reviews/yamaha-gs1-dx1-birth-rise-further-rise-fm-synthesis-retrozone"
+---
+
+import SynthCard from '../../../components/lesson/SynthCard.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+
+Chaque son de ce parcours a un ancêtre. Huit machines, de 1964 à 1983, ont posé les briques que tu tournes sur ton Messenger et ton minilogue XD. Pour chacune : à quoi elle ressemble, ce qu'elle a changé, et la leçon où tu l'entends.
+
+## Le modulaire : des modules et des câbles
+
+En 1964, Robert Moog décrit une idée simple : des modules séparés (oscillateur, filtre, amplificateur) qui se commandent par des tensions. On les relie avec des câbles, dans l'ordre qu'on veut.
+
+<SynthCard lang="fr" name="Moog modulaire" meta="Moog · à partir de 1964" photo="modular.jpg" width={500} height={359} alt="Moog modulaire système 55 : deux rangées de modules noirs criblés de prises et de potards, clavier séparé" credit={{ author: 'Kimi95 (Wikipédia italienne)', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Moog_Modular_55_img2.jpg' }} lesson="sources-modifiers" lessonTitle="Sources, modificateurs, contrôleurs">
+
+Une armoire de modules dans du bois, des dizaines de prises, un clavier à part. Ce qu'il apporte : la **tension de commande**, l'idée que le clavier, une enveloppe ou un LFO pilotent n'importe quel module.
+
+</SynthCard>
+
+Tout le vocabulaire du parcours vient de là : source, modificateur, contrôleur. Le Messenger garde même des entrées de tension, comme un module.
+
+## Le Minimoog : tout câblé, dans une valise
+
+Le modulaire demande de câbler chaque son. Le Minimoog fixe le chemin à l'intérieur : oscillateurs, filtre, amplificateur, toujours dans cet ordre.
+
+<SynthCard lang="fr" name="Minimoog" meta="R.A. Moog · 1970 à 1981" photo="minimoog.jpg" width={596} height={344} alt="Minimoog : façade grise inclinée à potards noirs au-dessus d'un clavier, coffre en bois" credit={{ author: 'Krash', license: 'domaine public', url: 'https://commons.wikimedia.org/wiki/File:Minimoog.JPG' }} lesson="brass" lessonTitle="Cuivres (le patch Minimoog de Reid)">
+
+Une façade inclinée qui se relève au-dessus d'un petit clavier, un coffre en bois. **Monophonique**, c'est le premier synthé vendu dans les magasins de musique ; il s'en vend environ 12 000.
+
+</SynthCard>
+
+<Stats items={[{ value: '1970', label: 'début de fabrication' }, { value: '1', label: 'note à la fois' }, { value: '12 000', label: 'exemplaires vendus' }]} />
+
+Son chemin fixe sert ensuite de modèle. Selon Paul Wiffen, le Prophet-5 reprend « un Minimoog simplifié » pour chacune de ses voix. Ton Messenger suit encore ce plan.
+
+## La polyphonie : CS-80 et Prophet-5
+
+Jouer des accords demande une voix complète par note. Deux machines de la fin des années 70 le font, chacune à sa façon.
+
+<SynthCard lang="fr" name="Yamaha CS-80" meta="Yamaha · 1976 ou 1977">
+
+Pas de photo libre récupérée. Un meuble d'environ **100 kg**, rangées de curseurs et leviers de couleur, un **ruban** sur toute la largeur pour glisser la hauteur. **8 voix**, aftertouch note par note : appuyer plus fort sur une touche change le vibrato, le volume ou la brillance de cette note seule. SOS le date de 1976, d'autres sources de 1977.
+
+</SynthCard>
+
+Vangelis, selon Sound On Sound, le joue sur tous ses albums depuis 1977. Écoute ses cuivres qui enflent sous les doigts :
+
+<SongRef lang="fr" artist="Vangelis" title="Titles (Chariots of Fire)" year={1981} spotify="3VSM8URAow86pKBmR9TyZw">
+Le thème des Chariots de feu : cuivres de synthé larges, joués avec l'expression du clavier.
+</SongRef>
+
+<SynthCard lang="fr" name="Sequential Prophet-5" meta="Sequential Circuits · 1978" lesson="sync" lessonTitle="Synchro dure">
+
+Pas de photo libre récupérée. Cinq voix, et surtout des **mémoires** : 40 sons rangés et rappelés d'un bouton, grâce à un microprocesseur Z80. Avant lui, on notait ses réglages sur papier. Il s'accorde aussi tout seul. Présenté en janvier 1978 (Wiffen le situe fin 1977), environ 8 000 exemplaires.
+
+</SynthCard>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Quelle machine a rendu les sons rappelables d'un bouton ?" options={['Le Minimoog', 'Le Prophet-5', 'La TB-303']} answer={1} explain="Le Prophet-5 garde chaque réglage dans une mémoire numérique, pilotée par un microprocesseur : un bouton suffit pour retrouver un son." />
+
+## Roland : le Jupiter-8 et la TB-303
+
+Au début des années 80, les fabricants japonais rattrapent les américains. Roland sort deux machines la même année, aux destins opposés.
+
+<SynthCard lang="fr" name="Roland Jupiter-8" meta="Roland · 1981" photo="jupiter8.jpg" width={720} height={252} alt="Roland Jupiter-8 : longue façade noire, rangée de boutons de couleur, clavier de cinq octaves" credit={{ author: 'Ed Uthman', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Roland_Jupiter-8_Synth,_1983_(white_bg).jpg' }} lesson="pads" lessonTitle="Nappes (Thriller)">
+
+Façade noire, boutons de couleur, lignes nettes. **8 voix**, deux oscillateurs par voix, filtre 24 dB par octave, arpégiateur. Selon Gordon Reid, ses voix sonnent pareil d'un exemplaire à l'autre, ce que les Prophet et Oberheim ne garantissaient pas.
+
+</SynthCard>
+
+La même année, Roland sort une machine bien plus modeste, qui ne trouvera son public que quelques années plus tard.
+
+<SynthCard lang="fr" name="Roland TB-303 Bass Line" meta="Roland · 1981" lesson="acid" lessonTitle="Acid">
+
+Pas de photo libre récupérée. Une petite boîte à séquenceur de 16 pas, cinq potards (Cut-off, Resonance, Env Mod, Decay, Accent), pensée pour jouer une basse avec la boîte à rythmes TR-606. Roland la dit « incomprise » à sa sortie ; elle devient le son de l'acid house à la fin des années 80.
+
+</SynthCard>
+
+<Callout lang="fr" kind="tip">
+La TB-303 montre qu'un instrument peut réussir pour une autre raison que celle prévue : pensée pour imiter une basse, elle a créé un son que personne n'attendait.
+</Callout>
+
+## Le numérique : le DX7
+
+Le dernier grand saut ne vient pas d'un filtre. John Chowning, à Stanford, découvre la synthèse FM ; Yamaha en prend la licence en 1973 et sort le DX7 en 1983.
+
+<SynthCard lang="fr" name="Yamaha DX7" meta="Yamaha · 1983" photo="dx7.jpg" width={720} height={233} alt="Yamaha DX7 : boîtier noir plat, petit écran, rangée de boutons-membranes vert et brun, schémas des algorithmes sérigraphiés" credit={{ author: 'Leo-setä', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Yamaha_DX7.jpg' }} lesson="fm" lessonTitle="La FM">
+
+Un boîtier noir et plat, des boutons-membranes, presque aucun potard : rien du meuble en bois des analogiques. Les 32 algorithmes sont dessinés sur la façade. Si dense à programmer qu'on s'en sert surtout avec ses préréglages.
+
+</SynthCard>
+
+<Stats items={[{ value: '16', label: 'voix' }, { value: '6', label: 'opérateurs FM' }, { value: '< 1 500 £', label: 'prix à la sortie' }]} />
+
+Moins cher que les grands analogiques, polyphonique et sensible au toucher, il met des timbres nouveaux (cloches, pianos électriques) dans des milliers de studios.
+
+## En un tableau
+
+<Table title="Huit machines, huit idées">
+| Synthé | Année | Voix | Ce qu'il apporte |
+|---|---|---|---|
+| Moog modulaire | 1964 | variable | la tension de commande |
+| Minimoog | 1970 | 1 | le chemin fixe, en magasin |
+| CS-80 | 1976-77 | 8 | l'expression note par note |
+| Prophet-5 | 1978 | 5 | les mémoires |
+| Jupiter-8 | 1981 | 8 | la polyphonie fiable |
+| TB-303 | 1981 | 1 | le séquenceur de basse, l'acid |
+| DX7 | 1983 | 16 | la FM numérique, bon marché |
+</Table>
+
+Tes deux synthés suivent le chemin du Minimoog et rangent leurs sons en mémoire, comme le Prophet-5.
+
+<Takeaway lang="fr">
+
+- Le **modulaire** invente la tension de commande ; le **Minimoog** fige le chemin oscillateur, filtre, amplificateur.
+- La **polyphonie** arrive avec le CS-80 et le Prophet-5, qui ajoute les **mémoires**.
+- Roland et Yamaha changent la donne : **TB-303** pour l'acid, **DX7** pour la FM.
+
+</Takeaway>
