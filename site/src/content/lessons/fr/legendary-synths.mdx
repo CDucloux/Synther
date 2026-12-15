@@ -1,8 +1,8 @@
 ---
 lesson: legendary-synths
 lang: fr
-sections: [knob, keys, stack, pulse, wave, table]
-description: "Huit synthés qui ont changé la musique, du modulaire de Moog au DX7 : à quoi ils ressemblent, ce qu'ils ont apporté, et où entendre leur son dans le parcours."
+sections: [knob, keys, stack, pulse, wave, harmonics, saw, table]
+description: "Quinze synthés qui ont changé la musique, du Moog Modular au JP-8000 : à quoi ils ressemblent, ce qu'ils ont apporté, et où entendre leur son dans le parcours."
 sources:
   - title: "Voltage-Controlled Electronic Music Modules"
     author: "Robert A. Moog"
@@ -54,6 +54,23 @@ sources:
     kind: article
     note: "Chowning à Stanford, licence Yamaha en 1973 ; DX7 (1983) : 16 voix, six opérateurs, 32 algorithmes, vélocité et aftertouch, moins de 1 500 livres ; boîtier sobre ; MIDI ajouté en fin de développement ; souvent utilisé comme machine à préréglages"
     url: "https://www.soundonsound.com/reviews/yamaha-gs1-dx1-birth-rise-further-rise-fm-synthesis-retrozone"
+  - title: "A Journey Through Synthesizer History"
+    author: "Julian Colbeck"
+    venue: "Sound On Sound, décembre 1995"
+    kind: article
+    note: "Fiches : EMS VCS3 (1968, matrice à fiches, Eno, Townshend sur « Won't Get Fooled Again », Jarre), ARP 2600 (1971 à 1981, pensé pour l'enseignement, schémas sur la façade), Roland D50 (1987 à 1989, échantillons et synthèse, préréglages d'Eric Persing), Korg M1 (1988 à 1994, synthé le plus vendu, échantillons, effets, séquenceur), Korg Wavestation (1990 à 1994, synthèse vectorielle héritée du Prophet VS)"
+    url: "https://www.soundonsound.com/people/journey-through-synthesizer-history"
+  - title: "Van Halen's Jump at 40"
+    author: "Andy Jones"
+    venue: "MusicRadar, mars 2024"
+    kind: article
+    note: "Riff de « Jump » joué sur un Oberheim OB-Xa, polyphonique à 4, 6 ou 8 voix"
+    url: "https://www.musicradar.com/news/van-halens-Jump-at-40-how-the-most-famous-keyboard-riff-of-all-time-was-created-and-how-you-can-too"
+  - title: "Roland JP8000 : Analogue Modelling Synthesizer (Preview)"
+    author: "Brett Mitchell"
+    venue: "Sound On Sound, février 1997"
+    kind: article
+    note: "Super Saw = sept scies désaccordées ; huit voix"
 ---
 
 import SynthCard from '../../../components/lesson/SynthCard.astro';
@@ -64,13 +81,13 @@ import SongRef from '../../../components/lesson/SongRef.astro';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 
-Chaque son de ce parcours a un ancêtre. Huit machines, de 1964 à 1983, ont posé les briques que tu tournes sur ton Messenger et ton minilogue XD. Pour chacune : à quoi elle ressemble, ce qu'elle a changé, et la leçon où tu l'entends.
+Chaque son de ce parcours a un ancêtre. Quinze machines, de 1964 à 1997, ont posé les briques que tu tournes sur ton Messenger et ton minilogue XD. Pour chacune : à quoi elle ressemble, ce qu'elle a changé, et la leçon où tu l'entends.
 
-## Le modulaire : des modules et des câbles
+## Le Moog Modular : des modules et des câbles
 
 En 1964, Robert Moog décrit une idée simple : des modules séparés (oscillateur, filtre, amplificateur) qui se commandent par des tensions. On les relie avec des câbles, dans l'ordre qu'on veut.
 
-<SynthCard lang="fr" name="Moog modulaire" meta="Moog · à partir de 1964" photo="modular.jpg" width={500} height={359} alt="Moog modulaire système 55 : deux rangées de modules noirs criblés de prises et de potards, clavier séparé" credit={{ author: 'Kimi95 (Wikipédia italienne)', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Moog_Modular_55_img2.jpg' }} lesson="sources-modifiers" lessonTitle="Sources, modificateurs, contrôleurs">
+<SynthCard lang="fr" name="Moog Modular" meta="Moog · à partir de 1964" photo="modular.jpg" width={500} height={359} alt="Moog Modular système 55 : deux rangées de modules noirs criblés de prises et de potards, clavier séparé" credit={{ author: 'Kimi95 (Wikipédia italienne)', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Moog_Modular_55_img2.jpg' }} lesson="sources-modifiers" lessonTitle="Sources, modificateurs, contrôleurs">
 
 Une armoire de modules dans du bois, des dizaines de prises, un clavier à part. Ce qu'il apporte : la **tension de commande**, l'idée que le clavier, une enveloppe ou un LFO pilotent n'importe quel module.
 
@@ -78,9 +95,27 @@ Une armoire de modules dans du bois, des dizaines de prises, un clavier à part.
 
 Tout le vocabulaire du parcours vient de là : source, modificateur, contrôleur. Le Messenger garde même des entrées de tension, comme un module.
 
+D'autres fabricants font de même, en plus petit. En Angleterre, l'EMS VCS3 remplace les câbles par une matrice de fiches.
+
+<SynthCard lang="fr" name="EMS VCS3" meta="EMS (Royaume-Uni) · 1968">
+
+Pas de photo libre récupérée. Un appareil de laboratoire dans un cadre en bois : gros boutons et **matrice à fiches** (on relie les modules en piquant une fiche dans une grille). Peu cher, il plaît à Eno, Jean-Michel Jarre et Pete Townshend.
+
+</SynthCard>
+
+<SongRef lang="fr" artist="The Who" title="Won't Get Fooled Again" year={1971} player="Pete Townshend">
+Selon Julian Colbeck (SOS), le VCS3 y déclenche le son d'orgue qui tourne en boucle.
+</SongRef>
+
+<SynthCard lang="fr" name="ARP 2600" meta="ARP (États-Unis) · 1971 à 1981">
+
+Pas de photo libre récupérée. Un modulaire précâblé, avec haut-parleurs intégrés et le **schéma de chaque module dessiné sur la façade** : Alan R. Pearlman le pense pour l'enseignement. On peut le jouer sans câble, ou recâbler par-dessus.
+
+</SynthCard>
+
 ## Le Minimoog : tout câblé, dans une valise
 
-Le modulaire demande de câbler chaque son. Le Minimoog fixe le chemin à l'intérieur : oscillateurs, filtre, amplificateur, toujours dans cet ordre.
+Le Moog Modular demande de câbler chaque son. Le Minimoog fixe le chemin à l'intérieur : oscillateurs, filtre, amplificateur, toujours dans cet ordre.
 
 <SynthCard lang="fr" name="Minimoog" meta="R.A. Moog · 1970 à 1981" photo="minimoog.jpg" width={596} height={344} alt="Minimoog : façade grise inclinée à potards noirs au-dessus d'un clavier, coffre en bois" credit={{ author: 'Krash', license: 'domaine public', url: 'https://commons.wikimedia.org/wiki/File:Minimoog.JPG' }} lesson="brass" lessonTitle="Cuivres (le patch Minimoog de Reid)">
 
@@ -92,7 +127,7 @@ Une façade inclinée qui se relève au-dessus d'un petit clavier, un coffre en 
 
 Son chemin fixe sert ensuite de modèle. Selon Paul Wiffen, le Prophet-5 reprend « un Minimoog simplifié » pour chacune de ses voix. Ton Messenger suit encore ce plan.
 
-## La polyphonie : CS-80 et Prophet-5
+## La polyphonie : CS-80, Prophet-5, OB-Xa
 
 Jouer des accords demande une voix complète par note. Deux machines de la fin des années 70 le font, chacune à sa façon.
 
@@ -116,7 +151,15 @@ Pas de photo libre récupérée. Cinq voix, et surtout des **mémoires** : 40 so
 
 <QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Quelle machine a rendu les sons rappelables d'un bouton ?" options={['Le Minimoog', 'Le Prophet-5', 'La TB-303']} answer={1} explain="Le Prophet-5 garde chaque réglage dans une mémoire numérique, pilotée par un microprocesseur : un bouton suffit pour retrouver un son." />
 
-## Roland : le Jupiter-8 et la TB-303
+Au début des années 80, Oberheim tient le haut du pavé avec Sequential. Son OB-Xa joue un riff resté célèbre.
+
+<SynthCard lang="fr" name="Oberheim OB-Xa" meta="Oberheim · années 80" lesson="synth-brass" lessonTitle="Cuivres de synthé (Jump)">
+
+Pas de photo libre récupérée. Polyphonique à 4, 6 ou 8 voix selon les versions. Les petits écarts d'accord entre ses voix grossissent les accords : c'est le riff de « Jump » de Van Halen.
+
+</SynthCard>
+
+## Roland : Jupiter-8, TB-303 et Juno
 
 Au début des années 80, les fabricants japonais rattrapent les américains. Roland sort deux machines la même année, aux destins opposés.
 
@@ -138,6 +181,12 @@ Pas de photo libre récupérée. Une petite boîte à séquenceur de 16 pas, cin
 La TB-303 montre qu'un instrument peut réussir pour une autre raison que celle prévue : pensée pour imiter une basse, elle a créé un son que personne n'attendait.
 </Callout>
 
+<SynthCard lang="fr" name="Roland Juno-60 et Juno-106" meta="Roland · 1982 et 1984">
+
+Pas de photo libre récupérée. Des polyphoniques abordables à oscillateurs à commande numérique (DCO). Le Juno-60 range 56 sons ; le Juno-106 passe au MIDI, six voix, 1 095 dollars.
+
+</SynthCard>
+
 ## Le numérique : le DX7
 
 Le dernier grand saut ne vient pas d'un filtre. John Chowning, à Stanford, découvre la synthèse FM ; Yamaha en prend la licence en 1973 et sort le DX7 en 1983.
@@ -152,25 +201,64 @@ Un boîtier noir et plat, des boutons-membranes, presque aucun potard : rien du 
 
 Moins cher que les grands analogiques, polyphonique et sensible au toucher, il met des timbres nouveaux (cloches, pianos électriques) dans des milliers de studios.
 
+
+## Échantillons et ondes : D50, M1, Wavestation
+
+À la fin des années 80, les synthés lisent des échantillons au lieu de créer l'onde de zéro. Le filtre et les enveloppes restent ceux de l'analogique.
+
+<SynthCard lang="fr" name="Roland D50" meta="Roland · 1987" lesson="wavetable" lessonTitle="Oscillateurs numériques et wavetable">
+
+Pas de photo libre récupérée. Le premier gros succès de la synthèse « échantillons plus synthèse » : des ondes échantillonnées en mémoire, filtrées et enveloppées comme en analogique. Ses préréglages, signés Eric Persing, font sa réputation.
+
+</SynthCard>
+
+Un an plus tard, Korg pousse l'idée jusqu'au studio complet.
+
+<SynthCard lang="fr" name="Korg M1" meta="Korg · 1988 à 1994">
+
+Pas de photo libre récupérée. Des échantillons, des effets et un séquenceur dans un seul clavier : la **station de travail**. Selon Colbeck en 1995, le synthé le plus vendu de l'histoire.
+
+</SynthCard>
+
+<Callout lang="fr" kind="tip">
+Le Korg Wavestation (1990) va plus loin : ses ondes s'enchaînent et se fondent les unes dans les autres (synthèse vectorielle, héritée du Prophet VS). C'est l'ancêtre des wavetables qui bougent.
+</Callout>
+
+## Le retour de l'analogique, en numérique
+
+Dans les années 90, on veut retrouver les potards. Roland lance un synthé numérique qui imite l'analogique, et ajoute un son neuf.
+
+<SynthCard lang="fr" name="Roland JP-8000" meta="Roland · 1997" lesson="supersaw" lessonTitle="Supersaw et unisson">
+
+Pas de photo libre récupérée. Huit voix, une façade pleine de potards, et le **Super Saw** : sept scies désaccordées sur chaque note. La trance en fait son mur de son.
+
+</SynthCard>
+
 ## En un tableau
 
-<Table title="Huit machines, huit idées">
+<Table title="Une machine, une idée">
 | Synthé | Année | Voix | Ce qu'il apporte |
 |---|---|---|---|
-| Moog modulaire | 1964 | variable | la tension de commande |
+| Moog Modular | 1964 | variable | la tension de commande |
+| EMS VCS3 | 1968 | 1 | le modulaire bon marché, à fiches |
 | Minimoog | 1970 | 1 | le chemin fixe, en magasin |
+| ARP 2600 | 1971 | 1 | le modulaire qui s'apprend |
 | CS-80 | 1976-77 | 8 | l'expression note par note |
 | Prophet-5 | 1978 | 5 | les mémoires |
 | Jupiter-8 | 1981 | 8 | la polyphonie fiable |
 | TB-303 | 1981 | 1 | le séquenceur de basse, l'acid |
 | DX7 | 1983 | 16 | la FM numérique, bon marché |
+| Juno-106 | 1984 | 6 | la polyphonie abordable, en MIDI |
+| D50 | 1987 | poly | échantillons et synthèse |
+| M1 | 1988 | poly | la station de travail |
+| JP-8000 | 1997 | 8 | le supersaw |
 </Table>
 
 Tes deux synthés suivent le chemin du Minimoog et rangent leurs sons en mémoire, comme le Prophet-5.
 
 <Takeaway lang="fr">
 
-- Le **modulaire** invente la tension de commande ; le **Minimoog** fige le chemin oscillateur, filtre, amplificateur.
+- Le **Moog Modular** invente la tension de commande ; le **Minimoog** fige le chemin oscillateur, filtre, amplificateur.
 - La **polyphonie** arrive avec le CS-80 et le Prophet-5, qui ajoute les **mémoires**.
 - Roland et Yamaha changent la donne : **TB-303** pour l'acid, **DX7** pour la FM.
 
