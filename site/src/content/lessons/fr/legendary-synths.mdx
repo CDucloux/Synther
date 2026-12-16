@@ -1,8 +1,8 @@
 ---
 lesson: legendary-synths
 lang: fr
-sections: [knob, keys, stack, pulse, wave, harmonics, saw, table]
-description: "Quinze synthés qui ont changé la musique, du Moog Modular au JP-8000 : à quoi ils ressemblent, ce qu'ils ont apporté, et où entendre leur son dans le parcours."
+sections: [knob, keys, stack, pulse, filter, wave, harmonics, saw, bulb, table]
+description: "Dix-sept synthés qui ont changé la musique, du Moog Modular au JP-8000, puis ce qu'apportent les synthés récents : à quoi ils ressemblent, ce qu'ils ont changé, et où entendre leur son dans le parcours."
 sources:
   - title: "Voltage-Controlled Electronic Music Modules"
     author: "Robert A. Moog"
@@ -71,17 +71,62 @@ sources:
     venue: "Sound On Sound, février 1997"
     kind: article
     note: "Super Saw = sept scies désaccordées ; huit voix"
+  - title: "Korg MS20 (Retro)"
+    author: "Norman Fay"
+    venue: "Sound On Sound, novembre 1996"
+    kind: article
+    note: "MS-20 : monophonique, deux VCO et un bruit, filtre passe-haut puis passe-bas résonants, une trentaine de prises pour repatcher, processeur externe qui tire une hauteur et une gate d'un son extérieur (une guitare), échelle en Hz/V"
+    url: "https://www.soundonsound.com/reviews/korg-ms20"
+  - title: "Korg MS20 Mini"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, mai 2013"
+    kind: article
+    note: "MS-20 apparu en 1978 ; passe-haut 6 dB/octave (longtemps annoncé à 12) et passe-bas 12 dB/octave, tous deux résonants (« Peak ») et capables d'auto-oscillation, filtres Korg35 ; son jugé fade à l'époque, culte aujourd'hui"
+    url: "https://www.soundonsound.com/reviews/korg-ms20-mini"
+  - title: "Korg Mono/Poly (Retro)"
+    author: "Derek Johnson"
+    venue: "Sound On Sound, juin 2000"
+    kind: article
+    note: "1982, 689 livres ; quatre VCO pour un seul filtre 24 dB/octave et un seul VCA ; modes mono, poly (un oscillateur par note), unisson, chord ; arpégiateur ; section Effects = sync et modulation croisée"
+    url: "https://www.soundonsound.com/reviews/korg-monopoly"
+  - title: "ASM Hydrasynth"
+    author: "Paul Nagle"
+    venue: "Sound On Sound, mai 2020"
+    kind: article
+    note: "Numérique, 8 voix, trois oscillateurs dont deux balaient jusqu'à huit ondes parmi 219 (WaveScan), deux Mutators, matrice de 32 modulations, ruban, aftertouch polyphonique"
+    url: "https://www.soundonsound.com/reviews/asm-hydrasynth"
+  - title: "Expressive E Osmose"
+    author: "Robin Bigwood"
+    venue: "Sound On Sound, avril 2023"
+    kind: article
+    note: "Touches qui s'enfoncent et basculent sur le côté (vibrato par note), MPE, moteur EaganMatrix repris du Haken Continuum ; annoncé en 2019, livré avec retard"
+    url: "https://www.soundonsound.com/reviews/expressive-e-osmose"
+  - title: "The ABC Of MPE"
+    author: "Rory Dow"
+    venue: "Sound On Sound, juin 2021"
+    kind: article
+    note: "MPE : un canal MIDI par note, donc hauteur, pression et glissement vertical propres à chaque note ; dans la norme MIDI depuis 2018"
+    url: "https://www.soundonsound.com/sound-advice/mpe-midi-polyphonic-expression"
+  - title: "Messenger User Manual"
+    author: "Moog"
+    kind: manual
+    note: "p. 6 : wavefolding, sous-oscillateur à forme variable, RES BASS, enveloppes qui bouclent, FM du filtre à fréquence audio, séquenceur à probabilités, liaison Eurorack"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "p. 5 et 17 à 20 : MULTI ENGINE numérique (NOISE, VPM, USR) à côté des deux VCO analogiques"
 ---
 
 import SynthCard from '../../../components/lesson/SynthCard.astro';
 import Stats from '../../../components/lesson/Stats.astro';
 import Table from '../../../components/lesson/Table.astro';
 import Callout from '../../../components/lesson/Callout.astro';
+import Term from '../../../components/lesson/Term.astro';
 import SongRef from '../../../components/lesson/SongRef.astro';
 import QuickCheck from '../../../islands/QuickCheck.svelte';
 import Takeaway from '../../../components/Takeaway.astro';
 
-Chaque son de ce parcours a un ancêtre. Quinze machines, de 1964 à 1997, ont posé les briques que tu tournes sur ton Messenger et ton minilogue XD. Pour chacune : à quoi elle ressemble, ce qu'elle a changé, et la leçon où tu l'entends.
+Chaque son de ce parcours a un ancêtre. Dix-sept machines, de 1964 à 1997, ont posé les briques que tu tournes sur ton Messenger et ton minilogue XD. Pour chacune : à quoi elle ressemble, ce qu'elle a changé, et la leçon où tu l'entends. Puis ce que les synthés d'aujourd'hui ajoutent.
 
 ## Le Moog Modular : des modules et des câbles
 
@@ -187,6 +232,24 @@ Pas de photo libre récupérée. Des polyphoniques abordables à oscillateurs à
 
 </SynthCard>
 
+## Korg : MS-20 et Mono/Poly
+
+Pendant que Moog et Roland font la course aux voix, Korg sort deux monophoniques bizarres. Jugés modestes à leur sortie, ils sont devenus cultes.
+
+<SynthCard lang="fr" name="Korg MS-20" meta="Korg · 1978" lesson="drive" lessonTitle="Drive, saturation et feedback">
+
+Pas de photo libre récupérée. Deux oscillateurs, puis **deux filtres en série** : un passe-haut, puis un passe-bas, chacun avec sa résonance (« Peak »). Poussés, ils hurlent et partent en auto-oscillation. Une trentaine de prises permettent de recâbler une partie du chemin, et un étage d'entrée tire une note et une gate d'un son extérieur, une guitare par exemple.
+
+</SynthCard>
+
+Les pentes divergent selon les sources : Reid (2013) mesure 6 dB par octave pour le passe-haut et 12 pour le passe-bas, et note que le passe-haut a longtemps été annoncé à 12 dB.
+
+<SynthCard lang="fr" name="Korg Mono/Poly" meta="Korg · 1982">
+
+Pas de photo libre récupérée. **Quatre oscillateurs**, un seul filtre et un seul amplificateur. En mono, les quatre s'empilent sur une note ; en poly, chacun joue une note, mais toutes partagent le filtre et l'enveloppe (la **paraphonie**). Une section « Effects » ajoute synchro et modulation croisée entre oscillateurs, plus un arpégiateur.
+
+</SynthCard>
+
 ## Le numérique : le DX7
 
 Le dernier grand saut ne vient pas d'un filtre. John Chowning, à Stanford, découvre la synthèse FM ; Yamaha en prend la licence en 1973 et sort le DX7 en 1983.
@@ -234,6 +297,34 @@ Pas de photo libre récupérée. Huit voix, une façade pleine de potards, et le
 
 </SynthCard>
 
+## Et maintenant : ce qu'apportent les synthés récents
+
+L'oscillateur, le filtre et l'amplificateur n'ont pas bougé depuis le Minimoog. Les nouveautés se jouent ailleurs : des ondes qui se transforment, beaucoup plus de modulations, et surtout **l'expression sous chaque doigt**.
+
+<Term lang="fr" term="MPE (MIDI Polyphonic Expression)">
+Une façon d'utiliser le MIDI où chaque note reçoit son propre canal. Chaque doigt envoie alors sa hauteur, sa pression et son glissement vertical, indépendamment des autres. Dans la norme MIDI depuis 2018.
+</Term>
+
+Autrement dit, le vibrato ou la brillance d'une note d'accord ne touche plus les autres : l'idée du CS-80, enfin généralisée.
+
+<SynthCard lang="fr" name="ASM Hydrasynth" meta="ASM · 2020">
+
+Pas de photo libre récupérée. Numérique, huit voix. Deux de ses trois oscillateurs **balaient une suite d'ondes** (jusqu'à huit parmi 219), puis deux « Mutators » les déforment. Une matrice de 32 modulations, un ruban, et un **aftertouch polyphonique** : chaque touche mesure sa propre pression.
+
+</SynthCard>
+
+Expressive E pousse le clavier lui-même plus loin.
+
+<SynthCard lang="fr" name="Expressive E Osmose" meta="Expressive E · annoncé en 2019">
+
+Pas de photo libre récupérée. Les touches s'enfoncent plus ou moins et **basculent sur le côté** : un vibrato par note, comme sur une corde. Le son vient de l'EaganMatrix, le moteur du Haken Continuum, et le clavier pilote aussi d'autres synthés en MPE.
+
+</SynthCard>
+
+<Callout lang="fr" kind="tip">
+Tes deux synthés sont aussi des machines récentes. Le **Messenger** plie son onde (wavefolding), donne au sous-oscillateur une forme réglable, garde le grave quand la résonance monte (RES BASS) et fait boucler ses enveloppes. Le **minilogue XD** ajoute à ses deux VCO analogiques un oscillateur numérique, le MULTI ENGINE : bruit (NOISE), modulation de phase proche de la FM (VPM) ou oscillateurs à charger (USR).
+</Callout>
+
 ## En un tableau
 
 <Table title="Une machine, une idée">
@@ -245,13 +336,17 @@ Pas de photo libre récupérée. Huit voix, une façade pleine de potards, et le
 | ARP 2600 | 1971 | 1 | le modulaire qui s'apprend |
 | CS-80 | 1976-77 | 8 | l'expression note par note |
 | Prophet-5 | 1978 | 5 | les mémoires |
+| MS-20 | 1978 | 1 | deux filtres qui hurlent, une entrée externe |
 | Jupiter-8 | 1981 | 8 | la polyphonie fiable |
 | TB-303 | 1981 | 1 | le séquenceur de basse, l'acid |
+| Mono/Poly | 1982 | 1 ou 4 | quatre oscillateurs, la paraphonie |
 | DX7 | 1983 | 16 | la FM numérique, bon marché |
 | Juno-106 | 1984 | 6 | la polyphonie abordable, en MIDI |
 | D50 | 1987 | poly | échantillons et synthèse |
 | M1 | 1988 | poly | la station de travail |
 | JP-8000 | 1997 | 8 | le supersaw |
+| Hydrasynth | 2020 | 8 | ondes balayées, aftertouch polyphonique |
+| Osmose | annoncé en 2019 | poly | l'expression par note (MPE) |
 </Table>
 
 Tes deux synthés suivent le chemin du Minimoog et rangent leurs sons en mémoire, comme le Prophet-5.
@@ -260,6 +355,6 @@ Tes deux synthés suivent le chemin du Minimoog et rangent leurs sons en mémoir
 
 - Le **Moog Modular** invente la tension de commande ; le **Minimoog** fige le chemin oscillateur, filtre, amplificateur.
 - La **polyphonie** arrive avec le CS-80 et le Prophet-5, qui ajoute les **mémoires**.
-- Roland et Yamaha changent la donne : **TB-303** pour l'acid, **DX7** pour la FM.
+- Roland et Yamaha changent la donne : **TB-303** pour l'acid, **DX7** pour la FM. Aujourd'hui, la nouveauté est l'**expression par note** (MPE).
 
 </Takeaway>

@@ -288,8 +288,8 @@ export const synthFinale: Lesson[] = [
   {
     slug: 'legendary-synths',
     title: { fr: 'Synthés légendaires', en: 'Legendary synths' },
-    subtitle: { fr: 'Du Moog Modular au JP-8000 : à quoi ils ressemblent, ce qu’ils ont apporté', en: 'From the Moog Modular to the JP-8000: what they look like, what they brought' },
-    minutes: 13,
+    subtitle: { fr: 'Du Moog Modular aux synthés récents : à quoi ils ressemblent, ce qu’ils ont apporté', en: 'From the Moog Modular to recent synths: what they look like, what they brought' },
+    minutes: 16,
     available: true,
     requires: ['patch'],
     test: [
