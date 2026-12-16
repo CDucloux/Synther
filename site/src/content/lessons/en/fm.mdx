@@ -29,7 +29,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 17 (CROSS MOD DEPTH: oscillator 1 modulates oscillator 2's pitch), p. 19-20 (the MULTI ENGINE's VPM oscillator: one carrier and one modulator; SHAPE sets the index, SHIFT + SHAPE the ratio, from 1:4 to 2:1 and beyond)"
+    note: "P. 17 (CROSS MOD DEPTH: oscillator 1 modulates oscillator 2's pitch), p. 19-20 (the MULTI ENGINE's VPM oscillator: one carrier and one modulator; SHAPE sets the index, SHIFT + SHAPE the ratio, from 1:4 to 2:1 and beyond); p. 20 (USR: up to 16 user oscillators, logue SDK), p. 36 (VPM fine settings: Feedback, Noise Depth, Mod Attack, Mod Decay, Mod Key Track)"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -151,6 +151,21 @@ Patch an operator's output into its own modulation input: that is **feedback**. 
 
   </div>
 </OnYourSynth>
+
+These recipes are starting points, worked out from the manual and the principle of FM, to refine by ear.
+
+<Table title="FM on the minilogue XD: what works">
+| Sound | Starting setting | Why |
+|---|---|---|
+| Bell, metallic tone | `CROSS MOD DEPTH` high, only `VCO 2` up in the mixer, VCO 2 `PITCH` away from simple intervals; or VPM `Creep` / `Throat` | a non-integer ratio: inharmonic bands. The VPM's `RATIO OFFSET` only offers simple ratios (1:4, 1:2, 1:1, 2:1…) |
+| Strike that fades | VPM `Decay1` or `Decay2`, short `Mod Decay` (PROGRAM EDIT, button 10) | the index falls during the note: bright attack, then rounder |
+| Simple FM bass | VPM `Sin1` or `Sin2`, `RATIO OFFSET` 1:1 or 2:1, `SHAPE` low to medium, VCOs an octave below for weight | integer ratio: harmonic, in tune; little index so the low end stays clear |
+| Electric piano (approximate) | VPM `Decay1`, 1:1 ratio, `SHAPE` medium, `AMP EG` without sustain | one modulator that falls: the idea of the "tine", without the DX7's finesse |
+</Table>
+
+<Callout lang="en" kind="warning" title="Limits, and going further">
+**What the XD cannot do**: one carrier, one modulator and one small modulation envelope. The DX7 has six operators, 32 algorithms and one envelope per operator: its presets cannot be copied. **To go further**: `USR` mode loads up to 16 oscillators written with Korg's logue SDK (manual p. 20), sent to the synth with the minilogue xd Sound Librarian software.
+</Callout>
 
 <Takeaway lang="en">
 

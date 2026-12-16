@@ -29,7 +29,7 @@ sources:
   - title: "minilogue xd Owner's Manual"
     author: "Korg"
     kind: manual
-    note: "P. 17 (CROSS MOD DEPTH : l'oscillateur 1 module la hauteur de l'oscillateur 2), p. 19-20 (oscillateur VPM du MULTI ENGINE : une porteuse et une modulante ; SHAPE règle l'indice, SHIFT + SHAPE le rapport, de 1:4 à 2:1 et plus)"
+    note: "P. 17 (CROSS MOD DEPTH : l'oscillateur 1 module la hauteur de l'oscillateur 2), p. 19-20 (oscillateur VPM du MULTI ENGINE : une porteuse et une modulante ; SHAPE règle l'indice, SHIFT + SHAPE le rapport, de 1:4 à 2:1 et plus), p. 20 (USR : jusqu'à 16 oscillateurs utilisateur, logue SDK), p. 36 (réglages fins du VPM : Feedback, Noise Depth, Mod Attack, Mod Decay, Mod Key Track)"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -151,6 +151,21 @@ Branche la sortie d'un opérateur sur sa propre entrée de modulation : c'est le
 
   </div>
 </OnYourSynth>
+
+Ces recettes sont des points de départ, déduites du manuel et du principe de la FM, à affiner à l'oreille.
+
+<Table title="FM sur le minilogue XD : ce qui marche">
+| Son | Réglage de départ | Pourquoi |
+|---|---|---|
+| Cloche, son métallique | `CROSS MOD DEPTH` haut, `VCO 2` seul au mixeur, `PITCH` du VCO 2 hors des intervalles simples ; ou VPM `Creep` / `Throat` | rapport non entier : bandes inharmoniques. Le `RATIO OFFSET` du VPM ne propose que des rapports simples (1:4, 1:2, 1:1, 2:1…) |
+| Frappe qui s'éteint | VPM `Decay1` ou `Decay2`, `Mod Decay` court (PROGRAM EDIT, bouton 10) | l'indice retombe pendant la note : brillant à l'attaque, puis plus rond |
+| Basse FM simple | VPM `Sin1` ou `Sin2`, `RATIO OFFSET` 1:1 ou 2:1, `SHAPE` bas à moyen, VCO en renfort à l'octave | rapport entier : son harmonique, juste ; peu d'indice pour ne pas noyer le grave |
+| Piano électrique (approché) | VPM `Decay1`, rapport 1:1, `SHAPE` moyen, `AMP EG` sans sustain | une seule modulante qui retombe : l'idée du « tine », sans la finesse du DX7 |
+</Table>
+
+<Callout lang="fr" kind="warning" title="Limites, et pour aller plus loin">
+**Ce que le XD ne fait pas** : une seule porteuse et une seule modulante, une seule petite enveloppe de modulation. Le DX7 a six opérateurs, 32 algorithmes et une enveloppe par opérateur : ses préréglages ne se recopient pas. **Pour aller plus loin** : le mode `USR` charge jusqu'à 16 oscillateurs écrits avec le logue SDK de Korg (manuel p. 20), envoyés au synthé par le logiciel minilogue xd Sound Librarian.
+</Callout>
 
 <Takeaway lang="fr">
 

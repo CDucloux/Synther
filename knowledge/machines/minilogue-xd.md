@@ -40,6 +40,19 @@ Le dessin place l'index proportionnellement à la valeur.
 - Réglages VPM fins : PROGRAM EDIT bouton 10, p. 36 (Feedback, Noise Depth, Shape Mod Int, Mod Attack, Mod Decay, Mod Key Track).
 - Octave et routage (Pre/Post VCF) du MULTI : PROGRAM EDIT bouton 9 (p. 35).
 
+### FM sur le XD (demande de l'utilisateur, 2026-12-16)
+
+Ce que le XD fait bien (points de départ, déduits du manuel et du principe de la FM, pas des préréglages publiés) :
+- **Cloche, son métallique** : CROSS MOD DEPTH haut, VCO 2 seul au mixeur, PITCH du VCO 2 hors des intervalles simples (rapport non entier) ; ou VPM Creep / Throat. Le RATIO OFFSET du VPM ne propose que des rapports simples (1:4, 1:2, 1:1, 2:1… p. 20) : pas de rapport non entier par lui.
+- **Frappe qui s'éteint** : VPM Decay1 / Decay2, Mod Decay court (PROGRAM EDIT bouton 10, p. 36).
+- **Basse FM simple** : VPM Sin1 / Sin2, RATIO OFFSET 1:1 ou 2:1, SHAPE bas à moyen, VCO en renfort à l'octave.
+- **Piano électrique approché** : VPM Decay1, 1:1, SHAPE moyen, AMP EG sans sustain.
+Limite : une porteuse, une modulante, une enveloppe de modulation ; un préréglage de DX7 (6 opérateurs, 32 algorithmes) ne se recopie pas.
+
+### USR : oscillateurs utilisateur (p. 20)
+
+16 emplacements, chargés par le logiciel **minilogue xd Sound Librarian** ; écrits avec le **logue SDK** de Korg (page SDK du minilogue xd sur korg.com, code et outils sur GitHub, lien depuis cette page). Korg laisse les développeurs les diffuser eux-mêmes (sites, forums, GitHub) et liste des oscillateurs tiers sur la page « Librarian & custom content » du minilogue xd. Aucun oscillateur FM tiers vérifié à ce jour.
+
 ## Mixer (`mixer`) (manuel p. 20)
 
 `vco1`, `vco2`, `multi` : 0-1023.
