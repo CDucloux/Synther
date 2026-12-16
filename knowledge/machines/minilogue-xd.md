@@ -83,6 +83,15 @@ Limite : une porteuse, une modulante, une enveloppe de modulation ; un prérégl
 - INT (`int`, 0-511 ; SHIFT + INT inverse la forme : écrire une valeur négative).
 - TARGET (`target`) : `cutoff` · `shape` · `pitch`. Pour SHAPE et PITCH, l'oscillateur visé se règle dans PROGRAM EDIT bouton 7, p. 34 (LFO Target OSC : All, VCO1+2, VCO2, Multi), avec LFO Key Sync et Voice Sync.
 
+### Projets maison à faire (demande de l'utilisateur, 2026-12-16 : quand il aura le XD sous la main)
+
+Lu dans le dépôt korginc/logue-sdk (`platform/minilogue-xd/`) :
+- Gabarits : `dummy-osc` (oscillateur), `dummy-modfx`, `dummy-delfx`, `dummy-revfx` (effets), démo `waves` (wavetable qui se transforme, tables de l'API : banques A à F de 128 points).
+- Mémoire : oscillateur 32 Ko (pas de vraie mémoire audio) ; effet MOD 128 Ko de SDRAM ; effet DELAY ou REVERB 2 432 Ko de SDRAM (`userdelfx.ld`, `userrevfx.ld`), soit environ 13 s en mono ou 6,5 s en stéréo (flottants, 48 kHz). 6 paramètres réglables. Firmware 2.00 ou plus.
+- Compilation : chaîne GNU Arm (`tools/gcc`) ou image Docker (`docker/`), `make` puis `make install` → `.mnlgxdunit`, chargé par le Sound Librarian.
+- Idées retenues : (1) **effet granulaire** en emplacement DELAY ou REVERB (enregistre le son du XD, qui n'a pas d'entrée audio, et rejoue des grains : taille, densité, position, dispersion, transposition, gel), leçon du site `granular` ; (2) **FM 2 ou 3 opérateurs** à rapport libre (cloches que le VPM ne fait pas) ; (3) supersaw réglable ; (4) modélisation physique (Karplus-Strong, résonateurs), ondes par fonctions façon Plaits.
+- Non testé : rien n'est compilé ni essayé sur la machine. Pas de simulateur web pour le XD (seulement NTS-1 mkII et NTS-3).
+
 ## Effects (`mod_fx`, `reverb`, `delay`) (manuel p. 24 ; liste des types p. 53-54)
 
 Chaque effet a : `on`, `type` (texte), `time` (0-1023, unité selon l'effet), `depth` (0-100 %). `mod_fx` a en plus `subtype`.

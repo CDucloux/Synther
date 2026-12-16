@@ -1,0 +1,149 @@
+---
+lesson: granular
+lang: en
+sections: [noise, stairs, knob, table, clock, loop, keys]
+description: "Granular synthesis cuts a sound into grains a few tens of milliseconds long and replays them by the hundred: freeze a sound, stretch it without changing its pitch, scatter it into a cloud."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapter 2: Wavetables and samplers"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (author's online book), sections 2.4 to 2.6"
+    kind: book
+    note: "Continuum between sampler (repetition below about 20 Hz) and oscillator (above 40 Hz), about 30 events per second at most for the ear, table segments replayed in rapid succession = granular synthesis, transposition t = f s / R, overlapped and windowed samplers to avoid clicks, a read point that moves on its own: speed and pitch separated"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Granular Synthesis"
+    author: "Barry Truax (author's site, Simon Fraser University)"
+    venue: "sfu.ca, overview pages and Handbook for Acoustic Ecology"
+    kind: web
+    note: "Gabor's quantum of sound (Nature, 1947), technique suggested by Xenakis (1971) and Roads (1978), real-time synthesis by Truax (1986, Riverrun), grains under 50 ms (often 10 to 30 ms), hundreds to thousands of grains per second, short attack and decay against clicks, granulation of a recorded sound slowed down without pitch change, quasi-synchronous, asynchronous and pitch-synchronous streams"
+    url: "https://www.sfu.ca/~truax/gran.html"
+  - title: "logue SDK, minilogue xd platform"
+    author: "Korg"
+    venue: "GitHub, korginc/logue-sdk repository"
+    kind: manual
+    note: "User effect templates (modulation, delay, reverb); linker files: 2,432 KB of external memory (SDRAM) for a user delay or reverb, 128 KB for a modulation effect"
+    url: "https://github.com/korginc/logue-sdk"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Effects: MOD FX, REVERB and DELAY, slots for user effects loaded with the Sound Librarian"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Analog monophonic synth: oscillators, filter, envelopes, no audio memory"
+---
+
+import GranularLab from '../../../islands/GranularLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A wavetable replays one period in a loop. Granular synthesis replays **pieces** of a sound, very short ones, by the hundred every second. Each piece alone is just a click; together they rebuild a sound you can freeze, stretch or scatter.
+
+## The grain, an atom of sound
+
+The idea comes from the physicist Dennis Gabor, in 1947: a sound can be broken into small "quanta", units the ear can no longer divide. Xenakis (1971) and then Curtis Roads (1978) turned it into a computer composition technique.
+
+<Term lang="en" term="Grain">
+  A very short piece of sound, a few milliseconds to a few tens, smoothed at its start and end by a small envelope. Alone it is just a click; the overlap of thousands of grains makes the sound.
+</Term>
+
+Barry Truax ran it in real time in 1986, on a signal processor, for his piece *Riverrun*. He gives the orders of magnitude:
+
+<Stats items={[{ value: '< 50 ms', label: 'grain length (often 10 to 30 ms)' }, { value: '100s to 1,000s', label: 'grains per second: hundreds to thousands' }, { value: '1947', label: 'Gabor’s quantum of sound' }]} />
+
+## From sampler to oscillator
+
+Puckette starts from a table replayed in a loop. Replayed fewer than about 20 times a second, you hear a repeating sample; more than 40 times, you hear a pitch: it is an oscillator. In between, around 30 events per second, the ear stops counting.
+
+<Formula math={`t = (f times s) / R`} caption="t = transposition, f = repetitions per second, s = segment size in samples, R = sample rate">t = f × s / R</Formula>
+
+Nothing forces you to replay the whole table: you can take a small piece that changes size and place during playback. Puckette calls exactly this granular synthesis.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A piece of sound replayed 10 times a second. You hear…" options={['a pitch, like an oscillator', 'a rhythmic repetition', 'silence']} answer={1} explain="Below about 20 repetitions per second, the ear counts the returns: it is a repeating sample. Above 40, it hears a pitch." />
+
+## The lab
+
+The source recording: four notes of a softened saw, A3, C4, E4 and A4, half a second each. Listen in "Original", then switch to "Frozen".
+
+<GranularLab client:visible={{ rootMargin: '600px' }} lang="en" title="Grains" />
+
+The green frame shows the size of a grain, the purple zone the spray. Bring the size under 20 ms with few grains: the sound crumbles. The lab goes up to 250 ms, beyond Truax's 50 ms, so you can hear grains turn into fragments.
+
+## Five controls
+
+Almost every granular instrument, software or hardware, shares these controls. Their names change, their roles stay.
+
+<Table title="Granular controls">
+
+| Control | What it does | To the ear |
+|---|---|---|
+| Size | length of each grain | short: buzz, clicks; long: recognisable fragments |
+| Density | grains per second | low: a rain of dots; high: a continuous pad |
+| Position | where grains are taken | which part of the sound you hear |
+| Spray | randomness on position and start | none: frozen, clean sound; high: a cloud of mixed notes |
+| Pitch | playback speed inside a grain | transposes the grain, not the speed of travel |
+
+</Table>
+
+The grain envelope matters too. Truax notes that a steeper attack widens the spectrum: hard-edged grains sound harsher. The lab uses a raised-cosine envelope, like Puckette's examples.
+
+## Stretching time
+
+This is the most famous trick. Pitch comes from the playback speed **inside** each grain; length comes from how fast the position **moves**. You can set the two separately.
+
+<Callout lang="en" kind="tip">
+  Switch the lab to "Moving" and lower the speed: the phrase stretches out, slower, without dropping a semitone. Set the speed to 0: that is "Frozen" mode, a note held forever. An ordinary sampler slows down and drops in pitch at the same time (the reverse of the "chipmunk" effect, where a sped-up voice goes up).
+</Callout>
+
+Truax uses it to slow down natural sounds without changing their pitch; he calls this variant **granulation**, a recorded sound rather than a computed wave.
+
+## Regular or random
+
+Truax distinguishes three ways to chain grains. The choice changes the colour more than you would think.
+
+<Table title="Grain streams (after Truax)">
+
+| Stream | Grains | Result |
+|---|---|---|
+| Quasi-synchronous | same length, at regular intervals | amplitude modulation: the grain rhythm is heard as a pitch or a buzz |
+| Asynchronous | fired at random | a texture, a cloud with no periodicity |
+| Pitch-synchronous | envelopes locked to the wave period | few artefacts: the pitch stays clean |
+
+</Table>
+
+In the lab, spray at 0 gives a regular stream; raise it to go asynchronous. At 30 grains per second, the regularity is heard as a low hum.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Grains on your machines">
+  <div slot="messenger">
+
+1. The Messenger is fully analog: it has no audio memory to cut grains from. No real granular synthesis.
+2. The closest thing: a very short sound (`DECAY` at minimum, `SUSTAIN` at 0) retriggered fast by the arpeggiator or sequencer gives a rain of regular "grains", a quasi-synchronous stream without randomness.
+
+  </div>
+  <div slot="xd">
+
+1. Nothing from the factory: neither the `MULTI ENGINE` nor the XD's effects do granular.
+2. The way in is Korg's logue SDK: a **user effect** in the `DELAY` or `REVERB` slot gets 2,432 KB of memory, about 13 seconds of mono sound. Enough to record what the XD plays and replay grains of it.
+3. The XD has no audio input: your own sound, pad or sequence, is what would be granulated. A user oscillator only gets 32 KB: too little for a real grain memory.
+
+  </div>
+</OnYourSynth>
+
+<Callout lang="en" kind="warning" title="To try later">
+Writing such an effect is feasible (`dummy-delfx` template of the [korginc/logue-sdk](https://github.com/korginc/logue-sdk) repository, six adjustable parameters), but it does not exist here yet and has not been tried on an XD.
+</Callout>
+
+<Takeaway lang="en">
+
+- A **grain** lasts under 50 ms; their overlap, by the hundred every second, makes the sound.
+- Pitch comes from playback **inside** the grain, length from how the position **moves**: freeze or stretch without changing the note.
+- Regular grains: a buzz; **random** grains: a cloud.
+
+</Takeaway>

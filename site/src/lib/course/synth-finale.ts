@@ -7,6 +7,8 @@ import { part } from './helpers';
 const FIRST = { fr: 'Le premier', en: 'The first' };
 const SECOND = { fr: 'Le second', en: 'The second' };
 
+const GRAIN = { mode: 'frozen', size: 60, density: 30, position: 0.35, spray: 0, pitch: 0, speed: 0.25 } as const;
+
 export const synthFinale: Lesson[] = [
   {
     slug: 'synth-brass',
@@ -232,6 +234,46 @@ export const synthFinale: Lesson[] = [
         options: [FIRST, SECOND],
         answer: 0,
         explain: { fr: 'La scie a toutes les harmoniques en 1/n : plus brillante que le triangle, dont les harmoniques impaires tombent en 1/n².', en: 'The saw has every harmonic at 1/n: brighter than the triangle, whose odd harmonics fall at 1/n².' },
+      },
+    ],
+  },
+  {
+    slug: 'granular',
+    title: { fr: 'La synthèse granulaire', en: 'Granular synthesis' },
+    subtitle: { fr: 'Des milliers de grains de son : figer, étirer, disperser', en: 'Thousands of sound grains: freeze, stretch, scatter' },
+    minutes: 9,
+    available: true,
+    requires: ['wavetable'],
+    test: [
+      {
+        wave: 'sawtooth',
+        freq: 220,
+        granular: [{ ...GRAIN, size: 8, density: 25 }, { ...GRAIN, size: 150, density: 25 }],
+        seconds: 6,
+        prompt: { fr: 'Lequel est fait de grains très courts et espacés ?', en: 'Which one is made of very short, spaced grains?' },
+        options: [FIRST, SECOND],
+        answer: 0,
+        explain: { fr: 'Des grains de 8 ms, 25 fois par seconde, laissent des trous : on entend une pluie de clics. Des grains de 150 ms se chevauchent et fondent en un son continu.', en: '8 ms grains, 25 times a second, leave gaps: you hear a rain of clicks. 150 ms grains overlap and melt into a continuous sound.' },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 220,
+        granular: [{ ...GRAIN, size: 120, density: 40, spray: 0.9 }, { ...GRAIN, size: 120, density: 40 }],
+        seconds: 6,
+        prompt: { fr: 'Lequel disperse ses grains dans tout l’enregistrement ?', en: 'Which one scatters its grains across the whole recording?' },
+        options: [FIRST, SECOND],
+        answer: 0,
+        explain: { fr: 'Pris au hasard, les grains mêlent plusieurs notes : un nuage. Pris au même endroit, ils figent une seule note.', en: 'Taken at random, the grains mix several notes: a cloud. Taken at the same spot, they freeze a single note.' },
+      },
+      {
+        wave: 'sawtooth',
+        freq: 220,
+        granular: [{ ...GRAIN, size: 100, density: 40 }, { ...GRAIN, size: 100, density: 40, pitch: 12 }],
+        seconds: 6,
+        prompt: { fr: 'Même endroit figé : lequel est transposé à l’octave au-dessus ?', en: 'Same frozen spot: which one is transposed an octave up?' },
+        options: [FIRST, SECOND],
+        answer: 1,
+        explain: { fr: 'Chaque grain est lu deux fois plus vite : sa hauteur double, sans que la lecture avance plus vite dans l’enregistrement.', en: 'Each grain is read twice as fast: its pitch doubles, while the reading does not move faster through the recording.' },
       },
     ],
   },

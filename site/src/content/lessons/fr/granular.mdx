@@ -1,0 +1,149 @@
+---
+lesson: granular
+lang: fr
+sections: [noise, stairs, knob, table, clock, loop, keys]
+description: "La synthèse granulaire découpe un son en grains de quelques dizaines de millisecondes et les rejoue par centaines : on fige un son, on l'étire sans changer sa hauteur, on le disperse en nuage."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapitre 2 : Wavetables and samplers"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (livre en ligne de l'auteur), sections 2.4 à 2.6"
+    kind: book
+    note: "Continuum entre échantillonneur (répétition sous 20 Hz environ) et oscillateur (au-dessus de 40 Hz), environ 30 événements par seconde au plus pour l'oreille, morceaux de table rejoués en rafale = synthèse granulaire, transposition t = f s / R, échantillonneurs superposés et fenêtrés pour éviter les clics, point de lecture qui avance à part : vitesse et hauteur séparées"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "Granular Synthesis"
+    author: "Barry Truax (site de l'auteur, Simon Fraser University)"
+    venue: "sfu.ca, pages de présentation et Handbook for Acoustic Ecology"
+    kind: web
+    note: "Quantum de son de Gabor (Nature, 1947), technique proposée par Xenakis (1971) et Roads (1978), synthèse en temps réel par Truax (1986, Riverrun), grains de moins de 50 ms (souvent 10 à 30 ms), centaines à milliers de grains par seconde, attaque et chute courtes contre les clics, granulation d'un son enregistré ralenti sans changer de hauteur, flux quasi synchrones, asynchrones, synchrones à la hauteur"
+    url: "https://www.sfu.ca/~truax/gran.html"
+  - title: "logue SDK, plateforme minilogue xd"
+    author: "Korg"
+    venue: "GitHub, dépôt korginc/logue-sdk"
+    kind: manual
+    note: "Gabarits d'effets utilisateur (modulation, delay, reverb) ; fichiers d'édition de liens : 2 432 Ko de mémoire externe (SDRAM) pour un delay ou une reverb utilisateur, 128 Ko pour une modulation"
+    url: "https://github.com/korginc/logue-sdk"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Effets : MOD FX, REVERB et DELAY, emplacements pour effets utilisateur chargés par le Sound Librarian"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "Synthé monophonique analogique : oscillateurs, filtre, enveloppes, pas de mémoire audio"
+---
+
+import GranularLab from '../../../islands/GranularLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une table d'onde relit une période en boucle. La synthèse granulaire relit des **morceaux** d'un son, très courts, par centaines à la seconde. Chaque morceau seul n'est qu'un clic ; ensemble, ils refont un son qu'on peut figer, étirer ou éparpiller.
+
+## Le grain, un atome de son
+
+L'idée vient du physicien Dennis Gabor, en 1947 : un son peut se décomposer en petits « quanta », des unités qu'on ne peut plus diviser pour l'oreille. Xenakis (1971) puis Curtis Roads (1978) en ont fait une technique de composition sur ordinateur.
+
+<Term lang="fr" term="Grain">
+  Un très court morceau de son, quelques millisecondes à quelques dizaines, adouci au début et à la fin par une petite enveloppe. Seul, on n'entend qu'un clic ; c'est la superposition de milliers de grains qui fait le son.
+</Term>
+
+Barry Truax l'a fait tourner en temps réel en 1986, sur un processeur de signal, pour sa pièce *Riverrun*. Il en donne les ordres de grandeur :
+
+<Stats items={[{ value: '< 50 ms', label: 'durée d’un grain (souvent 10 à 30 ms)' }, { value: '100s à 1 000s', label: 'grains par seconde : des centaines à des milliers' }, { value: '1947', label: 'quantum de son de Gabor' }]} />
+
+## De l'échantillonneur à l'oscillateur
+
+Puckette part d'une table qu'on relit en boucle. Relue moins de 20 fois par seconde environ, on entend un échantillon qui se répète ; plus de 40 fois, on entend une hauteur : c'est un oscillateur. Entre les deux, vers 30 événements par seconde, l'oreille cesse de compter.
+
+<Formula math={`t = (f times s) / R`} caption="t = transposition, f = répétitions par seconde, s = taille du morceau en échantillons, R = fréquence d'échantillonnage">t = f × s / R</Formula>
+
+Rien n'oblige à relire toute la table : on peut en prendre un petit bout, qui change de taille et de place pendant la lecture. Puckette appelle ça, justement, la synthèse granulaire.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Un morceau de son relu 10 fois par seconde. On entend…" options={['une hauteur, comme un oscillateur', 'une répétition rythmée', 'du silence']} answer={1} explain="Sous 20 répétitions par seconde environ, l'oreille compte les retours : c'est un échantillon qui se répète. Au-dessus de 40, elle entend une hauteur." />
+
+## Le labo
+
+L'enregistrement de départ : quatre notes de scie adoucie, La3, Do4, Mi4 et La4, une demi-seconde chacune. Écoute-le en « Original », puis passe en « Figé ».
+
+<GranularLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Grains" />
+
+Le cadre vert montre la taille d'un grain, la zone violette la dispersion. Baisse la taille sous 20 ms avec peu de grains : le son s'émiette. Le labo va jusqu'à 250 ms, au-delà des 50 ms de Truax, pour entendre le passage du grain au fragment.
+
+## Cinq réglages
+
+Presque tous les granulaires, logiciels ou matériels, partagent ces commandes. Leurs noms changent, leurs rôles restent.
+
+<Table title="Les réglages d'un granulaire">
+
+| Réglage | Ce qu'il fait | À l'oreille |
+|---|---|---|
+| Taille | durée de chaque grain | court : grésillement, clics ; long : fragments reconnaissables |
+| Densité | grains par seconde | faible : pluie de points ; forte : nappe continue |
+| Position | où l'on prend les grains | quelle partie du son on entend |
+| Dispersion | hasard sur la position et le départ | nul : son figé, net ; fort : nuage de notes mêlées |
+| Hauteur | vitesse de lecture d'un grain | transpose le grain, pas la vitesse d'avance |
+
+</Table>
+
+L'enveloppe du grain compte aussi. Truax note qu'une attaque plus raide élargit le spectre : des grains aux bords francs sonnent plus durs. Le labo prend une enveloppe en cosinus surélevé, comme les exemples de Puckette.
+
+## Étirer le temps
+
+C'est le tour le plus célèbre. La hauteur vient de la vitesse de lecture **dans** chaque grain ; la durée, de la vitesse à laquelle la position **avance**. On peut régler les deux séparément.
+
+<Callout lang="fr" kind="tip">
+  Passe le labo en « Avance » et baisse la vitesse : la phrase s'étire, ralentie, sans descendre d'un demi-ton. Mets la vitesse à 0 : c'est le mode « Figé », une note tenue à l'infini. Un échantillonneur ordinaire, lui, ralentit et descend en même temps (l'inverse de l'effet « chipmunk », la voix accélérée qui monte).
+</Callout>
+
+Truax s'en sert pour ralentir des sons de la nature sans changer leur hauteur ; il appelle cette variante la **granulation**, un son enregistré plutôt qu'une onde calculée.
+
+## Régulier ou au hasard
+
+Truax distingue trois façons d'enchaîner les grains. Le choix change la couleur bien plus qu'on ne le croit.
+
+<Table title="Flux de grains (d'après Truax)">
+
+| Flux | Grains | Résultat |
+|---|---|---|
+| Quasi synchrone | même durée, à intervalles réguliers | une modulation d'amplitude : le rythme des grains s'entend comme une hauteur ou un bourdonnement |
+| Asynchrone | lancés au hasard | une texture, un nuage sans périodicité |
+| Synchrone à la hauteur | enveloppes calées sur la période de l'onde | peu d'artefacts : la hauteur reste nette |
+
+</Table>
+
+Dans le labo, dispersion à 0 donne un flux régulier ; monte-la pour passer à l'asynchrone. À 30 grains par seconde, la régularité s'entend comme un ronflement grave.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Des grains sur tes machines">
+  <div slot="messenger">
+
+1. Le Messenger est entièrement analogique : il n'a aucune mémoire audio où découper des grains. Pas de vraie granulaire possible.
+2. Le plus proche : un son très court (`DECAY` au minimum, `SUSTAIN` à 0) relancé vite par l'arpégiateur ou le séquenceur donne une pluie de « grains » réguliers, un flux quasi synchrone sans hasard.
+
+  </div>
+  <div slot="xd">
+
+1. Rien en usine : ni le `MULTI ENGINE` ni les effets du XD ne font de granulaire.
+2. La porte d'entrée est le logue SDK de Korg : un **effet utilisateur** en emplacement `DELAY` ou `REVERB` dispose de 2 432 Ko de mémoire, environ 13 secondes de son en mono. Assez pour enregistrer ce que joue le XD et en rejouer des grains.
+3. Le XD n'a pas d'entrée audio : c'est ton propre son, nappe ou séquence, qui serait granulé. Un oscillateur utilisateur, lui, n'a que 32 Ko : trop peu pour une vraie mémoire de grains.
+
+  </div>
+</OnYourSynth>
+
+<Callout lang="fr" kind="warning" title="À essayer plus tard">
+Écrire un tel effet est faisable (gabarit `dummy-delfx` du dépôt [korginc/logue-sdk](https://github.com/korginc/logue-sdk), six paramètres réglables), mais il n'existe pas encore ici et n'a pas été essayé sur un XD.
+</Callout>
+
+<Takeaway lang="fr">
+
+- Un **grain** dure moins de 50 ms ; c'est leur superposition, par centaines à la seconde, qui fait le son.
+- La hauteur vient de la lecture **dans** le grain, la durée de l'**avance** de la position : on fige ou on étire sans changer de note.
+- Grains réguliers : un bourdonnement ; grains **au hasard** : un nuage.
+
+</Takeaway>

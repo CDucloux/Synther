@@ -38,6 +38,7 @@ import type { FluteSettings } from '../flute';
 import type { HammondSettings } from '../hammond';
 import type { DriveSettings } from '../drive';
 import type { WavetableSettings } from '../wavetable';
+import type { GranularSettings } from '../granular';
 import type { PadSettings } from '../pad';
 import type { ChoirSettings } from '../choir';
 
@@ -137,6 +138,8 @@ export interface EarQuestion {
   drive?: DriveSettings[];
   /** Table d'onde (`wavetable.ts`) : la phrase avec chaque réglage, l'un après l'autre. */
   wavetable?: WavetableSettings[];
+  /** Synthèse granulaire (`granular.ts`) : chaque réglage pendant sa part du temps. */
+  granular?: GranularSettings[];
   /** Arpège (`arpeggio.ts`) : l'accord égrené avec chaque réglage, l'un après l'autre. */
   arp?: ArpSettings[];
   /** Sample and hold (`sample-hold.ts`) : chaque réglage pendant une part égale de l'extrait, l'un après l'autre. */
