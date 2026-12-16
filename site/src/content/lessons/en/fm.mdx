@@ -30,6 +30,12 @@ sources:
     author: "Korg"
     kind: manual
     note: "P. 17 (CROSS MOD DEPTH: oscillator 1 modulates oscillator 2's pitch), p. 19-20 (the MULTI ENGINE's VPM oscillator: one carrier and one modulator; SHAPE sets the index, SHIFT + SHAPE the ratio, from 1:4 to 2:1 and beyond); p. 20 (USR: up to 16 user oscillators, logue SDK), p. 36 (VPM fine settings: Feedback, Noise Depth, Mod Attack, Mod Decay, Mod Key Track)"
+  - title: "logue SDK"
+    author: "Korg"
+    venue: "GitHub, korginc/logue-sdk"
+    kind: web
+    note: "Korg's kit for writing USR oscillators (code, tools, documentation)"
+    url: "https://github.com/korginc/logue-sdk"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -164,7 +170,7 @@ These recipes are starting points, worked out from the manual and the principle 
 </Table>
 
 <Callout lang="en" kind="warning" title="Limits, and going further">
-**What the XD cannot do**: one carrier, one modulator and one small modulation envelope. The DX7 has six operators, 32 algorithms and one envelope per operator: its presets cannot be copied. **To go further**: `USR` mode loads up to 16 oscillators written with Korg's logue SDK (manual p. 20), sent to the synth with the minilogue xd Sound Librarian software.
+**What the XD cannot do**: one carrier, one modulator and one small modulation envelope. The DX7 has six operators, 32 algorithms and one envelope per operator: its presets cannot be copied. **To go further**: `USR` mode loads up to 16 oscillators written with Korg's logue SDK (manual p. 20; code and tools on GitHub, repository [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), sent to the synth with the minilogue xd Sound Librarian software.
 </Callout>
 
 <Takeaway lang="en">

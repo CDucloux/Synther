@@ -30,6 +30,12 @@ sources:
     author: "Korg"
     kind: manual
     note: "P. 17 (CROSS MOD DEPTH : l'oscillateur 1 module la hauteur de l'oscillateur 2), p. 19-20 (oscillateur VPM du MULTI ENGINE : une porteuse et une modulante ; SHAPE règle l'indice, SHIFT + SHAPE le rapport, de 1:4 à 2:1 et plus), p. 20 (USR : jusqu'à 16 oscillateurs utilisateur, logue SDK), p. 36 (réglages fins du VPM : Feedback, Noise Depth, Mod Attack, Mod Decay, Mod Key Track)"
+  - title: "logue SDK"
+    author: "Korg"
+    venue: "GitHub, korginc/logue-sdk"
+    kind: web
+    note: "Kit de Korg pour écrire les oscillateurs du mode USR (code, outils, documentation)"
+    url: "https://github.com/korginc/logue-sdk"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -164,7 +170,7 @@ Ces recettes sont des points de départ, déduites du manuel et du principe de l
 </Table>
 
 <Callout lang="fr" kind="warning" title="Limites, et pour aller plus loin">
-**Ce que le XD ne fait pas** : une seule porteuse et une seule modulante, une seule petite enveloppe de modulation. Le DX7 a six opérateurs, 32 algorithmes et une enveloppe par opérateur : ses préréglages ne se recopient pas. **Pour aller plus loin** : le mode `USR` charge jusqu'à 16 oscillateurs écrits avec le logue SDK de Korg (manuel p. 20), envoyés au synthé par le logiciel minilogue xd Sound Librarian.
+**Ce que le XD ne fait pas** : une seule porteuse et une seule modulante, une seule petite enveloppe de modulation. Le DX7 a six opérateurs, 32 algorithmes et une enveloppe par opérateur : ses préréglages ne se recopient pas. **Pour aller plus loin** : le mode `USR` charge jusqu'à 16 oscillateurs écrits avec le logue SDK de Korg (manuel p. 20 ; code et outils sur GitHub, dépôt [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), envoyés au synthé par le logiciel minilogue xd Sound Librarian.
 </Callout>
 
 <Takeaway lang="fr">

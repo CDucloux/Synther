@@ -51,7 +51,7 @@ Limite : une porteuse, une modulante, une enveloppe de modulation ; un prérégl
 
 ### USR : oscillateurs utilisateur (p. 20)
 
-16 emplacements, chargés par le logiciel **minilogue xd Sound Librarian** ; écrits avec le **logue SDK** de Korg (page SDK du minilogue xd sur korg.com, code et outils sur GitHub, lien depuis cette page). Korg laisse les développeurs les diffuser eux-mêmes (sites, forums, GitHub) et liste des oscillateurs tiers sur la page « Librarian & custom content » du minilogue xd. Aucun oscillateur FM tiers vérifié à ce jour.
+16 emplacements, chargés par le logiciel **minilogue xd Sound Librarian** ; écrits avec le **logue SDK** de Korg (page SDK du minilogue xd sur korg.com, code et outils sur GitHub : https://github.com/korginc/logue-sdk, dépôt trouvé par l'utilisateur le 2026-12-16). Korg laisse les développeurs les diffuser eux-mêmes (sites, forums, GitHub) et liste des oscillateurs tiers sur la page « Librarian & custom content » du minilogue xd. Aucun oscillateur FM tiers vérifié à ce jour.
 
 ## Mixer (`mixer`) (manuel p. 20)
 
