@@ -5,6 +5,7 @@
   // suite ; les autres restent dessinées, fixes et estompées. Le panneau garde sa taille de dessin et se
   // met à l'échelle de la place disponible (largeur, et hauteur en plein écran).
   import PanelKnob from './PanelKnob.svelte';
+  import PanelSelect from './PanelSelect.svelte';
   import { PANEL_LAYOUTS, XD_EFFECTS, type PanelCell } from '../lib/panel-layout';
   import { valueOf, valueText, type EditControl, type EditSection } from '../lib/sheet-edit';
   import type { Machine, Params } from '../lib/sheet-sound';
@@ -79,19 +80,7 @@
 {/snippet}
 
 {#snippet select(control: EditControl, label: string)}
-  <div class="pface__select" class:pface__off={!control.played} class:pface__touched={touched(control)}>
-    <span class="pface__label">{label}</span>
-    <ul class="pface__leds">
-      {#each control.options as [id, name] (id)}
-        <li>
-          <button class="pface__led-row" disabled={!live(control)} onclick={() => onchange(control.path, id)}>
-            <span class="pface__led" class:pface__led--on={String(id) === String(valueOf(edited, control))}></span>{name}
-          </button>
-        </li>
-      {/each}
-    </ul>
-    <button class="pface__updown" disabled={!live(control)} aria-label={label} onclick={() => cycle(control)}>▲<br />▼</button>
-  </div>
+  <PanelSelect {control} {label} value={valueOf(edited, control)} touched={touched(control)} {machine} onchange={live(control) ? (value) => onchange(control.path, value) : undefined} />
 {/snippet}
 
 {#snippet lever(control: EditControl, label: string)}
@@ -228,6 +217,8 @@
     border-radius: var(--radius-sm);
     background: var(--panel-messenger);
     color: var(--panel-legend);
+    --led-on: var(--led-messenger);
+    --led-off: var(--led-messenger-off);
     font-family: var(--font-sans);
   }
   .pface-box--fit .pface {
@@ -237,30 +228,32 @@
   }
   .pface--minilogue-xd {
     background: var(--panel-xd);
+    --led-on: var(--led-xd);
+    --led-off: var(--led-xd-off);
   }
   .pface--preview {
     pointer-events: none;
   }
-  .pface__band {
+  :global(.pface__band) {
     display: flex;
     align-items: stretch;
   }
-  .pface__band--bottom {
+  :global(.pface__band--bottom) {
     align-items: center;
     gap: 24px;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--panel-line);
   }
-  .pface__section {
+  :global(.pface__section) {
     padding: 0 14px;
     border-left: 1px solid var(--panel-line);
   }
-  .pface__section:first-child,
-  .pface__brand + .pface__section {
+  :global(.pface__section):first-child,
+  :global(.pface__brand) + :global(.pface__section) {
     border-left: 0;
   }
-  .pface__title {
+  :global(.pface__title) {
     margin: 0 0 8px;
     font-size: 11px;
     font-weight: 800;
@@ -268,25 +261,25 @@
     text-align: center;
     color: var(--panel-legend);
   }
-  .pface__grid {
+  :global(.pface__grid) {
     display: grid;
     grid-template-columns: repeat(var(--cols), auto);
     align-items: center;
     justify-items: center;
     gap: 6px 8px;
   }
-  .pface__brand {
+  :global(.pface__brand) {
     font-size: 26px;
     font-weight: 800;
     letter-spacing: 0.02em;
     color: var(--panel-legend);
   }
-  .pface__off {
+  :global(.pface__off) {
     opacity: 0.4;
   }
-  .pface__label,
-  .pface__note,
-  .pface__row {
+  :global(.pface__label),
+  :global(.pface__note),
+  :global(.pface__row) {
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -294,33 +287,33 @@
     white-space: nowrap;
     color: var(--panel-legend);
   }
-  .pface__note {
+  :global(.pface__note) {
     min-height: 1.2em;
     color: var(--panel-dim);
   }
-  .pface__row {
+  :global(.pface__row) {
     max-width: 70px;
     white-space: normal;
     line-height: 1.15;
   }
-  .pface__touched .pface__label {
+  :global(.pface__touched) :global(.pface__label) {
     color: var(--accent);
   }
-  .pface__select,
-  .pface__button,
-  .pface__lever,
-  .pface__screen-cell {
+  :global(.pface__select),
+  :global(.pface__button),
+  :global(.pface__lever),
+  :global(.pface__screen-cell) {
     display: grid;
     justify-items: center;
     gap: 4px;
   }
-  .pface__leds {
+  :global(.pface__leds) {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .pface__led-row,
-  .pface__mark {
+  :global(.pface__led-row),
+  :global(.pface__mark) {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -332,7 +325,7 @@
     color: var(--panel-dim);
     cursor: pointer;
   }
-  .pface__led {
+  :global(.pface__led) {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -340,36 +333,29 @@
     flex: none;
     transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
-  .pface__led--on {
+  :global(.pface__led--on) {
     background: var(--led-on);
     box-shadow: 0 0 6px var(--led-on);
   }
-  .pface__updown,
-  .pface__key {
+  :global(.pface__key) {
     border: 1px solid var(--panel-edge);
     border-radius: 6px;
     background: var(--knob-cap);
     color: var(--panel-legend);
     cursor: pointer;
   }
-  .pface__updown {
-    width: 30px;
-    padding: 2px 0;
-    font-size: 8px;
-    line-height: 1.3;
-  }
-  .pface__key {
+  :global(.pface__key) {
     display: grid;
     place-items: center;
     width: 34px;
     height: 22px;
   }
-  .pface__lever-body {
+  :global(.pface__lever-body) {
     display: flex;
     gap: 5px;
     align-items: stretch;
   }
-  .pface__slot {
+  :global(.pface__slot) {
     position: relative;
     width: 12px;
     height: calc(var(--positions) * 16px);
@@ -377,7 +363,7 @@
     background: var(--lever-slot);
     border: 1px solid var(--panel-edge);
   }
-  .pface__handle {
+  :global(.pface__handle) {
     position: absolute;
     left: -3px;
     width: 16px;
@@ -387,18 +373,18 @@
     background: var(--lever-cap);
     transition: top var(--dur-fast) var(--ease-out);
   }
-  .pface__marks {
+  :global(.pface__marks) {
     display: grid;
     grid-auto-rows: 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .pface__mark--on,
-  .pface__led-row:has(.pface__led--on) {
+  :global(.pface__mark--on),
+  :global(.pface__led-row):has(:global(.pface__led--on)) {
     color: var(--panel-legend);
   }
-  .pface__screen {
+  :global(.pface__screen) {
     min-width: 92px;
     padding: 6px 8px;
     border: 3px solid var(--panel-edge);
@@ -408,15 +394,15 @@
     color: var(--screen-ink);
     text-align: center;
   }
-  .pface__screen--wide {
+  :global(.pface__screen--wide) {
     min-width: 150px;
   }
-  .pface__pads {
+  :global(.pface__pads) {
     display: flex;
     gap: 6px;
     margin-left: auto;
   }
-  .pface__pad {
+  :global(.pface__pad) {
     display: grid;
     place-items: end center;
     width: 26px;

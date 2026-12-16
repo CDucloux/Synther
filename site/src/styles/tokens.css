@@ -50,8 +50,10 @@
   --knob-cap: #2a2a2c;
   --knob-cap-light: #47474a;
   --knob-index: #f5f5f2;
-  --led-on: #ff4a3d;
-  --led-off: #3a2422;
+  --led-messenger: #ff8a1f;
+  --led-messenger-off: #3a2818;
+  --led-xd: #e6f0ff;
+  --led-xd-off: #2a2e35;
   --screen-bg: #03060a;
   --screen-ink: #bfe3ff;
   --lever-slot: #050505;
