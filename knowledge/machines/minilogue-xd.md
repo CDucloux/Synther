@@ -51,7 +51,12 @@ Limite : une porteuse, une modulante, une enveloppe de modulation ; un prérégl
 
 ### USR : oscillateurs utilisateur (p. 20)
 
-16 emplacements, chargés par le logiciel **minilogue xd Sound Librarian** ; écrits avec le **logue SDK** de Korg (page SDK du minilogue xd sur korg.com, code et outils sur GitHub : https://github.com/korginc/logue-sdk, dépôt trouvé par l'utilisateur le 2026-12-16). Korg laisse les développeurs les diffuser eux-mêmes (sites, forums, GitHub) et liste des oscillateurs tiers sur la page « Librarian & custom content » du minilogue xd. Aucun oscillateur FM tiers vérifié à ce jour.
+16 emplacements, chargés par le logiciel **minilogue xd Sound Librarian** ; écrits avec le **logue SDK** de Korg (page SDK du minilogue xd sur korg.com, code et outils sur GitHub : https://github.com/korginc/logue-sdk, dépôt trouvé par l'utilisateur le 2026-12-16). Korg laisse les développeurs les diffuser eux-mêmes (sites, forums, GitHub) et liste des oscillateurs tiers sur la page « Librarian & custom content » du minilogue xd. Index officiel des oscillateurs (branche gh-pages du dépôt, page https://korginc.github.io/logue-sdk/unit-index/osc/, mis à jour le 2025-02-27), oscillateurs FM compatibles XD (« xd ») d'après leurs descriptions, non essayés :
+- **FMxx** (Oleg Burdaev, gratuit, github.com/dukesrg/logue-osc) : série FM 6 ou 4 opérateurs, lit jusqu'à 4 banques de sons Yamaha DX7 / DX21 / DX11. Le plus proche d'un DX7.
+- **Node** (Sinevibes, payant) : moteur FM 4 opérateurs.
+- **fnord** (damnatron, gratuit) : FM 3 opérateurs.
+- **MO2 fm** (Peter Allwin, gratuit) : mode FM de Mutable Instruments Plaits.
+- **FunFM** (Eugene Chernyh, gratuit) : 2 opérateurs anti-repliement, forme variable ; **FBFM** et **FRFM** (Roll-Log Sounds, don) : FM à réinjection, rapports fractionnaires ; **Fume** (Roll-Log, payant) : 2 opérateurs à wavetable ; **FMonsta** (Dirtbox Synth, payant) ; **Two** (Tim Shoebridge, payant) : modulation de phase.
 
 ## Mixer (`mixer`) (manuel p. 20)
 

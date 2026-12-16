@@ -36,6 +36,11 @@ sources:
     kind: web
     note: "Kit de Korg pour écrire les oscillateurs du mode USR (code, outils, documentation)"
     url: "https://github.com/korginc/logue-sdk"
+  - title: "logue SDK, Oscillator Units (index)"
+    author: "Korg"
+    kind: web
+    note: "Index officiel des oscillateurs USR : pour le XD, FMxx (Oleg Burdaev, gratuit, 6 ou 4 opérateurs, banques DX7, DX21, DX11), Node (Sinevibes, 4 opérateurs, payant), fnord (3 opérateurs, gratuit), MO2 fm (mode FM de Plaits, gratuit), FunFM, FBFM, FRFM"
+    url: "https://korginc.github.io/logue-sdk/unit-index/osc/"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -170,7 +175,7 @@ Ces recettes sont des points de départ, déduites du manuel et du principe de l
 </Table>
 
 <Callout lang="fr" kind="warning" title="Limites, et pour aller plus loin">
-**Ce que le XD ne fait pas** : une seule porteuse et une seule modulante, une seule petite enveloppe de modulation. Le DX7 a six opérateurs, 32 algorithmes et une enveloppe par opérateur : ses préréglages ne se recopient pas. **Pour aller plus loin** : le mode `USR` charge jusqu'à 16 oscillateurs écrits avec le logue SDK de Korg (manuel p. 20 ; code et outils sur GitHub, dépôt [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), envoyés au synthé par le logiciel minilogue xd Sound Librarian.
+**Ce que le XD ne fait pas** : une seule porteuse et une seule modulante, une seule petite enveloppe de modulation. Le DX7 a six opérateurs, 32 algorithmes et une enveloppe par opérateur : ses préréglages ne se recopient pas. **Pour aller plus loin** : le mode `USR` charge jusqu'à 16 oscillateurs écrits avec le logue SDK de Korg (manuel p. 20 ; code et outils sur GitHub, dépôt [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), envoyés au synthé par le logiciel minilogue xd Sound Librarian. L'[index officiel des oscillateurs](https://korginc.github.io/logue-sdk/unit-index/osc/) en liste plusieurs en FM pour le XD, dont **FMxx** (Oleg Burdaev, gratuit) : 6 ou 4 opérateurs, et il lit des banques de sons du DX7, d'après sa description (pas essayé ici).
 </Callout>
 
 <Takeaway lang="fr">

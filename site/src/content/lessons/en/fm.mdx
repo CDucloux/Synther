@@ -36,6 +36,11 @@ sources:
     kind: web
     note: "Korg's kit for writing USR oscillators (code, tools, documentation)"
     url: "https://github.com/korginc/logue-sdk"
+  - title: "logue SDK, Oscillator Units (index)"
+    author: "Korg"
+    kind: web
+    note: "Official index of USR oscillators: for the XD, FMxx (Oleg Burdaev, free, 6 or 4 operators, DX7, DX21, DX11 banks), Node (Sinevibes, 4 operators, paid), fnord (3 operators, free), MO2 fm (Plaits FM mode, free), FunFM, FBFM, FRFM"
+    url: "https://korginc.github.io/logue-sdk/unit-index/osc/"
 ---
 
 import FmLab from '../../../islands/FmLab.svelte';
@@ -170,7 +175,7 @@ These recipes are starting points, worked out from the manual and the principle 
 </Table>
 
 <Callout lang="en" kind="warning" title="Limits, and going further">
-**What the XD cannot do**: one carrier, one modulator and one small modulation envelope. The DX7 has six operators, 32 algorithms and one envelope per operator: its presets cannot be copied. **To go further**: `USR` mode loads up to 16 oscillators written with Korg's logue SDK (manual p. 20; code and tools on GitHub, repository [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), sent to the synth with the minilogue xd Sound Librarian software.
+**What the XD cannot do**: one carrier, one modulator and one small modulation envelope. The DX7 has six operators, 32 algorithms and one envelope per operator: its presets cannot be copied. **To go further**: `USR` mode loads up to 16 oscillators written with Korg's logue SDK (manual p. 20; code and tools on GitHub, repository [korginc/logue-sdk](https://github.com/korginc/logue-sdk)), sent to the synth with the minilogue xd Sound Librarian software. The [official oscillator index](https://korginc.github.io/logue-sdk/unit-index/osc/) lists several FM ones for the XD, including **FMxx** (Oleg Burdaev, free): 6 or 4 operators, and it loads DX7 voice banks, according to its description (not tried here).
 </Callout>
 
 <Takeaway lang="en">
