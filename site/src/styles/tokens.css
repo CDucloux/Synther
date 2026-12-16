@@ -39,6 +39,24 @@
   --radius-xl: 16px;
   --radius-pill: 999px;
 
+  /* Façade réaliste des synthés (éditeur des fiches) : panneau noir, sérigraphie claire, potards, LED. */
+  --panel-messenger: #121212;
+  --panel-xd: #1b1c1f;
+  --panel-edge: #2c2c2e;
+  --panel-legend: #ecebe6;
+  --panel-dim: #8d8c88;
+  --panel-line: #4a4a4c;
+  --knob-skirt: #070707;
+  --knob-cap: #2a2a2c;
+  --knob-cap-light: #47474a;
+  --knob-index: #f5f5f2;
+  --led-on: #ff4a3d;
+  --led-off: #3a2422;
+  --screen-bg: #03060a;
+  --screen-ink: #bfe3ff;
+  --lever-slot: #050505;
+  --lever-cap: #cfcfcc;
+
   --tabbar-height: 72px;
   --lesson-bar-height: 63px;
   --screen-max: 560px;

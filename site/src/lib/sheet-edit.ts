@@ -20,6 +20,8 @@ export interface EditControl {
   options: [string | number, string][];
   /** Valeur neutre du schéma (gris sur la fiche PDF). */
   neutral: unknown;
+  /** Joué par le moteur du site (sinon : dessiné sur la façade, mais pas réglable). */
+  played: boolean;
 }
 
 export interface EditSection {
@@ -51,10 +53,14 @@ const PLAYED: Record<Machine, string[]> = {
   ],
 };
 
-/** Les commandes de la façade modifiable, rangées par section. */
-export function editSections(machine: Machine, schema: MachineSchema): EditSection[] {
+/** Les commandes de la façade modifiable, rangées par section : celles que le moteur joue, ou toutes
+ *  (`all`, pour dessiner la façade complète ; les autres y restent visibles mais fixes). */
+export function editSections(machine: Machine, schema: MachineSchema, all = false): EditSection[] {
   const sections: EditSection[] = [];
-  for (const path of PLAYED[machine]) {
+  const paths = all
+    ? Object.entries(schema.params).flatMap(([section, keys]) => Object.keys(keys).map((key) => `${section}.${key}`))
+    : PLAYED[machine];
+  for (const path of paths) {
     const [section, key] = path.split('.');
     const spec = schema.params[section]?.[key] as { default: unknown; type?: string; options?: string; min?: number; max?: number } | undefined;
     if (!spec) continue;
@@ -72,6 +78,7 @@ export function editSections(machine: Machine, schema: MachineSchema): EditSecti
       clock,
       options,
       neutral: spec.default,
+      played: PLAYED[machine].includes(path),
     };
     const last = sections.at(-1);
     if (last?.title === title) last.controls.push(control);

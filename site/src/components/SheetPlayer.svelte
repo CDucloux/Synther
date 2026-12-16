@@ -24,6 +24,8 @@
     sequence?: Record<string, unknown>;
     settings?: SheetSetting[];
     sections: EditSection[];
+    /** Toute la façade (panneau réaliste). */
+    panel: EditSection[];
     /** Valeurs neutres de toute la façade (envoi au synthé par MIDI). */
     neutral: Params;
     /** Facteur de volume commun appliqué au niveau de la voix (lib/sheet-render.ts). */
@@ -267,7 +269,7 @@
       </div>
     {/if}
     {#key target}
-      <SheetEditor {lang} sections={layers[target].edit.sections} original={layers[target].edit.params} edited={edits[target]} onchange={change} onreset={reset} />
+      <SheetEditor {lang} sections={layers[target].edit.sections} machine={layers[target].edit.machine} panel={layers[target].edit.panel} {playing} ontoggle={toggle} original={layers[target].edit.params} edited={edits[target]} onchange={change} onreset={reset} />
     {/key}
   {/if}
   {@render children?.()}
