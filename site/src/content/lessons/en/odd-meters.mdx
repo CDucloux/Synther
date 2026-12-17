@@ -1,0 +1,90 @@
+---
+lesson: odd-meters
+lang: en
+sections: [metronome, table, stairs, loop, globe]
+description: "A bar of 5 or 7 is counted in groups of 2 and 3; a song can also change meter along the way, or keep its 4/4 and slice it differently."
+sources:
+  - title: "Formal Functions of Metric Dissonance in Rock Music"
+    author: "Nicole Biamonte"
+    venue: "Music Theory Online 20.2, June 2014"
+    kind: paper
+    note: "Asymmetrical meters heard in groups of 2 and 3 (5 = 3+2 or 2+3; 7 = 3+2+2, 2+2+3, more rarely 2+3+2), changing meters contrasting with the 4/4 of a nearby section, grouping and displacement dissonance (Krebs); examples: \"Free Will\", \"Changes\", \"Purple Rain\", \"Them Bones\", \"For Those About to Rock\", \"Rock and Roll\", Tool"
+    url: "https://mtosmt.org/issues/mto.14.20.2/mto.14.20.2.biamonte.html"
+  - title: "The microtonal music theory behind viral math rockers Angine de Poitrine"
+    author: "Ethan Hein"
+    venue: "MusicRadar, 30 March 2026"
+    kind: article
+    note: "The band's meters: 10/4 (\"Mata Zylek\"), 17/4 (\"Sherpa\"), 7/4 or 28/4 depending on how you count (\"Fabienk\")"
+    url: "https://www.musicradar.com/guitars/they-describe-themselves-as-a-mantra-rock-dada-pythago-cubist-orchestra-and-the-band-name-translates-to-angina-of-the-chest-the-microtonal-music-theory-behind-viral-math-rockers-angine-de-poitrine"
+---
+
+import OddMeterLab from '../../../islands/OddMeterLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+4/4 divides into equal parts. A bar of 5 or 7 cannot: the ear slices it into groups of 2 and 3. And a song can also change meter along the way.
+
+## Five, seven: uneven beats
+
+<Term lang="en" term="Asymmetrical meter">
+  A meter whose beats group into unequal packets of 2 and 3. Biamonte, after London, calls it non-isochronous: its groups do not all last the same.
+</Term>
+
+According to Biamonte, a 5 is heard as 3+2 or 2+3, a 7 as 3+2+2 or 2+2+3, more rarely 2+3+2. The group of 3 gives the "limping" feel. Listen to each meter: the highest click opens the bar, the middle one opens each group.
+
+<OddMeterLab client:visible={{ rootMargin: '600px' }} lang="en" title="Counting in 2s and 3s" start="7/8" />
+
+## Changing meter along the way
+
+The meter can also change from one bar to the next. Biamonte finds these changes mostly at boundaries: an intro against a verse, a verse against a chorus.
+
+<Table title="Changing meters, after Biamonte" icon="table">
+
+| Song | What changes |
+| --- | --- |
+| Rush, "Free Will" | verse in 6, 7, 6, 7, 6, 8 beats; chorus in 4/4 |
+| David Bowie, "Changes" | four bars of the chorus switch to 3 beats |
+| Prince, "Purple Rain" | one 2-beat bar slipped between two phrases |
+| Alice in Chains, "Them Bones" | verses in 7/4, choruses in 4/4 |
+
+</Table>
+
+Alternating a bar of 3 and a bar of 4 gives a 7-beat cycle. In the lab, "3/4 + 4/4" lets you hear it.
+
+## The trap: 4/4 sliced differently
+
+A bar can sound "odd" without changing its time signature. Biamonte separates grouping dissonance (the divisions are regrouped, as in 3+3+2) from displacement dissonance (the pattern lands beside the beats). The 4/4 is still there underneath.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Eight eighth notes grouped 3+3+2: which meter?" options={['7/8', '4/4', '5/4']} answer={1} explain="3+3+2 = 8 eighth notes: still a bar of 4/4, just grouped differently." />
+
+Biamonte cites the 3+3+3+3+2+2 of the "For Those About to Rock" riff (AC/DC) and the 3+3+2 of "Rock and Roll" (Led Zeppelin). The "Syncopation and groove" lesson lets you play these groupings.
+
+## Its role in a song
+
+According to Biamonte, an unusual meter often marks a section: unstable verse, chorus falling back into 4/4. In "Them Bones", the 7/4 verse stays loose, the 4/4 chorus tightens everything.
+
+<Callout lang="en" kind="tip">
+  To find a meter, tap your foot on the downbeat and count until the pattern comes back. If the count lands on 5, 7 or changes along the way, recount in groups of 2 and 3.
+</Callout>
+
+Tool takes the idea furthest in Biamonte's corpus: meters that keep changing, groupings that overlap.
+
+## Angine de Poitrine: 10, 17, 28
+
+The Quebec duo Angine de Poitrine plays almost everything in long meters. Ethan Hein (MusicRadar, 2026) counts a few.
+
+<Stats items={[{ value: '10/4', label: '"Mata Zylek"' }, { value: '17/4', label: '"Sherpa"' }, { value: '7/4 or 28/4', label: '"Fabienk", depending on how you count' }]} />
+
+The 28/4 of "Fabienk" shows that one piece can be counted several ways: four bars of 7, or one big bar of 28. Hein does not settle it.
+
+<Takeaway lang="en">
+
+- An **asymmetrical meter** (5, 7…) is counted in groups of 2 and 3.
+- A song can **change meter**, often from one section to the next.
+- A 3+3+2 is still **4/4**: it just groups the divisions differently.
+
+</Takeaway>

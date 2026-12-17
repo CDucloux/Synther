@@ -1,0 +1,90 @@
+---
+lesson: odd-meters
+lang: fr
+sections: [metronome, table, stairs, loop, globe]
+description: "Une mesure à 5 ou à 7 se compte en groupes de 2 et de 3 ; une chanson peut aussi changer de mesure en route, ou garder son 4/4 et le découper autrement."
+sources:
+  - title: "Formal Functions of Metric Dissonance in Rock Music"
+    author: "Nicole Biamonte"
+    venue: "Music Theory Online 20.2, juin 2014"
+    kind: paper
+    note: "Mesures asymétriques perçues en groupes de 2 et de 3 (5 = 3+2 ou 2+3 ; 7 = 3+2+2, 2+2+3, plus rarement 2+3+2), mesures changeantes en contraste avec le 4/4 d'une section voisine, dissonance de groupement et de décalage (Krebs) ; exemples : « Free Will », « Changes », « Purple Rain », « Them Bones », « For Those About to Rock », « Rock and Roll », Tool"
+    url: "https://mtosmt.org/issues/mto.14.20.2/mto.14.20.2.biamonte.html"
+  - title: "The microtonal music theory behind viral math rockers Angine de Poitrine"
+    author: "Ethan Hein"
+    venue: "MusicRadar, 30 mars 2026"
+    kind: article
+    note: "Mesures du groupe : 10/4 (« Mata Zylek »), 17/4 (« Sherpa »), 7/4 ou 28/4 selon le découpage (« Fabienk »)"
+    url: "https://www.musicradar.com/guitars/they-describe-themselves-as-a-mantra-rock-dada-pythago-cubist-orchestra-and-the-band-name-translates-to-angina-of-the-chest-the-microtonal-music-theory-behind-viral-math-rockers-angine-de-poitrine"
+---
+
+import OddMeterLab from '../../../islands/OddMeterLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+Le 4/4 se divise en parts égales. Une mesure à 5 ou à 7 ne le peut pas : l'oreille la découpe en groupes de 2 et de 3. Et une chanson peut aussi changer de mesure en route.
+
+## Cinq, sept : des temps inégaux
+
+<Term lang="fr" term="Mesure asymétrique">
+  Une mesure dont les temps se groupent en paquets inégaux, de 2 et de 3. Biamonte, après London, la dit non isochrone : ses groupes n'ont pas tous la même durée.
+</Term>
+
+D'après Biamonte, un 5 s'entend 3+2 ou 2+3, un 7 plutôt 3+2+2 ou 2+2+3, plus rarement 2+3+2. Le groupe de 3 donne la sensation de « boiter ». Écoute chaque mesure : le clic le plus aigu ouvre la mesure, le moyen ouvre chaque groupe.
+
+<OddMeterLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Compter en 2 et en 3" start="7/8" />
+
+## Changer de mesure en route
+
+Une mesure peut aussi changer d'une mesure à l'autre. Biamonte relève ces changements surtout aux charnières : une intro contre un couplet, un couplet contre un refrain.
+
+<Table title="Mesures changeantes, d'après Biamonte" icon="table">
+
+| Morceau | Ce qui change |
+| --- | --- |
+| Rush, « Free Will » | couplet en 6, 7, 6, 7, 6, 8 temps ; refrain en 4/4 |
+| David Bowie, « Changes » | quatre mesures du refrain passent à 3 temps |
+| Prince, « Purple Rain » | une mesure de 2 temps glissée entre deux phrases |
+| Alice in Chains, « Them Bones » | couplets en 7/4, refrains en 4/4 |
+
+</Table>
+
+Alterner une mesure à 3 et une mesure à 4 donne un cycle de 7 temps. Dans le labo, « 3/4 + 4/4 » le fait entendre.
+
+## Le piège : un 4/4 découpé autrement
+
+Une mesure peut sonner « bizarre » sans changer de chiffrage. Biamonte distingue la dissonance de groupement (on regroupe les divisions autrement, comme 3+3+2) de la dissonance de décalage (le motif tombe à côté des temps). Le 4/4 reste là, dessous.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Huit croches groupées 3+3+2 : quelle mesure ?" options={['7/8', '4/4', '5/4']} answer={1} explain="3+3+2 = 8 croches : c'est toujours une mesure à 4/4, seulement regroupée autrement." />
+
+Biamonte cite le 3+3+3+3+2+2 du riff de « For Those About to Rock » (AC/DC) et le 3+3+2 de « Rock and Roll » (Led Zeppelin). La leçon « Syncope et groove » fait jouer ces groupements.
+
+## Son rôle dans une chanson
+
+D'après Biamonte, une mesure inhabituelle sert souvent à marquer une section : couplet instable, refrain qui retombe en 4/4. Dans « Them Bones », le couplet en 7/4 reste lâche, le refrain en 4/4 resserre tout.
+
+<Callout lang="fr" kind="tip">
+  Pour repérer une mesure, tape du pied sur le premier temps et compte jusqu'au retour du motif. Si le compte tombe sur 5, 7 ou change en route, recompte en groupes de 2 et de 3.
+</Callout>
+
+Tool pousse le procédé le plus loin dans le corpus de Biamonte : mesures qui changent sans cesse, groupements qui se chevauchent.
+
+## Angine de Poitrine : 10, 17, 28
+
+Le duo québécois Angine de Poitrine joue presque tout en mesures longues. Ethan Hein (MusicRadar, 2026) en compte quelques-unes.
+
+<Stats items={[{ value: '10/4', label: '« Mata Zylek »' }, { value: '17/4', label: '« Sherpa »' }, { value: '7/4 ou 28/4', label: '« Fabienk », selon le découpage' }]} />
+
+Le 28/4 de « Fabienk » montre qu'un même morceau se compte de plusieurs façons : quatre mesures à 7, ou une grande mesure à 28. Hein ne tranche pas.
+
+<Takeaway lang="fr">
+
+- Une **mesure asymétrique** (5, 7…) se compte en groupes de 2 et de 3.
+- Une chanson peut **changer de mesure**, souvent d'une section à l'autre.
+- Un 3+3+2 reste du **4/4** : il groupe les divisions autrement.
+
+</Takeaway>

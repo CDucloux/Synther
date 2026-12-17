@@ -1,0 +1,121 @@
+---
+lesson: microtones
+lang: fr
+sections: [tuning, octave, harmonics, globe, knob]
+description: "Entre deux touches du piano, il reste des hauteurs : on les mesure en cents. Le quart de ton (50 cents) ouvre une échelle de 24 notes, et la tierce neutre, ni mineure ni majeure."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapitre 1"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (livre en ligne de l'auteur)"
+    kind: book
+    note: "Demi-ton = rapport d'environ 1,059 ; cent = centième de demi-ton ; environ 3 cents perceptibles ; hauteur MIDI m = 69 + 12 log2(f / 440), valable pour toute valeur non entière"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "The microtonal music theory behind viral math rockers Angine de Poitrine"
+    author: "Ethan Hein"
+    venue: "MusicRadar, 30 mars 2026"
+    kind: article
+    note: "Angine de Poitrine joue en 24 notes égales par octave (quarts de ton) sur un instrument à deux manches frettés en quarts de ton ; King Gizzard and the Lizard Wizard aussi, d'après la musique turque"
+    url: "https://www.musicradar.com/guitars/they-describe-themselves-as-a-mantra-rock-dada-pythago-cubist-orchestra-and-the-band-name-translates-to-angina-of-the-chest-the-microtonal-music-theory-behind-viral-math-rockers-angine-de-poitrine"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Microtuning par programme (p. 33 : Equal Temp, Pure Major, Pythagorean, Werckmeister, Slendro, Pelog, AFX 001 à 006, USER SCALE et USER OCTAVE 1 à 6), Program Tuning ±50 cents, édition des notes en cents en GLOBAL EDIT (p. 43, 45)"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "OSC 2 FREQ : désaccord continu de -7 à +7 demi-tons ; pitch bend de ±7 demi-tons par défaut"
+---
+
+import MicroLab from '../../../islands/MicroLab.svelte';
+import Keyboard from '../../../islands/Keyboard.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Le piano découpe l'octave en douze demi-tons égaux. Mais la hauteur est continue : entre deux touches voisines, il reste une infinité de notes. La musique microtonale va les chercher.
+
+## Le cent, unité des petits écarts
+
+Puckette définit le cent comme le centième d'un demi-ton tempéré. Un écart en cents se calcule à partir du rapport des fréquences.
+
+<Formula math={`c = 1200 log_2 (f_2 / f_1)`} caption="c = écart en cents, f1 et f2 = fréquences des deux notes">c = 1200 × log2(f2 / f1)</Formula>
+
+Une octave double la fréquence : 1 200 cents. Un demi-ton multiplie la fréquence par 1,059 environ : 100 cents. Puckette ajoute qu'une oreille attentive distingue environ 3 cents.
+
+<Stats items={[{ value: '1 200', label: 'cents par octave' }, { value: '100', label: 'cents par demi-ton' }, { value: '≈ 3', label: 'cents : le plus petit écart perceptible' }]} />
+
+## Le quart de ton et la tierce neutre
+
+Couper chaque demi-ton en deux donne des pas de 50 cents : le quart de ton. L'octave compte alors 24 notes égales, qu'on note 24-TET (24 notes en tempérament égal).
+
+<Term lang="fr" term="Tierce neutre">
+  Une tierce de 350 cents, à mi-chemin entre la mineure (300) et la majeure (400). Ni triste ni gaie : elle sonne « entre les deux ».
+</Term>
+
+Fais glisser la tierce de l'accord, ou monte l'échelle en quarts de ton. Les points verts marquent les notes jouées sur la règle des cents.
+
+<MicroLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Entre les touches" />
+
+Sur le clavier, la tierce neutre au-dessus de Do tombe entre Mi♭ et Mi : aucune touche ne la joue.
+
+<Keyboard client:visible={{ rootMargin: '600px' }} lang="fr" title="La tierce neutre tombe entre ces deux touches" from={60} marks={[60, 63, 64]} flats />
+
+Sur le manche aussi, elle tombe entre deux cases. Une frette de quart de ton se placerait entre la case 6 et la case 7 de la corde de La.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="fr" title="Do, puis Mi♭ et Mi : la neutre est entre les deux" frets={8} marks={[{ string: 'A', fret: 3, label: 'Do' }, { string: 'A', fret: 6, label: 'Mi♭' }, { string: 'A', fret: 7, label: 'Mi' }]} />
+
+## Les harmoniques ne tombent pas sur le piano
+
+La série des harmoniques n'obéit pas aux douze demi-tons. Avec la formule du cent, on mesure l'écart entre chaque harmonique et la touche la plus proche.
+
+<Table title="Harmoniques et touches du piano (cents au-dessus de la fondamentale, calcul)" icon="harmonics">
+
+| Harmonique | Cents | Touche proche | Écart |
+| --- | --- | --- | --- |
+| 3 | 1 902 | quinte, 1 900 | 2 |
+| 5 | 2 786 | tierce, 2 800 | 14 plus bas |
+| 7 | 3 369 | 7e min., 3 400 | 31 plus bas |
+
+</Table>
+
+La tierce pure (rapport 5:4) vaut 386 cents : plus basse que la tierce du piano. La 7e harmonique tombe 31 cents sous la septième mineure, presque un tiers de demi-ton.
+
+## Angine de Poitrine : 24 notes par octave
+
+<Callout lang="fr" kind="tip" title="Ce qu'en dit Ethan Hein (MusicRadar, 2026)">
+  Le duo québécois joue en 24-TET : son instrument à deux manches, guitare et basse, porte des frettes de quart de ton. King Gizzard and the Lizard Wizard joue lui aussi en quarts de ton, en s'inspirant de la musique turque.
+</Callout>
+
+Une guitare en quarts de ton garde toutes les notes du piano et en ajoute une entre chaque. Le musicien peut donc jouer « normal », puis glisser une tierce ou une septième neutre.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Jouer entre les touches">
+  <div slot="xd">
+
+1. `EDIT MODE` jusqu'à GLOBAL EDIT, puis bouton `11` (USER OCTAVE) : choisis USER OCTAVE 1.
+2. Joue un Mi, tourne `PROGRAM/VALUE` jusqu'à -50 cents. Fais de même pour le Si : tierce et septième deviennent neutres au-dessus de Do.
+3. Dans le programme, PROGRAM EDIT, bouton `6` (PITCH SETTINGS), `Microtuning` = USER OCTAVE 1. Les gammes Slendro et Pelog sont aussi prêtes à l'emploi.
+
+  </div>
+  <div slot="messenger">
+
+1. Pas de réglage microtonal sur le clavier : le Messenger reste en demi-tons.
+2. `OSC 2 FREQ` règle l'oscillateur 2 en continu, de -7 à +7 demi-tons : place-le sur une tierce neutre au-dessus de l'oscillateur 1, à l'oreille.
+3. Le pitch bend (±7 demi-tons par défaut) et le `GLIDE` atteignent aussi toutes les hauteurs entre les touches.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le **cent** mesure les petits écarts : 100 par demi-ton, 1 200 par octave.
+- Le **quart de ton** (50 cents) donne 24 notes par octave et la **tierce neutre** (350 cents).
+- Les **harmoniques** 5 et 7 tombent entre les touches du piano.
+
+</Takeaway>

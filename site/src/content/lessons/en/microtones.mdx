@@ -1,0 +1,121 @@
+---
+lesson: microtones
+lang: en
+sections: [tuning, octave, harmonics, globe, knob]
+description: "Between two piano keys there are still pitches: we measure them in cents. The quarter tone (50 cents) opens a 24-note scale, and the neutral third, neither minor nor major."
+sources:
+  - title: "The Theory and Technique of Electronic Music, chapter 1"
+    author: "Miller Puckette"
+    venue: "World Scientific, 2007 (the author's online book)"
+    kind: book
+    note: "Half-step = ratio of about 1.059; cent = hundredth of a half-step; about 3 cents discernible; MIDI pitch m = 69 + 12 log2(f / 440), valid for any non-integer value"
+    url: "http://msp.ucsd.edu/techniques.htm"
+  - title: "The microtonal music theory behind viral math rockers Angine de Poitrine"
+    author: "Ethan Hein"
+    venue: "MusicRadar, 30 March 2026"
+    kind: article
+    note: "Angine de Poitrine plays in 24 equal notes per octave (quarter tones) on a double-neck instrument fretted in quarter tones; King Gizzard and the Lizard Wizard too, drawing on Turkish music"
+    url: "https://www.musicradar.com/guitars/they-describe-themselves-as-a-mantra-rock-dada-pythago-cubist-orchestra-and-the-band-name-translates-to-angina-of-the-chest-the-microtonal-music-theory-behind-viral-math-rockers-angine-de-poitrine"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "Microtuning per program (p. 33: Equal Temp, Pure Major, Pythagorean, Werckmeister, Slendro, Pelog, AFX 001 to 006, USER SCALE and USER OCTAVE 1 to 6), Program Tuning ±50 cents, notes edited in cents in GLOBAL EDIT (p. 43, 45)"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "OSC 2 FREQ: continuous detune from -7 to +7 semitones; pitch bend ±7 semitones by default"
+---
+
+import MicroLab from '../../../islands/MicroLab.svelte';
+import Keyboard from '../../../islands/Keyboard.svelte';
+import Fretboard from '../../../islands/Fretboard.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The piano slices the octave into twelve equal semitones. But pitch is continuous: between two neighbouring keys lies an infinity of notes. Microtonal music goes looking for them.
+
+## The cent, unit of small gaps
+
+Puckette defines the cent as one hundredth of a tempered semitone. A gap in cents is computed from the ratio of the frequencies.
+
+<Formula math={`c = 1200 log_2 (f_2 / f_1)`} caption="c = gap in cents, f1 and f2 = frequencies of the two notes">c = 1200 × log2(f2 / f1)</Formula>
+
+An octave doubles the frequency: 1,200 cents. A semitone multiplies it by about 1.059: 100 cents. Puckette adds that an attentive ear can tell about 3 cents apart.
+
+<Stats items={[{ value: '1,200', label: 'cents per octave' }, { value: '100', label: 'cents per semitone' }, { value: '≈ 3', label: 'cents: the smallest audible gap' }]} />
+
+## The quarter tone and the neutral third
+
+Splitting each semitone in two gives 50-cent steps: the quarter tone. The octave then holds 24 equal notes, written 24-TET (24-tone equal temperament).
+
+<Term lang="en" term="Neutral third">
+  A third of 350 cents, halfway between minor (300) and major (400). Neither sad nor happy: it sounds "in between".
+</Term>
+
+Slide the chord's third, or climb the scale in quarter tones. The green dots mark the notes played on the cents ruler.
+
+<MicroLab client:visible={{ rootMargin: '600px' }} lang="en" title="Between the keys" />
+
+On the keyboard, the neutral third above C falls between E♭ and E: no key plays it.
+
+<Keyboard client:visible={{ rootMargin: '600px' }} lang="en" title="The neutral third falls between these two keys" from={60} marks={[60, 63, 64]} flats />
+
+On the neck it also falls between two frets. A quarter-tone fret would sit between frets 6 and 7 on the A string.
+
+<Fretboard client:visible={{ rootMargin: '600px' }} lang="en" title="C, then E♭ and E: the neutral one lies between" frets={8} marks={[{ string: 'A', fret: 3, label: 'C' }, { string: 'A', fret: 6, label: 'E♭' }, { string: 'A', fret: 7, label: 'E' }]} />
+
+## Harmonics miss the piano keys
+
+The harmonic series does not follow the twelve semitones. With the cent formula, we can measure the gap between each harmonic and the nearest key.
+
+<Table title="Harmonics and piano keys (cents above the fundamental, calculated)" icon="harmonics">
+
+| Harmonic | Cents | Nearest key | Gap |
+| --- | --- | --- | --- |
+| 3 | 1,902 | fifth, 1,900 | 2 |
+| 5 | 2,786 | third, 2,800 | 14 lower |
+| 7 | 3,369 | min. 7th, 3,400 | 31 lower |
+
+</Table>
+
+The just third (5:4 ratio) is 386 cents: lower than the piano's third. The 7th harmonic falls 31 cents under the minor seventh, almost a third of a semitone.
+
+## Angine de Poitrine: 24 notes per octave
+
+<Callout lang="en" kind="tip" title="What Ethan Hein says (MusicRadar, 2026)">
+  The Quebec duo plays in 24-TET: its double-neck instrument, guitar and bass, carries quarter-tone frets. King Gizzard and the Lizard Wizard also play in quarter tones, drawing on Turkish music.
+</Callout>
+
+A quarter-tone guitar keeps every piano note and adds one between each. The player can play "normally", then slip in a neutral third or seventh.
+
+## On your synth
+
+<OnYourSynth lang="en" title="Playing between the keys">
+  <div slot="xd">
+
+1. `EDIT MODE` to GLOBAL EDIT, then button `11` (USER OCTAVE): choose USER OCTAVE 1.
+2. Play an E, turn `PROGRAM/VALUE` down to -50 cents. Do the same for B: the third and seventh above C become neutral.
+3. In the program, PROGRAM EDIT, button `6` (PITCH SETTINGS), `Microtuning` = USER OCTAVE 1. The Slendro and Pelog scales are ready to use too.
+
+  </div>
+  <div slot="messenger">
+
+1. No microtonal setting for the keyboard: the Messenger stays in semitones.
+2. `OSC 2 FREQ` sets oscillator 2 continuously, from -7 to +7 semitones: place it a neutral third above oscillator 1, by ear.
+3. Pitch bend (±7 semitones by default) and `GLIDE` also reach every pitch between the keys.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **cent** measures small gaps: 100 per semitone, 1,200 per octave.
+- The **quarter tone** (50 cents) gives 24 notes per octave and the **neutral third** (350 cents).
+- **Harmonics** 5 and 7 fall between the piano keys.
+
+</Takeaway>
