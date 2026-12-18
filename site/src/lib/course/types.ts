@@ -35,6 +35,7 @@ import type { SupersawSettings } from '../supersaw';
 import type { PatchSettings } from '../patch-builder';
 import type { KitSettings } from '../drum-kit';
 import type { FluteSettings } from '../flute';
+import type { EPianoSettings } from '../epiano';
 import type { HammondSettings } from '../hammond';
 import type { DriveSettings } from '../drive';
 import type { WavetableSettings } from '../wavetable';
@@ -132,6 +133,8 @@ export interface EarQuestion {
   kit?: KitSettings[];
   /** Flûtes (`flute.ts`) : la phrase avec chaque réglage, l'un après l'autre. */
   flute?: FluteSettings[];
+  /** Pianos électriques (`epiano.ts`) : une mesure avec chaque réglage, l'une après l'autre. */
+  epiano?: EPianoSettings[];
   /** Orgue Hammond (`hammond.ts`) : deux accords avec chaque réglage, l'un après l'autre. */
   hammond?: HammondSettings[];
   /** Saturation (`drive.ts`) : la phrase ou l'accord avec chaque réglage, l'un après l'autre. */

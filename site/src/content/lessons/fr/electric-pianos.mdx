@@ -1,0 +1,140 @@
+---
+lesson: electric-pianos
+lang: fr
+sections: [tuning, filter, table, stack, knob]
+description: "Le Rhodes et le Wurlitzer frappent une lame d'acier, et c'est leur micro, non linéaire, qui fait leur timbre. La FM du DX7 imite le tout avec deux paires d'opérateurs."
+sources:
+  - title: "The Electromagnetically Sustained Rhodes Piano"
+    author: "Greg Shear, Matthew Wright"
+    venue: "Actes de NIME 2011, Oslo"
+    kind: paper
+    note: "Lame (tine) en poutre d'acier encastrée, 1,5 mm de diamètre, 18 à 157 mm de long ; fondamentales de 27 Hz à 4,2 kHz (88 touches), 41 Hz à 2,6 kHz (73 touches) ; lame et tonebar = diapason asymétrique ; partiels inharmoniques, le premier plusieurs fois plus haut ; micro non linéaire : lame sur l'axe = fondamentale et impaires affaiblies, deuxième harmonique dominante (voicing)"
+    url: "https://zenodo.org/records/1178161/files/nime2011_014.pdf"
+  - title: "Real-time Physical Model of a Wurlitzer and Rhodes Electric Piano"
+    author: "Florian Pfeifle"
+    venue: "DAFx-17, Édimbourg, 2017"
+    kind: paper
+    note: "Lame du Rhodes qui vibre presque en sinus, signal du micro plus complexe ; micro du Wurlitzer = condensateur (plaque chargée, lame à la masse), capacité inverse de la distance ; 170 V d'après le manuel, 130 V mesurés ; frappe plus forte = son plus riche"
+    url: "https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_79.pdf"
+  - title: "Synth School, part 10 : Modelling Electric Instruments"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, août 1998"
+    kind: article
+    note: "Marteau = excitateur, micro = modificateur ; la place du micro, paramètre clé des modèles (Technics WSA1, Korg Z1), du son brillant et fin au son rond"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-10"
+  - title: "Practically FM, part 3"
+    author: "Martin Russ"
+    venue: "Sound On Sound, juillet 1988"
+    kind: article
+    note: "Algorithmes 5 ou 6 pour presque tous les pianos électriques du DX7 ; « lame » de Rhodes = modulante en rapport 11 ou 13 ; la vélocité doit changer le timbre, pas seulement le volume"
+    url: "https://www.muzines.co.uk/articles/practically-fm/3945"
+  - title: "Synth Secrets 42 et 45 : Synthesizing Pianos"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, 2002-2003"
+    kind: article
+    note: "Un bon patch analogique de piano finit par sonner Wurlitzer ou Rhodes, jamais piano à queue ; le DX7 imitait remarquablement les pianos électriques"
+  - title: "The story behind Dreamer by Supertramp"
+    venue: "Louder, janvier 2026"
+    kind: article
+    note: "Roger Hodgson a écrit « Dreamer » sur le premier Wurlitzer du groupe"
+    url: "https://www.loudersound.com/features/the-story-behind-dreamer-by-supertramp"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE VPM (une porteuse, une modulante), types Decay1 et Decay2 (modulation qui décroît), SHAPE = MOD DEPTH, SHIFT + SHAPE = RATIO OFFSET (p. 19-20)"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "MOD DESTINATION 1->2 FM (l'oscillateur 1 module la fréquence du 2), A ENV VEL et F ENV VEL (vélocité vers les enveloppes)"
+---
+
+import EPianoLab from '../../../islands/EPianoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un piano électrique n'a pas de cordes. Un marteau frappe une petite lame d'acier, et un micro la capte. Ce micro ne se contente pas d'écouter : il déforme le signal, et c'est lui qui fait le timbre.
+
+## Une lame, pas une corde
+
+<Term lang="fr" term="Lame (tine) et tonebar">
+  Dans le Rhodes, chaque note est une fine tige d'acier, fixée d'un côté, libre de l'autre. Elle est couplée à une barre de laiton, la tonebar : à deux, elles forment un diapason asymétrique qui garde l'énergie du coup de marteau.
+</Term>
+
+Shear et Wright décrivent ces lames : très fines, de longueurs très différentes selon la note.
+
+<Stats items={[{ value: '1,5 mm', label: 'diamètre d’une lame' }, { value: '18 à 157 mm', label: 'longueur, de l’aigu au grave' }, { value: '27 Hz à 4,2 kHz', label: 'fondamentales du modèle 88 touches' }]} />
+
+Une lame fixée d'un seul côté n'a pas des harmoniques entières, comme une corde. Son premier partiel tombe plusieurs fois plus haut, à un rapport non entier : d'où le petit côté cloche de l'attaque, qui s'éteint vite.
+
+## Le micro fait le son
+
+D'après Pfeifle, la lame vibre presque en sinus ; c'est le signal du micro qui est complexe. Le champ magnétique n'est pas uniforme : selon la place de la lame, le micro tord la forme d'onde. Shear et Wright le mesurent : lame décalée de l'axe, la fondamentale domine ; lame sur l'axe, fondamentale et harmoniques impaires s'effacent, la deuxième harmonique prend le dessus.
+
+<EPianoLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Lame, micro, frappe" />
+
+Frappe plus fort : la lame balaie une plus grande part du champ, le micro distord davantage. C'est le « bark » du Rhodes joué fort. Régler la hauteur des lames pour changer ce timbre s'appelle le voicing.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Lame pile sur l'axe du micro : quelle composante domine ?" options={['La fondamentale', 'La deuxième harmonique', 'Le premier partiel inharmonique']} answer={1} explain="Sur l'axe, le champ est symétrique de part et d'autre : chaque aller-retour de la lame donne deux bosses. La fondamentale et les impaires s'effacent, la deuxième harmonique domine." />
+
+## Wurlitzer : un condensateur
+
+Le Wurlitzer frappe aussi une lame (reed), mais son micro est électrostatique. La lame, à la masse, vibre dans une découpe d'une plaque chargée : l'ensemble forme un condensateur dont la capacité varie comme l'inverse de la distance. Le manuel annonce 170 V sur la plaque ; Pfeifle en mesure 130 sur son instrument.
+
+<Table title="Rhodes et Wurlitzer" icon="table">
+
+| | Rhodes | Wurlitzer |
+| --- | --- | --- |
+| Source | lame + tonebar | lame (reed) |
+| Micro | magnétique | condensateur |
+| Ce qui tord le signal | champ autour de l'axe du micro | capacité en 1 / distance |
+| Joué fort | plus d'harmoniques (bark) | plus d'harmoniques |
+
+</Table>
+
+Wiffen rappelle que la place du micro était le grand réglage des musiciens des années 70 : d'un côté un son brillant et fin, de l'autre un son rond. Les modèles physiques (Technics WSA1, Korg Z1) en ont fait un réglage en direct.
+
+<SongRef lang="fr" artist="Supertramp" title="Dreamer" year={1974}>Roger Hodgson l'a écrite sur le premier Wurlitzer du groupe, d'après Louder.</SongRef>
+
+## Le piano FM du DX7
+
+Reid note que le DX7 imitait remarquablement Rhodes, Wurlitzer et Hohner. Martin Russ (SOS, 1988) en donne la logique : presque tous les pianos électriques du DX7 partent des algorithmes 5 ou 6, avec des paires porteuse et modulante.
+
+<Callout lang="fr" kind="tip" title="La recette de Russ">
+  Une paire en rapport proche de 1:1 fait le corps. Pour la « lame » d'un Rhodes, une modulante en rapport élevé, 11 ou 13, avec une enveloppe très courte. Et la vélocité doit changer le timbre, pas seulement le volume.
+</Callout>
+
+Dans le labo, « Piano FM » suit cette recette : le potard « Lame 13:1 » règle la quantité de ce tink d'attaque.
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Un piano électrique">
+  <div slot="xd">
+
+1. `MULTI ENGINE` sur VPM, `TYPE` Decay1 : la modulation décroît après l'attaque, comme le tink d'une lame.
+2. `SHAPE` règle la profondeur de modulation (MOD DEPTH) ; `SHIFT` + `SHAPE` choisit le rapport (RATIO OFFSET) : monte-le pour une attaque plus métallique.
+3. Dans le `MIXER`, monte `MULTI` et baisse les VCO ; AMP EG : `ATTACK` 0, `DECAY` long, `SUSTAIN` 0.
+
+  </div>
+  <div slot="messenger">
+
+1. Le Messenger est monophonique : une note à la fois, pas d'accords.
+2. Deux oscillateurs en triangle, `MOD DESTINATION` sur 1->2 FM et un peu de `MOD AMOUNT` : la FM donne le tink.
+3. Enveloppe d'amplitude : `ATTACK` au minimum, `DECAY` long, `SUSTAIN` au minimum ; enveloppe de filtre plus courte, pour fermer l'attaque brillante.
+4. `A ENV VEL` et `F ENV VEL` allumés : joué fort, plus fort et plus brillant.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Le Rhodes et le Wurlitzer frappent une **lame** d'acier, pas une corde : partiels inharmoniques à l'attaque.
+- Le **micro** fait le timbre : magnétique (Rhodes) ou condensateur (Wurlitzer), non linéaire, plus riche joué fort.
+- La **FM** les imite : paire 1:1 pour le corps, modulante en rapport 11 ou 13 pour la lame.
+
+</Takeaway>

@@ -35,6 +35,7 @@ import { playSupersaws } from './supersaw';
 import { playPatches } from './patch-builder';
 import { playKits } from './drum-kit';
 import { playFlutes } from './flute';
+import { playEPianos } from './epiano';
 import { playHammonds } from './hammond';
 import { playDrives } from './drive';
 import { playWavetables } from './wavetable';
@@ -214,6 +215,10 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   }
   if (question.hammond) {
     const voice = playHammonds(question.hammond, seconds / question.hammond.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.epiano) {
+    const voice = playEPianos(question.epiano, seconds / question.epiano.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.flute) {

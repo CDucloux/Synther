@@ -1,0 +1,140 @@
+---
+lesson: electric-pianos
+lang: en
+sections: [tuning, filter, table, stack, knob]
+description: "The Rhodes and the Wurlitzer strike a steel tine, and their non-linear pickup makes the tone. FM on the DX7 imitates it all with two operator pairs."
+sources:
+  - title: "The Electromagnetically Sustained Rhodes Piano"
+    author: "Greg Shear, Matthew Wright"
+    venue: "Proceedings of NIME 2011, Oslo"
+    kind: paper
+    note: "Tine = clamped steel beam, 1.5 mm across, 18 to 157 mm long; fundamentals from 27 Hz to 4.2 kHz (88 keys), 41 Hz to 2.6 kHz (73 keys); tine and tonebar = asymmetrical tuning fork; inharmonic partials, the first several times higher; non-linear pickup: tine on the axis = fundamental and odd harmonics reduced, second harmonic strongest (voicing)"
+    url: "https://zenodo.org/records/1178161/files/nime2011_014.pdf"
+  - title: "Real-time Physical Model of a Wurlitzer and Rhodes Electric Piano"
+    author: "Florian Pfeifle"
+    venue: "DAFx-17, Edinburgh, 2017"
+    kind: paper
+    note: "Rhodes tine moves almost sinusoidally, the pickup signal is more complex; Wurlitzer pickup = capacitor (charged plate, grounded reed), capacitance inversely proportional to distance; 170 V according to the manual, 130 V measured; harder strike = richer sound"
+    url: "https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_79.pdf"
+  - title: "Synth School, part 10: Modelling Electric Instruments"
+    author: "Paul Wiffen"
+    venue: "Sound On Sound, August 1998"
+    kind: article
+    note: "Hammer = driver, pickup = modifier; pickup position, the key parameter of the models (Technics WSA1, Korg Z1), from bright and thin to round"
+    url: "https://www.soundonsound.com/techniques/synth-school-part-10"
+  - title: "Practically FM, part 3"
+    author: "Martin Russ"
+    venue: "Sound On Sound, July 1988"
+    kind: article
+    note: "Algorithms 5 or 6 for nearly all DX7 electric pianos; Rhodes \"tine\" = modulator at ratio 11 or 13; velocity should change the tone, not just the level"
+    url: "https://www.muzines.co.uk/articles/practically-fm/3945"
+  - title: "Synth Secrets 42 and 45: Synthesizing Pianos"
+    author: "Gordon Reid"
+    venue: "Sound On Sound, 2002-2003"
+    kind: article
+    note: "A good analogue piano patch ends up sounding like a Wurlitzer or Rhodes, never a grand; the DX7 imitated electric pianos remarkably well"
+  - title: "The story behind Dreamer by Supertramp"
+    venue: "Louder, January 2026"
+    kind: article
+    note: "Roger Hodgson wrote \"Dreamer\" on the band's first Wurlitzer"
+    url: "https://www.loudersound.com/features/the-story-behind-dreamer-by-supertramp"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "MULTI ENGINE VPM (one carrier, one modulator), Decay1 and Decay2 types (decaying modulation), SHAPE = MOD DEPTH, SHIFT + SHAPE = RATIO OFFSET (p. 19-20)"
+  - title: "Messenger User's Manual"
+    author: "Moog"
+    kind: manual
+    note: "MOD DESTINATION 1->2 FM (oscillator 1 modulates oscillator 2's frequency), A ENV VEL and F ENV VEL (velocity to the envelopes)"
+---
+
+import EPianoLab from '../../../islands/EPianoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+An electric piano has no strings. A hammer strikes a small steel tine, and a pickup senses it. The pickup does more than listen: it distorts the signal, and that is what makes the tone.
+
+## A tine, not a string
+
+<Term lang="en" term="Tine and tonebar">
+  In a Rhodes, each note is a thin steel rod, fixed at one end, free at the other. It is paired with a brass bar, the tonebar: together they form an asymmetrical tuning fork that stores the energy of the hammer blow.
+</Term>
+
+Shear and Wright describe these tines: very thin, and very different in length from note to note.
+
+<Stats items={[{ value: '1.5 mm', label: 'tine diameter' }, { value: '18 to 157 mm', label: 'length, treble to bass' }, { value: '27 Hz to 4.2 kHz', label: 'fundamentals of the 88-key model' }]} />
+
+A rod fixed at one end does not have whole-number harmonics like a string. Its first partial sits several times higher, at a non-integer ratio: hence the slightly bell-like attack, which dies away fast.
+
+## The pickup makes the sound
+
+According to Pfeifle, the tine moves almost as a sine; it is the pickup signal that is complex. The magnetic field is not uniform: depending on where the tine sits, the pickup bends the waveform. Shear and Wright measure it: tine off the axis, the fundamental dominates; tine on the axis, the fundamental and odd harmonics fade and the second harmonic takes over.
+
+<EPianoLab client:visible={{ rootMargin: '600px' }} lang="en" title="Tine, pickup, strike" />
+
+Strike harder: the tine sweeps more of the field, the pickup distorts more. That is the "bark" of a Rhodes played hard. Adjusting the tines' height to change this tone is called voicing.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Tine right on the pickup axis: which component dominates?" options={['The fundamental', 'The second harmonic', 'The first inharmonic partial']} answer={1} explain="On the axis, the field is symmetrical on both sides: each back-and-forth of the tine gives two bumps. The fundamental and odd harmonics fade, the second harmonic dominates." />
+
+## Wurlitzer: a capacitor
+
+The Wurlitzer also strikes a reed, but its pickup is electrostatic. The grounded reed vibrates in a cutout of a charged plate: together they form a capacitor whose capacitance varies with the inverse of the distance. The manual gives 170 V on the plate; Pfeifle measures 130 V on his instrument.
+
+<Table title="Rhodes and Wurlitzer" icon="table">
+
+| | Rhodes | Wurlitzer |
+| --- | --- | --- |
+| Source | tine + tonebar | reed |
+| Pickup | magnetic | capacitor |
+| What bends the signal | field around the pickup axis | capacitance in 1 / distance |
+| Played hard | more harmonics (bark) | more harmonics |
+
+</Table>
+
+Wiffen recalls that pickup position was the big adjustment for 70s players: bright and thin at one end, round at the other. Physical models (Technics WSA1, Korg Z1) made it a live control.
+
+<SongRef lang="en" artist="Supertramp" title="Dreamer" year={1974}>Roger Hodgson wrote it on the band's first Wurlitzer, according to Louder.</SongRef>
+
+## The DX7 FM piano
+
+Reid notes that the DX7 imitated the Rhodes, Wurlitzer and Hohner remarkably well. Martin Russ (SOS, 1988) gives the logic: nearly all DX7 electric pianos start from algorithms 5 or 6, with carrier and modulator pairs.
+
+<Callout lang="en" kind="tip" title="Russ's recipe">
+  A pair near 1:1 makes the body. For a Rhodes "tine", a modulator at a high ratio, 11 or 13, with a very short envelope. And velocity should change the tone, not just the level.
+</Callout>
+
+In the lab, "FM piano" follows this recipe: the "Tine 13:1" knob sets the amount of that attack tink.
+
+## On your synth
+
+<OnYourSynth lang="en" title="An electric piano">
+  <div slot="xd">
+
+1. `MULTI ENGINE` to VPM, `TYPE` Decay1: modulation decays after the attack, like a tine's tink.
+2. `SHAPE` sets the modulation depth (MOD DEPTH); `SHIFT` + `SHAPE` picks the ratio (RATIO OFFSET): raise it for a more metallic attack.
+3. In the `MIXER`, raise `MULTI` and lower the VCOs; AMP EG: `ATTACK` 0, `DECAY` long, `SUSTAIN` 0.
+
+  </div>
+  <div slot="messenger">
+
+1. The Messenger is monophonic: one note at a time, no chords.
+2. Two triangle oscillators, `MOD DESTINATION` to 1->2 FM and a little `MOD AMOUNT`: FM gives the tink.
+3. Amplitude envelope: `ATTACK` minimum, `DECAY` long, `SUSTAIN` minimum; a shorter filter envelope to close the bright attack.
+4. `A ENV VEL` and `F ENV VEL` on: played hard, louder and brighter.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The Rhodes and the Wurlitzer strike a steel **tine**, not a string: inharmonic partials at the attack.
+- The **pickup** makes the tone: magnetic (Rhodes) or capacitor (Wurlitzer), non-linear, richer when played hard.
+- **FM** imitates them: a 1:1 pair for the body, a modulator at ratio 11 or 13 for the tine.
+
+</Takeaway>
