@@ -25,6 +25,9 @@ import { playAliases } from './aliasing';
 import { playPriorities } from './priority';
 import { playPolyphonies } from './polyphony';
 import { playEffects } from './effects';
+import { playModFxs } from './modfx';
+import { playEchoes } from './echo';
+import { playReverbs } from './reverb';
 import { playArpeggios } from './arpeggio';
 import { playFilterSweeps } from './filter-sweep';
 import { playRisers } from './riser';
@@ -268,6 +271,21 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
   if (question.priority) {
     const ctx = audioContext();
     const voice = ctx && playPriorities(ctx, question.priority, seconds / question.priority.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.modfx) {
+    const ctx = audioContext();
+    const voice = ctx && playModFxs(ctx, question.modfx, seconds / question.modfx.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.echo) {
+    const ctx = audioContext();
+    const voice = ctx && playEchoes(ctx, question.echo, seconds / question.echo.length);
+    return timed(voice && (() => voice.stop()));
+  }
+  if (question.reverb) {
+    const ctx = audioContext();
+    const voice = ctx && playReverbs(ctx, question.reverb, seconds / question.reverb.length);
     return timed(voice && (() => voice.stop()));
   }
   if (question.effects) {

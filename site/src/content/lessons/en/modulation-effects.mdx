@@ -1,0 +1,163 @@
+---
+lesson: modulation-effects
+lang: en
+sections: [clock, filter, detune, wave, loop, keys, headphones, knob]
+description: "Chorus, flanger, phaser, tremolo, vibrato: what moves in each, and why they sound so different."
+sources:
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, no. 10, 1997"
+    kind: paper
+    note: "Table of delay ranges (vibrato 0 to 5 ms, flange 0 to 10 ms, chorus 1 to 30 ms, nominal 5, doubling 10 to 100 ms), blend, feedforward and feedback settings for each effect (vibrato: 0, 1, 0), quadrature stereo chorus, origin of the word flange"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Physical Audio Signal Processing: Flanging, Phasing, Chorus, Leslie"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford University, online book"
+    kind: book
+    note: "Flanger y(n) = x(n) + g x(n - M(n)), notches spaced fs/M, inverted mode (g = -1) that empties the bass, regen; phaser: four first-order allpasses for two notches, Univibe; chorus and Doppler shift; Leslie (rotating horn)"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
+  - title: "More Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 62, Sound On Sound, June 2004"
+    kind: article
+    note: "Chorus from 10 to 50 ms (wider than Dattorro's range), flanger shorter, a modulated delay moves the pitch"
+    url: "https://www.soundonsound.com/techniques/more-creative-synthesis-delays"
+  - title: "RC JUNO-60 Chorus"
+    author: "Roland"
+    kind: manual
+    note: "Mode I gentle, mode II deeper and wider, I+II together presented as a \"secret\" third mode"
+    url: "https://www.roland.com/us/products/rc_juno-60_chorus/"
+  - title: "TC Electronic June-60"
+    author: "Sound On Sound"
+    venue: "Review, Sound On Sound"
+    kind: article
+    note: "Juno chorus mono in, stereo out; the pedal lets you push I and II together, \"unlike\" the Juno (diverges from Roland)"
+    url: "https://www.soundonsound.com/reviews/tc-electronic-june-60"
+  - title: "Sound Workshop Gitarre #15: Nirvana, \"Come As You Are\""
+    author: "Thomas Dill"
+    venue: "bonedo.de, 25 July 2020"
+    kind: article
+    note: "Kurt Cobain plays the riff through an Electro-Harmonix Small Clone chorus"
+    url: "https://www.bonedo.de/artikel/einzelansicht/sound-workshop-gitarre-15-nirvana-come-as-you-are.html"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME = modulation speed, DEPTH), pp. 53 and 54 (CHORUS, ENSEMBLE, PHASER, FLANGER and their subtypes)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "No built-in effects; LFO 2 triangle from 0.05 to 12 Hz to pitch, cutoff or amp, depth on the mod wheel (p. 7)"
+---
+
+import ModFxLab from '../../../islands/ModFxLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Modulation effects make something in the sound move slowly. In chorus, flanger and vibrato, it is a delay; in a phaser, the phase; in tremolo, the volume. Each leaves a recognisable fingerprint, and the lab shows which.
+
+## A moving delay
+
+Take a very short delay line and sweep its delay time with an LFO. Depending on the delay length and how much dry you mix in, you get vibrato, flanger or chorus: Dattorro (AES, 1997) puts them on a single scale.
+
+<Table title="Delay ranges (Dattorro, 1997)" icon="clock">
+
+| Effect | Start | Typical | End |
+|---|---|---|---|
+| Vibrato | 0 ms | minimal | 5 ms |
+| Flanger | 0 ms | 1 ms | 10 ms |
+| Chorus | 1 ms | 5 ms | 30 ms |
+| Doubling | 10 ms | 20 ms | 100 ms |
+| Echo | 50 ms | 80 ms | beyond |
+
+</Table>
+
+Sources do not draw the borders in the same place. Reid (*Synth Secrets* 62) puts chorus between 10 and 50 ms, Dattorro between 1 and 30 ms. What matters: below 10 ms you hear a tone colour, not a copy; around 20 ms, a second voice.
+
+## Flanger: the sweeping comb filter
+
+Mix the dry signal with a copy delayed by a few milliseconds: some frequencies arrive out of phase and cancel. The spectrum gets regular teeth, a comb filter. Move the delay and the teeth slide: that is the flanger's passing jet.
+
+<Formula math={`Delta f = 1 / tau = 1 / "1 ms" = hl("1000 Hz")`} caption="spacing between two notches, tau = delay time (Smith, PASP)">Δf = 1 / τ = 1 / 1 ms = <b>1000 Hz</b></Formula>
+
+The shorter the delay, the wider the notches. Feedback (regen) sends the output back into the line: the notches stay, and sharp peaks rise between them, hence the metallic whistle. The name comes from the studio: someone slowed one of two tapes playing the same recording with a thumb on its flange.
+
+<ModFxLab client:visible={{ rootMargin: '600px' }} lang="en" title="Modulation effects" mode="flanger" />
+
+## Chorus: the detuned copy
+
+Stretch the delay to around 15 ms: the notches get so close they no longer read as a tone colour. What remains is the other side of a moving delay, the Doppler effect. When the delay shortens, the copy leaves faster than it enters: it goes slightly sharp. When it lengthens, it goes flat.
+
+<Formula math={`Delta_"max" = 2 pi f A = 2 pi times "0.8 Hz" times "3 ms" approx hl("26 cents")`} caption="f = LFO rate, A = delay excursion; sine LFO">Δmax = 2π f A = 2π × 0.8 Hz × 3 ms ≈ <b>26 cents</b></Formula>
+
+So the copy floats a few cents around the dry, like a second player who is never quite in tune: that is the chorus thickness. Dattorro describes a stereo chorus with two LFOs a quarter turn apart, one per side.
+
+<Callout lang="en" kind="tip">
+  The pitch shift depends on rate × excursion. A fast shallow chorus and a slow deep one move by the same amount: the first trembles, the second undulates. Compare in the lab by swapping Rate and Depth.
+</Callout>
+
+## Phaser: phase shift without delay
+
+A phaser has no delay line. It chains allpass filters: they pass every frequency at the same level but shift its phase, more as frequency rises. Mixed with the dry, that shift digs holes where it reaches half a turn.
+
+<Stats items={[{ value: '4', label: 'first-order allpasses' }, { value: '2', label: 'notches in the spectrum' }, { value: '0 cents', label: 'of pitch shift' }]} />
+
+Two stages make one notch (Smith). These notches are not evenly spaced like a flanger's: there are few, they are wide, and the ear hears a softer, almost vocal sweep. Smith cites the Univibe among the classic phasers.
+
+## Tremolo and vibrato
+
+Tremolo modulates volume: an LFO drives a VCA. Vibrato modulates pitch; in an effect, it is a modulated delay with no dry (Dattorro: blend 0, feedforward 1). People often mix up the words, but the ear does not.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In a delay-line vibrato, why is no dry signal mixed in?" options={['To avoid the comb filter and chorus', 'To keep the volume constant', 'To remove the Doppler shift']} answer={0} explain="With the dry, the moving copy would beat against it: you would hear chorus. On its own, it simply moves the pitch." />
+
+A Leslie cabinet blends both: a rotating horn moves towards and away from the listener. Doppler makes the vibrato, directivity makes the tremolo (Smith).
+
+## The Juno-60 chorus
+
+Roland's Juno-60 has a built-in chorus with two buttons, I and II, mono in and stereo out (SOS). Roland describes mode I as gentle and mode II as deeper and wider.
+
+<Callout lang="en" kind="warning">
+  Sources disagree on I + II. Roland's page for its RC JUNO-60 reissue calls pressing both a "secret" third mode. Sound On Sound, reviewing the TC June-60 pedal, says the opposite: the Juno did not allow it. No source we read gives the rates in hertz: the lab's values (I 0.5 Hz, II 0.8 Hz, I + II fast and light) are set by ear.
+</Callout>
+
+<ModFxLab client:visible={{ rootMargin: '600px' }} lang="en" title="Juno-style chorus" mode="juno" />
+
+## Listen
+
+<SongRef lang="en" artist="Nirvana" title="Come As You Are" year={1991} player="Kurt Cobain" at="intro" spotify="4P5KoWXOxwuobLmHXLMobV">
+The riff runs through an Electro-Harmonix Small Clone chorus (bonedo, 2020).
+</SongRef>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Chorus, flanger, phaser">
+  <div slot="messenger">
+
+1. The Messenger has no built-in effects: chorus, flanger and phaser go after it, as pedals or software.
+2. Vibrato: `LFO 2` to `pitch`, rate around 5 Hz, depth on the mod wheel. Tremolo: the same to `amp` (manual p. 7).
+3. Chorus without an effect: `OSC 2 FREQ` barely detuned, the two oscillators beat.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` on `MOD`, then `OFF/ON/SELECT` to pick the type: `CHORUS`, `ENSEMBLE`, `PHASER` or `FLANGER`. `TIME` sets the speed, `DEPTH` the depth (p. 23).
+2. `CHORUS` `Triphase`: three choruses with offset LFOs. `ENSEMBLE` `Stereo`: the string machine pad.
+3. `PHASER`: `Orange`, `Small` and `Black` model famous analogue phasers (p. 54). `FLANGER` `Mid Sweep`: the classic jet.
+4. No tremolo in the list: use a user effect or the amp.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Flanger**: a 1 to 10 ms delay mixed with the dry, evenly spaced notches that sweep; feedback makes them whistle.
+- **Chorus**: a longer moving delay, the copy floats by a few cents; **phaser**: allpasses, few notches, fixed pitch.
+- **Tremolo** = moving volume, **vibrato** = moving pitch (modulated delay with no dry).
+
+</Takeaway>

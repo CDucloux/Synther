@@ -25,6 +25,9 @@ import type { AliasListen } from '../aliasing';
 import type { PrioritySettings } from '../priority';
 import type { PolySettings } from '../polyphony';
 import type { EffectSettings } from '../effects';
+import type { ModFxSettings } from '../modfx';
+import type { EchoSettings } from '../echo';
+import type { ReverbSettings } from '../reverb';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
 import type { RiserSettings } from '../riser';
@@ -111,6 +114,12 @@ export interface EarQuestion {
   polyphony?: PolySettings[];
   /** Effets à retard (`effects.ts`) : la source passée par chaque réglage, l'un après l'autre. */
   effects?: EffectSettings[];
+  /** Effets de modulation (`modfx.ts`) : chorus, flanger, phaser, trémolo, l'un après l'autre. */
+  modfx?: ModFxSettings[];
+  /** Delay et looper (`echo.ts`), l'un après l'autre. */
+  echo?: EchoSettings[];
+  /** Réverbérations (`reverb.ts`), l'une après l'autre. */
+  reverb?: ReverbSettings[];
   /** Chœur (`choir.ts`) : un accord chanté avec chaque réglage, l'un après l'autre. */
   choir?: ChoirSettings[];
   /** Nappe (`pad.ts`) : deux accords de la suite avec chaque réglage, l'un après l'autre. */

@@ -1,0 +1,141 @@
+---
+lesson: delay
+lang: fr
+sections: [clock, metronome, loop, stack, wave, headphones, knob]
+description: "Caler le delay sur le tempo, doser le feedback, entendre ce que la bande ajoute, et faire tourner une boucle sans fin."
+sources:
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, n° 10, 1997"
+    kind: paper
+    note: "Doubling (double tracking imité, 10 à 100 ms, modulation au hasard), écho à partir de 50 ms, filtres passe-bas du premier ordre dans la boucle pour imiter l'absorption, écho fixe vers 80 ms = « l'écho d'Elvis Presley » (note attribuée à George Martin)"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 61, Sound On Sound, mai 2004"
+    kind: article
+    note: "Tape echo à têtes, feedback de 0 à 100 %, boucle de bande et tête d'effacement, ping-pong delay"
+    url: "https://www.soundonsound.com/techniques/creative-synthesis-delays"
+  - title: "RE-202 Space Echo, guide de démarrage"
+    author: "Roland"
+    kind: manual
+    note: "REPEAT RATE = vitesse de la bande (le timbre change avec elle), INTENSITY = feedback qui oscille tout à droite, SATURATION (préampli et saturation magnétique), WOW & FLUTTER, 12 modes avec 4 têtes de lecture (3 sur le RE-201)"
+    url: "https://static.roland.com/assets/media/pdf/RE-202_startup_guide_eng01_W.pdf"
+  - title: "Robert Fripp on the creation that made him feel « liberated »"
+    author: "Christopher Scapelliti"
+    venue: "Guitar Player, mis à jour le 3 octobre 2025"
+    kind: article
+    note: "Système d'Eno : deux magnétophones Revox A77 en boucle de feedback ; première séance le 8 septembre 1972, « The Heavenly Music Corporation » ; Terry Riley et Pauline Oliveros avant eux"
+    url: "https://www.guitarplayer.com/guitarists/robert-fripp-on-the-device-that-made-him-feel-truly-liberated"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME, DEPTH, SHIFT + DEPTH pour le dry/wet), p. 53 (DELAY : Stereo, Mono, Ping Pong, Hipass, Tape, One Tap, versions BPM, Doubling)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Aucun effet intégré"
+---
+
+import EchoLab from '../../../islands/EchoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un delay rend le son plus tard ; avec du feedback, il le rend encore et encore. Trois réglages font presque tout : le delay time, le feedback et ce que la boucle abîme à chaque tour. Poussé au bout, le delay devient un looper.
+
+## Court ou long : trois usages
+
+La longueur du delay change sa fonction. Court et sans feedback, il épaissit ou colle un écho à la note ; long, il répète la phrase. Dattorro (AES, 1997) donne les repères.
+
+<Table title="Du doubling à l'écho" icon="clock">
+
+| Usage | Delay time | Ce qu'on entend |
+|---|---|---|
+| Doubling | 10 à 100 ms, vers 20 | une seconde prise, la même phrase rejouée |
+| Slapback | vers 80 ms, un seul écho | la note qui rebondit sur un mur |
+| Écho | au-delà de 50 ms, avec feedback | des répétitions distinctes |
+
+</Table>
+
+Le doubling imite le double tracking, où le chanteur réenregistrait sa partie sur une seconde piste ; Dattorro conseille d'en moduler le delay au hasard, comme un humain qui ne chante jamais deux fois pareil. Il rapporte aussi, d'après George Martin, qu'un écho fixe vers 80 ms donne « l'écho d'Elvis Presley ».
+
+## Caler le delay sur le tempo
+
+Un écho qui tombe à côté du temps brouille le rythme ; calé dessus, il le complète. Le calcul part de la noire : 60 secondes divisées par le tempo.
+
+<Formula math={`t = 60 / "BPM" times v = 60 / 100 times 0.75 = hl("450 ms")`} caption="v = valeur de note en noires (croche pointée = 0,75)">t = 60 / BPM × v = 60 / 100 × 0,75 = <b>450 ms</b></Formula>
+
+La croche pointée est la valeur reine : l'écho tombe entre les doubles croches et dessine un motif qu'on ne joue pas. Le triolet (1/3 de noire) donne un balancement ternaire. Dans le labo, change le tempo pendant la lecture : en mode synchronisé, le delay suit.
+
+<EchoLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Delay" preset="quarter" />
+
+## Le feedback compte les répétitions
+
+Le feedback renvoie une part g de la sortie dans la ligne. Chaque écho est g fois plus faible que le précédent, soit une perte fixe en décibels à chaque tour.
+
+<Formula math={`n = 60 / (-20 log_10 g) = 60 / (-20 log_10 0.5) approx hl("10 échos")`} caption="nombre d'échos avant une chute de 60 dB">n = 60 / (−20 log₁₀ g) = 60 / 6 ≈ <b>10 échos</b></Formula>
+
+À 50 %, chaque écho perd 6 dB : dix répétitions avant le silence pratique. À 75 %, il n'en perd que 2,5 : environ vingt-quatre. À 100 %, plus rien ne s'éteint ; au-delà, chaque tour ajoute et le delay s'emballe, jusqu'à la saturation. Roland le dit du Space Echo : INTENSITY tout à droite, l'effet oscille.
+
+<Callout lang="fr" kind="warning">
+  Un delay qui s'emballe peut monter très fort très vite. Dans le labo, le préréglage « Emballement » sature la boucle pour la contenir ; garde le volume bas.
+</Callout>
+
+## Ce que la bande ajoute
+
+<Term lang="fr" term="Tape echo">
+  Écho à bande : une tête enregistre, une ou plusieurs têtes de lecture relisent plus loin, une tête d'effacement libère la bande. Le delay time dépend de l'écart des têtes et de la vitesse.
+</Term>
+
+Une bande n'est pas une copie parfaite. Le guide du RE-202 de Roland nomme ses défauts devenus des réglages : changer la vitesse (REPEAT RATE) change aussi le timbre, SATURATION ajoute la compression du préampli et de la bande, WOW & FLUTTER fait flotter la vitesse. Dattorro place des passe-bas dans la boucle pour imiter l'absorption : chaque tour perd des aigus.
+
+<Stats items={[{ value: '4', label: 'têtes de lecture sur le RE-202' }, { value: '3', label: 'sur le RE-201 d’origine' }, { value: '12', label: 'modes (combinaisons de têtes)' }]} />
+
+Résultat : les échos s'assombrissent et ondulent, ils reculent dans le mix au lieu de se répéter à l'identique. Compare « Tape echo » et « Noire » dans le labo, puis le ping-pong delay, où les échos alternent entre gauche et droite.
+
+## Le looper : une boucle qui garde tout
+
+Pousse le delay à plusieurs secondes et le feedback près de 100 % : ce que tu joues tourne en boucle, et ce que tu ajoutes s'empile. C'est le looper. Le préréglage « Looper » du labo joue une note longue toutes les deux mesures sur un delay de 4 s.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pour que les couches empilées s'effacent doucement plutôt que de saturer, tu règles le feedback…" options={['à 100 %', 'un peu sous 100 %', 'au-dessus de 100 %']} answer={1} explain="Un peu sous 100 %, chaque tour perd un peu : les anciennes couches s'effacent pendant que les nouvelles arrivent." />
+
+Brian Eno a monté ce système avec deux magnétophones Revox A77 : le second relit la bande et renvoie le son au premier. Robert Fripp l'a joué pour la première fois le 8 septembre 1972 (Guitar Player). Terry Riley et Pauline Oliveros avaient déjà expérimenté des montages proches.
+
+## À écouter
+
+<SongRef lang="fr" artist="Fripp & Eno" title="The Heavenly Music Corporation" year={1973} player="Robert Fripp" at="face A">
+La première séance sur la boucle de deux Revox d'Eno, 21 minutes (Guitar Player).
+</SongRef>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Delay et looper">
+  <div slot="messenger">
+
+1. Le Messenger n'a pas de delay intégré : place une pédale ou un plug-in après lui.
+2. Une séquence du Messenger et un delay en croche pointée calé sur son tempo : la technique de la section 2.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` sur `DEL`, `OFF/ON/SELECT` pour le type, `TIME` pour le delay time, `DEPTH` pour le feedback, `SHIFT` + `DEPTH` pour le dry/wet (p. 23).
+2. Les types `BPM` (`Stereo BPM`, `Tape BPM`…) calent le delay sur `TEMPO` : idéal avec le séquenceur.
+3. `Tape` imite un tape echo, `One Tap` donne un écho sans feedback (slapback), `Doubling` un delay court qui épaissit, `Ping Pong` alterne gauche et droite (p. 53).
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- **Delay time** : 60 / BPM × valeur de note ; la croche pointée crée un motif qu'on ne joue pas.
+- **Feedback** : chaque écho perd la même quantité de décibels ; à 50 %, dix échos avant le silence.
+- Une **bande** assombrit et fait flotter les échos ; un feedback près de 100 % fait un **looper**.
+
+</Takeaway>

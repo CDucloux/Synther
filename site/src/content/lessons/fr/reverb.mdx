@@ -1,0 +1,154 @@
+---
+lesson: reverb
+lang: fr
+sections: [wave, clock, stack, filter, mixer, drum, headphones, knob]
+description: "Early reflections, tail, RT60, damping, pre-delay : comment une reverb fabrique une pièce avec des delays, et comment la régler."
+sources:
+  - title: "Physical Audio Signal Processing : Artificial Reverberation"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford University, livre en ligne, chapitre 3"
+    kind: book
+    note: "Early reflections (les 100 premières ms environ, tapped delay line), densité d'échos en t², bonnes salles de concert vers 1,9 s, gain de ligne 0,001 puissance 1 / N60, aigus plus amortis (passe-bas dans la boucle), Schroeder (allpass en série, combs en parallèle, matrice), Freeverb (8 combs filtrés, 4 allpass, stereospread 23), FDN à matrice orthogonale"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Artificial_Reverberation.html"
+  - title: "Effect Design, Part 1: Reverberator and Other Filters"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, n° 9, 1997"
+    kind: paper
+    note: "Reverb de type plate « dans le style de Griesinger » : diffuseurs d'entrée (allpass) puis « tank » où le son recircule"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart1.pdf"
+  - title: "From Springs, Plates & Buckets To Physical Modelling"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 22, Sound On Sound, février 2001"
+    kind: article
+    note: "Son direct, early reflections et tail ; RT60 de Sabine ; echo chamber, plate, spring"
+    url: "https://www.soundonsound.com/techniques/springs-plates-buckets-physical-modelling"
+  - title: "Production Masterclass with Hugh Padgham"
+    author: "Richard Buskin"
+    venue: "Recording Musician, octobre 1992 (archives muzines)"
+    kind: article
+    note: "« In The Air Tonight » : quatre canaux de son de pièce (Neumann U87 et micros à ruban à 2 et 4 m), limiteurs Urei 1176, l'un fortement coupé par une noise gate SSL ; grosse caisse et caisse claire proches ; son trouvé avec Peter Gabriel"
+    url: "https://www.muzines.co.uk/articles/production-masterclass-with-hugh-padgham/2948"
+  - title: "The producer's guide to the EMT 140 plate reverb"
+    author: "Andy Jones"
+    venue: "MusicRadar, 3 juillet 2024"
+    kind: article
+    note: "EMT 140 (1957) : feuille de métal de 2 m sur 1 m suspendue par des ressorts, excitée par un transducteur"
+    url: "https://www.musicradar.com/news/emt-140-guide"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME = reverb time, DEPTH, SHIFT + DEPTH pour le dry/wet), p. 53 (REVERB : Hall, Smooth, Arena, Plate, Room, Early Ref, Space, Riser, Submarine, Horror)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Aucun effet intégré"
+---
+
+import ReverbLab from '../../../islands/ReverbLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Dans une pièce, le son rebondit sur les murs des milliers de fois avant de s'éteindre. Une reverb artificielle refait ce trajet avec des delay lines qui se nourrissent les unes les autres. Comprendre ses trois temps, c'est savoir quel potard tourner.
+
+## Trois temps : direct, early reflections, tail
+
+Frappe dans une pièce : le son direct arrive d'abord, puis quelques échos nets, ceux des murs les plus proches. Ensuite les rebonds se multiplient et se fondent en une traîne continue.
+
+<Term lang="fr" term="Early reflections">
+  Premières réflexions : les échos peu nombreux qui suivent le son direct, en gros dans les 100 premières millisecondes (Smith). Elles disent à l'oreille la taille et la forme de la pièce.
+</Term>
+
+<Stats items={[{ value: '≈ 100 ms', label: 'durée des early reflections' }, { value: 't²', label: 'croissance de la densité d’échos' }, { value: '≈ 1,9 s', label: 'durée d’une bonne salle de concert' }]} />
+
+La densité d'échos croît comme le carré du temps : vite, on ne distingue plus rien, c'est la **tail** (Smith). Une reverb les traite à part : quelques taps d'une delay line pour les early reflections, un réseau qui recircule pour la tail.
+
+## RT60 : régler la durée de la tail
+
+<Formula math={`g = 10^(-3 M \/ T_60) = 10^(-3 times "50 ms" \/ "2 s") approx hl("0,84")`} caption="gain d'une ligne de M secondes pour un RT60 de T60 (Smith)">g = 10^(−3M / T60) = 10^(−3 × 50 ms / 2 s) ≈ <b>0,84</b></Formula>
+
+Le RT60 est le temps que met la tail à perdre 60 dB. Une reverb le règle ligne par ligne : chaque passage dans une ligne de 50 ms doit retirer juste ce qu'il faut pour qu'au bout de 2 s, la perte cumulée fasse 60 dB. Les lignes longues perdent plus à chaque tour, les courtes moins : toutes s'éteignent ensemble.
+
+<ReverbLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Reverb" preset="hall" />
+
+La courbe montre la tail calculée par le même réseau que le son, en décibels : elle croise la ligne des −60 dB au RT60 réglé. Size change la longueur des lignes et l'espacement des early reflections, pas la durée.
+
+## Construire une pièce avec des delays
+
+<Table title="Trois architectures (Smith, PASP)" icon="stack">
+
+| Architecture | Briques | Ce qu'elle apporte |
+|---|---|---|
+| Schroeder | allpass en série, combs en parallèle | la reverb numérique de Schroeder (1962) |
+| Freeverb | 8 combs filtrés, 4 allpass par canal | aigus amortis ; canal droit décalé de 23 échantillons |
+| FDN | N lignes mêlées par une matrice orthogonale | une tail dense et régulière |
+
+</Table>
+
+Un comb filter avec feedback fait des échos réguliers, donc une hauteur métallique. L'astuce est d'en faire tourner plusieurs, de longueurs sans rapport simple, et de mélanger leurs sorties pour remplir le temps. Dans un FDN (feedback delay network), chaque ligne nourrit toutes les autres à travers une matrice qui ne gagne ni ne perd d'énergie. Le labo en utilise huit, mêlées par une matrice de Householder ; leurs longueurs (31 à 74 ms) sont choisies par nous.
+
+## Damping et pre-delay
+
+Dans l'air et sur les murs, les aigus s'éteignent avant les graves. Smith le reproduit avec un passe-bas dans chaque boucle : le **damping**. Plus il est fort, plus la tail s'assombrit en s'éteignant. Le RT60 affiché par le labo est donc celui des graves.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Une voix se noie dans une grande reverb. Quel réglage garde ses consonnes nettes sans raccourcir la tail ?" options={['Plus de damping', 'Plus de pre-delay', 'Moins de size']} answer={1} explain="Le pre-delay retarde l'arrivée de la reverb : l'attaque passe seule, puis la tail arrive derrière elle." />
+
+Le pre-delay retarde toute la reverb par rapport au son direct. Dans une grande salle, les premiers murs sont loin : ce trou se fait naturellement. En studio, on s'en sert pour séparer l'attaque de sa reverb.
+
+## Plate : la reverb du studio
+
+Avant le numérique, le studio avait trois choix : une echo chamber (une vraie pièce), une spring, ou une plate. L'EMT 140, sorti en 1957, est une feuille de métal de 2 m sur 1 m tendue par des ressorts ; un transducteur la fait vibrer (MusicRadar).
+
+<Callout lang="fr" kind="tip">
+  Dattorro (AES, 1997) publie une reverb numérique « de classe plate » : des allpass en série brouillent l'entrée d'emblée, puis le son recircule dans un réservoir (« tank »). Ce schéma n'a pas de taps d'early reflections : le préréglage « Plate » du labo les coupe presque et diffuse vite.
+</Callout>
+
+Hugh Padgham, en 1992, préférait encore les vraies plates et chambres au numérique : il ne mixait que dans un studio qui en avait.
+
+## Gated reverb
+
+Une grande reverb coupée net : le coup sonne énorme, puis s'arrête avant d'encombrer le temps suivant. Sur « In The Air Tonight », Hugh Padgham enregistre la batterie de Phil Collins avec quatre canaux de son de pièce, des Neumann U87 et des micros à ruban à 2 et 4 m, compressés par des Urei 1176 ; l'un d'eux est fortement coupé par une noise gate SSL.
+
+<Callout lang="fr" kind="warning">
+  Padgham ne donne pas de durée de gate. Les 300 ms du labo sont choisies par nous. Ce son vient d'une vraie pièce, compressée puis coupée ; le labo l'imite avec une reverb artificielle.
+</Callout>
+
+Padgham raconte avoir trouvé ce son avec Peter Gabriel : micros loin de la batterie, reverb naturelle coupée à la gate, compression au maximum. La grosse caisse et la caisse claire, prises de près, ajoutent la netteté.
+
+## À écouter
+
+<SongRef lang="fr" artist="Phil Collins" title="In the Air Tonight" year={1981} player="Phil Collins, Hugh Padgham" at="entrée de la batterie">
+La batterie passe par le son de pièce compressé et coupé à la gate (Padgham, 1992).
+</SongRef>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Reverb">
+  <div slot="messenger">
+
+1. Le Messenger n'a pas de reverb : ajoute-la après lui, pédale ou plug-in.
+2. Sur une basse, garde la reverb courte et sombre, ou n'en mets pas : la tail brouille les graves.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` sur `REV`, `OFF/ON/SELECT` pour le type, `TIME` pour la durée, `DEPTH` pour l'intensité, `SHIFT` + `DEPTH` pour le dry/wet (p. 23).
+2. `Room` pour une petite pièce, `Hall` et `Arena` pour les grands espaces, `Plate` pour la plate, `Early Ref` met en avant les early reflections.
+3. `Riser` ajoute une reverb qui scintille une octave plus haut (p. 53) : à essayer sur une nappe.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Une reverb = **early reflections** (taille de la pièce) puis une **tail** dense, réglée par le RT60.
+- Le RT60 se règle par le **gain des lignes** ; le **damping** éteint les aigus d'abord, le **pre-delay** dégage l'attaque.
+- **Plate** : dense, brillante, sans murs ; **gated** : une grande tail coupée net.
+
+</Takeaway>

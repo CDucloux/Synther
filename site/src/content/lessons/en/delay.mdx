@@ -1,0 +1,141 @@
+---
+lesson: delay
+lang: en
+sections: [clock, metronome, loop, stack, wave, headphones, knob]
+description: "Locking the delay to the tempo, dosing feedback, hearing what tape adds, and spinning an endless loop."
+sources:
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, no. 10, 1997"
+    kind: paper
+    note: "Doubling (emulated double tracking, 10 to 100 ms, randomised modulation), echo from 50 ms, first-order lowpass filters in the loop to simulate absorption, fixed echo around 80 ms = \"the Elvis Presley echo effect\" (note attributed to George Martin)"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 61, Sound On Sound, May 2004"
+    kind: article
+    note: "Multi-head tape echo, feedback from 0 to 100 %, tape loop and erase head, ping-pong delay"
+    url: "https://www.soundonsound.com/techniques/creative-synthesis-delays"
+  - title: "RE-202 Space Echo Startup Guide"
+    author: "Roland"
+    kind: manual
+    note: "REPEAT RATE = tape speed (tone changes with it), INTENSITY = feedback that oscillates fully clockwise, SATURATION (preamp and tape saturation), WOW & FLUTTER, 12 modes from 4 playback heads (3 on the RE-201)"
+    url: "https://static.roland.com/assets/media/pdf/RE-202_startup_guide_eng01_W.pdf"
+  - title: "Robert Fripp on the creation that made him feel \"liberated\""
+    author: "Christopher Scapelliti"
+    venue: "Guitar Player, updated 3 October 2025"
+    kind: article
+    note: "Eno's system: two Revox A77 tape machines in a feedback loop; first session on 8 September 1972, \"The Heavenly Music Corporation\"; Terry Riley and Pauline Oliveros before them"
+    url: "https://www.guitarplayer.com/guitarists/robert-fripp-on-the-device-that-made-him-feel-truly-liberated"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME, DEPTH, SHIFT + DEPTH for dry/wet), p. 53 (DELAY: Stereo, Mono, Ping Pong, Hipass, Tape, One Tap, BPM versions, Doubling)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "No built-in effects"
+---
+
+import EchoLab from '../../../islands/EchoLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A delay plays the sound back later; with feedback, it plays it back again and again. Three settings do almost everything: delay time, feedback, and what the loop wears away on each pass. Pushed to the limit, a delay becomes a looper.
+
+## Short or long: three uses
+
+Delay length changes its job. Short with no feedback, it thickens or glues an echo to the note; long, it repeats the phrase. Dattorro (AES, 1997) gives the landmarks.
+
+<Table title="From doubling to echo" icon="clock">
+
+| Use | Delay time | What you hear |
+|---|---|---|
+| Doubling | 10 to 100 ms, around 20 | a second take, the same phrase played again |
+| Slapback | around 80 ms, a single echo | the note bouncing off a wall |
+| Echo | beyond 50 ms, with feedback | distinct repeats |
+
+</Table>
+
+Doubling imitates double tracking, where the singer recorded the part again on a second track; Dattorro advises randomising its delay, like a human who never sings the same way twice. He also reports, after George Martin, that a fixed echo around 80 ms gives "the Elvis Presley echo effect".
+
+## Locking the delay to the tempo
+
+An echo that lands off the beat blurs the rhythm; on the grid, it completes it. The maths starts from the quarter note: 60 seconds divided by the tempo.
+
+<Formula math={`t = 60 / "BPM" times v = 60 / 100 times 0.75 = hl("450 ms")`} caption="v = note value in quarter notes (dotted eighth = 0.75)">t = 60 / BPM × v = 60 / 100 × 0.75 = <b>450 ms</b></Formula>
+
+The dotted eighth is king: the echo falls between the sixteenths and draws a pattern you do not play. The triplet (1/3 of a quarter) gives a swung, ternary lilt. In the lab, change the tempo while playing: in synced mode, the delay follows.
+
+<EchoLab client:visible={{ rootMargin: '600px' }} lang="en" title="Delay" preset="quarter" />
+
+## Feedback counts the repeats
+
+Feedback sends a share g of the output back into the line. Each echo is g times quieter than the last, a fixed loss in decibels per pass.
+
+<Formula math={`n = 60 / (-20 log_10 g) = 60 / (-20 log_10 0.5) approx hl("10 echoes")`} caption="number of echoes before a 60 dB drop">n = 60 / (−20 log₁₀ g) = 60 / 6 ≈ <b>10 echoes</b></Formula>
+
+At 50 %, each echo loses 6 dB: ten repeats before practical silence. At 75 %, it loses only 2.5: about twenty-four. At 100 %, nothing dies away; beyond, each pass adds and the delay runs away into saturation. Roland says so of the Space Echo: INTENSITY fully clockwise and the effect oscillates.
+
+<Callout lang="en" kind="warning">
+  A runaway delay can get very loud very fast. In the lab, the "Runaway" preset saturates the loop to contain it; keep the volume low.
+</Callout>
+
+## What tape adds
+
+<Term lang="en" term="Tape echo">
+  A record head writes, one or more playback heads read further along, an erase head clears the tape. Delay time depends on head spacing and tape speed.
+</Term>
+
+Tape is not a perfect copy. Roland's RE-202 guide turns its flaws into knobs: changing the speed (REPEAT RATE) also changes the tone, SATURATION adds preamp and tape compression, WOW & FLUTTER makes the speed waver. Dattorro puts lowpass filters in the loop to simulate absorption: every pass loses treble.
+
+<Stats items={[{ value: '4', label: 'playback heads on the RE-202' }, { value: '3', label: 'on the original RE-201' }, { value: '12', label: 'modes (head combinations)' }]} />
+
+The result: echoes darken and waver, they step back in the mix instead of repeating identically. Compare "Tape echo" and "Quarter" in the lab, then the ping-pong delay, where echoes alternate left and right.
+
+## The looper: a loop that keeps everything
+
+Push the delay to several seconds and feedback close to 100 %: what you play goes round and round, and what you add piles up. That is a looper. The lab's "Looper" preset plays one long note every two bars into a 4 s delay.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="For stacked layers to fade gently instead of saturating, you set feedback…" options={['at 100 %', 'just under 100 %', 'above 100 %']} answer={1} explain="Just under 100 %, each pass loses a little: old layers fade while new ones arrive." />
+
+Brian Eno built this system with two Revox A77 tape machines: the second plays the tape back and feeds the sound to the first. Robert Fripp played it for the first time on 8 September 1972 (Guitar Player). Terry Riley and Pauline Oliveros had tried similar setups before.
+
+## Listen
+
+<SongRef lang="en" artist="Fripp & Eno" title="The Heavenly Music Corporation" year={1973} player="Robert Fripp" at="side A">
+The first session on Eno's two-Revox loop, 21 minutes long (Guitar Player).
+</SongRef>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Delay and looper">
+  <div slot="messenger">
+
+1. The Messenger has no built-in delay: put a pedal or plug-in after it.
+2. A Messenger sequence through a dotted-eighth delay locked to its tempo: the technique from section 2.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` on `DEL`, `OFF/ON/SELECT` for the type, `TIME` for the delay time, `DEPTH` for feedback, `SHIFT` + `DEPTH` for dry/wet (p. 23).
+2. The `BPM` types (`Stereo BPM`, `Tape BPM`…) lock the delay to `TEMPO`: ideal with the sequencer.
+3. `Tape` imitates a tape echo, `One Tap` gives an echo with no feedback (slapback), `Doubling` a short thickening delay, `Ping Pong` alternates left and right (p. 53).
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Delay time**: 60 / BPM × note value; the dotted eighth creates a pattern you do not play.
+- **Feedback**: each echo loses the same number of decibels; at 50 %, ten echoes before silence.
+- **Tape** darkens and wobbles the echoes; feedback near 100 % makes a **looper**.
+
+</Takeaway>

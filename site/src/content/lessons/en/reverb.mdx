@@ -1,0 +1,154 @@
+---
+lesson: reverb
+lang: en
+sections: [wave, clock, stack, filter, mixer, drum, headphones, knob]
+description: "Early reflections, tail, RT60, damping, pre-delay: how a reverb builds a room out of delays, and how to set it."
+sources:
+  - title: "Physical Audio Signal Processing: Artificial Reverberation"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford University, online book, chapter 3"
+    kind: book
+    note: "Early reflections (about the first 100 ms, tapped delay line), echo density growing as t², good concert halls around 1.9 s, line gain 0.001 to the power 1 / N60, highs damped more (lowpass in the loop), Schroeder (series allpasses, parallel combs, matrix), Freeverb (8 filtered combs, 4 allpasses, stereospread 23), FDN with an orthogonal matrix"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Artificial_Reverberation.html"
+  - title: "Effect Design, Part 1: Reverberator and Other Filters"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, no. 9, 1997"
+    kind: paper
+    note: "Plate-class reverb \"in the style of Griesinger\": input diffusers (allpasses) then a \"tank\" where the sound recirculates"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart1.pdf"
+  - title: "From Springs, Plates & Buckets To Physical Modelling"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, part 22, Sound On Sound, February 2001"
+    kind: article
+    note: "Direct sound, early reflections and tail; Sabine's RT60; echo chamber, plate, spring"
+    url: "https://www.soundonsound.com/techniques/springs-plates-buckets-physical-modelling"
+  - title: "Production Masterclass with Hugh Padgham"
+    author: "Richard Buskin"
+    venue: "Recording Musician, October 1992 (muzines archive)"
+    kind: article
+    note: "\"In The Air Tonight\": four channels of room sound (Neumann U87 and ribbon mics at 2 and 4 m), Urei 1176 limiters, one heavily gated with an SSL noise gate; kick and snare close-miked; sound found with Peter Gabriel"
+    url: "https://www.muzines.co.uk/articles/production-masterclass-with-hugh-padgham/2948"
+  - title: "The producer's guide to the EMT 140 plate reverb"
+    author: "Andy Jones"
+    venue: "MusicRadar, 3 July 2024"
+    kind: article
+    note: "EMT 140 (1957): a 2 m by 1 m metal sheet suspended by springs, driven by a transducer"
+    url: "https://www.musicradar.com/news/emt-140-guide"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME = reverb time, DEPTH, SHIFT + DEPTH for dry/wet), p. 53 (REVERB: Hall, Smooth, Arena, Plate, Room, Early Ref, Space, Riser, Submarine, Horror)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "No built-in effects"
+---
+
+import ReverbLab from '../../../islands/ReverbLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+In a room, sound bounces off the walls thousands of times before it dies. An artificial reverb retraces that path with delay lines that feed each other. Knowing its three stages tells you which knob to turn.
+
+## Three stages: direct, early reflections, tail
+
+Clap in a room: the direct sound arrives first, then a few clear echoes from the nearest walls. Then the bounces multiply and blend into a continuous trail.
+
+<Term lang="en" term="Early reflections">
+  The sparse echoes that follow the direct sound, roughly within the first 100 milliseconds (Smith). They tell the ear the size and shape of the room.
+</Term>
+
+<Stats items={[{ value: '≈ 100 ms', label: 'span of the early reflections' }, { value: 't²', label: 'growth of echo density' }, { value: '≈ 1.9 s', label: 'length of a good concert hall' }]} />
+
+Echo density grows as the square of time: soon nothing can be told apart, that is the **tail** (Smith). A reverb handles them separately: a few taps on a delay line for the early reflections, a recirculating network for the tail.
+
+## RT60: setting the length of the tail
+
+<Formula math={`g = 10^(-3 M \/ T_60) = 10^(-3 times "50 ms" \/ "2 s") approx hl("0.84")`} caption="gain of an M-second line for an RT60 of T60 (Smith)">g = 10^(−3M / T60) = 10^(−3 × 50 ms / 2 s) ≈ <b>0.84</b></Formula>
+
+RT60 is the time the tail takes to lose 60 dB. A reverb sets it line by line: each pass through a 50 ms line must remove just enough that after 2 s the total loss is 60 dB. Long lines lose more per pass, short ones less: they all die away together.
+
+<ReverbLab client:visible={{ rootMargin: '600px' }} lang="en" title="Reverb" preset="hall" />
+
+The curve shows the tail computed by the same network as the sound, in decibels: it crosses the −60 dB line at the chosen RT60. Size changes the line lengths and the spacing of the early reflections, not the duration.
+
+## Building a room out of delays
+
+<Table title="Three architectures (Smith, PASP)" icon="stack">
+
+| Architecture | Building blocks | What it brings |
+|---|---|---|
+| Schroeder | series allpasses, parallel combs | Schroeder's digital reverb (1962) |
+| Freeverb | 8 filtered combs, 4 allpasses per channel | damped highs; right channel offset by 23 samples |
+| FDN | N lines mixed by an orthogonal matrix | a dense, smooth tail |
+
+</Table>
+
+A comb filter with feedback makes regular echoes, hence a metallic pitch. The trick is to run several, with lengths that share no simple ratio, and mix their outputs to fill time. In an FDN (feedback delay network), each line feeds all the others through a matrix that neither adds nor removes energy. The lab uses eight, mixed by a Householder matrix; their lengths (31 to 74 ms) are our choice.
+
+## Damping and pre-delay
+
+In air and on walls, highs die before lows. Smith reproduces this with a lowpass in each loop: **damping**. The stronger it is, the darker the tail gets as it fades. The RT60 shown in the lab is therefore that of the lows.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="A vocal drowns in a big reverb. Which setting keeps the consonants clear without shortening the tail?" options={['More damping', 'More pre-delay', 'Less size']} answer={1} explain="Pre-delay holds back the reverb: the attack goes through alone, then the tail follows behind it." />
+
+Pre-delay delays the whole reverb relative to the direct sound. In a large hall, the first walls are far away: the gap happens naturally. In the studio, it is used to separate an attack from its reverb.
+
+## Plate: the studio reverb
+
+Before digital, a studio had three choices: an echo chamber (a real room), a spring, or a plate. The EMT 140, released in 1957, is a 2 m by 1 m metal sheet held by springs; a transducer drives it (MusicRadar).
+
+<Callout lang="en" kind="tip">
+  Dattorro (AES, 1997) publishes a "plate-class" digital reverb: series allpasses smear the input at once, then the sound recirculates in a tank. The design has no early reflection taps: the lab's "Plate" preset nearly removes them and diffuses quickly.
+</Callout>
+
+Hugh Padgham, in 1992, still preferred real plates and chambers to digital: he would only mix in a studio that had them.
+
+## Gated reverb
+
+A big reverb cut dead: the hit sounds huge, then stops before cluttering the next beat. On "In The Air Tonight", Hugh Padgham recorded Phil Collins's drums with four channels of room sound, Neumann U87 and ribbon mics at 2 and 4 m, compressed by Urei 1176s; one of them was heavily gated with an SSL noise gate.
+
+<Callout lang="en" kind="warning">
+  Padgham gives no gate time. The lab's 300 ms is our choice. This sound comes from a real room, compressed then gated; the lab imitates it with an artificial reverb.
+</Callout>
+
+Padgham says he found the sound with Peter Gabriel: mics far from the kit, natural reverb chopped by the gate, compression to the max. The close-miked kick and snare add clarity.
+
+## Listen
+
+<SongRef lang="en" artist="Phil Collins" title="In the Air Tonight" year={1981} player="Phil Collins, Hugh Padgham" at="drum entry">
+The drums go through compressed, gated room sound (Padgham, 1992).
+</SongRef>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Reverb">
+  <div slot="messenger">
+
+1. The Messenger has no reverb: add it after the synth, pedal or plug-in.
+2. On a bass, keep the reverb short and dark, or skip it: the tail muddies the lows.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` on `REV`, `OFF/ON/SELECT` for the type, `TIME` for the length, `DEPTH` for intensity, `SHIFT` + `DEPTH` for dry/wet (p. 23).
+2. `Room` for a small room, `Hall` and `Arena` for large spaces, `Plate` for the plate, `Early Ref` brings out the early reflections.
+3. `Riser` adds a reverb that shimmers an octave higher (p. 53): try it on a pad.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- A reverb = **early reflections** (room size) then a dense **tail**, set by RT60.
+- RT60 is set by the **line gains**; **damping** kills the highs first, **pre-delay** clears the attack.
+- **Plate**: dense, bright, no walls; **gated**: a big tail cut dead.
+
+</Takeaway>

@@ -1,0 +1,163 @@
+---
+lesson: modulation-effects
+lang: fr
+sections: [clock, filter, detune, wave, loop, keys, headphones, knob]
+description: "Chorus, flanger, phaser, trémolo, vibrato : ce qui bouge dans chacun, et pourquoi on les entend si différemment."
+sources:
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, n° 10, 1997"
+    kind: paper
+    note: "Tableau des plages de delay (vibrato 0 à 5 ms, flange 0 à 10 ms, chorus 1 à 30 ms, nominal 5, doubling 10 à 100 ms), réglages blend, feedforward et feedback de chaque effet (vibrato : 0, 1, 0), chorus stéréo en quadrature, origine du mot flange"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Physical Audio Signal Processing : Flanging, Phasing, Chorus, Leslie"
+    author: "Julius O. Smith III"
+    venue: "CCRMA, Stanford University, livre en ligne"
+    kind: book
+    note: "Flanger y(n) = x(n) + g x(n - M(n)), creux espacés de fs/M, mode inversé (g = -1) qui vide le grave, regen ; phaser : quatre passe-tout du premier ordre pour deux creux, Univibe ; chorus et décalage Doppler ; Leslie (pavillon tournant)"
+    url: "https://ccrma.stanford.edu/~jos/pasp/Flanging.html"
+  - title: "More Creative Synthesis With Delays"
+    author: "Gordon Reid"
+    venue: "Synth Secrets, partie 62, Sound On Sound, juin 2004"
+    kind: article
+    note: "Chorus de 10 à 50 ms (plage plus large que celle de Dattorro), flanger plus court, delay modulé = hauteur qui bouge"
+    url: "https://www.soundonsound.com/techniques/more-creative-synthesis-delays"
+  - title: "RC JUNO-60 Chorus"
+    author: "Roland"
+    kind: manual
+    note: "Mode I doux, mode II plus profond et plus large, I+II ensemble présenté comme un troisième mode « secret »"
+    url: "https://www.roland.com/us/products/rc_juno-60_chorus/"
+  - title: "TC Electronic June-60"
+    author: "Sound On Sound"
+    venue: "Banc d'essai, Sound On Sound"
+    kind: article
+    note: "Chorus du Juno entrée mono, sortie stéréo ; la pédale permet d'enfoncer I et II ensemble, « contrairement » au Juno (divergence avec Roland)"
+    url: "https://www.soundonsound.com/reviews/tc-electronic-june-60"
+  - title: "Sound Workshop Gitarre #15 : Nirvana, « Come As You Are »"
+    author: "Thomas Dill"
+    venue: "bonedo.de, 25 juillet 2020"
+    kind: article
+    note: "Kurt Cobain joue le riff avec un chorus Electro-Harmonix Small Clone"
+    url: "https://www.bonedo.de/artikel/einzelansicht/sound-workshop-gitarre-15-nirvana-come-as-you-are.html"
+  - title: "minilogue xd Owner's Manual"
+    author: "Korg"
+    kind: manual
+    note: "P. 23 (TIME = vitesse de la modulation, DEPTH), p. 53 et 54 (CHORUS, ENSEMBLE, PHASER, FLANGER et leurs sous-types)"
+  - title: "Messenger User's Manual"
+    author: "Moog Music"
+    kind: manual
+    note: "Pas d'effet intégré ; LFO 2 triangle de 0,05 à 12 Hz vers pitch, cutoff ou amp, profondeur à la molette (p. 7)"
+---
+
+import ModFxLab from '../../../islands/ModFxLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Les effets de modulation font bouger quelque chose de lent dans le son. Dans le chorus, le flanger et le vibrato, c'est un delay ; dans le phaser, la phase ; dans le trémolo, le volume. Chacun laisse une empreinte reconnaissable, et le labo montre laquelle.
+
+## Un delay qui bouge
+
+Prends une delay line très courte et fais varier son delay time avec un LFO. Selon la longueur du delay et le mélange avec le dry, tu obtiens un vibrato, un flanger ou un chorus : Dattorro (AES, 1997) les range sur une seule échelle.
+
+<Table title="Plages de delay (Dattorro, 1997)" icon="clock">
+
+| Effet | Début | Valeur typique | Fin |
+|---|---|---|---|
+| Vibrato | 0 ms | minimale | 5 ms |
+| Flanger | 0 ms | 1 ms | 10 ms |
+| Chorus | 1 ms | 5 ms | 30 ms |
+| Doubling | 10 ms | 20 ms | 100 ms |
+| Écho | 50 ms | 80 ms | au-delà |
+
+</Table>
+
+Les sources ne tracent pas les frontières au même endroit. Reid (*Synth Secrets* 62) situe le chorus entre 10 et 50 ms, Dattorro entre 1 et 30 ms. Ce qui compte : sous 10 ms on entend un timbre, pas une copie ; vers 20 ms, une seconde voix.
+
+## Flanger : le comb filter qui balaie
+
+Mélange le dry et une copie retardée de quelques millisecondes : certaines fréquences arrivent en opposition et s'annulent. Le spectre se creuse de dents régulières, un comb filter. Fais varier le delay, et les dents glissent : c'est le « jet qui passe » du flanger.
+
+<Formula math={`Delta f = 1 / tau = 1 / "1 ms" = hl("1 000 Hz")`} caption="écart entre deux creux, tau = delay time (Smith, PASP)">Δf = 1 / τ = 1 / 1 ms = <b>1 000 Hz</b></Formula>
+
+Plus le delay est court, plus les creux sont espacés. Le feedback (regen) renvoie la sortie dans la ligne : les creux restent, et des bosses pointues apparaissent entre eux, d'où le sifflement métallique. Le nom vient du studio : on freinait du pouce le rebord (flange) d'une des deux bandes qui jouaient le même enregistrement.
+
+<ModFxLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Effets de modulation" mode="flanger" />
+
+## Chorus : la copie désaccordée
+
+Allonge le delay vers 15 ms : les creux se resserrent au point de ne plus s'entendre comme un timbre. Reste l'autre conséquence du delay qui bouge, l'effet Doppler. Quand le delay raccourcit, la copie sort plus vite qu'elle n'entre : elle monte un peu. Quand il s'allonge, elle descend.
+
+<Formula math={`Delta_"max" = 2 pi f A = 2 pi times "0,8 Hz" times "3 ms" approx hl("26 cents")`} caption="f = vitesse du LFO, A = excursion du delay ; LFO sinus">Δmax = 2π f A = 2π × 0,8 Hz × 3 ms ≈ <b>26 cents</b></Formula>
+
+La copie flotte donc de quelques cents autour du dry, comme un second musicien qui ne joue jamais tout à fait juste : c'est l'épaisseur du chorus. Dattorro propose un chorus stéréo avec deux LFO décalés d'un quart de tour, un par côté.
+
+<Callout lang="fr" kind="tip">
+  Le décalage de hauteur dépend du produit vitesse × excursion. Un chorus rapide et peu profond, ou lent et profond, bouge autant : le premier tremble, le second ondule. Compare dans le labo en échangeant Rate et Depth.
+</Callout>
+
+## Phaser : déphaser sans retarder
+
+Le phaser n'a pas de delay line. Il enchaîne des filtres passe-tout : ils laissent passer toutes les fréquences au même volume, mais décalent leur phase, d'autant plus que la fréquence monte. Mélangé au dry, ce décalage creuse des trous là où il atteint un demi-tour.
+
+<Stats items={[{ value: '4', label: 'passe-tout du premier ordre' }, { value: '2', label: 'creux dans le spectre' }, { value: '0 cent', label: 'de décalage de hauteur' }]} />
+
+Deux étages font un creux (Smith). Ces creux ne sont pas espacés régulièrement comme ceux du flanger : il y en a peu, ils sont larges, et l'oreille entend un balayage plus doux, presque vocal. Smith cite l'Univibe parmi les phasers classiques.
+
+## Trémolo et vibrato
+
+Le trémolo module le volume : un LFO pilote un VCA. Le vibrato module la hauteur ; en effet, c'est un delay modulé sans dry (Dattorro : blend 0, feedforward 1). On confond souvent les deux mots, mais l'oreille ne s'y trompe pas.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Dans un vibrato fait par delay line, pourquoi ne mélange-t-on pas le dry ?" options={['Pour éviter le comb filter et le chorus', 'Pour garder le volume constant', 'Pour supprimer le Doppler']} answer={0} explain="Avec le dry, la copie qui bouge battrait contre lui : on entendrait un chorus. Seule, elle fait juste varier la hauteur." />
+
+La cabine Leslie mélange les deux : un pavillon qui tourne s'approche et s'éloigne de l'auditeur. Le Doppler fait le vibrato, la directivité fait le trémolo (Smith).
+
+## Le chorus du Juno-60
+
+Le Juno-60 de Roland a un chorus intégré à deux boutons, I et II, entrée mono et sortie stéréo (SOS). Roland décrit le mode I comme doux, le mode II comme plus profond et plus large.
+
+<Callout lang="fr" kind="warning">
+  Les sources divergent sur I + II. La page de Roland sur sa réédition RC JUNO-60 parle d'un troisième mode « secret » en enfonçant les deux. Sound On Sound, sur la pédale TC June-60, écrit au contraire que le Juno ne le permettait pas. Aucune source lue ne donne les vitesses en hertz : celles du labo (I 0,5 Hz, II 0,8 Hz, I + II rapide et léger) sont choisies à l'oreille.
+</Callout>
+
+<ModFxLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Chorus façon Juno" mode="juno" />
+
+## À écouter
+
+<SongRef lang="fr" artist="Nirvana" title="Come As You Are" year={1991} player="Kurt Cobain" at="intro" spotify="4P5KoWXOxwuobLmHXLMobV">
+Le riff passe par un chorus Electro-Harmonix Small Clone (bonedo, 2020).
+</SongRef>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Chorus, flanger, phaser">
+  <div slot="messenger">
+
+1. Le Messenger n'a pas d'effet intégré : chorus, flanger et phaser se placent après lui, en pédale ou en logiciel.
+2. Vibrato : `LFO 2` vers `pitch`, vitesse vers 5 Hz, profondeur à la molette. Trémolo : même chose vers `amp` (manuel p. 7).
+3. Chorus sans effet : `OSC 2 FREQ` à peine désaccordé, les deux oscillateurs battent.
+
+  </div>
+  <div slot="xd">
+
+1. `DEL/REV/MOD` sur `MOD`, puis `OFF/ON/SELECT` pour choisir le type : `CHORUS`, `ENSEMBLE`, `PHASER` ou `FLANGER`. `TIME` règle la vitesse, `DEPTH` la profondeur (p. 23).
+2. `CHORUS` `Triphase` : trois chorus aux LFO décalés. `ENSEMBLE` `Stereo` : la nappe des string machines.
+3. `PHASER` : `Orange`, `Small` et `Black` modélisent des phasers analogiques célèbres (p. 54). `FLANGER` `Mid Sweep` : le jet classique.
+4. Pas de trémolo dans la liste : passe par un effet utilisateur ou par l'ampli.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- **Flanger** : delay de 1 à 10 ms mêlé au dry, des creux réguliers qui balaient ; le feedback les fait siffler.
+- **Chorus** : delay plus long qui bouge, la copie flotte de quelques cents ; **phaser** : passe-tout, peu de creux, hauteur fixe.
+- **Trémolo** = volume qui bouge, **vibrato** = hauteur qui bouge (delay modulé sans dry).
+
+</Takeaway>
