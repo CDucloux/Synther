@@ -197,9 +197,9 @@ export interface Lesson {
 }
 
 export interface CourseModule {
-  id: 'synth' | 'theory' | 'bass';
+  id: 'synth' | 'theory' | 'bass' | 'effects';
   title: Localized;
   short: Localized;
-  icon: 'wave' | 'note' | 'bass';
+  icon: 'wave' | 'note' | 'bass' | 'stack';
   lessons: Lesson[];
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Petit dessin en tête de la carte « prochaine leçon » de l'accueil, selon le module :
-  // théorie = clavier (accord de Do allumé), synthèse = forme d'onde, basse = quatre cordes et une case.
+  // théorie = clavier (accord de Do allumé), synthèse = forme d'onde, basse = quatre cordes et une case,
+  // effets = une note et ses échos qui s'éteignent.
   import type { CourseModule } from '../lib/course';
 
   let { module }: { module: CourseModule['id'] } = $props();
@@ -22,6 +23,16 @@
     }
     return points.join(' ');
   })();
+
+  /** Une note brève centrée en `start` : sinus sous une enveloppe qui retombe, de hauteur `height`. */
+  function burst(start: number, height: number): string {
+    const points: string[] = [];
+    for (let index = 0; index <= 60; index++) {
+      const value = Math.sin(index * 0.9) * Math.exp(-index / 14) * height;
+      points.push(`${index ? 'L' : 'M'}${(start + index * 0.6).toFixed(1)} ${(35 - value).toFixed(1)}`);
+    }
+    return points.join(' ');
+  }
 </script>
 
 <svg class="art" viewBox="0 0 336 70" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -35,6 +46,11 @@
   {:else if module === 'synth'}
     <line x1="0" y1="35" x2="336" y2="35" class="axis"></line>
     <path d={wave} class="trace"></path>
+  {:else if module === 'effects'}
+    <line x1="0" y1="35" x2="336" y2="35" class="axis"></line>
+    {#each [0, 1, 2, 3, 4, 5] as echo (echo)}
+      <path d={burst(24 + echo * 52, 30 * Math.pow(0.68, echo))} class="trace" style="opacity: {1 - echo * 0.14}"></path>
+    {/each}
   {:else}
     {#each [0, 1, 2, 3] as string (string)}
       <line x1="0" y1={14 + string * 14} x2="336" y2={14 + string * 14} class="string" style="stroke-width: {2.6 - string * 0.4}"></line>

@@ -15,6 +15,7 @@ import { synthFinale } from './course/synth-finale';
 import { synthInstruments } from './course/synth-instruments';
 import { bass } from './course/bass';
 import { bassGear } from './course/bass-gear';
+import { effects } from './course/effects';
 
 export type { CourseModule, EarQuestion, Lesson } from './course/types';
 
@@ -23,6 +24,7 @@ export const course: CourseModule[] = [
   { ...theory, lessons: [...theory.lessons, ...theoryLine, ...theoryHarmony] },
   { ...synth, lessons: [...synth.lessons, ...synthBeyond, ...synthInstruments, ...synthSounds, ...synthMoves, ...synthPads, ...synthFinale] },
   { ...bass, lessons: [...bass.lessons, ...bassGear] },
+  effects,
 ];
 
 /** Leçon `slug` et son module, ou undefined. */

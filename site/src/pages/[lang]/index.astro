@@ -16,8 +16,8 @@ const entries = await getCollection('lessons', (entry) => entry.data.lang === la
 const listens = Object.fromEntries(entries.map((entry) => [entry.data.lesson, countListens(entry.body)]));
 const description =
   lang === 'fr'
-    ? 'Apprendre la théorie musicale, la synthèse analogique et la basse, en écoutant.'
-    : 'Learn music theory, analog synthesis and bass, by ear.';
+    ? 'Apprendre la théorie musicale, la synthèse analogique, la basse et les effets, en écoutant.'
+    : 'Learn music theory, analog synthesis, bass and effects, by ear.';
 ---
 
 <Base lang={lang} title="Synther" description={description} tab="home" tabbed>

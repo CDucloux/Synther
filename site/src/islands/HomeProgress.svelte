@@ -1,6 +1,6 @@
 <script lang="ts">
   // Accueil (maquette validée le 2026-12-01) : carte de la prochaine leçon avec un petit dessin du
-  // module, parcours en trois étapes (théorie, synthèse, basse : numéro et parties du module, sans anneau
+  // module, parcours en quatre étapes (théorie, synthèse, basse, effets : numéro et parties du module, sans anneau
   // de progression, demande de l'utilisateur du 2026-12-07), puis échauffement d'oreille tiré des leçons
   // terminées.
   import { onMount } from 'svelte';
