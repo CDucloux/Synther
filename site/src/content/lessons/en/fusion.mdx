@@ -38,6 +38,16 @@ sources:
     kind: article
     note: "In Rage the guitar is fairly clean and the bass is the overdriven one; “Bulls on Parade” verse cited for its bass alone"
     url: "https://www.musicradar.com/news/guitars/bryan-beller-picks-10-essential-bass-albums-591584"
+  - title: "SVT-2 PRO Bass Amplifier, Owner's Guide"
+    author: "Ampeg"
+    kind: manual
+    note: "Front panel drawn in the chain; DRIVE at zero = cleanest SVT sound, BASS ±12 dB at 40 Hz, MIDRANGE at five frequencies, TREBLE at 4 kHz"
+    url: "https://archive.org/details/manualsonline-id-28c8ed48-1cf4-44f7-b6e8-cf21e0b0f5ac"
+  - title: "The Guv'nor (Vintage Reissue)"
+    author: "Marshall"
+    kind: web
+    note: "1988 pedal, reissued: five knobs, shape and colours used for the drawing"
+    url: "https://www.marshall.com/gb/en/product/guvnor-vintage-reissue-pedal"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
@@ -71,9 +81,9 @@ Drop D: loosen the E string until it sounds an octave below the open D. The low 
 
 For bonedo, “Bulls on Parade” shows the power of a single well-placed note: intro and chorus sit almost on one F♯. The riff alternates the two octaves, in syncopations.
 
-<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} rig="bulls-on-parade" />
 
-**Drive** adds the dirty amp to the clean one while it plays: switch it off to hear what it brings.
+The signal chain sits under the tab. While it plays, switch amp 2 off to hear what it brings, or tap a unit to turn its knobs.
 
 The high F♯ lands on the beat, the low one right after; on beat two, it spills over into beat three. Play it with the click first, counting sixteenths.
 
@@ -87,7 +97,7 @@ The syncopated opening riff came from Commerford; Morello adds his wah on top (M
 
 In Rage, the roles are swapped: the guitar stays fairly clean and the bass is the overdriven one. Bassist Bryan Beller points to the verse of “Bulls on Parade”, where it is left alone.
 
-<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="E0 ~ E2 ~ E2 ~ A0 ~ ~ ~ ~ ~ A2 A0 E0 E2 ~ ~ ~ ~ ~ ~ ~ ~ E2 E0 ~ ~ E0 E1 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="E0 ~ E2 ~ E2 ~ A0 ~ ~ ~ ~ ~ A2 A0 E0 E2 ~ ~ ~ ~ ~ ~ ~ ~ E2 E0 ~ ~ E0 E1 ~ ~" bpm={84} locked perBeat={4} rig="bulls-on-parade" />
 
 On “Evil Empire”, the album it comes from, the rig is two amps in parallel.
 

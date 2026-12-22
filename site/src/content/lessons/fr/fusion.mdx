@@ -38,6 +38,16 @@ sources:
     kind: article
     note: "Chez Rage, la guitare est plutôt claire et c'est la basse qui sature ; couplet de « Bulls on Parade » cité pour sa basse seule"
     url: "https://www.musicradar.com/news/guitars/bryan-beller-picks-10-essential-bass-albums-591584"
+  - title: "SVT-2 PRO Bass Amplifier, Owner's Guide"
+    author: "Ampeg"
+    kind: manual
+    note: "Façade dessinée dans la chaîne ; DRIVE à zéro = son SVT le plus propre, BASS ±12 dB à 40 Hz, MIDRANGE sur cinq fréquences, TREBLE à 4 kHz"
+    url: "https://archive.org/details/manualsonline-id-28c8ed48-1cf4-44f7-b6e8-cf21e0b0f5ac"
+  - title: "The Guv'nor (Vintage Reissue)"
+    author: "Marshall"
+    kind: web
+    note: "Pédale de 1988 rééditée : cinq potards, forme et couleurs reprises pour le dessin"
+    url: "https://www.marshall.com/gb/en/product/guvnor-vintage-reissue-pedal"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
@@ -71,9 +81,9 @@ Drop D : desserre la corde de Mi jusqu'à sonner l'octave du Ré à vide. Le Ré
 
 Pour bonedo, « Bulls on Parade » montre la force d'une seule note bien placée : intro et refrain tiennent presque sur un Fa♯. Le riff alterne les deux octaves, en syncopes.
 
-<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Rage Against the Machine, « Bulls on Parade »" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Rage Against the Machine, « Bulls on Parade »" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} rig="bulls-on-parade" />
 
-**Drive** ajoute l'ampli saturé au propre, pendant la lecture : coupe-le pour entendre ce qu'il apporte.
+La chaîne du son est sous la tablature. Pendant la lecture, éteins l'ampli 2 pour entendre ce qu'il apporte, ou touche un appareil pour tourner ses potards.
 
 Le Fa♯ aigu tombe sur le temps, le grave juste après ; au deuxième temps, il déborde sur le troisième. Joue-le d'abord au métronome, en comptant les doubles croches.
 
@@ -87,7 +97,7 @@ Le riff syncopé de l'ouverture vient de Commerford ; Morello y ajoute sa wah (M
 
 Dans Rage, les rôles sont inversés : la guitare reste plutôt claire, c'est la basse qui sature. Le bassiste Bryan Beller cite le couplet de « Bulls on Parade », où elle se retrouve seule.
 
-<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Rage Against the Machine, « Bulls on Parade »" tab="E0 ~ E2 ~ E2 ~ A0 ~ ~ ~ ~ ~ A2 A0 E0 E2 ~ ~ ~ ~ ~ ~ ~ ~ E2 E0 ~ ~ E0 E1 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Rage Against the Machine, « Bulls on Parade »" tab="E0 ~ E2 ~ E2 ~ A0 ~ ~ ~ ~ ~ A2 A0 E0 E2 ~ ~ ~ ~ ~ ~ ~ ~ E2 E0 ~ ~ E0 E1 ~ ~" bpm={84} locked perBeat={4} rig="bulls-on-parade" />
 
 Sur « Evil Empire », l'album du morceau, le montage tient en deux amplis en parallèle.
 

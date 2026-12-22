@@ -4,13 +4,14 @@
   // Écriture : « E0 E0 A2 - D2. G4 » = corde + case par pas, « - » silence, « . » note étouffée.
   import { onDestroy, untrack } from 'svelte';
   import Icon from '../components/Icon.svelte';
+  import PedalChain from '../components/PedalChain.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings, exclusive } from '../lib/audio';
-  import { createBassRig, type BassRig } from '../lib/bass-rig';
   import { holdRepeat } from '../lib/hold-repeat';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, parseTab, stringName, tabFreq, tabNotes } from '../lib/music';
   import { dotted, rhythmCells } from '../lib/rhythm';
+  import { RIGS, createRig, rigDefaults, type RigId, type RigSound } from '../lib/rigs';
 
   interface Props {
     lang: Lang;
@@ -27,10 +28,10 @@
     locked?: boolean;
     /** Mesure (chiffrage) : temps par mesure, valeur du temps (4 = noire). */
     meter?: [number, number];
-    /** Deux amplis (propre, plus saturé à couper ou remettre) au lieu du son de basse commun. */
-    twoAmps?: boolean;
+    /** Chaîne de pédales et d'amplis du morceau, dessinée sous la tablature et jouée. */
+    rig?: RigId;
   }
-  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4], twoAmps = false }: Props = $props();
+  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4], rig }: Props = $props();
 
   const steps = $derived(parseTab(tab));
   const compound = $derived(meter[1] === 8 && meter[0] % 3 === 0);
@@ -43,11 +44,11 @@
   let loop = $state(true);
   let metronome = $state(click);
   let current = $state(-1);
-  let drive = $state(true);
-  let rig: BassRig | null = null;
+  let settings = $state.raw(rig ? rigDefaults(RIGS[rig]) : {});
+  let chain: RigSound | null = null;
   $effect(() => {
-    const next = drive;
-    rig?.setDrive(next);
+    const next = settings;
+    chain?.set(next);
   });
   let scroller: HTMLDivElement | undefined = $state();
 
@@ -88,7 +89,6 @@
     tempo: { fr: 'Tempo', en: 'Tempo' },
     loop: { fr: 'En boucle', en: 'Loop' },
     click: { fr: 'Métronome', en: 'Metronome' },
-    drive: { fr: 'Ampli saturé ajouté au propre', en: 'Dirty amp added to the clean one' },
     original: { fr: 'Tempo du disque', en: 'Record tempo' },
     slower: { fr: 'Plus lent', en: 'Slower' },
     faster: { fr: 'Plus rapide', en: 'Faster' },
@@ -133,9 +133,9 @@
             slideOut: item.slideOut,
           };
     });
-    if (twoAmps) rig ??= createBassRig(drive);
+    if (rig) chain ??= createRig(RIGS[rig], settings);
     const timing = { at: begin, ahead: AHEAD };
-    const bass = { ...timing, output: rig?.input };
+    const bass = { ...timing, output: chain?.input };
     const stopNotes = playSequence(
       notes,
       step,
@@ -357,9 +357,6 @@
         {/each}
       </span>
     {/if}
-    {#if twoAmps}
-      <button class="toggle-pill seg__item" aria-pressed={drive} title={ui.drive[lang]} onclick={() => (drive = !drive)}>Drive</button>
-    {/if}
     <span class="tab__spacer"></span>
     <button class="toggle" aria-pressed={loop} aria-label={ui.loop[lang]} title={ui.loop[lang]} onclick={() => (loop = !loop)}>
       <Icon name="loop" size={18} stroke={2} />
@@ -368,6 +365,7 @@
       <Icon name="metronome" size={18} stroke={2} />
     </button>
   </div>
+  {#if rig}<PedalChain {lang} rig={RIGS[rig]} {settings} onchange={(next) => (settings = next)} />{/if}
 </section>
 
 <style>

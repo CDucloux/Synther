@@ -54,6 +54,22 @@
   --led-messenger-off: #3a2818;
   --led-xd: #e6f0ff;
   --led-xd-off: #2a2e35;
+  /* Pédales et amplis des chaînes de son (PedalChain), d'après photos et manuels. */
+  --gear-black: #141415;
+  --gear-edge: #3a3a3d;
+  --gear-stripe: #8c3430;
+  --gear-chrome: #c9ccd1;
+  --gear-chrome-dark: #6d7178;
+  --gear-steel: #5b5c60;
+  --gear-steel-dark: #37383b;
+  --gear-grille: #24262a;
+  --gear-cone: #0b0b0c;
+  --cap-red: #e5483f;
+  --cap-blue: #3f7be0;
+  --cap-yellow: #e8d44a;
+  --led-red: #ff4b3e;
+  --led-green: #58e06a;
+  --led-off: #3a2422;
   --screen-bg: #03060a;
   --screen-ink: #bfe3ff;
   --lever-slot: #050505;
