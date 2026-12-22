@@ -6,6 +6,8 @@
   import Icon from '../components/Icon.svelte';
   import PlayIcon from '../components/PlayIcon.svelte';
   import { BASS_PLUCK, CLICK, CLICK_HZ, audioNow, playSequence, prepareBass, warmStrings, exclusive } from '../lib/audio';
+  import { createBassRig, type BassRig } from '../lib/bass-rig';
+  import { holdRepeat } from '../lib/hold-repeat';
   import { t, type Lang } from '../lib/i18n';
   import { BASS_STRINGS, parseTab, stringName, tabFreq, tabNotes } from '../lib/music';
   import { dotted, rhythmCells } from '../lib/rhythm';
@@ -25,8 +27,10 @@
     locked?: boolean;
     /** Mesure (chiffrage) : temps par mesure, valeur du temps (4 = noire). */
     meter?: [number, number];
+    /** Deux amplis (propre, plus saturé à couper ou remettre) au lieu du son de basse commun. */
+    twoAmps?: boolean;
   }
-  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4] }: Props = $props();
+  let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4], twoAmps = false }: Props = $props();
 
   const steps = $derived(parseTab(tab));
   const compound = $derived(meter[1] === 8 && meter[0] % 3 === 0);
@@ -39,6 +43,12 @@
   let loop = $state(true);
   let metronome = $state(click);
   let current = $state(-1);
+  let drive = $state(true);
+  let rig: BassRig | null = null;
+  $effect(() => {
+    const next = drive;
+    rig?.setDrive(next);
+  });
   let scroller: HTMLDivElement | undefined = $state();
 
   // Pendant la lecture, la tablature défile pour garder la case jouée en vue (lignes longues sur mobile).
@@ -78,6 +88,7 @@
     tempo: { fr: 'Tempo', en: 'Tempo' },
     loop: { fr: 'En boucle', en: 'Loop' },
     click: { fr: 'Métronome', en: 'Metronome' },
+    drive: { fr: 'Ampli saturé ajouté au propre', en: 'Dirty amp added to the clean one' },
     original: { fr: 'Tempo du disque', en: 'Record tempo' },
     slower: { fr: 'Plus lent', en: 'Slower' },
     faster: { fr: 'Plus rapide', en: 'Faster' },
@@ -122,7 +133,9 @@
             slideOut: item.slideOut,
           };
     });
+    if (twoAmps) rig ??= createBassRig(drive);
     const timing = { at: begin, ahead: AHEAD };
+    const bass = { ...timing, output: rig?.input };
     const stopNotes = playSequence(
       notes,
       step,
@@ -132,7 +145,7 @@
         if (loop) start(0, end);
         else endTimer = window.setTimeout(halt, AHEAD * 1000);
       },
-      timing,
+      bass,
     );
     if (!stopNotes) return;
     // Doubles cordes : une ligne de plus par corde ajoutée, sur la même grille.
@@ -142,7 +155,7 @@
         return note ? { freq: tabFreq(note.string, note.fret, note.harmonic), gate: gate + tiesAfter(from + offset), fret: note.fret, velocity: accent(from + offset) } : null;
       });
     const depth = Math.max(0, ...steps.map((item) => item.also?.length ?? 0));
-    const stopAlso = Array.from({ length: depth }, (_, layer) => playSequence(alsoNotes(layer), step, BASS_PLUCK, undefined, undefined, timing));
+    const stopAlso = Array.from({ length: depth }, (_, layer) => playSequence(alsoNotes(layer), step, BASS_PLUCK, undefined, undefined, bass));
     // Un clic par temps, calé sur la grille des pas (premier temps de chaque mesure plus aigu).
     const stopClick = metronome
       ? playSequence(
@@ -180,25 +193,15 @@
 
   const TEMPO_MIN = 50;
   const TEMPO_MAX = 160;
-  let repeat = 0;
+  let release = (): void => undefined;
 
   /** Change le tempo d'un cran ; appui long : le tempo défile, de plus en plus vite. */
   function nudge(delta: number): void {
     tempo = Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, tempo + delta));
   }
   function hold(delta: number): void {
-    nudge(delta);
-    let wait = 380;
-    const tick = (): void => {
-      nudge(delta);
-      wait = Math.max(45, wait * 0.8);
-      repeat = window.setTimeout(tick, wait);
-    };
-    repeat = window.setTimeout(tick, wait);
-  }
-  function release(): void {
-    if (repeat) clearTimeout(repeat);
-    repeat = 0;
+    release();
+    release = holdRepeat(() => nudge(delta));
   }
 
   /** Signe écrit d'une liaison (comme sur les tablatures imprimées). */
@@ -337,32 +340,25 @@
       </span>
     {:else}
       <span class="tempo" role="group" aria-label={ui.tempo[lang]}>
-        <button
-          class="tempo__step"
-          aria-label={ui.slower[lang]}
-          disabled={tempo <= TEMPO_MIN}
-          onpointerdown={() => hold(-1)}
-          onpointerup={release}
-          onpointerleave={release}
-          onpointercancel={release}
-          onkeydown={(event) => (event.key === 'Enter' || event.key === ' ') && nudge(-1)}
-        >
-          <Icon name="minus" size={16} stroke={2.2} />
-        </button>
-        <span class="tempo__value" aria-live="polite">{tempo}<small>BPM</small></span>
-        <button
-          class="tempo__step"
-          aria-label={ui.faster[lang]}
-          disabled={tempo >= TEMPO_MAX}
-          onpointerdown={() => hold(1)}
-          onpointerup={release}
-          onpointerleave={release}
-          onpointercancel={release}
-          onkeydown={(event) => (event.key === 'Enter' || event.key === ' ') && nudge(1)}
-        >
-          <Icon name="plus" size={16} stroke={2.2} />
-        </button>
+        {#each [-1, 1] as delta (delta)}
+          {#if delta > 0}<span class="tempo__value" aria-live="polite">{tempo}<small>BPM</small></span>{/if}
+          <button
+            class="tempo__step"
+            aria-label={(delta < 0 ? ui.slower : ui.faster)[lang]}
+            disabled={delta < 0 ? tempo <= TEMPO_MIN : tempo >= TEMPO_MAX}
+            onpointerdown={() => hold(delta)}
+            onpointerup={() => release()}
+            onpointerleave={() => release()}
+            onpointercancel={() => release()}
+            onkeydown={(event) => (event.key === 'Enter' || event.key === ' ') && nudge(delta)}
+          >
+            <Icon name={delta < 0 ? 'minus' : 'plus'} size={16} stroke={2.2} />
+          </button>
+        {/each}
       </span>
+    {/if}
+    {#if twoAmps}
+      <button class="toggle-pill seg__item" aria-pressed={drive} title={ui.drive[lang]} onclick={() => (drive = !drive)}>Drive</button>
     {/if}
     <span class="tab__spacer"></span>
     <button class="toggle" aria-pressed={loop} aria-label={ui.loop[lang]} title={ui.loop[lang]} onclick={() => (loop = !loop)}>

@@ -61,7 +61,7 @@ const MAX_COURSE_LINES = 800;
 const LEGACY = {
   /** Taille maximale tolérée, en lignes. */
   lines: {
-    'islands/BassTab.svelte': 620,
+    'islands/BassTab.svelte': 616,
   },
   /** Tracés SVG encore construits à la main au lieu de `linePath` (lib/plot.ts). */
   paths: [

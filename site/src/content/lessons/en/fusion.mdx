@@ -2,7 +2,7 @@
 lesson: fusion
 lang: en
 sections: [stack, metronome, wave]
-description: "Rap metal bass according to Tim Commerford (Rage Against the Machine): riffs in unison with the guitar, minor pentatonic and open strings, drop D, a single well-placed note, three amps for the sound."
+description: "Rap metal bass according to Tim Commerford (Rage Against the Machine): riffs in unison with the guitar, minor pentatonic and open strings, drop D, a single well-placed note, one clean and one dirty amp for the sound."
 sources:
   - title: "Tim Commerford (Timmy C.): Biografie, Equipment & Style des Rage-Bassisten"
     author: "Thomas Meinlschmidt"
@@ -21,6 +21,23 @@ sources:
     kind: article
     note: "Tim Commerford came up with the syncopated riff that opens the song; Tom Morello's part through a Cry Baby wah"
     url: "https://www.musicradar.com/news/rage-against-the-machine-bulls-on-parade-guitar-story"
+  - title: "Tim Commerford's quest for the ultimate bass tone"
+    author: "Nick Wells"
+    venue: "Guitar World (Bass Player interview)"
+    kind: article
+    note: "“Evil Empire”: two SVT heads and two Classic 8x10 cabinets, both mic'd and direct; first Rage sound with a Marshall Guv'nor pedal; later three amps, the clean one free of pedals and always on, distortion then bass wah on the other two; the rest kept secret"
+    url: "https://www.guitarworld.com/artists/bassists/tim-commerford-rage-against-the-machine-bass-tone"
+  - title: "Why Tim Commerford Will Never Give Up His Ampeg SVTs"
+    author: "Ampeg"
+    venue: "2017"
+    kind: web
+    note: "In Rage: two SVT-2PRO heads and two 8x10 cabinets, one amp always on, the other added to change the sound"
+    url: "https://ampeg.com/news/Why-Tim-Commerford-Will-Never-Give-Up-His-Ampeg-SVTs.html"
+  - title: "Bryan Beller picks 10 essential bass albums"
+    author: "MusicRadar"
+    kind: article
+    note: "In Rage the guitar is fairly clean and the bass is the overdriven one; “Bulls on Parade” verse cited for its bass alone"
+    url: "https://www.musicradar.com/news/guitars/bryan-beller-picks-10-essential-bass-albums-591584"
 ---
 
 import BassTab from '../../../islands/BassTab.svelte';
@@ -54,7 +71,9 @@ Drop D: loosen the E string until it sounds an octave below the open D. The low 
 
 For bonedo, “Bulls on Parade” shows the power of a single well-placed note: intro and chorus sit almost on one F♯. The riff alternates the two octaves, in syncopations.
 
-<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} />
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+
+**Drive** adds the dirty amp to the clean one while it plays: switch it off to hear what it brings.
 
 The high F♯ lands on the beat, the low one right after; on beat two, it spills over into beat three. Play it with the click first, counting sixteenths.
 
@@ -66,18 +85,40 @@ The syncopated opening riff came from Commerford; Morello adds his wah on top (M
 
 ## The sound of the style
 
+In Rage, the roles are swapped: the guitar stays fairly clean and the bass is the overdriven one. Bassist Bryan Beller points to the verse of “Bulls on Parade”, where it is left alone.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="E0 ~ E2 ~ E2 ~ A0 ~ ~ ~ ~ ~ A2 A0 E0 E2 ~ ~ ~ ~ ~ ~ ~ ~ E2 E0 ~ ~ E0 E1 ~ ~" bpm={84} locked perBeat={4} twoAmps />
+
+On “Evil Empire”, the album it comes from, the rig is two amps in parallel.
+
+<Table title="The “Evil Empire” chain" icon="stack">
+
+| Stage | Gear |
+|---|---|
+| Amp 1, always on | Ampeg SVT head, 8x10 cabinet: clean sound |
+| Amp 2, added | Ampeg SVT head, 8x10 cabinet: dirty sound |
+| Recording | Mics on the cabinets plus direct signal |
+
+</Table>
+
+<Callout lang="en" kind="warning" title="What we do not know">
+Commerford keeps his settings secret. We know he built the Rage sound with a Marshall Guv'nor pedal, not whether it is on this track. The balance of the two amps on this page is therefore our own. The wah in the song is on the guitar.
+</Callout>
+
+Around this rig, bonedo describes his habits over the years.
+
 <Table title="Commerford's sound, according to bonedo" icon="stack">
 
 | Element | Choice |
 |---|---|
 | Attack | Fingerstyle, very hard; no more slap after the first album |
 | Bass | Music Man StingRay, modified Jazz Basses |
-| Amps | Three: one clean, one driven, one full on; Ampeg SVT |
+| Amps | Later three: one clean, one lightly driven, one full on |
 | Cabinets | Ampeg 8x10 and 4x10 |
 
 </Table>
 
-The clean one holds the lows, the other two add grit: the blend from the “Effects on bass” lesson, done with three amps.
+The clean one holds the lows, the dirty one adds grit: the blend from the “Effects on bass” lesson, done with amps.
 
 <Takeaway lang="en">
 

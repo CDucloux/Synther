@@ -62,6 +62,8 @@ export interface SequenceTiming {
   at?: number;
   /** Avance (s) avec laquelle `onEnd` est appelé : laisse le temps de programmer la suite. */
   ahead?: number;
+  /** Destination de la suite (amplis, effets) ; sortie commune de l'instrument par défaut. */
+  output?: AudioNode;
 }
 
 /**
@@ -104,7 +106,7 @@ export function playSequence(
   // d'avance ne sonne après (notes à venir, et pour la basse bruits de relâcher, chocs des liés,
   // frottements, ornements).
   const bus = ctx.createGain();
-  bus.connect(isString(sound) ? bassOutput(ctx) : roomOutput(ctx));
+  bus.connect(timing.output ?? (isString(sound) ? bassOutput(ctx) : roomOutput(ctx)));
   notes.forEach((note, index) => {
     if (note) {
       const gate = note.gate ?? 0.92;
