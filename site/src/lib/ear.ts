@@ -28,6 +28,7 @@ import { playEffects } from './effects';
 import { playModFxs } from './modfx';
 import { playEchoes } from './echo';
 import { playReverbs } from './reverb';
+import { playPedalQuestion } from './pedal-ear';
 import { playArpeggios } from './arpeggio';
 import { playFilterSweeps } from './filter-sweep';
 import { playRisers } from './riser';
@@ -288,6 +289,8 @@ export function playQuestion(question: EarQuestion, instrument: Instrument, onEn
     const voice = ctx && playReverbs(ctx, question.reverb, seconds / question.reverb.length);
     return timed(voice && (() => voice.stop()));
   }
+  const pedal = playPedalQuestion(question, seconds);
+  if (pedal !== undefined) return timed(pedal && (() => pedal.stop()));
   if (question.effects) {
     const ctx = audioContext();
     const voice = ctx && playEffects(ctx, question.effects, seconds / question.effects.length);

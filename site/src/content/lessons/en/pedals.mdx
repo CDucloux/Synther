@@ -1,0 +1,120 @@
+---
+lesson: pedals
+lang: en
+sections: [list, filter, stack, mixer, knob]
+description: "What happens to the signal between instrument and amp: impedance, a cable that filters, buffers, true bypass, and why a synth doesn't care."
+sources:
+  - title: "Choosing Guitar Cables"
+    author: "Paul White"
+    venue: "Sound On Sound, November 2009"
+    kind: article
+    note: "About 100 pF per metre of cable; pickup and cable form a tuned circuit with a small hump; low-capacitance cable = higher resonance; active pickups barely affected"
+    url: "https://www.soundonsound.com/sound-advice/choosing-guitar-cables"
+  - title: "Tackling Tone Suck"
+    author: "Paul White"
+    venue: "Sound On Sound, November 2021"
+    kind: article
+    note: "Pickup inductance + cable capacitance = resonant peak, weaker than a wah; a 5 m cable ≈ 500 pF; buffer = high input and very low output impedance; buffered versus true bypass"
+    url: "https://www.soundonsound.com/techniques/tackling-tone-suck"
+  - title: "Why buffers are important for great tone"
+    author: "Boss"
+    venue: "Boss Articles"
+    kind: web
+    note: "The cable forms a low-pass with the pickup; audible loss around 18 feet (5.5 m) in total; after a buffer, up to about 100 feet"
+    url: "https://articles.boss.info/why-buffers-are-important-for-great-tone/"
+  - title: "OC-3 Super Octave Owner's Manual"
+    author: "Boss"
+    kind: manual
+    note: "A buffered pedal as an example: 1 MΩ input impedance, 1 kΩ output, recommended load 10 kΩ or more"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+  - title: "Messenger User's Manual, minilogue xd Owner's Manual"
+    author: "Moog Music, Korg"
+    kind: manual
+    note: "Line-level outputs; the Messenger's EXT IN (goes to the filter); the XD has no audio input"
+---
+
+import CableLab from '../../../islands/CableLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A pedal never stands alone: it sits between a source and an input, joined by cables. Before shaping the sound, the chain can already change it. It all comes down to one word: impedance.
+
+## The chain, from source to amp
+
+The signal leaves the instrument, runs through the pedals in the order they are plugged, then into the amp or desk. Each link has an output that "pushes" the signal and an input that "receives" it.
+
+<Term lang="en" term="Impedance">
+A circuit's opposition to an alternating signal, in ohms. A **low-impedance** output delivers current without flinching; a **high-impedance** input asks for almost none. The healthy rule: low output into high input.
+</Term>
+
+A passive guitar or bass pickup is the exception: its output impedance is high and changes with frequency. It is a coil, and that is where the cable comes in.
+
+## The cable is a filter
+
+A shielded cable is a capacitor: about 100 pF per metre, according to Paul White (SOS, 2009). The pickup coil and that capacitance form a tuned circuit: a low-pass with a small hump at its resonance.
+
+<Formula math={`f = 1 / (2 pi sqrt(L C))`} caption="L = pickup inductance, C = cable (and pickup) capacitance">f = 1 / (2π √(LC))</Formula>
+
+More cable, more C: the resonance falls, and everything above it fades. White compares it to a wah's, only much weaker. Hear it on a computed bass (2.5 H inductance, a value we chose):
+
+<CableLab client:visible={{ rootMargin: '600px' }} lang="en" title="Pickup, cable and buffer" />
+
+<Stats items={[{ value: '100 pF', label: 'per metre of cable (SOS)' }, { value: '500 pF', label: 'a standard 5 m cable (SOS)' }, { value: '5.5 m', label: 'of cable in total: audible loss (Boss)' }]} />
+
+## Buffer and true bypass
+
+A pedal switched off in **true bypass** links input to output with a plain wire: it does nothing to the sound, but the cable after it adds to the cable before. The pickup sees the whole length.
+
+<Table title="Two ways to switch a pedal off" icon="stack">
+
+| Mode | What the pickup sees | Result |
+|---|---|---|
+| True bypass | All the cable, up to the amp | Highs lost with length |
+| Buffer | Only the cable up to the buffer | Highs kept, even far away |
+
+</Table>
+
+A buffer has a very high input and a very low output impedance (SOS, 2021). After it, Boss quotes close to 30 m of cable with no audible loss. A worked example: the Boss OC-3 has 1 MΩ in and 1 kΩ out (manual).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your chain: bass, 6 m of cable, five true-bypass pedals, 6 m to the amp. Where does a buffer go?" options={['At the end, just before the amp', 'At the start, right after the bass', 'Anywhere, it makes no difference']} answer={1} explain="The buffer shields the pickup from the cable that follows it. First in line, it leaves the pickup only the first 6 metres." />
+
+## And the synth?
+
+A synth output is line level and low impedance: cable capacitance forms no audible filter there. In the lab, switch to "Synth": the curve stays flat. White says the same of active pickups.
+
+<Callout lang="en" kind="warning">
+The reverse is the trap: a guitar pedal expects instrument level. A synth at full volume can overload it before its effect circuit even starts. Lower the synth's volume or output, not the effect.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Plugging in pedals">
+  <div slot="messenger">
+
+1. `AUDIO OUT` is line level: the cable to the pedals changes nothing audible.
+2. Start with `VOLUME` around noon and go up: a guitar pedal overloads fast at line level.
+3. `EXT IN` leads to the filter, set by `FB/EXT IN` (manual): plug a pedal's output there so the Messenger's filter shapes the effect.
+
+  </div>
+  <div slot="xd">
+
+1. The `L/MONO` and `R` outputs are line level: same remark about the cable.
+2. For a mono pedal, use `L/MONO` alone.
+3. The XD has no audio input: the pedal can only go after it.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Passive pickup + cable = **resonant low-pass**: more cable, fewer highs.
+- A **buffer** at the head of the chain isolates the pickup from everything after it.
+- A synth outputs **low impedance**: the cable doesn't touch it, but mind the level.
+
+</Takeaway>

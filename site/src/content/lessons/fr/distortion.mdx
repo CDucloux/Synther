@@ -1,0 +1,117 @@
+---
+lesson: distortion
+lang: fr
+sections: [wave, filter, stairs, bass, knob]
+description: "Overdrive, distortion et fuzz : trois façons d'écrêter, ce que chacune ajoute au spectre, et pourquoi la tonalité compte autant que le gain."
+sources:
+  - title: "Simplified, physically-informed models of distortion and overdrive guitar effects pedals"
+    author: "David T. Yeh, Jonathan S. Abel, Julius O. Smith"
+    venue: "DAFx-07, Bordeaux, 2007"
+    kind: paper
+    note: "DS-1 : gain puis saturation entre deux filtres, écrêtage dur de l'ampli op, tonalité qui mêle un passe-haut à 1,16 kHz et un passe-bas à 320 Hz ; Tube Screamer : signal passé par un passe-haut, écrêté, ajouté au signal d'entrée, puis tonalité en passe-bas ; asymétrie = harmoniques paires"
+    url: "https://ccrma.stanford.edu/~dtyeh/papers/yeh07_dafx_distortion.pdf"
+  - title: "Comparison of germanium bipolar junction transistor models for real-time circuit simulation"
+    author: "Ben Holmes, Martin Holters, Maarten van Walstijn"
+    venue: "DAFx-17, Édimbourg, 2017"
+    kind: paper
+    note: "Fuzz Face et Rangemaster pris comme cas d'étude de circuits à transistors au germanium"
+    url: "https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_68.pdf"
+  - title: "Die besten Bass-Riffs in Tabs und Noten : Muse, « Hysteria »"
+    author: "bonedo"
+    kind: article
+    note: "La basse démarre sur un fuzz très saturé, rejoint plus tard par un octaver ; le Big Muff, pédale préférée de Chris Wolstenholme"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+  - title: "minilogue xd Owner's Manual, Messenger User's Manual"
+    author: "Korg, Moog Music"
+    kind: manual
+    note: "Interrupteur DRIVE du filtre du XD ; FB/EXT IN du Messenger (réinjection de la sortie du mixer dans son entrée)"
+---
+
+import DistortionLab from '../../../islands/DistortionLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+La leçon « Drive » a montré la courbe : un signal trop fort pour un circuit se fait écrêter, et de nouvelles harmoniques naissent. Une pédale ajoute deux choses à cette courbe : ce qu'on écrête (avant), et ce qu'on garde (après).
+
+## Trois familles
+
+Yeh, Abel et Smith (DAFx 2007) modélisent deux pédales célèbres, la Boss DS-1 et l'Ibanez Tube Screamer, avec le même schéma : un filtre, un gain, un écrêtage, un filtre. Tout le caractère est dans le détail.
+
+<Table title="Overdrive, distortion, fuzz" icon="wave">
+
+| Famille | Écrêtage | Particularité |
+|---|---|---|
+| Overdrive (Tube Screamer) | Doux | Seuls médiums et aigus sont écrêtés, puis remêlés au son propre |
+| Distortion (DS-1) | Dur | Tout le signal, puis une tonalité creusée au milieu |
+| Fuzz (Fuzz Face, Big Muff) | Très dur, souvent asymétrique | Presque un créneau, harmoniques paires |
+
+</Table>
+
+Les deux premières lignes viennent de Yeh ; les réglages de fuzz du labo sont choisis par nous. Holmes, Holters et van Walstijn (DAFx 2017) étudient le Fuzz Face, à transistors au germanium.
+
+<DistortionLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Trois pédales" />
+
+## Avant et après l'écrêtage
+
+L'overdrive passe le signal dans un passe-haut avant de l'écrêter : le grave ne sature pas et reste net, puis il est ajouté au son propre (Yeh). Sur la basse, c'est flagrant : le Mi grave reste rond, l'attaque grogne.
+
+<Stats items={[{ value: '320 Hz', label: 'passe-bas de la tonalité DS-1' }, { value: '1,16 kHz', label: 'passe-haut de la tonalité DS-1' }, { value: 'V', label: 'forme de la réponse : creux au milieu' }]} />
+
+La DS-1 fait l'inverse : tout est écrêté, puis le potard Tone glisse d'un passe-bas à un passe-haut. Entre les deux, les médiums se creusent (Yeh). Dans le labo, choisis « Distortion » et balaie Tone.
+
+## Pourquoi la fuzz bave
+
+Un écrêtage symétrique ne crée que des harmoniques impaires. S'il est asymétrique (le haut et le bas ne plafonnent pas au même niveau), des harmoniques paires s'ajoutent, l'octave en premier (Yeh).
+
+<Term lang="fr" term="Intermodulation">
+Quand deux notes passent ensemble dans un écrêtage, il en sort aussi leurs sommes et leurs différences de fréquence. Sur un accord, ces nouvelles fréquences ne sont pas dans la gamme : le son se brouille.
+</Term>
+
+C'est pourquoi on joue des quintes ou des notes seules dans une fuzz. Passe le labo sur « Accord » et monte le gain de la fuzz : l'accord devient une masse.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Tu veux saturer une basse sans perdre le grave. Laquelle ?" options={['Fuzz au maximum', 'Overdrive : le grave est mêlé au son propre', 'Distortion avec Tone à fond']} answer={1} explain="L'overdrive n'écrête que ce qui passe son passe-haut et rend le reste propre : le Mi grave garde son poids." />
+
+## À la basse
+
+Les bassistes gardent souvent une partie du son propre à côté de la saturation, pour le grave. Le montage de l'overdrive le fait à l'intérieur de la pédale.
+
+<SongRef lang="fr" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" at="intro">
+La basse démarre sur un fuzz très saturé, puis un octaver s'ajoute (bonedo).
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+Sur un synthé, une saturation se règle avant le filtre (ce qu'elle crée sera filtré) ou après (elle mord tout le son). Essaie les deux avec le synthé du labo et la leçon « Drive ».
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Saturer sans pédale">
+  <div slot="messenger">
+
+1. `FB/EXT IN` sans rien dans `EXT IN` réinjecte la sortie du mixer dans son entrée (manuel) : le son grossit et sature.
+2. Monte les niveaux du `MIXER` : l'entrée du filtre sature avant la pédale.
+3. Pour une fuzz de pédale, branche-la après `AUDIO OUT`, `VOLUME` bas.
+
+  </div>
+  <div slot="xd">
+
+1. L'interrupteur `DRIVE` du filtre (0 %, 50 %, 100 %) ajoute la saturation de son circuit de drive (manuel).
+2. Pas de distorsion parmi les effets d'usine.
+3. Une pédale se place après `L/MONO`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- **Overdrive** : écrêtage doux d'une partie du spectre, mêlé au son propre.
+- **Distortion** : tout écrêté, puis une **tonalité** qui choisit le grave ou l'aigu.
+- **Fuzz** : écrêtage extrême et asymétrique ; les accords se brouillent par **intermodulation**.
+
+</Takeaway>

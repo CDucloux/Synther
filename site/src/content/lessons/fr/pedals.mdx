@@ -1,0 +1,120 @@
+---
+lesson: pedals
+lang: fr
+sections: [list, filter, stack, mixer, knob]
+description: "Ce qui arrive au signal entre l'instrument et l'ampli : impédance, câble qui filtre, buffer, true bypass, et pourquoi un synthé n'a pas ce souci."
+sources:
+  - title: "Choosing Guitar Cables"
+    author: "Paul White"
+    venue: "Sound On Sound, novembre 2009"
+    kind: article
+    note: "Environ 100 pF par mètre de câble ; le micro et le câble forment un circuit accordé avec une petite bosse ; câble à faible capacité = résonance plus haute ; micros actifs peu touchés"
+    url: "https://www.soundonsound.com/sound-advice/choosing-guitar-cables"
+  - title: "Tackling Tone Suck"
+    author: "Paul White"
+    venue: "Sound On Sound, novembre 2021"
+    kind: article
+    note: "Inductance du micro + capacité du câble = pic de résonance, plus faible qu'une wah ; câble de 5 m ≈ 500 pF ; buffer = impédance d'entrée haute et de sortie très basse ; buffered contre true bypass"
+    url: "https://www.soundonsound.com/techniques/tackling-tone-suck"
+  - title: "Why buffers are important for great tone"
+    author: "Boss"
+    venue: "Boss Articles"
+    kind: web
+    note: "Le câble forme un passe-bas avec le micro ; perte audible vers 18 pieds (5,5 m) au total ; après un buffer, jusqu'à 100 pieds environ"
+    url: "https://articles.boss.info/why-buffers-are-important-for-great-tone/"
+  - title: "OC-3 Super Octave, mode d'emploi"
+    author: "Boss"
+    kind: manual
+    note: "Exemple de pédale bufferisée : impédance d'entrée 1 MΩ, de sortie 1 kΩ, charge conseillée 10 kΩ ou plus"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+  - title: "Messenger User's Manual, minilogue xd Owner's Manual"
+    author: "Moog Music, Korg"
+    kind: manual
+    note: "Sorties au niveau ligne ; entrée EXT IN du Messenger (passe par le filtre) ; le XD n'a pas d'entrée audio"
+---
+
+import CableLab from '../../../islands/CableLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Une pédale n'est jamais seule : elle est branchée entre une source et une entrée, par des câbles. Avant de modeler le son, la chaîne peut déjà le changer. Tout tient en un mot : l'impédance.
+
+## La chaîne, de la source à l'ampli
+
+Le signal part de l'instrument, traverse les pédales dans l'ordre où on les branche, puis entre dans l'ampli ou la console. Chaque maillon a une sortie qui « pousse » le signal et une entrée qui le « reçoit ».
+
+<Term lang="fr" term="Impédance">
+L'opposition d'un circuit au passage d'un signal alternatif, en ohms. Une sortie de **basse impédance** fournit du courant sans broncher ; une entrée de **haute impédance** n'en demande presque pas. La règle saine : sortie basse vers entrée haute.
+</Term>
+
+Un micro passif de guitare ou de basse est l'exception : sa sortie a une impédance élevée et elle varie avec la fréquence. C'est une bobine, et c'est là que le câble entre en jeu.
+
+## Le câble est un filtre
+
+Un câble blindé est un condensateur : environ 100 pF par mètre, d'après Paul White (SOS, 2009). La bobine du micro et cette capacité forment un circuit accordé : un passe-bas avec une petite bosse à sa résonance.
+
+<Formula math={`f = 1 / (2 pi sqrt(L C))`} caption="L = inductance du micro, C = capacité du câble (et du micro)">f = 1 / (2π √(LC))</Formula>
+
+Plus de câble, plus de C : la résonance descend, et tout ce qui est au-dessus s'éteint. White la compare à celle d'une wah, en bien plus faible. Écoute-le avec une basse calculée (inductance de 2,5 H, valeur choisie par nous) :
+
+<CableLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Micro, câble et buffer" />
+
+<Stats items={[{ value: '100 pF', label: 'par mètre de câble (SOS)' }, { value: '500 pF', label: 'un câble standard de 5 m (SOS)' }, { value: '5,5 m', label: 'de câble au total : perte audible (Boss)' }]} />
+
+## Buffer et true bypass
+
+Une pédale coupée en **true bypass** relie l'entrée à la sortie par un simple fil : elle ne fait rien au son, mais le câble qui la suit s'ajoute à celui d'avant. Le micro voit toute la longueur.
+
+<Table title="Deux façons de couper une pédale" icon="stack">
+
+| Mode | Ce que voit le micro | Conséquence |
+|---|---|---|
+| True bypass | Tout le câble, jusqu'à l'ampli | Aigus perdus avec la longueur |
+| Buffer | Le câble jusqu'au buffer seulement | Aigus gardés, même loin |
+
+</Table>
+
+Un buffer a une entrée très haute et une sortie très basse (SOS, 2021). Après lui, Boss annonce près de 30 m de câble sans perte audible. Un exemple chiffré : la Boss OC-3 a 1 MΩ en entrée et 1 kΩ en sortie (manuel).
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Ta chaîne : basse, 6 m de câble, cinq pédales en true bypass, 6 m jusqu'à l'ampli. Où mettre un buffer ?" options={['À la fin, juste avant l’ampli', 'Au début, juste après la basse', 'N’importe où, ça ne change rien']} answer={1} explain="Le buffer protège le micro du câble qui le suit. En premier, il ne laisse au micro que les 6 premiers mètres." />
+
+## Et le synthé ?
+
+Une sortie de synthé est au niveau ligne et en basse impédance : la capacité du câble n'y forme pas de filtre audible. Dans le labo, passe sur « Synthé » : la courbe reste plate. White le dit aussi des micros actifs.
+
+<Callout lang="fr" kind="warning">
+L'inverse piège : une pédale de guitare attend un niveau d'instrument. Un synthé au volume maximum peut la saturer avant même son circuit d'effet. Baisse le volume du synthé ou de la sortie, pas l'effet.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Brancher des pédales">
+  <div slot="messenger">
+
+1. La sortie `AUDIO OUT` est au niveau ligne : le câble vers les pédales ne change rien d'audible.
+2. Commence avec `VOLUME` vers midi et monte : une pédale de guitare sature vite au niveau ligne.
+3. L'entrée `EXT IN` mène au filtre, dosée par `FB/EXT IN` (manuel) : branche-y la sortie d'une pédale pour que le filtre du Messenger traite l'effet.
+
+  </div>
+  <div slot="xd">
+
+1. Les sorties `L/MONO` et `R` sont au niveau ligne : même remarque pour le câble.
+2. Pour une pédale mono, prends `L/MONO` seule.
+3. Le XD n'a pas d'entrée audio : la pédale se place forcément après lui.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- Micro passif + câble = **passe-bas résonant** : plus de câble, moins d'aigus.
+- Un **buffer** en tête de chaîne isole le micro de tout ce qui suit.
+- Un synthé sort en **basse impédance** : le câble ne le touche pas, mais attention au niveau.
+
+</Takeaway>

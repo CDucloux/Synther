@@ -96,6 +96,11 @@ const STARTERS = [
   'strike',
   'startNoise',
   'playQuestion',
+  'startCable',
+  'startCompressor',
+  'startDistortion',
+  'startWah',
+  'startOctaver',
   // Accès direct au contexte audio : une carte qui construit son propre circuit doit aussi réclamer la main.
   'audioContext',
 ];

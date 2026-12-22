@@ -1,0 +1,121 @@
+---
+lesson: filter-effects
+lang: fr
+sections: [filter, envelope, bass, knob]
+description: "La wah, une résonance balayée au pied, et le filtre d'enveloppe, une résonance que la force de chaque note ouvre ou ferme."
+sources:
+  - title: "Making Virtual Electric Guitars and Associated Effects Using Faust : Adding a Wah Pedal"
+    author: "Julius O. Smith"
+    venue: "REALSIMPLE, CCRMA, Stanford"
+    kind: book
+    note: "Une wah balaie une seule résonance du second ordre ; modèle de la Cry Baby : fr = 450 · 2^(2,3 p) Hz, Q = 2^(2(1 − p) + 1), gain 0,1 · 4^p"
+    url: "https://ccrma.stanford.edu/realsimple/faust_strings/Adding_Wah_Pedal.html"
+  - title: "Physical modelling of a wah-wah effect pedal as a case study for application of the nodal DK method to circuits with variable parts"
+    author: "Martin Holters, Udo Zölzer"
+    venue: "DAFx-11, Paris, 2011"
+    kind: paper
+    note: "Modèle physique du circuit de la Dunlop Cry Baby, potentiomètre de la pédale compris"
+  - title: "How the Mu-Tron III became a vintage pedalboard icon"
+    author: "Chris Gill"
+    venue: "Guitar World, 2026"
+    kind: article
+    note: "Prototype à l'été 1972 (Beigel et Newman) ; suiveur d'enveloppe à optocoupleurs qui pilote un filtre ; clavinet de Stevie Wonder sur « Higher Ground » (1973)"
+    url: "https://www.guitarworld.com/gear/guitar-pedals/mu-tron-iii"
+  - title: "Mu-Tron III"
+    author: "Mu-Tron"
+    kind: manual
+    note: "Commandes : Mode (passe-bas, passe-bande, passe-haut), Peak, Gain (sensibilité), Range, Up / Down"
+    url: "https://mu-tron.com/vintage-musitronics/mu-tron-iii/"
+  - title: "The story of Rage Against The Machine's Bulls On Parade"
+    venue: "MusicRadar"
+    kind: article
+    note: "Tom Morello : partie de guitare jouée dans une Dunlop Cry Baby"
+    url: "https://www.musicradar.com/news/rage-against-the-machine-bulls-on-parade-guitar-story"
+  - title: "minilogue xd Owner's Manual, Messenger User's Manual"
+    author: "Korg, Moog Music"
+    kind: manual
+    note: "Pas de wah intégrée ; enveloppe de filtre, résonance et vélocité donnent un filtre d'enveloppe à la source"
+---
+
+import WahLab from '../../../islands/WahLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Un filtre d'effet, c'est le filtre résonant du synthé posé sur n'importe quel instrument. Reste à décider qui déplace sa fréquence : le pied (wah) ou la note elle-même (filtre d'enveloppe).
+
+## La wah : une résonance au pied
+
+D'après J. O. Smith (CCRMA), une wah balaie une seule résonance du second ordre. Il donne un modèle de la Dunlop Cry Baby où tout dépend de la position p de la pédale, de 0 (talon) à 1 (pointe).
+
+<Formula math={`f_r = 450 dot 2^(2.3 p) " Hz" quad Q = 2^(2(1 - p) + 1)`} caption="p = position de la pédale (Smith, CCRMA)">fr = 450 · 2^(2,3 p) Hz, Q = 2^(2(1 − p) + 1)</Formula>
+
+<Stats items={[{ value: '450 Hz', label: 'pic au talon' }, { value: '2,2 kHz', label: 'pic à la pointe (notre calcul)' }, { value: '8 → 2', label: 'Q du talon à la pointe' }]} />
+
+Le pic n'est pas seulement déplacé : il s'élargit en montant. Au talon, le son est nasal et pointu ; à la pointe, plus ouvert. Holters et Zölzer (DAFx 2011) ont modélisé le circuit complet de la même pédale.
+
+<WahLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Wah et filtre d'enveloppe" />
+
+Active « Balancer » : le pied fait une montée et une descente toutes les deux noires. C'est le « wah-wah » qui donne son nom à l'effet.
+
+## Le filtre d'enveloppe : la note pilote
+
+Le Mu-Tron III (prototype en 1972) remplace le pied par un suiveur d'enveloppe : le volume de ce qu'on joue déplace le filtre (Guitar World). Plus on attaque fort, plus le filtre s'ouvre.
+
+<Term lang="fr" term="Suiveur d'enveloppe">
+Un circuit qui transforme le volume d'un son en tension de commande : il redresse le signal (valeur absolue), puis le lisse. C'est une enveloppe tirée du jeu, pas déclenchée par une touche.
+</Term>
+
+Les commandes du Mu-Tron disent tout : Gain règle la sensibilité, Peak la résonance, Up / Down le sens du balayage, Mode le type de filtre (passe-bas, passe-bande, passe-haut). Dans le labo, passe en « Filtre d'enveloppe » et joue avec Gain et Peak.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Le filtre d'enveloppe s'ouvre à peine sur ta basse jouée doucement. Que tournes-tu ?" options={['Peak', 'Gain (la sensibilité)', 'Le volume de l’ampli']} answer={1} explain="Gain règle combien le volume joué déplace le filtre : plus de sensibilité, même jeu doux, plus d'ouverture." />
+
+## À la basse et au clavier
+
+Le filtre d'enveloppe est un classique de la basse funk : l'attaque fait « couac », la tenue s'assombrit. Le synthé y gagne aussi : c'est une enveloppe de filtre qui suit le jeu au lieu des touches.
+
+<SongRef lang="fr" artist="Stevie Wonder" title="Higher Ground" year={1973} player="Stevie Wonder" at="intro">
+Le riff de Clavinet passe dans un Mu-Tron III (Guitar World).
+</SongRef>
+
+La wah a son grand classique à la guitare, que l'on peut transposer à la basse ou au synthé :
+
+<SongRef lang="fr" artist="Rage Against the Machine" title="Bulls on Parade" year={1996} player="Tom Morello" at="couplet">
+Partie de guitare jouée dans une Dunlop Cry Baby (MusicRadar).
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+Sur la basse, une wah au talon garde le grave mais creuse l'aigu ; à la pointe, le Mi grave maigrit. Beaucoup de bassistes la mélangent au son propre pour garder le fondamental.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="Wah et filtre d'enveloppe au synthé">
+  <div slot="messenger">
+
+1. Filtre en mode passe-bande (manuel, p. 16), `RESONANCE` vers 2 h : le filtre devient une wah.
+2. Tourne `CUTOFF` à la main pendant une séquence : c'est la pédale (ou le `ride` des fiches).
+3. Filtre d'enveloppe : `EG AMOUNT` positif, `DECAY` court, `SUSTAIN` bas ; chaque note fait « couac ».
+
+  </div>
+  <div slot="xd">
+
+1. `RESONANCE` vers 700, `EG INT` positif, `DECAY` court : même effet de filtre d'enveloppe (le filtre du XD est un passe-bas).
+2. En PROGRAM EDIT, un paramètre s'affecte à l'entrée `CV IN` (manuel) : une source de tension sur le cutoff tient lieu de pédale.
+3. Une vraie wah se place après `L/MONO`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- La **wah** balaie une résonance unique : 450 Hz et pointue au talon, 2,2 kHz et plus large à la pointe.
+- Le **filtre d'enveloppe** déplace la résonance selon le volume joué : **Gain** = sensibilité, **Peak** = résonance.
+- Au synthé, résonance + **enveloppe de filtre** font la même chose sans pédale.
+
+</Takeaway>

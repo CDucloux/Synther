@@ -1,0 +1,113 @@
+---
+lesson: compression
+lang: en
+sections: [stairs, knob, envelope, clock, bass, knob]
+description: "What a compressor does: turn down whatever crosses the threshold, by a ratio, with an attack and a release that sculpt each note's envelope."
+sources:
+  - title: "Web Audio API, DynamicsCompressorNode"
+    author: "W3C"
+    venue: "Web Audio API 1.1 specification"
+    kind: paper
+    note: "Definitions of threshold, knee, ratio (input dB per 1 dB of output), attack and release (time to lower or raise the gain by 10 dB), reduction; it is the lab's compressor"
+    url: "https://www.w3.org/TR/webaudio/#DynamicsCompressorNode"
+  - title: "All Buttons In: An investigation into the use of the 1176 FET compressor in popular music production"
+    author: "Austin Moore"
+    venue: "Journal on the Art of Record Production, no. 6, 2012"
+    kind: paper
+    note: "1176 attack 200 to 800 µs, release 50 ms to 1.1 s; threshold rises with the ratio; slow attack on bass to let the pick through; fast release brings up the end of sounds; distortion when attack and release near the signal's period; All Buttons between 12:1 and 20:1"
+    url: "http://eprints.hud.ac.uk/id/eprint/27391/"
+  - title: "minilogue xd Owner's Manual, Messenger User's Manual"
+    author: "Korg, Moog Music"
+    kind: manual
+    note: "No built-in compressor; amp envelope and velocity set dynamics at the source"
+---
+
+import CompressorLab from '../../../islands/CompressorLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+A compressor is a VCA driven by the level of what it receives: the louder the sound, the more it turns it down. It narrows the gap between soft and loud notes, and its reaction times change the envelope of each note.
+
+## Threshold and ratio
+
+Below the threshold, nothing changes. Above it, every decibel over is divided by the ratio. The W3C specification, which describes the lab's compressor, defines the ratio as input decibels per 1 dB of output.
+
+<Formula math={`"out" = T + ("in" - T) / R = -30 + (-6 + 30) / 4 = hl("-24 dB")`} caption="T = threshold, R = ratio; a note at −6 dB, threshold −30 dB, ratio 4:1">out = T + (in − T) / R = −24 dB</Formula>
+
+The note was 24 dB over; now it is only 6 over. The knee rounds the corner around the threshold (6 dB in the lab): compression eases in instead of starting abruptly.
+
+## The lab
+
+The curve shows the static law: input along the bottom, output up the side, dotted line = no change. The meter shows gain reduction live. Start on the bass: its riff alternates heavy notes and very light ones.
+
+<CompressorLab client:visible={{ rootMargin: '600px' }} lang="en" title="Compressor" />
+
+Makeup brings everything back up afterwards (here, half of what is removed at 0 dB): soft notes now come out louder than before. That is what "holding" a bass line means.
+
+## Attack and release sculpt the envelope
+
+Attack is the time to lower the gain by 10 dB, release the time to raise it by 10 dB (W3C). They are not comfort settings: they decide which part of the note gets through.
+
+<Table title="What the times do" icon="envelope">
+
+| Setting | Effect on the note | Use (Moore, 2012) |
+|---|---|---|
+| Slow attack | The start gets through before the gain drops | Keep the pick attack on bass |
+| Very fast attack | The transient is squashed | Control peaks |
+| Fast release | The gain recovers during the decay | Bring out the end of the sound, the room, the breaths |
+| Slow release | The gain stays down a long time | Steadier, less audible compression |
+
+</Table>
+
+In the lab, set ratio and threshold fairly hard, then move attack from 0.1 to 60 ms: each note's snap comes back. Then release at 20 ms: the sound "pumps", the tail swells after each attack.
+
+## The FET 1176, a landmark
+
+Universal Audio's 1176 is one of the most used studio compressors. Austin Moore (JARP, 2012) gives its times, very short for an analogue compressor.
+
+<Stats items={[{ value: '200 to 800 µs', label: '1176 attack' }, { value: '50 ms to 1.1 s', label: 'release' }, { value: '12:1 to 20:1', label: 'ratio in “All Buttons”' }]} />
+
+Moore also notes a limit: when attack and release approach one period of the signal, the compressor follows the waveform itself and bends it. On a low bass, a very short release creates distortion.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Why does a very short release mostly distort a bass?" options={['Bass is louder', 'One period of low E lasts 24 ms: the gain moves within the wave', 'The compressor cuts the highs']} answer={1} explain="An E at 41 Hz lasts 24 ms per period. A release shorter than that changes the gain during each wave: that is distortion." />
+
+## Bass and synth
+
+On bass, compression evens out strings and the nuances of fingerstyle playing. On a synth, the level is already set by the envelope: compression mostly glues a pad into the mix or makes a sound pump.
+
+<Callout lang="en" kind="tip">
+Listen to compression with the lab on "Chord": a sustained chord, already even, barely moves. A compressor only acts on what changes.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Dynamics without a compressor">
+  <div slot="messenger">
+
+1. No built-in compressor: dynamics come from the amp envelope and your playing.
+2. High sustain and a long decay already give a steady level, like heavy compression.
+3. For a real compressor, plug a pedal after `AUDIO OUT` (see the previous lesson for level).
+
+  </div>
+  <div slot="xd">
+
+1. No compressor among the effects.
+2. `Amp Velocity` (PROGRAM EDIT) sets how much velocity changes the level: lower means more even notes.
+3. A compressor pedal goes after `L/MONO`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- Above the **threshold**, the excess is divided by the **ratio**.
+- **Attack** decides whether the transient gets through, **release** whether the end of the sound comes back up.
+- Release shorter than one period = **distortion**, especially in the low end.
+
+</Takeaway>

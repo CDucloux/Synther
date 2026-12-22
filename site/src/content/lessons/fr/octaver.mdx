@@ -1,0 +1,127 @@
+---
+lesson: octaver
+lang: fr
+sections: [octave, alert, wave, clock, bass, knob]
+description: "Trois façons de changer la hauteur d'un son : diviser la fréquence (octaver analogique), redresser l'onde (octave au-dessus), relire le son plus vite ou plus lentement (pitch shift)."
+sources:
+  - title: "Workbench : Signal Processors, the saga continues"
+    author: "Phil Walsh"
+    venue: "International Musician & Recording World, avril 1985"
+    kind: article
+    note: "Doubleur à pont de diodes ; diviseur : trigger de Schmitt et bascule qui ne change qu'aux fronts montants, seconde bascule pour deux octaves ; harmonique 2 trop forte = le diviseur s'accroche et « yodle » ; filtrer l'entrée ; un créneau est une fuzz"
+    url: "https://www.muzines.co.uk/articles/workbench/12444"
+  - title: "OC-3 Super Octave, mode d'emploi"
+    author: "Boss"
+    kind: manual
+    note: "Entrée monophonique hors mode POLY ; étouffer la note précédente ; micro manche ; compresseur avant ; baisser la tonalité dans le grave ; mode OCT2 compatible OC-2 (deux octaves) ; en POLY, l'octave faiblit au-dessus de la 14e case sur une basse"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, n° 10, 1997"
+    kind: paper
+    note: "Un retard qui varie change la hauteur (pitch change) ; rapport de hauteur lié à la pente du retard"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Mike Kerr talks Royal Blood's meteoric rise, his elusive bass rig"
+    venue: "MusicRadar"
+    kind: article
+    note: "Mike Kerr : il utilise une Electro-Harmonix POG 2"
+    url: "https://www.musicradar.com/news/mike-kerr-talks-royal-bloods-meteoric-rise-his-elusive-bass-rig-and-how-did-we-get-so-dark"
+  - title: "Messenger User's Manual, minilogue xd Owner's Manual"
+    author: "Moog Music, Korg"
+    kind: manual
+    note: "Sous-oscillateur du Messenger, octaves des VCO du XD : l'octave du dessous se règle à la source"
+---
+
+import OctaverLab from '../../../islands/OctaverLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Changer la hauteur d'un son déjà joué, c'est changer sa fréquence. Il y a trois grandes méthodes, de la plus simple à la plus coûteuse, et chacune a son caractère et ses pièges.
+
+## Diviser : l'octaver analogique
+
+Phil Walsh (1985) décrit le montage : un trigger de Schmitt change le signal en créneau, puis une bascule ne change d'état qu'à chaque front montant. Il lui faut deux périodes pour faire un aller-retour : la fréquence est divisée par deux.
+
+<Term lang="fr" term="Bascule (flip-flop)">
+Un circuit à deux états qui change d'état à chaque impulsion reçue. Branchée sur un créneau, elle sort un créneau deux fois plus lent : une octave plus bas. Une seconde bascule à la suite donne deux octaves plus bas.
+</Term>
+
+<OctaverLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Octaver et pitch shift" />
+
+Le son sorti est un créneau qui suit le volume de la note : rond une fois arrondi par un filtre, mais synthétique. Walsh le dit : un créneau, c'est une fuzz.
+
+## Pourquoi il se trompe
+
+Le diviseur ne compte que des passages. Si l'harmonique 2 d'une corde devient plus forte que le fondamental, il la compte, et la note du dessous saute d'une octave : Walsh parle d'un « yodel ». Sur un accord, il ne sait plus quoi compter.
+
+<Table title="Les conseils du manuel Boss OC-3" icon="alert">
+
+| Conseil | Pourquoi |
+|---|---|
+| Une seule note à la fois (hors mode POLY) | Le diviseur ne suit qu'une période |
+| Étouffer la note précédente | Deux notes qui se chevauchent = deux périodes mêlées |
+| Micro manche, tonalité baissée | Moins d'harmoniques, le fondamental domine |
+| Compresseur avant l'octaver | Un niveau stable, un suivi plus stable |
+
+</Table>
+
+Dans le labo, mets la source sur « Accord » en mode analogique : l'octave du dessous grésille et saute. Le mode OCT2 de l'OC-3 imite l'OC-2 et ajoute la deuxième octave (manuel).
+
+## Redresser : l'octave au-dessus
+
+Walsh décrit aussi un doubleur pour presque rien : un pont de diodes. Il retourne l'alternance négative vers le haut : là où il y avait une bosse et un creux, il y a deux bosses. La période est divisée par deux.
+
+<Formula math={`y = |x| quad arrow.r.double quad f_"sortie" = 2 f`} caption="redressement double alternance d'un sinus">y = |x| ⇒ f sortie = 2 f</Formula>
+
+Sur un sinus, c'est exact. Sur un son riche, les angles du redressement ajoutent du grain : l'octave du dessus sonne toujours un peu fuzz. Écoute-le avec le synthé du labo.
+
+## Relire : le pitch shift
+
+Si le retard d'une ligne grandit pendant qu'on lit, le son ressort plus lentement, donc plus grave ; s'il diminue, plus aigu. Dattorro (AES 1997) en tire la hauteur : c'est l'effet Doppler du chorus, mais rendu constant.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Pour baisser d'une octave, le retard doit grandir de combien chaque seconde ?" options={['0,1 s par seconde', '0,5 s par seconde', '2 s par seconde']} answer={1} explain="La hauteur est multipliée par 1 − pente. Pour diviser par deux, la pente vaut 0,5 : une demi-seconde de retard en plus chaque seconde." />
+
+Un retard ne peut pas grandir sans fin : il revient en arrière régulièrement. Deux lignes décalées, en fondu croisé, cachent ces sauts. Ce montage relit tout le signal : un accord passe sans broncher. Le grain se paie en léger flou, surtout dans le grave.
+
+## À la basse
+
+L'octave du dessous épaissit une basse ; à l'inverse, une basse poussée d'une octave vers le haut dans un octaver polyphonique peut tenir le rôle d'une guitare.
+
+<SongRef lang="fr" artist="Royal Blood" title="Figure It Out" year={2014} player="Mike Kerr" spotify="3MjrueDQKVr6xDDseZwhEd">
+Une basse seule fait aussi la guitare ; Kerr cite son Electro-Harmonix POG 2 (MusicRadar).
+</SongRef>
+
+<Callout lang="fr" kind="warning">
+Le labo n'imite pas le POG 2 : son algorithme n'est pas publié. Le pitch shift du labo suit la méthode des lignes à retard décrite par Dattorro.
+</Callout>
+
+## Sur ton synthé
+
+<OnYourSynth lang="fr" title="L'octave sans pédale">
+  <div slot="messenger">
+
+1. `SUB OSC` est une copie de l'oscillateur 1 une octave plus bas, dosée dans le `MIXER` (manuel) : un octaver intégré, sans erreur de suivi.
+2. Un octaver de pédale après `AUDIO OUT` suit sans peine : le Messenger est monophonique et son onde est nette.
+
+  </div>
+  <div slot="xd">
+
+1. Règle `OCTAVE` d'un VCO une octave plus bas que l'autre : l'octave du dessous, en polyphonie.
+2. Un octaver analogique en pédale se perd sur les accords du XD : préfère un pitch shift polyphonique.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="fr">
+
+- **Diviser** (bascule) : une octave en dessous, une note à la fois, piégé par l'harmonique 2.
+- **Redresser** (valeur absolue) : une octave au-dessus, avec du grain.
+- **Relire** (retard qui glisse) : tout intervalle, accords compris, au prix d'un léger flou.
+
+</Takeaway>

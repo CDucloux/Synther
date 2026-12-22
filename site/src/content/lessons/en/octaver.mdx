@@ -1,0 +1,127 @@
+---
+lesson: octaver
+lang: en
+sections: [octave, alert, wave, clock, bass, knob]
+description: "Three ways to change a sound's pitch: divide the frequency (analogue octaver), rectify the wave (octave up), read the sound back faster or slower (pitch shift)."
+sources:
+  - title: "Workbench: Signal Processors, the saga continues"
+    author: "Phil Walsh"
+    venue: "International Musician & Recording World, April 1985"
+    kind: article
+    note: "Diode-bridge doubler; divider: Schmitt trigger and a flip-flop that switches only on rising edges, a second flip-flop for two octaves; a strong second harmonic = the divider latches and “yodels”; filter the input; a square wave is a fuzz"
+    url: "https://www.muzines.co.uk/articles/workbench/12444"
+  - title: "OC-3 Super Octave Owner's Manual"
+    author: "Boss"
+    kind: manual
+    note: "Monophonic input outside POLY mode; mute the previous note; neck pickup; compressor before; tone down in the low register; OCT2 mode compatible with the OC-2 (two octaves); in POLY, the octave weakens above the 14th fret on a bass"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+  - title: "Effect Design, Part 2: Delay-Line Modulation and Chorus"
+    author: "Jon Dattorro"
+    venue: "Journal of the Audio Engineering Society, vol. 45, no. 10, 1997"
+    kind: paper
+    note: "A varying delay changes pitch (pitch change); pitch ratio tied to the slope of the delay"
+    url: "https://ccrma.stanford.edu/~dattorro/EffectDesignPart2.pdf"
+  - title: "Mike Kerr talks Royal Blood's meteoric rise, his elusive bass rig"
+    venue: "MusicRadar"
+    kind: article
+    note: "Mike Kerr: he uses an Electro-Harmonix POG 2"
+    url: "https://www.musicradar.com/news/mike-kerr-talks-royal-bloods-meteoric-rise-his-elusive-bass-rig-and-how-did-we-get-so-dark"
+  - title: "Messenger User's Manual, minilogue xd Owner's Manual"
+    author: "Moog Music, Korg"
+    kind: manual
+    note: "The Messenger's sub oscillator, the XD's VCO octaves: the octave below is set at the source"
+---
+
+import OctaverLab from '../../../islands/OctaverLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+Changing the pitch of a sound already played means changing its frequency. There are three main methods, from cheapest to costliest, and each has its own character and traps.
+
+## Divide: the analogue octaver
+
+Phil Walsh (1985) describes the circuit: a Schmitt trigger turns the signal into a square, then a flip-flop changes state only on each rising edge. It needs two periods for a full round trip: the frequency is halved.
+
+<Term lang="en" term="Flip-flop">
+A two-state circuit that changes state on every pulse it receives. Fed a square wave, it outputs a square twice as slow: one octave down. A second flip-flop after it gives two octaves down.
+</Term>
+
+<OctaverLab client:visible={{ rootMargin: '600px' }} lang="en" title="Octaver and pitch shift" />
+
+The output is a square wave following the note's level: round once a filter softens it, but synthetic. Walsh puts it plainly: a square wave is a fuzz.
+
+## Why it gets lost
+
+The divider only counts crossings. If a string's second harmonic grows stronger than the fundamental, it counts that, and the note below jumps an octave: Walsh calls it a "yodel". On a chord, it no longer knows what to count.
+
+<Table title="Advice from the Boss OC-3 manual" icon="alert">
+
+| Advice | Why |
+|---|---|
+| One note at a time (outside POLY mode) | The divider follows one period only |
+| Mute the previous note | Two overlapping notes = two periods mixed |
+| Neck pickup, tone down | Fewer harmonics, the fundamental dominates |
+| Compressor before the octaver | A steady level, steadier tracking |
+
+</Table>
+
+In the lab, set the source to "Chord" in analogue mode: the octave below buzzes and jumps. The OC-3's OCT2 mode mimics the OC-2 and adds the second octave (manual).
+
+## Rectify: the octave up
+
+Walsh also describes a doubler that costs almost nothing: a diode bridge. It flips the negative half upwards: where there was a bump and a dip, there are two bumps. The period is halved.
+
+<Formula math={`y = |x| quad arrow.r.double quad f_"out" = 2 f`} caption="full-wave rectification of a sine">y = |x| ⇒ f out = 2 f</Formula>
+
+On a sine it is exact. On a rich sound, the rectifier's corners add grit: the octave up always sounds a little fuzzy. Listen with the lab's synth.
+
+## Read back: pitch shift
+
+If a delay line's delay grows while you read, the sound comes out slower, so lower; if it shrinks, higher. Dattorro (AES 1997) derives the pitch from it: the chorus's Doppler effect, made constant.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="To drop an octave, by how much must the delay grow each second?" options={['0.1 s per second', '0.5 s per second', '2 s per second']} answer={1} explain="Pitch is multiplied by 1 − slope. To halve it, the slope is 0.5: half a second more delay every second." />
+
+A delay can't grow forever: it jumps back at regular intervals. Two offset lines, crossfaded, hide those jumps. This circuit reads back the whole signal: a chord goes through untouched. The price is a slight blur, especially in the low end.
+
+## On bass
+
+An octave below thickens a bass; the other way round, a bass pushed up an octave through a polyphonic octaver can play the guitar's part.
+
+<SongRef lang="en" artist="Royal Blood" title="Figure It Out" year={2014} player="Mike Kerr" spotify="3MjrueDQKVr6xDDseZwhEd">
+A bass alone also covers the guitar; Kerr names his Electro-Harmonix POG 2 (MusicRadar).
+</SongRef>
+
+<Callout lang="en" kind="warning">
+The lab doesn't imitate the POG 2: its algorithm is not published. The lab's pitch shift follows the delay-line method described by Dattorro.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="The octave without a pedal">
+  <div slot="messenger">
+
+1. `SUB OSC` is a copy of oscillator 1 one octave down, set in the `MIXER` (manual): a built-in octaver with no tracking errors.
+2. An octaver pedal after `AUDIO OUT` tracks easily: the Messenger is monophonic and its wave is clean.
+
+  </div>
+  <div slot="xd">
+
+1. Set one VCO's `OCTAVE` one octave below the other: the octave down, polyphonically.
+2. An analogue octaver pedal gets lost on the XD's chords: prefer a polyphonic pitch shifter.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Divide** (flip-flop): one octave down, one note at a time, fooled by the second harmonic.
+- **Rectify** (absolute value): one octave up, with grit.
+- **Read back** (gliding delay): any interval, chords included, at the cost of a slight blur.
+
+</Takeaway>

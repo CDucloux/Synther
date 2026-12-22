@@ -1,0 +1,121 @@
+---
+lesson: filter-effects
+lang: en
+sections: [filter, envelope, bass, knob]
+description: "The wah, a resonance swept by the foot, and the envelope filter, a resonance that each note's strength opens or closes."
+sources:
+  - title: "Making Virtual Electric Guitars and Associated Effects Using Faust: Adding a Wah Pedal"
+    author: "Julius O. Smith"
+    venue: "REALSIMPLE, CCRMA, Stanford"
+    kind: book
+    note: "A wah sweeps a single second-order resonance; Cry Baby model: fr = 450 · 2^(2.3 p) Hz, Q = 2^(2(1 − p) + 1), gain 0.1 · 4^p"
+    url: "https://ccrma.stanford.edu/realsimple/faust_strings/Adding_Wah_Pedal.html"
+  - title: "Physical modelling of a wah-wah effect pedal as a case study for application of the nodal DK method to circuits with variable parts"
+    author: "Martin Holters, Udo Zölzer"
+    venue: "DAFx-11, Paris, 2011"
+    kind: paper
+    note: "Physical model of the Dunlop Cry Baby circuit, pedal potentiometer included"
+  - title: "How the Mu-Tron III became a vintage pedalboard icon"
+    author: "Chris Gill"
+    venue: "Guitar World, 2026"
+    kind: article
+    note: "Prototype in summer 1972 (Beigel and Newman); envelope follower with optocouplers driving a filter; Stevie Wonder's Clavinet on “Higher Ground” (1973)"
+    url: "https://www.guitarworld.com/gear/guitar-pedals/mu-tron-iii"
+  - title: "Mu-Tron III"
+    author: "Mu-Tron"
+    kind: manual
+    note: "Controls: Mode (low-pass, band-pass, high-pass), Peak, Gain (sensitivity), Range, Up / Down"
+    url: "https://mu-tron.com/vintage-musitronics/mu-tron-iii/"
+  - title: "The story of Rage Against The Machine's Bulls On Parade"
+    venue: "MusicRadar"
+    kind: article
+    note: "Tom Morello: guitar part played through a Dunlop Cry Baby"
+    url: "https://www.musicradar.com/news/rage-against-the-machine-bulls-on-parade-guitar-story"
+  - title: "minilogue xd Owner's Manual, Messenger User's Manual"
+    author: "Korg, Moog Music"
+    kind: manual
+    note: "No built-in wah; filter envelope, resonance and velocity make an envelope filter at the source"
+---
+
+import WahLab from '../../../islands/WahLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Formula from '../../../components/lesson/Formula.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+An effect filter is the synth's resonant filter applied to any instrument. What remains is deciding who moves its frequency: the foot (wah) or the note itself (envelope filter).
+
+## The wah: a resonance under the foot
+
+According to J. O. Smith (CCRMA), a wah sweeps a single second-order resonance. He gives a model of the Dunlop Cry Baby where everything depends on the pedal position p, from 0 (heel) to 1 (toe).
+
+<Formula math={`f_r = 450 dot 2^(2.3 p) " Hz" quad Q = 2^(2(1 - p) + 1)`} caption="p = pedal position (Smith, CCRMA)">fr = 450 · 2^(2.3 p) Hz, Q = 2^(2(1 − p) + 1)</Formula>
+
+<Stats items={[{ value: '450 Hz', label: 'peak at the heel' }, { value: '2.2 kHz', label: 'peak at the toe (our calculation)' }, { value: '8 → 2', label: 'Q from heel to toe' }]} />
+
+The peak doesn't just move: it widens on the way up. At the heel the sound is nasal and sharp; at the toe, more open. Holters and Zölzer (DAFx 2011) modelled the full circuit of the same pedal.
+
+<WahLab client:visible={{ rootMargin: '600px' }} lang="en" title="Wah and envelope filter" />
+
+Turn on "Rock it": the foot goes up and down once every two beats. That is the "wah-wah" that named the effect.
+
+## The envelope filter: the note drives
+
+The Mu-Tron III (prototype in 1972) replaces the foot with an envelope follower: the level of what you play moves the filter (Guitar World). The harder you attack, the further the filter opens.
+
+<Term lang="en" term="Envelope follower">
+A circuit that turns a sound's level into a control voltage: it rectifies the signal (absolute value), then smooths it. It is an envelope drawn from the playing, not triggered by a key.
+</Term>
+
+The Mu-Tron's controls say it all: Gain sets sensitivity, Peak the resonance, Up / Down the sweep direction, Mode the filter type (low-pass, band-pass, high-pass). In the lab, switch to "Envelope filter" and play with Gain and Peak.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="The envelope filter barely opens on your softly played bass. What do you turn?" options={['Peak', 'Gain (the sensitivity)', 'The amp volume']} answer={1} explain="Gain sets how far the playing level moves the filter: more sensitivity, same soft playing, more opening." />
+
+## On bass and keys
+
+The envelope filter is a funk bass classic: the attack quacks, the sustain darkens. The synth gains too: it is a filter envelope that follows the playing instead of the keys.
+
+<SongRef lang="en" artist="Stevie Wonder" title="Higher Ground" year={1973} player="Stevie Wonder" at="intro">
+The Clavinet riff goes through a Mu-Tron III (Guitar World).
+</SongRef>
+
+The wah has its great classic on guitar, which carries over to bass or synth:
+
+<SongRef lang="en" artist="Rage Against the Machine" title="Bulls on Parade" year={1996} player="Tom Morello" at="verse">
+Guitar part played through a Dunlop Cry Baby (MusicRadar).
+</SongRef>
+
+<Callout lang="en" kind="tip">
+On bass, a wah at the heel keeps the lows but scoops the highs; at the toe, low E thins out. Many bassists blend it with the clean sound to keep the fundamental.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Wah and envelope filter on a synth">
+  <div slot="messenger">
+
+1. Filter in band-pass mode (manual, p. 16), `RESONANCE` around 2 o'clock: the filter becomes a wah.
+2. Turn `CUTOFF` by hand during a sequence: that's the pedal (or the sheets' `ride`).
+3. Envelope filter: positive `EG AMOUNT`, short `DECAY`, low `SUSTAIN`; every note quacks.
+
+  </div>
+  <div slot="xd">
+
+1. `RESONANCE` around 700, positive `EG INT`, short `DECAY`: the same envelope-filter effect (the XD's filter is a low-pass).
+2. In PROGRAM EDIT, a parameter can be assigned to the `CV IN` jack (manual): a voltage source on cutoff stands in for the pedal.
+3. A real wah goes after `L/MONO`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- The **wah** sweeps a single resonance: 450 Hz and sharp at the heel, 2.2 kHz and wider at the toe.
+- The **envelope filter** moves the resonance with the playing level: **Gain** = sensitivity, **Peak** = resonance.
+- On a synth, resonance + **filter envelope** do the same without a pedal.
+
+</Takeaway>

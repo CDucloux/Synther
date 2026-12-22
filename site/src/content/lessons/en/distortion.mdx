@@ -1,0 +1,117 @@
+---
+lesson: distortion
+lang: en
+sections: [wave, filter, stairs, bass, knob]
+description: "Overdrive, distortion and fuzz: three ways to clip, what each adds to the spectrum, and why tone matters as much as gain."
+sources:
+  - title: "Simplified, physically-informed models of distortion and overdrive guitar effects pedals"
+    author: "David T. Yeh, Jonathan S. Abel, Julius O. Smith"
+    venue: "DAFx-07, Bordeaux, 2007"
+    kind: paper
+    note: "DS-1: gain then saturation between two filters, hard op-amp clipping, tone blending a 1.16 kHz high-pass and a 320 Hz low-pass; Tube Screamer: high-passed signal clipped, added to the input, then a low-pass tone; asymmetry = even harmonics"
+    url: "https://ccrma.stanford.edu/~dtyeh/papers/yeh07_dafx_distortion.pdf"
+  - title: "Comparison of germanium bipolar junction transistor models for real-time circuit simulation"
+    author: "Ben Holmes, Martin Holters, Maarten van Walstijn"
+    venue: "DAFx-17, Edinburgh, 2017"
+    kind: paper
+    note: "Fuzz Face and Rangemaster as case studies of germanium transistor circuits"
+    url: "https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_68.pdf"
+  - title: "Die besten Bass-Riffs in Tabs und Noten: Muse, “Hysteria”"
+    author: "bonedo"
+    kind: article
+    note: "The bass opens on a heavily saturated fuzz, later joined by an octaver; the Big Muff, Chris Wolstenholme's favourite pedal"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+  - title: "minilogue xd Owner's Manual, Messenger User's Manual"
+    author: "Korg, Moog Music"
+    kind: manual
+    note: "The XD's filter DRIVE switch; the Messenger's FB/EXT IN (mixer output fed back into its input)"
+---
+
+import DistortionLab from '../../../islands/DistortionLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Table from '../../../components/lesson/Table.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import OnYourSynth from '../../../components/lesson/OnYourSynth.astro';
+
+The "Drive" lesson showed the curve: a signal too strong for a circuit gets clipped, and new harmonics are born. A pedal adds two things to that curve: what gets clipped (before), and what is kept (after).
+
+## Three families
+
+Yeh, Abel and Smith (DAFx 2007) model two famous pedals, the Boss DS-1 and the Ibanez Tube Screamer, with the same outline: a filter, a gain, a clipper, a filter. The character is all in the details.
+
+<Table title="Overdrive, distortion, fuzz" icon="wave">
+
+| Family | Clipping | Feature |
+|---|---|---|
+| Overdrive (Tube Screamer) | Soft | Only mids and highs are clipped, then mixed back with the clean sound |
+| Distortion (DS-1) | Hard | The whole signal, then a tone scooped in the middle |
+| Fuzz (Fuzz Face, Big Muff) | Very hard, often asymmetric | Almost a square, even harmonics |
+
+</Table>
+
+The first two rows come from Yeh; the lab's fuzz settings are our own choice. Holmes, Holters and van Walstijn (DAFx 2017) study the Fuzz Face, built on germanium transistors.
+
+<DistortionLab client:visible={{ rootMargin: '600px' }} lang="en" title="Three pedals" />
+
+## Before and after the clipping
+
+The overdrive sends the signal through a high-pass before clipping: the lows don't saturate and stay tight, then the result is added to the clean sound (Yeh). On bass it is obvious: low E stays round, the attack growls.
+
+<Stats items={[{ value: '320 Hz', label: 'DS-1 tone low-pass' }, { value: '1.16 kHz', label: 'DS-1 tone high-pass' }, { value: 'V', label: 'response shape: scooped mids' }]} />
+
+The DS-1 does the opposite: everything is clipped, then the Tone knob slides from a low-pass to a high-pass. In between, the mids dip (Yeh). In the lab, pick "Distortion" and sweep Tone.
+
+## Why fuzz spits
+
+Symmetric clipping creates only odd harmonics. If it is asymmetric (top and bottom flatten at different levels), even harmonics join in, the octave first (Yeh).
+
+<Term lang="en" term="Intermodulation">
+When two notes go through a clipper together, their frequency sums and differences come out too. On a chord, those new frequencies are not in the scale: the sound blurs.
+</Term>
+
+That is why fuzz is played with fifths or single notes. Set the lab to "Chord" and turn up the fuzz gain: the chord becomes a mass.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="You want to saturate a bass without losing the low end. Which one?" options={['Fuzz at maximum', 'Overdrive: the lows are mixed with the clean sound', 'Distortion with Tone fully up']} answer={1} explain="The overdrive only clips what passes its high-pass and returns the rest clean: low E keeps its weight." />
+
+## On bass
+
+Bassists often keep part of the clean sound beside the saturation, for the low end. The overdrive circuit does it inside the pedal.
+
+<SongRef lang="en" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" at="intro">
+The bass opens on a heavily saturated fuzz, then an octaver joins in (bonedo).
+</SongRef>
+
+<Callout lang="en" kind="tip">
+On a synth, saturation can go before the filter (what it creates gets filtered) or after (it bites the whole sound). Try both with the lab's synth and the "Drive" lesson.
+</Callout>
+
+## On your synth
+
+<OnYourSynth lang="en" title="Saturation without a pedal">
+  <div slot="messenger">
+
+1. `FB/EXT IN` with nothing in `EXT IN` feeds the mixer output back into its input (manual): the sound thickens and saturates.
+2. Push the `MIXER` levels: the filter input saturates before any pedal.
+3. For a fuzz pedal, plug it after `AUDIO OUT`, `VOLUME` low.
+
+  </div>
+  <div slot="xd">
+
+1. The filter's `DRIVE` switch (0%, 50%, 100%) adds the saturation of its drive circuit (manual).
+2. No distortion among the factory effects.
+3. A pedal goes after `L/MONO`.
+
+  </div>
+</OnYourSynth>
+
+<Takeaway lang="en">
+
+- **Overdrive**: soft clipping of part of the spectrum, mixed with the clean sound.
+- **Distortion**: everything clipped, then a **tone** that picks lows or highs.
+- **Fuzz**: extreme, asymmetric clipping; chords blur through **intermodulation**.
+
+</Takeaway>

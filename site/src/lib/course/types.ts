@@ -28,6 +28,11 @@ import type { EffectSettings } from '../effects';
 import type { ModFxSettings } from '../modfx';
 import type { EchoSettings } from '../echo';
 import type { ReverbSettings } from '../reverb';
+import type { CableSettings } from '../cable';
+import type { CompressorSettings } from '../compressor';
+import type { DistortionSettings } from '../distortion';
+import type { WahSettings } from '../wah';
+import type { OctaveSettings } from '../octaver';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
 import type { RiserSettings } from '../riser';
@@ -120,6 +125,12 @@ export interface EarQuestion {
   echo?: EchoSettings[];
   /** Réverbérations (`reverb.ts`), l'une après l'autre. */
   reverb?: ReverbSettings[];
+  /** Pédales du module Effets (`cable.ts`, `compressor.ts`, `distortion.ts`, `wah.ts`, `octaver.ts`). */
+  cable?: CableSettings[];
+  compressor?: CompressorSettings[];
+  distortion?: DistortionSettings[];
+  wah?: WahSettings[];
+  octave?: OctaveSettings[];
   /** Chœur (`choir.ts`) : un accord chanté avec chaque réglage, l'un après l'autre. */
   choir?: ChoirSettings[];
   /** Nappe (`pad.ts`) : deux accords de la suite avec chaque réglage, l'un après l'autre. */
