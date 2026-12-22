@@ -1,0 +1,77 @@
+---
+lesson: funk
+lang: fr
+sections: [metronome, clock, wave]
+description: "Le funk à la basse : une grille de seize doubles croches par mesure, des notes courtes et des silences, des sauts d'octave, et ce que la recherche dit du placement « dans la poche »."
+sources:
+  - title: "Die Tricks der Studiobassisten #5 : 16tel-Funk"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2022"
+    kind: score
+    note: "Exercice en doubles croches sur C7, Am7, F7, Dm7, G7 à 108 BPM (notes et TAB) ; travailler d'abord très lentement le placement des doubles croches à contretemps"
+    url: "https://www.bonedo.de/artikel/die-tricks-der-studiobassisten-5-16tel-funk-bass-workshop/"
+  - title: "The Effect of Expert Performance Microtiming on Listeners' Experience of Groove in Swing or Funk Music"
+    author: "Olivier Senn, Lorenz Kilchenmann, Richard von Georgi, Claudia Bullerjahn"
+    venue: "Frontiers in Psychology, vol. 7, 2016"
+    kind: paper
+    note: "Basse et batterie de funk et de swing enregistrées, écarts de placement réduits ou amplifiés ; 79 auditeurs experts, 81 non experts ; version quantifiée et version d'origine jugées aussi groovy, écarts exagérés moins bien notés"
+    url: "https://doi.org/10.3389/fpsyg.2016.01487"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Le funk découpe chaque temps en quatre. La basse ne joue pas toutes ces cases : elle choisit lesquelles, et tout le groove vient de ce choix et des silences entre elles. Casque conseillé.
+
+## La grille de seize
+
+<Term lang="fr" term="Doubles croches">
+  Quatre notes par temps, seize par mesure en 4/4. On les compte « 1 e et a, 2 e et a… » : le « e » et le « a » sont les contretemps de double croche.
+</Term>
+
+L'exercice de bonedo, sur Do7, tourne autour de ces cases. Le Do grave tombe sur le temps, l'octave et les notes de passage remplissent le reste, avec des trous.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Doubles croches funk" tab="A3 A3 - D5 G5 G5 G3 G5 - G2 - G3 - D3 D4 D5 A3 A3 - D5 G5 G5 G3 G5 - G2 - G3 - G0 G1 G2" bpm={108} perBeat={4} />
+
+Les trois notes chromatiques de la fin (Fa, Fa♯, Sol puis Sol, Sol♯, La) mènent à l'accord suivant : Do7, puis Lam7.
+
+<Callout lang="fr" kind="tip">
+bonedo conseille de travailler d'abord le placement des doubles croches à contretemps, très lentement. Baisse le tempo à 60 et compte à voix haute.
+</Callout>
+
+## Courtes et silences
+
+Une note funk s'arrête tôt. La main gauche relâche la pression juste après l'attaque, la main droite peut aussi étouffer. Le silence qui suit fait partie du rythme.
+
+<Exercise title="Même ligne, deux longueurs" icon="metronome">
+
+1. Joue la ligne au-dessus en laissant sonner chaque note jusqu'à la suivante.
+2. Rejoue-la en coupant chaque note au bout d'une double croche.
+3. Garde la version courte : la batterie respire entre tes notes.
+
+</Exercise>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Dans l'exercice, sur quelle case tombe le premier Sol (D5) ?" options={['Le premier temps', 'Le « a » du premier temps', 'Le troisième temps']} answer={1} explain="Do, Do, silence, puis Sol (D5) sur la quatrième double croche du temps : le « a »." />
+
+## Dans la poche
+
+On dit souvent qu'un bon groove funk vient de petits décalages. Senn et ses collègues ont testé l'idée sur une vraie section basse et batterie, en réduisant ou en amplifiant ses écarts de placement.
+
+<Stats items={[{ value: '160', label: 'auditeurs' }, { value: '79', label: 'musiciens experts' }, { value: '2', label: 'styles : funk et swing' }]} />
+
+Résultat : la version quantifiée et la version d'origine ont été jugées aussi groovy ; les écarts amplifiés, moins bien.
+
+Ni « il faut des décalages », ni « il faut être parfait » : ce qui compte, c'est de ne pas exagérer. Les experts entendaient mieux les écarts que les autres auditeurs.
+
+<Takeaway lang="fr">
+
+- **Seize cases** : le funk se pense en doubles croches, et la basse choisit les siennes.
+- **Silences** : des notes courtes laissent la grille respirer.
+- **Poche** : jouer juste en place suffit ; les écarts exagérés nuisent au groove.
+
+</Takeaway>

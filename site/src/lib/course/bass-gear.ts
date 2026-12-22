@@ -1,7 +1,10 @@
 // Module « bass », parties « L'instrument et l'ampli » à « Pratique » : leçons et tests d'oreille.
 
 import type { Lesson } from './types';
-import { soon, part } from './helpers';
+import { soon, part, hz } from './helpers';
+
+const FIRST = { fr: 'Le premier', en: 'The first' };
+const SECOND = { fr: 'Le second', en: 'The second' };
 
 export const bassGear: Lesson[] = [
     {
@@ -196,17 +199,187 @@ export const bassGear: Lesson[] = [
         },
       ],
     },
-    soon('bass-effects', 'Les effets sur la basse', 'Effects on bass', {
+    {
+      slug: 'bass-effects',
       part: part('Les effets', 'Effects'),
-      requires: ['amp', 'distortion', 'octaver', 'signal-chain'],
-    }),
-    soon('funk', 'Funk et doubles croches', 'Funk and sixteenth notes', {
+      title: { fr: 'Les effets sur la basse', en: 'Effects on bass' },
+      subtitle: { fr: 'Garder le grave, choisir l’ordre', en: 'Keep the lows, choose the order' },
+      minutes: 9,
+      available: true,
+      requires: ['amp', 'distortion', 'octaver', 'pedals'],
+      test: [
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          distortion: [
+            { source: 'bass', kind: 'distortion', gain: 0.7, tone: 0.6, blend: 0 },
+            { source: 'bass', kind: 'distortion', gain: 0.7, tone: 0.6, blend: 0.6 },
+          ],
+          prompt: { fr: 'Lequel remêle du son propre (blend) ?', en: 'Which one blends clean sound back in?' },
+          options: [FIRST, SECOND],
+          answer: 1,
+          explain: { fr: 'Le son propre ne passe pas par la tonalité de la pédale : le fondamental revient, le grave tient.', en: 'The clean sound skips the pedal’s tone control: the fundamental comes back, the low end holds.' },
+        },
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          compressor: [
+            { source: 'bass', on: false, threshold: -30, ratio: 8, attack: 5, release: 150 },
+            { source: 'bass', on: true, threshold: -30, ratio: 8, attack: 5, release: 150 },
+          ],
+          prompt: { fr: 'Lequel est compressé ?', en: 'Which one is compressed?' },
+          options: [FIRST, SECOND],
+          answer: 1,
+          explain: { fr: 'Les notes fortes et faibles se rapprochent : la ligne sonne plus égale.', en: 'Loud and soft notes come closer: the line sounds more even.' },
+        },
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          octave: [
+            { source: 'bass', mode: 'shift', dry: 1, wet: 0, down2: 0, interval: 12 },
+            { source: 'bass', mode: 'shift', dry: 0.8, wet: 0.7, down2: 0, interval: 12 },
+          ],
+          prompt: { fr: 'Lequel ajoute l’octave au-dessus ?', en: 'Which one adds the octave above?' },
+          options: [FIRST, SECOND],
+          answer: 1,
+          explain: { fr: 'Une octave au-dessus se lit bien sur un haut-parleur ; une octave sous un Mi grave tomberait vers 20 Hz.', en: 'An octave above reads well on a speaker; an octave below a low E would fall to about 20 Hz.' },
+        },
+      ],
+    },
+    {
+      slug: 'funk',
       part: part('Styles et grooves', 'Styles and grooves'),
+      title: { fr: 'Funk et doubles croches', en: 'Funk and sixteenth notes' },
+      subtitle: { fr: 'La grille de seize, les silences, le premier temps', en: 'The grid of sixteen, the rests, the one' },
+      minutes: 9,
+      available: true,
       requires: ['timing'],
-    }),
-    soon('disco', 'Disco et octaves', 'Disco and octaves', { requires: ['funk'] }),
-    soon('slap', 'Funk rock et slap', 'Funk rock and slap', { requires: ['funk'] }),
-    soon('fusion', 'Rap metal et fusion', 'Rap metal and fusion', { requires: ['funk', 'distortion'] }),
+      test: [
+        {
+          wave: 'sawtooth', freq: hz(36), sequence: [hz(36), hz(36), hz(36), hz(36), hz(36), hz(36), hz(36), hz(36)], seconds: 1.11,
+          prompt: { fr: 'Ici, combien de notes par temps (à environ 108 BPM) ?', en: 'Here, how many notes per beat (at about 108 BPM)?' },
+          options: [{ fr: 'Deux (croches)', en: 'Two (eighths)' }, { fr: 'Quatre (doubles croches)', en: 'Four (sixteenths)' }],
+          answer: 1,
+          explain: { fr: 'Huit notes en deux temps : la grille du funk, en doubles croches.', en: 'Eight notes in two beats: the funk grid, in sixteenths.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(36), sequence: [hz(36), hz(36), 0, hz(43), hz(48), hz(48), hz(46), hz(48)], gate: 0.35, seconds: 1.11,
+          prompt: { fr: 'Les notes sont…', en: 'The notes are…' },
+          options: [{ fr: 'Courtes, avec des trous', en: 'Short, with gaps' }, { fr: 'Tenues jusqu’à la suivante', en: 'Held until the next' }],
+          answer: 0,
+          explain: { fr: 'Le funk vit des silences : des notes courtes laissent respirer la grille.', en: 'Funk lives on rests: short notes let the grid breathe.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(36), sequence: [hz(36), 0, 0, 0, hz(48), 0, 0, 0], gate: 0.4, seconds: 1.11,
+          prompt: { fr: 'La deuxième note est…', en: 'The second note is…' },
+          options: [{ fr: 'La même une octave plus haut', en: 'The same an octave higher' }, { fr: 'Une quinte plus haut', en: 'A fifth higher' }],
+          answer: 0,
+          explain: { fr: 'Do grave puis Do aigu : le saut d’octave de l’exercice de bonedo.', en: 'Low C then high C: the octave leap of the bonedo exercise.' },
+        },
+      ],
+    },
+    {
+      slug: 'disco',
+      title: { fr: 'Disco et octaves', en: 'Disco and octaves' },
+      subtitle: { fr: 'Quatre noires et une réponse', en: 'Four quarter notes and an answer' },
+      minutes: 9,
+      available: true,
+      requires: ['funk'],
+      test: [
+        {
+          wave: 'sawtooth', freq: hz(28), sequence: [hz(28), hz(40), hz(28), hz(40), hz(28), hz(40), hz(28), hz(40)], gate: 0.5, seconds: 2.2,
+          prompt: { fr: 'Ce motif alterne…', en: 'This pattern alternates…' },
+          options: [{ fr: 'Fondamentale et octave', en: 'Root and octave' }, { fr: 'Fondamentale et quinte', en: 'Root and fifth' }],
+          answer: 0,
+          explain: { fr: 'Mi grave sur le temps, Mi aigu sur le « et » : l’octave disco.', en: 'Low E on the beat, high E on the “and”: the disco octave.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(28), sequence: [hz(28), 0, hz(40), hz(40), hz(28), 0, hz(40), hz(40), hz(28), 0, hz(40), hz(40), hz(28), 0, hz(40), hz(40)], gate: 0.6, seconds: 2.2,
+          prompt: { fr: 'Sur le contretemps, l’octave est jouée…', en: 'On the offbeat, the octave is played…' },
+          options: [{ fr: 'Une fois (croche)', en: 'Once (eighth)' }, { fr: 'Deux fois (deux doubles croches)', en: 'Twice (two sixteenths)' }],
+          answer: 1,
+          explain: { fr: 'La croche du contretemps coupée en deux : la variante que bonedo appelle « octaves disco ».', en: 'The offbeat eighth split in two: the variant bonedo calls “disco octaves”.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(28), sequence: [hz(28), hz(30), hz(31), hz(33), hz(35), hz(37), hz(38), hz(40)], gate: 0.8, seconds: 2.4,
+          prompt: { fr: 'Cette montée de Mi à Mi est…', en: 'This climb from E to E is…' },
+          options: [{ fr: 'Une gamme', en: 'A scale' }, { fr: 'Un arpège', en: 'An arpeggio' }],
+          answer: 0,
+          explain: { fr: 'Mi dorien sur une octave, comme la mesure 2 du refrain de « Good Times ».', en: 'E Dorian over one octave, like bar 2 of the “Good Times” chorus.' },
+        },
+      ],
+    },
+    {
+      slug: 'slap',
+      title: { fr: 'Funk rock et slap', en: 'Funk rock and slap' },
+      subtitle: { fr: 'Le pouce, le pop, les octaves', en: 'The thumb, the pop, the octaves' },
+      minutes: 9,
+      available: true,
+      requires: ['funk'],
+      test: [
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          slap: [
+            { technique: 'fingers', click: 0.6, bpm: 60 },
+            { technique: 'slap', click: 0.6, bpm: 60 },
+          ],
+          prompt: { fr: 'Lequel est joué en slap ?', en: 'Which one is slapped?' },
+          options: [FIRST, SECOND],
+          answer: 1,
+          explain: { fr: 'Plus fort, plus clair, avec le claquement de la corde sur les frettes.', en: 'Louder, brighter, with the string snapping on the frets.' },
+        },
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          slap: [
+            { technique: 'slap', click: 1, bpm: 60 },
+            { technique: 'slap', click: 0, bpm: 60 },
+          ],
+          prompt: { fr: 'Lequel claque le plus sur les frettes ?', en: 'Which one snaps more on the frets?' },
+          options: [FIRST, SECOND],
+          answer: 0,
+          explain: { fr: 'Le claquement est le bruit court et aigu de la corde frappée contre les frettes.', en: 'The snap is the short, bright noise of the string hitting the frets.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(28), sequence: [hz(28), hz(40), hz(28), hz(40)], gate: 0.4, seconds: 1.6,
+          prompt: { fr: 'En slap, la note aiguë (octave) se joue plutôt…', en: 'In slap, the high note (octave) is usually played…' },
+          options: [{ fr: 'Au pouce', en: 'With the thumb' }, { fr: 'En pop, index qui tire la corde', en: 'As a pop, index pulling the string' }],
+          answer: 1,
+          explain: { fr: 'Pouce sur Mi et La, pop sur Ré et Sol : l’octave est un pop.', en: 'Thumb on E and A, pop on D and G: the octave is a pop.' },
+        },
+      ],
+    },
+    {
+      slug: 'fusion',
+      title: { fr: 'Rap metal et fusion', en: 'Rap metal and fusion' },
+      subtitle: { fr: 'Une note, un rythme, un gros son', en: 'One note, one rhythm, a huge sound' },
+      minutes: 9,
+      available: true,
+      requires: ['funk', 'distortion'],
+      test: [
+        {
+          wave: 'sawtooth', freq: hz(30), sequence: [hz(42), hz(30), 0, 0, hz(42), 0, hz(42), hz(30), 0, 0, hz(42), 0, hz(42), hz(30), 0, 0], gate: 0.7, seconds: 2.9,
+          prompt: { fr: 'Ce motif de « Bulls on Parade » utilise…', en: 'This “Bulls on Parade” pattern uses…' },
+          options: [{ fr: 'Une seule note, en deux octaves', en: 'A single note, in two octaves' }, { fr: 'Une gamme entière', en: 'A whole scale' }],
+          answer: 0,
+          explain: { fr: 'Fa♯ grave et Fa♯ aigu : toute la force vient du placement rythmique.', en: 'Low F♯ and high F♯: all the power comes from rhythmic placement.' },
+        },
+        {
+          wave: 'sawtooth', freq: 41.2, seconds: 8,
+          distortion: [
+            { source: 'bass', kind: 'overdrive', gain: 0.2, tone: 0.5 },
+            { source: 'bass', kind: 'overdrive', gain: 0.8, tone: 0.5 },
+          ],
+          prompt: { fr: 'Lequel est le son « plein pot » ?', en: 'Which one is the “full on” sound?' },
+          options: [FIRST, SECOND],
+          answer: 1,
+          explain: { fr: 'Plus de gain, plus d’écrêtage : Commerford garde un ampli propre, un légèrement saturé et un « plein pot ».', en: 'More gain, more clipping: Commerford keeps a clean amp, a crunchy one and one for “full on”.' },
+        },
+        {
+          wave: 'sawtooth', freq: hz(26), sequence: [hz(26), hz(26), hz(26), hz(26)], gate: 0.5, seconds: 1.6,
+          prompt: { fr: 'Cette note grave est…', en: 'This low note is…' },
+          options: [{ fr: 'Un Ré, sous le Mi à vide', en: 'A D, below the open E' }, { fr: 'Un Mi à vide', en: 'An open E' }],
+          answer: 0,
+          explain: { fr: 'Accordage en drop D : la corde de Mi descend d’un ton, comme dans « Killing in the Name ».', en: 'Drop D tuning: the E string goes down a whole tone, as in “Killing in the Name”.' },
+        },
+      ],
+    },
     soon('hip-hop', 'Hip-hop et jazz rap', 'Hip-hop and jazz rap', { requires: ['funk'] }),
     soon('hard-rock', 'Hard rock, blues rock et shuffle', 'Hard rock, blues rock and shuffle', { requires: ['rock-motown', 'rhythm'] }),
     soon('post-punk', 'Post-punk et new wave', 'Post-punk and new wave', { requires: ['plucking-hand', 'modulation-effects'] }),

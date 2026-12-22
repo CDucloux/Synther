@@ -15,8 +15,10 @@
     lang: Lang;
     title: string;
     kind?: DistortionKind;
+    /** Montre le potard Blend (son propre remêlé), pour la basse. */
+    blend?: boolean;
   }
-  let { lang, title, kind: initial = 'overdrive' }: Props = $props();
+  let { lang, title, kind: initial = 'overdrive', blend: withBlend = false }: Props = $props();
   const uid = $props.id();
 
   const WIDTH = 320;
@@ -28,10 +30,11 @@
   let source = $state<PedalSource>('bass');
   let gain = $state(50);
   let tone = $state(50);
+  let blend = $state(0);
   let playing = $state(false);
   let voice: ReturnType<typeof startDistortion> = null;
 
-  const settings = $derived<DistortionSettings>({ source, kind, gain: gain / 100, tone: tone / 100 });
+  const settings = $derived<DistortionSettings>({ source, kind, gain: gain / 100, tone: tone / 100, blend: blend / 100 });
   const traces = $derived.by(() => {
     const input: [number, number][] = [];
     const output: [number, number][] = [];
@@ -39,7 +42,8 @@
       const px = (index / 200) * WIDTH;
       const value = 0.5 * Math.sin((index / 200) * 4 * Math.PI);
       input.push([px, MID - value * AMP]);
-      output.push([px, MID - distortionTransfer(settings, value) * AMP]);
+      const part = blend / 100;
+      output.push([px, MID - (distortionTransfer(settings, value) * (1 - part) + value * part) * AMP]);
     }
     return { input: linePath(input), output: linePath(output) };
   });
@@ -59,7 +63,7 @@
     distortion: { fr: 'Tout le signal est écrêté net. La tonalité passe d’un passe-bas à 320 Hz à un passe-haut à 1,16 kHz : creux au milieu.', en: 'The whole signal is clipped flat. Tone moves from a 320 Hz low-pass to a 1.16 kHz high-pass: a dip in the middle.' },
     fuzz: { fr: 'Gain énorme, écrêtage asymétrique : presque un créneau, des harmoniques paires, un son qui bave.', en: 'Huge gain, asymmetric clipping: almost a square wave, even harmonics, a fuzzy, spitting sound.' },
   };
-  const ui = { gain: { fr: 'Gain', en: 'Gain' }, tone: { fr: 'Tone', en: 'Tone' } };
+  const ui = { gain: { fr: 'Gain', en: 'Gain' }, tone: { fr: 'Tone', en: 'Tone' }, blend: { fr: 'Blend', en: 'Blend' } };
 
   function halt(): void {
     voice?.stop();
@@ -114,6 +118,9 @@
   <div class="knobs">
     <Knob id="{uid}-gain" label={ui.gain[lang]} text="{gain} %" step={2} bind:value={gain} />
     <Knob id="{uid}-tone" label={ui.tone[lang]} text="{tone} %" step={2} bind:value={tone} />
+    {#if withBlend}
+      <Knob id="{uid}-blend" label={ui.blend[lang]} text="{blend} %" step={2} bind:value={blend} />
+    {/if}
   </div>
   <p class="data-card__note" aria-live="polite">{notes[kind][lang]}</p>
 </section>

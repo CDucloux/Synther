@@ -1,0 +1,109 @@
+---
+lesson: bass-effects
+lang: en
+sections: [wave, stack, octave]
+description: "The Effects module pedals applied to bass: keep the low end under distortion with a blend, pick a starting order, use an octaver without dropping below hearing."
+sources:
+  - title: "Tim Commerford (Timmy C.): Biografie, Equipment & Style des Rage-Bassisten"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, Bass-Workshop, 2019"
+    kind: article
+    note: "Three amps on stage: one clean, one slightly driven, one full on; EBS compressor, Dunlop wah, Boss delay among his pedals"
+    url: "https://www.bonedo.de/artikel/play-alike-tim-commerford-bass-workshop/"
+  - title: "Die besten Bass Riffs in Tabs und Noten: Muse, Hysteria"
+    author: "bonedo"
+    kind: article
+    note: "The bass starts on a heavily saturated fuzz, later joined by an octaver"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+  - title: "Mike Kerr talks Royal Blood's meteoric rise"
+    author: "MusicRadar"
+    kind: article
+    note: "Mike Kerr uses an Electro-Harmonix POG 2"
+    url: "https://www.musicradar.com/news/mike-kerr-talks-royal-bloods-meteoric-rise-his-elusive-bass-rig-and-how-did-we-get-so-dark"
+  - title: "OC-3 Super Octave Owner's Manual"
+    author: "Boss"
+    kind: manual
+    note: "Monophonic input outside POLY mode; compressor placed before; neck pickup and lower tone for clean tracking"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+---
+
+import DistortionLab from '../../../islands/DistortionLab.svelte';
+import CompressorLab from '../../../islands/CompressorLab.svelte';
+import OctaverLab from '../../../islands/OctaverLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+The Effects module explains each pedal. Here, a single question: what happens to a bass's low end when it goes through them? Use headphones, a phone speaker does not reproduce these frequencies.
+
+## Drive without losing the lows
+
+A distortion clips the whole signal, fundamental included, then its tone control removes part of the bottom. On a guitar it hardly matters. On a bass, the line turns thin and falls back in the mix.
+
+<Term lang="en" term="Blend">
+  A knob that mixes the clean, full-range sound back with the driven one. The fundamental comes back through the clean path; the drive only adds grit on top.
+</Term>
+
+Pick Distortion, Tone to the right, then raise the Blend: the lows return and the grit stays.
+
+<DistortionLab client:visible={{ rootMargin: '600px' }} lang="en" title="Distortion and blend" kind="distortion" blend />
+
+Tim Commerford takes the idea all the way: on stage he keeps three amps, one clean, one slightly driven and one full on (bonedo). The clean one holds the bottom whatever happens.
+
+## A starting order
+
+No rule is absolute, but each pedal has its needs. Here is a starting order and why.
+
+<Table title="From bass to amp" icon="stack">
+
+| Place | Pedal | Why there |
+|---|---|---|
+| 1 | Compressor | Evens out attacks; the OC-3 manual puts it before the octaver |
+| 2 | Octaver | The analog divider tracks a clean, one-note signal better (OC-3 manual) |
+| 3 | Envelope filter | It reacts to the attack: drive would flatten it |
+| 4 | Drive | With a blend to keep the lows |
+| 5 | Chorus, delay, reverb | At the end, on the final sound |
+
+</Table>
+
+Muse does the opposite in “Hysteria”: a heavily saturated fuzz, then an octaver on top (bonedo). An octaver after a fuzz tracks poorly, and that unstable grit is exactly the sound.
+
+<SongRef lang="en" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" at="intro">
+Heavy fuzz first, octaver after (bonedo).
+</SongRef>
+
+Compressor first: listen to the Bass source, then switch it on. Loud and soft notes come closer.
+
+<CompressorLab client:visible={{ rootMargin: '600px' }} lang="en" title="Compressor on bass" />
+
+## The octaver on a bass
+
+An octave below an open low E lands near the limit of hearing. You feel it on a PA, hardly in headphones.
+
+<Stats items={[{ value: '41.2 Hz', label: 'open low E' }, { value: '20.6 Hz', label: 'an octave below' }, { value: '82.4 Hz', label: 'an octave above' }]} />
+
+On a bass, the octave above (or the octave below played high on the neck) reads better. Pick the Bass source, then Octave +1 or Pitch shift.
+
+<OctaverLab client:visible={{ rootMargin: '600px' }} lang="en" title="Octaver on bass" />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Your octave-down pedal is barely audible on the E string. What do you do?" options={['Play higher up the neck', 'Raise the distortion gain', 'Turn the compressor down']} answer={0} explain="Higher up, the octave below rises above 40 Hz and becomes audible again." />
+
+<SongRef lang="en" artist="Royal Blood" title="Figure It Out" year={2014} player="Mike Kerr" spotify="3MjrueDQKVr6xDDseZwhEd">
+A lone bass also plays the guitar part thanks to a pitch shifter, the Electro-Harmonix POG 2 (MusicRadar).
+</SongRef>
+
+<Callout lang="en" kind="tip">
+What works on a bass works on a synth bass: same blend, same order. The XD has no audio input, but the Messenger takes an external source through EXT IN.
+</Callout>
+
+<Takeaway lang="en">
+
+- **Blend**: mixing the clean sound back keeps the lows under the drive.
+- **Order**: compressor, octaver, filter, drive, then space; break it when the sound asks.
+- **Octave**: below the low E you fall to about 20 Hz; play higher or take the octave above.
+
+</Takeaway>

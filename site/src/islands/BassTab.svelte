@@ -29,8 +29,9 @@
   let { lang, title, tab, bpm = 80, perBeat = 2, gate = 1, click = false, locked = false, meter = [4, 4] }: Props = $props();
 
   const steps = $derived(parseTab(tab));
-  const rhythm = $derived(rhythmCells(steps, perBeat, meter[0]));
-  const bar = $derived(perBeat * meter[0]);
+  const compound = $derived(meter[1] === 8 && meter[0] % 3 === 0);
+  const rhythm = $derived(rhythmCells(steps, perBeat, compound ? meter[0] / 3 : meter[0], compound));
+  const bar = $derived(perBeat * (compound ? meter[0] / 3 : meter[0]));
   /** Rangée de la grille de la notation rythmique, sous les quatre cordes. */
   const RHYTHM_ROW = 5;
   const strings = [...BASS_STRINGS].reverse();
@@ -148,7 +149,7 @@
           steps.slice(from).map((_, offset) => {
             const index = from + offset;
             if (index % perBeat !== 0) return null;
-            return { freq: (index / perBeat) % 4 === 0 ? CLICK_HZ.bar : CLICK_HZ.beat };
+            return { freq: index % bar === 0 ? CLICK_HZ.bar : CLICK_HZ.beat };
           }),
           step,
           CLICK,

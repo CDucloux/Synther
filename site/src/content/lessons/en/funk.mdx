@@ -1,0 +1,77 @@
+---
+lesson: funk
+lang: en
+sections: [metronome, clock, wave]
+description: "Funk on bass: a grid of sixteen sixteenth notes per bar, short notes and rests, octave leaps, and what research says about playing “in the pocket”."
+sources:
+  - title: "Die Tricks der Studiobassisten #5: 16tel-Funk"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2022"
+    kind: score
+    note: "Sixteenth-note exercise over C7, Am7, F7, Dm7, G7 at 108 BPM (notation and TAB); first practise the offbeat sixteenths very slowly"
+    url: "https://www.bonedo.de/artikel/die-tricks-der-studiobassisten-5-16tel-funk-bass-workshop/"
+  - title: "The Effect of Expert Performance Microtiming on Listeners' Experience of Groove in Swing or Funk Music"
+    author: "Olivier Senn, Lorenz Kilchenmann, Richard von Georgi, Claudia Bullerjahn"
+    venue: "Frontiers in Psychology, vol. 7, 2016"
+    kind: paper
+    note: "Recorded funk and swing bass and drums, timing deviations scaled down or up; 79 expert and 81 non-expert listeners; quantized and original versions rated equally groovy, exaggerated deviations rated lower"
+    url: "https://doi.org/10.3389/fpsyg.2016.01487"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+import Exercise from '../../../components/lesson/Exercise.astro';
+
+Funk cuts each beat into four. The bass does not play all those slots: it picks some, and the whole groove comes from that choice and the rests between. Headphones recommended.
+
+## The grid of sixteen
+
+<Term lang="en" term="Sixteenth notes">
+  Four notes per beat, sixteen per bar in 4/4. Count them “1 e and a, 2 e and a…”: the “e” and the “a” are the sixteenth-note offbeats.
+</Term>
+
+The bonedo exercise, over C7, turns around these slots. The low C lands on the beat, the octave and passing notes fill the rest, with gaps.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Funk sixteenths" tab="A3 A3 - D5 G5 G5 G3 G5 - G2 - G3 - D3 D4 D5 A3 A3 - D5 G5 G5 G3 G5 - G2 - G3 - G0 G1 G2" bpm={108} perBeat={4} />
+
+The three chromatic notes at the end (F, F♯, G then G, G♯, A) lead to the next chord: C7, then Am7.
+
+<Callout lang="en" kind="tip">
+bonedo advises practising the offbeat sixteenths first, very slowly. Drop the tempo to 60 and count out loud.
+</Callout>
+
+## Short notes and rests
+
+A funk note stops early. The fretting hand releases pressure right after the attack, the plucking hand can mute too. The rest that follows is part of the rhythm.
+
+<Exercise title="Same line, two lengths" icon="metronome">
+
+1. Play the line above letting each note ring until the next.
+2. Play it again cutting each note after one sixteenth.
+3. Keep the short version: the drums breathe between your notes.
+
+</Exercise>
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In the exercise, which slot does the first G (D5) fall on?" options={['Beat one', 'The “a” of beat one', 'Beat three']} answer={1} explain="C, C, rest, then G (D5) on the fourth sixteenth of the beat: the “a”." />
+
+## In the pocket
+
+People often say a good funk groove comes from small offsets. Senn and colleagues tested the idea on a real bass and drums section, scaling its timing deviations down or up.
+
+<Stats items={[{ value: '160', label: 'listeners' }, { value: '79', label: 'expert musicians' }, { value: '2', label: 'styles: funk and swing' }]} />
+
+Result: the quantized and the original versions were rated equally groovy; exaggerated deviations, lower.
+
+Neither “you need offsets” nor “you must be perfect”: what matters is not overdoing it. Experts heard the deviations better than other listeners.
+
+<Takeaway lang="en">
+
+- **Sixteen slots**: funk thinks in sixteenths, and the bass picks its own.
+- **Rests**: short notes let the grid breathe.
+- **Pocket**: playing in time is enough; exaggerated offsets hurt the groove.
+
+</Takeaway>

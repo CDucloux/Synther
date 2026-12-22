@@ -15,6 +15,7 @@ const FOLDERS = ['src/islands', 'src/components', 'src/pages', 'src/layouts'];
 const STARTERS = [
   'startVoice',
   'startToneLoop',
+  'startSlap',
   'playNote',
   'playSequence',
   'startEnvelopedNote',

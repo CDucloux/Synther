@@ -1,0 +1,89 @@
+---
+lesson: disco
+lang: fr
+sections: [metronome, octave, bass]
+description: "La basse disco : une batterie qui ne bouge pas, des octaves sur les contretemps, et les lignes de Bernard Edwards (Chic) bâties en question et réponse."
+sources:
+  - title: "Play-Alike Bernard Edwards : Bass-Workshop (Teil 1 und 2)"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2017"
+    kind: score
+    note: "Refrain de « Good Times » en notes et TAB ; grosse caisse sur les quatre temps, caisse claire sur 2 et 4 ; motifs de deux ou quatre mesures en question et réponse, répétés presque sans variation ; temps 1 anticipé d'une double croche ; cordes à vide ; index pressé contre le pouce comme un médiator ; Music Man StingRay ; tempo disco de 104 à 120 BPM (partie 1) ou de 110 à 130 BPM (partie 2)"
+    url: "https://www.bonedo.de/artikel/play-alike-bernard-edwards-bass-workshop/"
+  - title: "Alles über Disco Funk Basslines, Teil 1 : Disco-Oktaven"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, 2021"
+    kind: article
+    note: "Fondamentale sur les temps, octave sur les contretemps ; variante en deux doubles croches appelée « octaves disco » ; quatre façons de la jouer (alternance, trois doigts, ongle, médiator)"
+    url: "https://www.bonedo.de/artikel/alles-ueber-disco-funk-basslines-teil-1-disco-oktaven/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+En disco, la batterie ne bouge presque pas. C'est ce socle immobile qui laisse la basse libre de chanter. Casque conseillé pour le grave.
+
+## Un socle immobile
+
+La grosse caisse frappe les quatre temps, la caisse claire le 2 et le 4, presque sans syncope (bonedo). Rien ne doit gêner les danseurs.
+
+<Stats items={[{ value: '4', label: 'coups de grosse caisse par mesure' }, { value: '2 et 4', label: 'caisse claire' }, { value: '104 à 130', label: 'BPM selon bonedo' }]} />
+
+Les deux parties du même atelier ne donnent pas la même plage de tempo : 104 à 120 BPM dans la première, 110 à 130 dans la seconde. Retiens « autour de 110 à 120 ».
+
+## Les octaves
+
+<Term lang="fr" term="Octaves disco">
+  La fondamentale sur chaque temps, son octave sur le contretemps, coupée en deux doubles croches. Le contretemps relance chaque temps, l'octave aiguë tranche avec la grosse caisse.
+</Term>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Octaves disco sur Mi puis La" tab="E0 - D2 D2 E0 - D2 D2 E0 - D2 D2 E0 - D2 D2 A0 - G2 G2 A0 - G2 G2 A0 - G2 G2 A0 - G2 G2" bpm={110} perBeat={4} />
+
+À ce tempo, deux doubles croches sur la même corde demandent une main droite rapide. bonedo propose quatre solutions : alternance de deux doigts, trois doigts, l'ongle comme un médiator, ou le médiator.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Dans les octaves disco, où tombe l'octave aiguë ?" options={['Sur les temps, avec la grosse caisse', 'Sur les contretemps, entre les coups de grosse caisse']} answer={1} explain="La fondamentale double la grosse caisse ; l'octave remplit le trou entre deux coups." />
+
+## Bernard Edwards : question et réponse
+
+Edwards va plus loin que les octaves. Ses lignes sont des mélodies de deux ou quatre mesures : la première pose une question, la suivante répond, puis tout se répète presque à l'identique (bonedo).
+
+<Table title="Ce que fait le refrain de « Good Times »" icon="list">
+
+| Mesure | Accord | Ce que joue la basse |
+|---|---|---|
+| 1 | Mi | Mi à vide sur les temps, avec la grosse caisse |
+| 2 | Mi | Réponse : gamme de Mi dorien en montée |
+| 3 | La | La à vide sur les temps |
+| 4 | La | Réponse : fill sur la fondamentale, la sixte et la septième |
+
+</Table>
+
+Écoute aussi la dernière double croche des mesures 1 et 3 : elle anticipe le premier temps suivant. Les cordes à vide de Mi et de La lancent tout.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Chic, « Good Times »" tab="E0 ~ ~ ~ E0 ~ ~ ~ E0 ~ ~ ~ - - - E0 - E0 E2 ~ E3 ~ A0 ~ A2 ~ A4 ~ D0 ~ D2 A0 - - - - A0 ~ ~ ~ A0 ~ ~ ~ - - - A0 - A0 D4 A0 D5 ~ D4 ~ A0 ~ ~ E0 A0 E0 E2 hE3" bpm={100} perBeat={4} />
+
+<SongRef lang="fr" artist="Chic" title="Good Times" year={1979} player="Bernard Edwards" at="refrain" spotify="0G3fbPbE1vGeABDEZF0jeG">
+Une des lignes les plus reprises : « Rapper's Delight » est construit dessus (bonedo).
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+Le son d'Edwards : une Music Man StingRay, et l'index pressé contre le pouce comme un médiator, plus doux qu'un vrai (bonedo). Essaie-le sur les octaves.
+</Callout>
+
+<SongRef lang="fr" artist="Sister Sledge" title="We Are Family" year={1979} player="Bernard Edwards" at="refrain">
+Même recette : quatre mesures qui se répètent, le refrain en tête du morceau (bonedo).
+</SongRef>
+
+<Takeaway lang="fr">
+
+- **Socle** : grosse caisse sur les quatre temps, caisse claire sur 2 et 4.
+- **Octaves** : fondamentale sur le temps, octave en deux doubles croches sur le contretemps.
+- **Question, réponse** : une mesure simple, une mesure qui chante, répétées sans varier.
+
+</Takeaway>

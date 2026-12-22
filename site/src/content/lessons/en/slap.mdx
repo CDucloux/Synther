@@ -1,0 +1,85 @@
+---
+lesson: slap
+lang: en
+sections: [bass, octave, mixer]
+description: "Funk rock slap: the thumb strikes the low strings, the index pulls the high ones (pop), and Flea's “Higher Ground” groove, octaves in 12/8."
+sources:
+  - title: "Die besten Bass Riffs in Tabs und Noten: Flea, Higher Ground"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2018"
+    kind: score
+    note: "Riff groove in 12/8 (notation, TAB, thumb and pop); E minor, octaves of the root, third and fourth (E, G, A); thumb on the low notes, pop on the octaves; octave moved an eighth earlier at the end of bar 2; fast tempo, practise slowly; Spector NS-2 with EMG pickups, aggressive sound heavily compressed when recorded; bridge played fingerstyle"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-flea-higher-ground/"
+  - title: "Play-Alike Flea (Part 1): Bass Workshop"
+    author: "bonedo"
+    kind: article
+    note: "Very percussive playing, hard attack; lots of slap on the early albums, gradually replaced by fingerstyle; Music Man StingRay and a humbucker near the bridge for the early sound"
+    url: "https://www.bonedo.de/artikel/play-alike-34-flea/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import SlapLab from '../../../islands/SlapLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Slap turns the bass into a drum kit: a thumb stroke for the low end, a snap for the top. Flea made it the signature of the early Red Hot Chili Peppers. Headphones recommended.
+
+## Thumb and pop
+
+<Term lang="en" term="Slap">
+  The thumb strikes the string at the end of the neck and bounces right off. The string hits the frets: louder, brighter, with a snap.
+</Term>
+
+The other move comes from the index, for the high strings.
+
+<Term lang="en" term="Pop">
+  The index slips under a high string, pulls it up and lets go. It snaps on the frets, even drier than the thumb.
+</Term>
+
+<Table title="Who plays what" icon="bass">
+
+| Move | Strings | Role |
+|---|---|---|
+| Thumb (T) | E and A | Roots, on the beats |
+| Pop (P) | D and G | Octaves, high answers |
+| Dead note (x) | Any | A pitchless hit, pure rhythm |
+
+</Table>
+
+## The “Higher Ground” octaves
+
+The riff sits on three notes of E minor, E, G and A, each with its octave (bonedo). The thumb plays the low note, the pop the octave two frets up on the D string.
+
+<SlapLab client:visible={{ rootMargin: '600px' }} lang="en" title="The groove, fingerstyle or slap" />
+
+Compare the two techniques, then raise the snap: that is what makes slap sound like a snare. The engine does not copy a real slap (no published measurement found): an attack at the end of the neck, louder and brighter, and a short fret noise, set by us.
+
+<Callout lang="en" kind="warning">
+The bass in the tab below is recorded fingerstyle: it gives the notes and rhythm, not the snap. Use the lab for the sound, the tab for the timing.
+</Callout>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Red Hot Chili Peppers, “Higher Ground”" tab="E0 ~ E0 D2 ~ E0 E3 E3 D5 E5 E5 D7 E0 ~ E0 D2 ~ E0 E3 E3 G0 E5 D7 E5." bpm={60} perBeat={3} meter={[12, 8]} />
+
+The time is 12/8: four beats, each split into three eighths. At the end of bar two, Flea moves the octave an eighth earlier, then ends on a dead note.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In the riff, how is the high E (D2) played?" options={['With the thumb', 'As a pop', 'Fingerstyle, like the rest']} answer={1} explain="It is the octave of the low E, on the D string: a pop, like every octave in the riff." />
+
+## The sound of the style
+
+On “Mother's Milk”, Flea mostly plays a Spector NS-2 with EMG pickups; the sound is aggressive, with heavy compression on the recording (bonedo). To get close, bonedo scoops the mids, boosts lows and highs, and compresses hard.
+
+<SongRef lang="en" artist="Red Hot Chili Peppers" title="Higher Ground" year={1989} player="Flea" at="intro">
+The intro riff in slap; the bridge goes back to fingerstyle (bonedo).
+</SongRef>
+
+<Takeaway lang="en">
+
+- **Thumb and pop**: thumb on E and A, pop on D and G.
+- **Octaves**: a low note with the thumb, its octave as a pop, two frets up, two strings over.
+- **Sound**: scooped mids, heavy compression, and the fret snap.
+
+</Takeaway>

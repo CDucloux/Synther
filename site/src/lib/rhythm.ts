@@ -60,7 +60,7 @@ function events(steps: TabStep[]): { start: number; length: number; rest: boolea
  * Découpe un événement en valeurs écrivables : valeurs longues seulement à partir d'un temps,
  * jamais à cheval sur une barre de mesure, sinon jusqu'au temps suivant.
  */
-function split(start: number, length: number, perBeat: number, bar: number): { start: number; length: number }[] {
+function split(start: number, length: number, perBeat: number, bar: number, unit: number): { start: number; length: number }[] {
   const pieces: { start: number; length: number }[] = [];
   let at = start;
   let left = length;
@@ -68,7 +68,7 @@ function split(start: number, length: number, perBeat: number, bar: number): { s
     const inBar = bar - (at % bar);
     let take: number;
     if (at % perBeat === 0 && left >= perBeat) {
-      const candidates = [4, 3, 2, 1.5, 1].map((beats) => beats * perBeat).filter((steps) => Number.isInteger(steps));
+      const candidates = [4, 3, 2, 1.5, 1].map((value) => value * unit).filter((steps) => Number.isInteger(steps) && (unit === perBeat || steps % perBeat === 0));
       take = candidates.find((steps) => steps <= left && steps <= inBar) ?? perBeat;
     } else take = Math.min(left, perBeat - (at % perBeat));
     pieces.push({ start: at, length: take });
@@ -78,13 +78,17 @@ function split(start: number, length: number, perBeat: number, bar: number): { s
   return pieces;
 }
 
-/** Notation rythmique de la tablature : une case par pas. */
-export function rhythmCells(steps: TabStep[], perBeat: number, beatsPerBar = 4): RhythmCell[] {
+/**
+ * Notation rythmique de la tablature : une case par pas. Mesure composée (`compound`, 6/8, 12/8) : le temps
+ * est une noire pointée, partagé en `perBeat` pas (3 = croches) ; une noire vaut alors 2/3 de temps.
+ */
+export function rhythmCells(steps: TabStep[], perBeat: number, beatsPerBar = 4, compound = false): RhythmCell[] {
   const bar = perBeat * beatsPerBar;
+  const unit = compound ? (perBeat * 2) / 3 : perBeat;
   const pieces: Piece[] = [];
   for (const event of events(steps)) {
-    for (const piece of split(event.start, event.length, perBeat, bar)) {
-      pieces.push({ ...piece, value: (piece.length / perBeat) as Value, rest: event.rest, origin: event.start });
+    for (const piece of split(event.start, event.length, perBeat, bar, unit)) {
+      pieces.push({ ...piece, value: (piece.length / unit) as Value, rest: event.rest, origin: event.start });
     }
   }
   const cells: RhythmCell[] = steps.map(() => ({

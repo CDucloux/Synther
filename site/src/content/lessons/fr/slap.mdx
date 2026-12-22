@@ -1,0 +1,85 @@
+---
+lesson: slap
+lang: fr
+sections: [bass, octave, mixer]
+description: "Le slap du funk rock : le pouce frappe les cordes graves, l'index tire les aiguës (pop), et le groove de « Higher Ground » de Flea, octaves en 12/8."
+sources:
+  - title: "Die besten Bass Riffs in Tabs und Noten : Flea, Higher Ground"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2018"
+    kind: score
+    note: "Groove du riff en 12/8 (notes, TAB, pouce et pop) ; Mi mineur, octaves de la fondamentale, de la tierce et de la quarte (Mi, Sol, La) ; pouce sur les notes graves, pop sur les octaves ; octave avancée d'une croche à la fin de la mesure 2 ; tempo rapide, travailler lentement ; Spector NS-2 à micros EMG, son agressif et très compressé à l'enregistrement ; pont joué aux doigts"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-flea-higher-ground/"
+  - title: "Play-Alike Flea (Part 1) : Bass Workshop"
+    author: "bonedo"
+    kind: article
+    note: "Jeu très percussif, attaque dure ; slap très présent sur les premiers albums, puis remplacé peu à peu par le jeu aux doigts ; Music Man StingRay et micro double près du chevalet pour le son des débuts"
+    url: "https://www.bonedo.de/artikel/play-alike-34-flea/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import SlapLab from '../../../islands/SlapLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+
+Le slap transforme la basse en batterie : un coup de pouce pour le grave, un claquement pour l'aigu. Flea en a fait la signature des premiers Red Hot Chili Peppers. Casque conseillé.
+
+## Pouce et pop
+
+<Term lang="fr" term="Slap">
+  Le pouce frappe la corde en bout de manche et rebondit aussitôt. La corde vient taper les frettes : un son plus fort, plus clair, avec un claquement.
+</Term>
+
+L'autre geste vient de l'index, pour les cordes aiguës.
+
+<Term lang="fr" term="Pop">
+  L'index se glisse sous une corde aiguë, la tire vers le haut et la lâche. Elle claque sur les frettes, plus sèchement encore que le pouce.
+</Term>
+
+<Table title="Qui joue quoi" icon="bass">
+
+| Geste | Cordes | Rôle |
+|---|---|---|
+| Pouce (T) | Mi et La | Fondamentales, sur les temps |
+| Pop (P) | Ré et Sol | Octaves, réponses aiguës |
+| Note étouffée (x) | Toutes | Coup sans hauteur, rythme pur |
+
+</Table>
+
+## Les octaves de « Higher Ground »
+
+Le riff tient sur trois notes de Mi mineur, Mi, Sol et La, chacune avec son octave (bonedo). Le pouce joue la note grave, le pop l'octave deux cases plus haut sur la corde de Ré.
+
+<SlapLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Le groove, aux doigts ou en slap" />
+
+Compare les deux techniques, puis monte le claquement : c'est lui qui fait sonner le slap comme une caisse claire. Le moteur ne copie pas un vrai slap (aucune mesure publiée trouvée) : attaque en bout de manche, plus forte et plus claire, et un bruit court de frette, réglés par nous.
+
+<Callout lang="fr" kind="warning">
+La basse de la tablature ci-dessous est enregistrée aux doigts : elle donne les notes et le rythme, pas le claquement. Écoute le labo pour le son, la tablature pour la mise en place.
+</Callout>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Red Hot Chili Peppers, « Higher Ground »" tab="E0 ~ E0 D2 ~ E0 E3 E3 D5 E5 E5 D7 E0 ~ E0 D2 ~ E0 E3 E3 G0 E5 D7 E5." bpm={60} perBeat={3} meter={[12, 8]} />
+
+La mesure est en 12/8 : quatre temps, chacun partagé en trois croches. À la fin de la deuxième mesure, Flea avance l'octave d'une croche, puis finit sur une note étouffée.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Dans le riff, comment se joue le Mi aigu (D2) ?" options={['Au pouce', 'En pop', 'Aux doigts, comme le reste']} answer={1} explain="C'est l'octave du Mi grave, sur la corde de Ré : un pop, comme toutes les octaves du riff." />
+
+## Le son du style
+
+Sur « Mother's Milk », Flea joue surtout une Spector NS-2 à micros EMG ; le son est agressif, avec beaucoup de compression à l'enregistrement (bonedo). Pour s'en approcher, bonedo creuse les médiums, pousse grave et aigu, et compresse fort.
+
+<SongRef lang="fr" artist="Red Hot Chili Peppers" title="Higher Ground" year={1989} player="Flea" at="intro">
+Le riff de l'intro en slap ; le pont repasse aux doigts (bonedo).
+</SongRef>
+
+<Takeaway lang="fr">
+
+- **Pouce et pop** : pouce sur Mi et La, pop sur Ré et Sol.
+- **Octaves** : une note grave au pouce, son octave en pop, deux cases plus haut, deux cordes plus loin.
+- **Son** : médiums creusés, compression forte, et le claquement des frettes.
+
+</Takeaway>

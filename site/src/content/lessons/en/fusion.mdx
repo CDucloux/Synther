@@ -1,0 +1,88 @@
+---
+lesson: fusion
+lang: en
+sections: [stack, metronome, wave]
+description: "Rap metal bass according to Tim Commerford (Rage Against the Machine): riffs in unison with the guitar, minor pentatonic and open strings, drop D, a single well-placed note, three amps for the sound."
+sources:
+  - title: "Tim Commerford (Timmy C.): Biografie, Equipment & Style des Rage-Bassisten"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, Bass-Workshop, 2019"
+    kind: score
+    note: "Transcription of “Bulls on Parade” (quarter = 84); intro and chorus almost on one note; very hard fingerstyle, slap on the first album then dropped so as not to sound like Flea; thumb and index pressed together as a pick for power chords; about 95 % minor pentatonic; E minor, F♯ minor, D minor in drop D; three amps (clean, driven, full on), Ampeg SVT, 8x10 cabinets"
+    url: "https://www.bonedo.de/artikel/play-alike-tim-commerford-bass-workshop/"
+  - title: "Die besten Bass Riffs in Tabs und Noten: Rage Against The Machine, Killing In The Name"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2018"
+    kind: article
+    note: "Four one-bar riffs, bass and guitar always in unison, no chord accompaniment; bass and guitar in drop D for more low end; Music Man StingRay; recorded without a click, tempo drifting by about 10 BPM"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-rage-against-the-machine-killing-in-the-name/"
+  - title: "Rage Against the Machine, Bulls on Parade: guitar story"
+    author: "MusicRadar"
+    kind: article
+    note: "Tim Commerford came up with the syncopated riff that opens the song; Tom Morello's part through a Cry Baby wah"
+    url: "https://www.musicradar.com/news/rage-against-the-machine-bulls-on-parade-guitar-story"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+Rap metal takes syncopation from funk and weight from metal. In Rage Against the Machine, the bass does not play chords: it doubles the guitar riffs, and the power comes from placement. Headphones recommended.
+
+## One riff, two instruments
+
+<Term lang="en" term="Unison">
+  Bass and guitar play the same riff, at the same moments, each in its register. No chord accompaniment: a single block of sound.
+</Term>
+
+“Killing in the Name” stands on four one-bar riffs played in unison: verse, chorus, bridge, intro (bonedo). The pitch material stays simple.
+
+<Stats items={[{ value: '95 %', label: 'minor pentatonic (bonedo’s estimate)' }, { value: '3', label: 'favourite keys: Em, F♯m, Dm' }, { value: '4', label: 'one-bar riffs in “Killing in the Name”' }]} />
+
+These keys all have their low root on an open string. In D minor, Commerford and Morello tune the E string down a whole tone.
+
+<Callout lang="en" kind="tip">
+Drop D: loosen the E string until it sounds an octave below the open D. The low D (36.7 Hz) adds low end and becomes one more open string for riffs.
+</Callout>
+
+## One note, placed
+
+For bonedo, “Bulls on Parade” shows the power of a single well-placed note: intro and chorus sit almost on one F♯. The riff alternates the two octaves, in syncopations.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Rage Against the Machine, “Bulls on Parade”" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} />
+
+The high F♯ lands on the beat, the low one right after; on beat two, it spills over into beat three. Play it with the click first, counting sixteenths.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="Where does the low F♯ (E2) land in the first beat?" options={['On the beat', 'One sixteenth after the beat', 'On the eighth-note offbeat']} answer={1} explain="High F♯ on the beat, low on the second sixteenth, held: that is the riff's syncopation." />
+
+<SongRef lang="en" artist="Rage Against the Machine" title="Bulls on Parade" year={1996} player="Tim Commerford" at="intro">
+The syncopated opening riff came from Commerford; Morello adds his wah on top (MusicRadar).
+</SongRef>
+
+## The sound of the style
+
+<Table title="Commerford's sound, according to bonedo" icon="stack">
+
+| Element | Choice |
+|---|---|
+| Attack | Fingerstyle, very hard; no more slap after the first album |
+| Bass | Music Man StingRay, modified Jazz Basses |
+| Amps | Three: one clean, one driven, one full on; Ampeg SVT |
+| Cabinets | Ampeg 8x10 and 4x10 |
+
+</Table>
+
+The clean one holds the lows, the other two add grit: the blend from the “Effects on bass” lesson, done with three amps.
+
+<Takeaway lang="en">
+
+- **Unison**: the bass doubles the guitar riff, no chords.
+- **Placement**: a single syncopated note can carry a song.
+- **Sound**: clean lows, grit on top; drop D to reach low D.
+
+</Takeaway>

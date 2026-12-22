@@ -6,6 +6,7 @@ import { playCompressors } from './compressor';
 import { playDistortions } from './distortion';
 import { playWahs } from './wah';
 import { playOctavers } from './octaver';
+import { playSlaps } from './slap';
 
 /** Lecture d'une question de pédale, ou null si la question n'en est pas une. */
 export function playPedalQuestion(question: EarQuestion, seconds: number): { stop(): void } | null | undefined {
@@ -15,5 +16,6 @@ export function playPedalQuestion(question: EarQuestion, seconds: number): { sto
   if (question.distortion) return playDistortions(question.distortion, each(question.distortion.length));
   if (question.wah) return playWahs(question.wah, each(question.wah.length));
   if (question.octave) return playOctavers(question.octave, each(question.octave.length));
+  if (question.slap) return playSlaps(question.slap, each(question.slap.length));
   return undefined;
 }

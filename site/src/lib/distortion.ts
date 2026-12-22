@@ -17,6 +17,8 @@ export interface DistortionSettings {
   gain: number;
   /** Tonalité de 0 (sombre) à 1 (claire). */
   tone: number;
+  /** Blend : part du son propre, pleine bande, remêlée après la pédale (0 à 1 ; 0 par défaut). */
+  blend?: number;
 }
 
 /** Facteur d'amplification avant l'écrêtage. */
@@ -69,11 +71,16 @@ export function buildDistortion(ctx: AudioContext, settings: DistortionSettings)
   const lowLevel = ctx.createGain();
   const highLevel = ctx.createGain();
   const output = ctx.createGain();
+  const wet = ctx.createGain();
+  const dry = ctx.createGain();
+  const mix = ctx.createGain();
   input.connect(split).connect(shaper).connect(dc).connect(sum);
   input.connect(clean).connect(sum);
   sum.connect(low).connect(lowLevel).connect(output);
   sum.connect(high).connect(highLevel).connect(output);
-  output.connect(pedalOutput(ctx));
+  output.connect(wet).connect(mix);
+  input.connect(dry).connect(mix);
+  mix.connect(pedalOutput(ctx));
   const set = (changed: DistortionSettings): void => {
     const now = ctx.currentTime;
     shaper.curve = curveFor(changed);
@@ -86,9 +93,13 @@ export function buildDistortion(ctx: AudioContext, settings: DistortionSettings)
     highLevel.gain.setTargetAtTime(blend ? changed.tone : 0, now, 0.02);
     // Niveaux de sortie à peu près égalisés à l'oreille entre les trois montages.
     output.gain.setTargetAtTime(changed.kind === 'overdrive' ? 0.42 : changed.kind === 'distortion' ? 0.3 : 0.32, now, 0.02);
+    // Blend : le son propre ne passe ni par l'écrêtage ni par la tonalité (niveau ramené à celui de l'overdrive).
+    const part = changed.blend ?? 0;
+    wet.gain.setTargetAtTime(1 - part, now, 0.02);
+    dry.gain.setTargetAtTime(part * SPAN * 0.42, now, 0.02);
   };
   set(settings);
-  return { input, set, stop: () => fadeAndRelease(ctx, output, [input, clean, split, shaper, dc, sum, low, high, lowLevel, highLevel, output]) };
+  return { input, set, stop: () => fadeAndRelease(ctx, mix, [input, clean, split, shaper, dc, sum, low, high, lowLevel, highLevel, output, wet, dry, mix]) };
 }
 
 export function startDistortion(settings: DistortionSettings): ReturnType<typeof startPedal<DistortionSettings>> | null {

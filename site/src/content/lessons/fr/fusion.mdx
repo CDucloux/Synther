@@ -1,0 +1,88 @@
+---
+lesson: fusion
+lang: fr
+sections: [stack, metronome, wave]
+description: "La basse du rap metal selon Tim Commerford (Rage Against the Machine) : riffs à l'unisson avec la guitare, pentatonique mineure et cordes à vide, drop D, une seule note bien placée, trois amplis pour le son."
+sources:
+  - title: "Tim Commerford (Timmy C.) : Biografie, Equipment & Style des Rage-Bassisten"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, Bass-Workshop, 2019"
+    kind: score
+    note: "Transcription de « Bulls on Parade » (noire = 84) ; intro et refrain presque sur une seule note ; jeu aux doigts très appuyé, slap sur le premier album puis abandonné pour ne pas sonner comme Flea ; pouce et index serrés en médiator pour les power chords ; environ 95 % de pentatonique mineure ; Mi mineur, Fa♯ mineur, Ré mineur en drop D ; trois amplis (propre, saturé, plein pot), Ampeg SVT, baffles 8x10"
+    url: "https://www.bonedo.de/artikel/play-alike-tim-commerford-bass-workshop/"
+  - title: "Die besten Bass Riffs in Tabs und Noten : Rage Against The Machine, Killing In The Name"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2018"
+    kind: article
+    note: "Quatre riffs d'une mesure, basse et guitare toujours à l'unisson, pas d'accompagnement d'accords ; basse et guitare en drop D pour plus de grave ; Music Man StingRay ; enregistré sans métronome, tempo qui varie d'environ 10 BPM"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-rage-against-the-machine-killing-in-the-name/"
+  - title: "Rage Against the Machine, Bulls on Parade : guitar story"
+    author: "MusicRadar"
+    kind: article
+    note: "Tim Commerford a trouvé le riff syncopé qui ouvre le morceau ; partie de Tom Morello à la wah Cry Baby"
+    url: "https://www.musicradar.com/news/rage-against-the-machine-bulls-on-parade-guitar-story"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+Le rap metal prend au funk sa syncope et au metal son poids. Chez Rage Against the Machine, la basse ne joue pas des accords : elle double les riffs de la guitare, et la force vient du placement. Casque conseillé.
+
+## Un riff, deux instruments
+
+<Term lang="fr" term="Unisson">
+  Basse et guitare jouent le même riff, aux mêmes moments, chacune dans son registre. Pas d'accompagnement d'accords : un seul bloc de son.
+</Term>
+
+« Killing in the Name » tient sur quatre riffs d'une mesure, joués à l'unisson : couplet, refrain, pont, intro (bonedo). Le tonal reste simple.
+
+<Stats items={[{ value: '95 %', label: 'pentatonique mineure (estimation de bonedo)' }, { value: '3', label: 'tonalités favorites : Mi m, Fa♯ m, Ré m' }, { value: '4', label: 'riffs d’une mesure dans « Killing in the Name »' }]} />
+
+Ces tonalités ont toutes leur fondamentale grave sur une corde à vide. En Ré mineur, Commerford et Morello descendent la corde de Mi d'un ton.
+
+<Callout lang="fr" kind="tip">
+Drop D : desserre la corde de Mi jusqu'à sonner l'octave du Ré à vide. Le Ré grave (36,7 Hz) donne plus de grave, et devient une corde à vide de plus pour les riffs.
+</Callout>
+
+## Une note, placée
+
+Pour bonedo, « Bulls on Parade » montre la force d'une seule note bien placée : intro et refrain tiennent presque sur un Fa♯. Le riff alterne les deux octaves, en syncopes.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="fr" title="Rage Against the Machine, « Bulls on Parade »" tab="D4 E2 ~ ~ D4 ~ D4 E2 ~ ~ D4 ~ D4 E2 ~ ~" bpm={84} locked perBeat={4} />
+
+Le Fa♯ aigu tombe sur le temps, le grave juste après ; au deuxième temps, il déborde sur le troisième. Joue-le d'abord au métronome, en comptant les doubles croches.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Où tombe le Fa♯ grave (E2) dans le premier temps ?" options={['Sur le temps', 'Une double croche après le temps', 'Sur le contretemps de croche']} answer={1} explain="Fa♯ aigu sur le temps, grave sur la deuxième double croche, tenu : c'est la syncope du riff." />
+
+<SongRef lang="fr" artist="Rage Against the Machine" title="Bulls on Parade" year={1996} player="Tim Commerford" at="intro">
+Le riff syncopé de l'ouverture vient de Commerford ; Morello y ajoute sa wah (MusicRadar).
+</SongRef>
+
+## Le son du style
+
+<Table title="Le son de Commerford, selon bonedo" icon="stack">
+
+| Élément | Choix |
+|---|---|
+| Attaque | Aux doigts, très appuyée ; plus de slap après le premier album |
+| Basse | Music Man StingRay, Jazz Bass modifiées |
+| Amplis | Trois : un propre, un saturé, un plein pot ; Ampeg SVT |
+| Baffles | Ampeg 8x10 et 4x10 |
+
+</Table>
+
+Le propre tient le grave, les deux autres apportent le grain : c'est le blend de la leçon « Les effets sur la basse », fait avec trois amplis.
+
+<Takeaway lang="fr">
+
+- **Unisson** : la basse double le riff de la guitare, sans accords.
+- **Placement** : une seule note, syncopée, suffit à porter un morceau.
+- **Son** : grave propre, grain par-dessus ; drop D pour descendre au Ré.
+
+</Takeaway>

@@ -33,6 +33,7 @@ import type { CompressorSettings } from '../compressor';
 import type { DistortionSettings } from '../distortion';
 import type { WahSettings } from '../wah';
 import type { OctaveSettings } from '../octaver';
+import type { SlapSettings } from '../slap';
 import type { ArpSettings } from '../arpeggio';
 import type { SweepSettings } from '../filter-sweep';
 import type { RiserSettings } from '../riser';
@@ -131,6 +132,8 @@ export interface EarQuestion {
   distortion?: DistortionSettings[];
   wah?: WahSettings[];
   octave?: OctaveSettings[];
+  /** Groove de basse aux doigts ou en slap (`slap.ts`), joués l'un après l'autre. */
+  slap?: SlapSettings[];
   /** Chœur (`choir.ts`) : un accord chanté avec chaque réglage, l'un après l'autre. */
   choir?: ChoirSettings[];
   /** Nappe (`pad.ts`) : deux accords de la suite avec chaque réglage, l'un après l'autre. */

@@ -1,0 +1,109 @@
+---
+lesson: bass-effects
+lang: fr
+sections: [wave, stack, octave]
+description: "Les pédales du module Effets appliquées à la basse : garder le grave sous la saturation grâce au blend, choisir un ordre de départ, utiliser un octaver sans tomber sous l'audible."
+sources:
+  - title: "Tim Commerford (Timmy C.) : Biografie, Equipment & Style des Rage-Bassisten"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, Bass-Workshop, 2019"
+    kind: article
+    note: "Trois amplis en scène : un propre, un légèrement saturé, un « plein pot » ; compresseur EBS, wah Dunlop, delay Boss parmi ses pédales"
+    url: "https://www.bonedo.de/artikel/play-alike-tim-commerford-bass-workshop/"
+  - title: "Die besten Bass Riffs in Tabs und Noten : Muse, Hysteria"
+    author: "bonedo"
+    kind: article
+    note: "La basse démarre sur un fuzz très saturé, rejoint plus tard par un octaver"
+    url: "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-muse-hysteria/"
+  - title: "Mike Kerr talks Royal Blood's meteoric rise"
+    author: "MusicRadar"
+    kind: article
+    note: "Mike Kerr utilise une Electro-Harmonix POG 2"
+    url: "https://www.musicradar.com/news/mike-kerr-talks-royal-bloods-meteoric-rise-his-elusive-bass-rig-and-how-did-we-get-so-dark"
+  - title: "OC-3 Super Octave, mode d'emploi"
+    author: "Boss"
+    kind: manual
+    note: "Entrée monophonique hors mode POLY ; compresseur placé avant ; micro manche et tonalité baissée pour un suivi propre"
+    url: "https://cdn.roland.com/assets/media/pdf/OC-3_OM.pdf"
+---
+
+import DistortionLab from '../../../islands/DistortionLab.svelte';
+import CompressorLab from '../../../islands/CompressorLab.svelte';
+import OctaverLab from '../../../islands/OctaverLab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+Le module Effets explique chaque pédale. Ici, une seule question : que devient le grave d'une basse quand on la passe dedans ? Mets un casque, un haut-parleur de téléphone ne rend pas ces fréquences.
+
+## Saturer sans perdre le grave
+
+Une distorsion écrête tout le signal, fondamental compris, puis sa tonalité retire une partie du bas. Sur une guitare, peu importe. Sur une basse, la ligne devient mince et recule dans le mix.
+
+<Term lang="fr" term="Blend">
+  Potard qui remêle le son propre, pleine bande, au son saturé. Le fondamental revient par le chemin propre ; la saturation n'apporte plus que le grain du haut.
+</Term>
+
+Choisis Distortion, Tone vers la droite, puis monte le Blend : le grave revient sans que le grain disparaisse.
+
+<DistortionLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Distorsion et blend" kind="distortion" blend />
+
+Tim Commerford pousse l'idée jusqu'au bout : en scène, il garde trois amplis, un propre, un légèrement saturé et un « plein pot » (bonedo). Le propre tient le bas quoi qu'il arrive.
+
+## Un ordre de départ
+
+Aucune règle n'est absolue, mais chaque pédale a ses besoins. Voici un ordre de départ et sa raison.
+
+<Table title="De la basse à l'ampli" icon="stack">
+
+| Place | Pédale | Pourquoi là |
+|---|---|---|
+| 1 | Compresseur | Égalise les attaques ; le manuel de l'OC-3 le place avant l'octaver |
+| 2 | Octaver | Le diviseur analogique suit mieux un signal propre, note par note (manuel OC-3) |
+| 3 | Filtre d'enveloppe | Il réagit à l'attaque : la saturation l'aplatirait |
+| 4 | Saturation | Avec blend pour garder le grave |
+| 5 | Chorus, delay, reverb | En fin de chaîne, sur le son final |
+
+</Table>
+
+Muse fait l'inverse dans « Hysteria » : un fuzz très saturé, puis un octaver par-dessus (bonedo). Un octaver après une fuzz suit mal, et c'est justement ce grain instable qui fait le son.
+
+<SongRef lang="fr" artist="Muse" title="Hysteria" year={2003} player="Chris Wolstenholme" at="intro">
+Fuzz très saturé d'abord, octaver ensuite (bonedo).
+</SongRef>
+
+Le compresseur en tête : écoute la source Basse, puis active-le. Les notes fortes et faibles se rapprochent.
+
+<CompressorLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Compresseur sur la basse" />
+
+## L'octaver sur une basse
+
+Une octave sous un Mi grave à vide tombe près de la limite de l'audition. Ça se sent dans un système de sonorisation, presque pas dans un casque.
+
+<Stats items={[{ value: '41,2 Hz', label: 'Mi grave à vide' }, { value: '20,6 Hz', label: 'une octave dessous' }, { value: '82,4 Hz', label: 'une octave dessus' }]} />
+
+Sur une basse, l'octave du dessus (ou l'octave du dessous joué haut sur le manche) se lit mieux. Choisis la source Basse, puis Octave +1 ou Pitch shift.
+
+<OctaverLab client:visible={{ rootMargin: '600px' }} lang="fr" title="Octaver sur la basse" />
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="fr" question="Ton octaver à une octave sous la note ne se fait presque pas entendre sur la corde de Mi. Que faire ?" options={['Jouer plus haut sur le manche', 'Monter le gain de la distorsion', 'Baisser le compresseur']} answer={0} explain="Plus haut, l'octave du dessous remonte au-dessus de 40 Hz et redevient audible." />
+
+<SongRef lang="fr" artist="Royal Blood" title="Figure It Out" year={2014} player="Mike Kerr" spotify="3MjrueDQKVr6xDDseZwhEd">
+Une basse seule fait aussi la guitare grâce à un pitch shifter, l'Electro-Harmonix POG 2 (MusicRadar).
+</SongRef>
+
+<Callout lang="fr" kind="tip">
+Ce qui marche sur la basse marche sur un synthé de basse : même blend, même ordre. Le XD n'a pas d'entrée audio, mais le Messenger accepte une source externe par EXT IN.
+</Callout>
+
+<Takeaway lang="fr">
+
+- **Blend** : remêler le son propre garde le grave sous la saturation.
+- **Ordre** : compresseur, octaver, filtre, saturation, puis l'espace ; à casser quand le son le demande.
+- **Octave** : sous le Mi grave, on tombe vers 20 Hz ; jouer plus haut ou prendre l'octave du dessus.
+
+</Takeaway>

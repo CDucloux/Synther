@@ -1,0 +1,89 @@
+---
+lesson: disco
+lang: en
+sections: [metronome, octave, bass]
+description: "Disco bass: drums that barely move, octaves on the offbeats, and Bernard Edwards's lines (Chic) built as question and answer."
+sources:
+  - title: "Play-Alike Bernard Edwards: Bass-Workshop (Teil 1 und 2)"
+    author: "bonedo"
+    venue: "Bass-Workshop, 2017"
+    kind: score
+    note: "“Good Times” chorus in notation and TAB; kick on all four beats, snare on 2 and 4; two- or four-bar question-and-answer patterns repeated almost without variation; beat 1 anticipated by a sixteenth; open strings; index pressed against the thumb like a pick; Music Man StingRay; disco tempo 104 to 120 BPM (part 1) or 110 to 130 BPM (part 2)"
+    url: "https://www.bonedo.de/artikel/play-alike-bernard-edwards-bass-workshop/"
+  - title: "Alles über Disco Funk Basslines, Teil 1: Disco-Oktaven"
+    author: "Thomas Meinlschmidt"
+    venue: "bonedo, 2021"
+    kind: article
+    note: "Root on the beats, octave on the offbeats; the two-sixteenth variant called “disco octaves”; four ways to play it (alternating, three fingers, fingernail, pick)"
+    url: "https://www.bonedo.de/artikel/alles-ueber-disco-funk-basslines-teil-1-disco-oktaven/"
+---
+
+import BassTab from '../../../islands/BassTab.svelte';
+import QuickCheck from '../../../islands/QuickCheck.svelte';
+import Takeaway from '../../../components/Takeaway.astro';
+import SongRef from '../../../components/lesson/SongRef.astro';
+import Table from '../../../components/lesson/Table.astro';
+import Term from '../../../components/lesson/Term.astro';
+import Callout from '../../../components/lesson/Callout.astro';
+import Stats from '../../../components/lesson/Stats.astro';
+
+In disco, the drums barely move. That still foundation leaves the bass free to sing. Headphones recommended for the low end.
+
+## A still foundation
+
+The kick hits all four beats, the snare 2 and 4, with almost no syncopation (bonedo). Nothing must trip the dancers.
+
+<Stats items={[{ value: '4', label: 'kicks per bar' }, { value: '2 and 4', label: 'snare' }, { value: '104 to 130', label: 'BPM according to bonedo' }]} />
+
+The two parts of the same workshop give different tempo ranges: 104 to 120 BPM in the first, 110 to 130 in the second. Keep “around 110 to 120”.
+
+## The octaves
+
+<Term lang="en" term="Disco octaves">
+  The root on each beat, its octave on the offbeat, split into two sixteenths. The offbeat pushes each beat forward, the high octave cuts against the kick.
+</Term>
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Disco octaves on E then A" tab="E0 - D2 D2 E0 - D2 D2 E0 - D2 D2 E0 - D2 D2 A0 - G2 G2 A0 - G2 G2 A0 - G2 G2 A0 - G2 G2" bpm={110} perBeat={4} />
+
+At this tempo, two sixteenths on the same string need a fast plucking hand. bonedo offers four solutions: two-finger alternation, three fingers, the nail like a pick, or a pick.
+
+<QuickCheck client:visible={{ rootMargin: '600px' }} lang="en" question="In disco octaves, where does the high octave land?" options={['On the beats, with the kick', 'On the offbeats, between the kicks']} answer={1} explain="The root doubles the kick; the octave fills the gap between two hits." />
+
+## Bernard Edwards: question and answer
+
+Edwards goes beyond octaves. His lines are two- or four-bar melodies: the first bar asks, the next answers, then everything repeats almost identically (bonedo).
+
+<Table title="What the “Good Times” chorus does" icon="list">
+
+| Bar | Chord | What the bass plays |
+|---|---|---|
+| 1 | E | Open E on the beats, with the kick |
+| 2 | E | Answer: E Dorian scale going up |
+| 3 | A | Open A on the beats |
+| 4 | A | Answer: a fill on the root, sixth and seventh |
+
+</Table>
+
+Listen also to the last sixteenth of bars 1 and 3: it anticipates the next downbeat. The open E and A strings drive it all.
+
+<BassTab client:visible={{ rootMargin: '600px' }} lang="en" title="Chic, “Good Times”" tab="E0 ~ ~ ~ E0 ~ ~ ~ E0 ~ ~ ~ - - - E0 - E0 E2 ~ E3 ~ A0 ~ A2 ~ A4 ~ D0 ~ D2 A0 - - - - A0 ~ ~ ~ A0 ~ ~ ~ - - - A0 - A0 D4 A0 D5 ~ D4 ~ A0 ~ ~ E0 A0 E0 E2 hE3" bpm={100} perBeat={4} />
+
+<SongRef lang="en" artist="Chic" title="Good Times" year={1979} player="Bernard Edwards" at="chorus" spotify="0G3fbPbE1vGeABDEZF0jeG">
+One of the most covered lines: “Rapper's Delight” is built on it (bonedo).
+</SongRef>
+
+<Callout lang="en" kind="tip">
+Edwards's sound: a Music Man StingRay, and the index pressed against the thumb like a pick, softer than a real one (bonedo). Try it on the octaves.
+</Callout>
+
+<SongRef lang="en" artist="Sister Sledge" title="We Are Family" year={1979} player="Bernard Edwards" at="chorus">
+Same recipe: four bars repeating, the chorus first in the song (bonedo).
+</SongRef>
+
+<Takeaway lang="en">
+
+- **Foundation**: kick on all four beats, snare on 2 and 4.
+- **Octaves**: root on the beat, octave as two sixteenths on the offbeat.
+- **Question, answer**: one plain bar, one singing bar, repeated without change.
+
+</Takeaway>
