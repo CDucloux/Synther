@@ -15,7 +15,7 @@
 
 <p align="center">
 <!-- compteurs:start -->
-📄 <b>41 fiches</b> · 🎤 21 groupes · 🎹 23 pour le Moog Messenger · 18 pour le Korg minilogue XD
+📄 <b>42 fiches</b> · 🎤 22 groupes · 🎹 24 pour le Moog Messenger · 18 pour le Korg minilogue XD
 <!-- compteurs:end -->
 </p>
 
@@ -63,6 +63,7 @@
 | **Herbie Hancock** | Chameleon | 1973 | Basse | Moog Messenger | ARP Odyssey | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BHerbie%20Hancock%5D%20Chameleon%20%28Bass%29.pdf) |
 | **Liquido** | Narcotic | 1998 | Lead | Moog Messenger | Roland D-70 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
 | **Liquido** | Narcotic | 1998 | Lead | Korg minilogue XD | Roland D-70 | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BLiquido%5D%20Narcotic%20%28Lead%29.pdf) |
+| **Madonna** | Like a Virgin | 1984 | Basse | Moog Messenger | Basse + Prophet-5 ? | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMadonna%5D%20Like%20a%20Virgin%20%28Bass%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Basse | Moog Messenger | Korg Polysix (probable) | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMGMT%5D%20Little%20Dark%20Age%20%28Bass%29.pdf) |
 | **MGMT** | Little Dark Age | 2017 | Lead (intro) | Korg minilogue XD | Non documenté | ⚫⚫⚪ déduit | [PDF](sheets/minilogue-xd/%5BMGMT%5D%20Little%20Dark%20Age%20%28Intro%29.pdf) |
 | **Michael Jackson** | Thriller | 1982 | Basse | Moog Messenger | ARP 2600 | ⚫⚫⚪ déduit | [PDF](sheets/messenger/%5BMichael%20Jackson%5D%20Thriller%20%28Bass%29.pdf) |

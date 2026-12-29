@@ -1,0 +1,115 @@
+synth: messenger
+title: Like a Virgin Bass
+category: basse
+tags: [pop, "80s", funk, madonna, nile-rodgers]
+confidence: 2
+reference:
+  artist: Madonna
+  song: Like a Virgin
+  year: 1984
+  part: basse en croches (intro, couplet et refrain)
+  original_synth: "Basse électrique de Bernard Edwards doublée par un synthé de Rob Sabino (sans doute le Prophet-5, son clavier principal sur l'album)"
+  original_synth_short: Basse + Prophet-5 ?
+summary: >-
+  Trois notes qui descendent et remontent en croches régulières : ronde, tenue, sans claquer.
+  Sur le disque, une vraie basse et un synthé jouent ensemble ; ici, deux scies tiennent
+  les deux rôles.
+
+params:
+  osc:
+    oct1: 16
+    oct2: 16
+    wave1: 12
+    wave2: 12
+    osc2_freq: 12.05
+  mixer:
+    osc1: 17
+    osc2: 14
+  filter:
+    mode: lp2
+    cutoff: 13
+    eg_amount: 14
+    resonance: 7
+    res_bass: false
+    kb_tracking: true
+    fb_ext: 10
+  fenv: {a: 7, d: 9.5, s: 7, r: 9}
+  aenv: {a: 7, d: 13, s: 14, r: 9}
+  env: {multi_trig: true}
+
+sequence:
+  tempo: 120
+  gate: 90
+  title: Riff
+  steps: >-
+    F#3 _ D#3 _ C#3 _ F#3 _ F#3 _ D#3 _ C#3 _ D#3 _
+  parts:
+    - title: Montée
+      steps: >-
+        G#3 _ G#3 _ G#3 _ G#3 _ G#3 _ G#3 _ F#3 _ G#3 _ |
+        G#2 _ G#2 _ G#2 _ G#2 _ G#2 _ G#2 _ G#2 _ C#3 _
+
+steps:
+  - "Maintenir *PANEL* 1 s (init)."
+  - "*OCTAVE 1* et *2* en 16', deux scies (*WAVESHAPE* à midi), *OSC 2 FREQ* à peine à droite de midi."
+  - "*MIXER* : *OSC 1* à fond, *OSC 2* 2:00, *FB / EXT IN* 10:00."
+  - "2P LOW PASS, *CUTOFF* 1:00, *RESONANCE* MIN, *EG AMOUNT* 2:00 (+40 %), *KB TRACKING* ON, *RES BASS* OFF."
+  - "Filtre : *DECAY* 9:30, *SUSTAIN* MIN. Ampli : *DECAY* 1:00, *SUSTAIN* 2:00, *RELEASE* 9:00."
+  - "*MULTI-TRIG* ON : chaque croche a son attaque."
+tweaks:
+  - "Trop sourd : *CUTOFF* 1:30 ; trop synthétique : *EG AMOUNT* 1:00."
+  - "Volume qui pompe : *OSC 2 FREQ* plus près de midi, ou *OSC 2* plus bas."
+playing:
+  - "8 mesures : riff x 4, montée (2 mes.), riff x 2. Croches liées, sans accent."
+
+analysis:
+  - title: "Les oscillateurs : deux basses en une"
+    text: >-
+      Le disque superpose la basse électrique de Bernard Edwards et un synthé
+      [1][2]. Deux *scies* au même 16' jouent ces deux rôles : le léger
+      désaccord les empêche de fusionner tout à fait. Pas de *SUB* : la mesure ne
+      montre rien à l'octave du dessous, la fondamentale (Fa dièse 2, 92 Hz)
+      porte déjà tout le poids.
+  - title: "Le filtre : rond, avec un peu de doigt"
+    text: >-
+      Le deuxième harmonique reste fort, puis tout descend vite : c'est la
+      couleur d'une basse jouée aux doigts. Un *2P*^[Pente de 12 dB par octave,
+      plus douce que les 24 dB du 4P.] à mi-course garde ce corps. L'*EG AMOUNT*
+      à +40 % ouvre le filtre un court instant : juste le contact de la note,
+      pas un « plop ».
+  - title: "Les enveloppes : tenues jusqu'à la suivante"
+    text: >-
+      Au filtre, un decay court et pas de sustain. À l'ampli, la note ne perd
+      que 3 à 5 dB en une croche : decay long et sustain haut. *MULTI-TRIG*
+      relance les deux enveloppes à chaque touche, même si tu joues lié.
+  - title: "Le jeu : trois notes venues de la Motown"
+    text: >-
+      Le motif retravaille celui de « I Can't Help Myself » des Four Tops [2] :
+      Fa dièse, Ré dièse, Do dièse, puis retour. Tout tient à la régularité des
+      croches sous la batterie. La montée d'un ton frappe le Sol dièse aigu, puis
+      tombe d'une octave pour relancer le riff.
+
+traceability:
+  - "Documenté : Bernard Edwards à la basse (Music Man ou Spector, ampli Gallien-Krueger), claviers de Rob Sabino ajoutés ensuite, surtout au Prophet-5 [1]. Basse doublée au synthé, « synth bass » créditée à Sabino [2]."
+  - "Hypothèse : le Prophet-5 pour cette doublure ; aucune source ne nomme l'instrument de la basse."
+  - "Notes : riff transcrit [3][4], confirmé par la mesure de deux extraits officiels (basse isolée, 120 BPM). La montée suit la mesure : [3] place le Fa dièse une croche plus tôt. Son dernier Do dièse n'est joué qu'une fois sur deux."
+  - "Reconstitué : tous les réglages, calés sur le moteur du site d'après les deux extraits (écart 4,9 et 7,9 dB), pas sur un Messenger réel. La mesure mélange basse et synthé."
+
+sources:
+  - title: "Classic Tracks : Madonna « Like A Virgin »"
+    site: Sound On Sound (Richard Buskin)
+    date: septembre 2007
+    url: https://www.soundonsound.com/techniques/classic-tracks-madonna-virgin
+    note: récit de l'ingénieur du son Jason Corsaro
+  - title: "Like a Virgin (song)"
+    site: Wikipédia (en)
+    url: https://en.wikipedia.org/wiki/Like_a_Virgin_(song)
+    note: basse doublée au synthé, motif des Four Tops, crédits
+  - title: "Like A Virgin bass tab"
+    site: BigBassTabs (silvernapalm)
+    url: https://www.bigbasstabs.com/madonna_bass_tabs/like_a_virgin.html
+    note: tablature de contributeur, en Fa dièse
+  - title: "Like a Virgin tab"
+    site: GuitarTabsExplorer
+    url: https://www.guitartabsexplorer.com/madonna-Tabs/like-a-virgin-tab.php
+    note: même motif, écrit un demi-ton plus bas ; suite des accords

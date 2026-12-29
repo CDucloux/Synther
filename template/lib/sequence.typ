@@ -69,11 +69,20 @@
   let cell-height = if max-notes > 1 { max-notes * 2.3mm + 1mm } else if compact { 2.9mm } else { 4.6mm }
   let row-gap = if compact { 0.35mm } else { 0.7mm }
 
+  // Nom plus large que sa case (« Sol♯ 3 ») : resserré à la largeur
+  // disponible, sans toucher aux autres.
+  let squeeze(name) = layout(available => {
+    let ratio = available.width / measure(name).width
+    if ratio >= 1 { align(center, name) } else {
+      align(center, scale(x: ratio * 100%, reflow: true, name))
+    }
+  })
+
   let cell-content(token) = {
     if token == "." { return [] }
     if token == "_" { return align(horizon, line(length: 100%, stroke: 1.4pt + ink)) }
     place(center + horizon, stack(spacing: 0.45mm,
-      ..chord-notes(token).map(note => french-note(note, size: note-size))))
+      ..chord-notes(token).map(note => squeeze(french-note(note, size: note-size)))))
   }
   let step-cell(token) = {
     let beyond-end = token == none
